@@ -34,6 +34,12 @@ function Una({ p, i, ocup, guardar, quitar }) {
   );
 }
 
+/** El día que abre. Escribiendo el año a mano, el campo pasa por 0002, 0020 y 0202: se guarda sólo de hoy en adelante, o vacío */
+function Dia({ v, hoy, ocup, pon }) {
+  const [x, setX] = useState(v);
+  return <input type="date" className="sf-in" aria-label="El día que abre" min={hoy} value={x} disabled={ocup} onChange={(e) => { const n = e.target.value; setX(n); if (n !== v && (!n || n >= hoy)) pon(n); }} />;
+}
+
 /** Varias de una vez, pegadas de un texto */
 function Pegar({ hay, max, ocup, guardar }) {
   const [t, setT] = useState(''), { xs, mal } = leerPegado(t), j = sumar(hay, xs), pasa = j.xs.length > max;
@@ -64,6 +70,8 @@ export default function Examen({ d, hacer, ocup }) {
       <ul className="sf-aj">
         <Fila t={x.si ? 'Prendido' : 'Apagado'} d={faltan ? 'Para prenderlo ' + (faltan === 1 ? 'falta una pregunta' : 'faltan ' + faltan + ' preguntas') : !d.todo ? 'Lo prende Dlx' : x.si ? 'Lo rinde quien termine sus tareas' : inv ? 'Préndelo antes de copiar las invitaciones: la invitación cambia' : 'Al terminar, les toca el Pase y se lo das tú'}>
           <Sw on={!!x.si} t="Tomar el examen" ocup={ocup || !d.todo || (!x.si && faltan > 0)} pon={(si) => manda({ si }, si ? 'Listo: el examen está prendido.' : 'Listo: el examen está apagado.')} /></Fila>
+        <Fila t="El día que abre" d={x.abre ? 'Desde las 12 AM, hora del este' : 'Sin día: apenas terminen sus tareas'}>
+          <Dia v={x.abre || ''} hoy={d.hoy} ocup={ocup} pon={(v) => manda({ abre: v }, v ? 'Listo, abre ese día.' : 'Listo, sin día.')} /></Fila>
         <Fila t="Cuántas le tocan a cada quien" d={P.length > x.n ? 'Al azar, de las ' + P.length + ' que hay' : 'Las mismas para todos: con más guardadas, cambian'}>
           <Sel v={String(x.n)} t="Cuántas le tocan a cada quien" ocup={ocup} op={hasta(3, 20)} pon={(v) => manda({ n: Number(v), ...(x.pasa > v ? { pasa: Number(v) } : {}) }, 'Listo, ahora son ' + v + '.')} /></Fila>
         <Fila t="Con cuántas bien se pasa" d={'Tienen ' + x.de + ' intentos, uno por día'}>
@@ -71,7 +79,7 @@ export default function Examen({ d, hacer, ocup }) {
       </ul>
       <h4>{P.length ? pl(P.length, 'pregunta', 'preguntas') : 'Todavía no hay preguntas'}</h4>
       {P.length ? <ol className="sf-fs dx-ls" ref={lista} start={en * POR + 1}>{P.slice(en * POR, en * POR + POR).map((p, k) => { const i = en * POR + k; return (
-        <li key={p.id}><strong className="gr">{i + 1}</strong><div><b>{p.t}</b><span>{p.ops[p.b]}{p.veces ? <>{'. '}{dura(p) ? <em className="fu">La fallaron {p.mal} de {p.veces}: revísala</em> : p.mal ? 'La fallaron ' + p.mal + ' de ' + p.veces : 'Todos la acertaron'}</> : ''}</span></div><Bt k="f" aria-label={'Cambiar la pregunta ' + (i + 1)} onClick={() => abre({ i })}>Cambiar</Bt></li>); })}</ol> : null}
+        <li key={p.id}><strong className="gr">{i + 1}</strong><div><b>{p.t}</b><span>{p.ops[p.b]}{p.s ? ', ' + p.s + ' s' : ''}{p.veces ? <>{'. '}{dura(p) ? <em className="fu">La fallaron {p.mal} de {p.veces}: revísala</em> : p.mal ? 'La fallaron ' + p.mal + ' de ' + p.veces : 'Todos la acertaron'}</> : ''}</span></div><Bt k="f" aria-label={'Cambiar la pregunta ' + (i + 1)} onClick={() => abre({ i })}>Cambiar</Bt></li>); })}</ol> : null}
       <div className="sf-bs dx-b"><Bt k={P.length ? 'f' : 'v'} disabled={P.length >= x.max} onClick={() => abre({ i: 'p' })}>Pegar varias</Bt><Bt k="f" disabled={P.length >= x.max} onClick={() => abre({ i: -1 })}>Escribir una</Bt>
         {pags > 1 ? <span className="dx-pg"><Bt k="f" disabled={!en} aria-label="Preguntas anteriores" onClick={() => setPg(en - 1)}>‹</Bt><span>{en + 1} de {pags}</span><Bt k="f" disabled={en >= pags - 1} aria-label="Más preguntas" onClick={() => setPg(en + 1)}>›</Bt></span> : null}</div>
       {ab ? <div className="dhc dd-ven dx-v"><Ventana t={ab.i === 'p' ? 'Pegar varias' : ab.i < 0 ? 'Una pregunta nueva' : 'La pregunta ' + (ab.i + 1)} cerrar={() => setAb(null)}>

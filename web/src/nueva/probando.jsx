@@ -13,6 +13,8 @@ const W = typeof window !== 'undefined' ? window : {};
 const Examen = lazy(() => import('./examen.jsx'));
 const examenDe = (r) => { const p = r && r.prob; return p && p.e === 'listo' && p.ex ? p.ex : null; };
 const PIDE = { rendir: 'Hacer el examen', va: 'Seguir el examen' };
+//: prendido y todavía sin abrir: hasta ese día ve lo de siempre, con cuándo es
+const cuando = (ex) => (ex && ex.e === 'pronto' ? new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ex.d + 'T12:00:00Z')).replace(',', '') : '');
 const abrirExamen = () => W.dispatchEvent(new Event('lg:examen'));
 const ERROR = { tope: 'Ya mandaste varios hoy. Mañana puedes seguir, o cuéntalo a quien te invitó.', no: 'Tu cuenta ya no está en la prueba. Cuéntaselo a quien te invitó.',
   texto: 'Escribe qué pasó. Con dos palabras alcanza.', red: 'Sin conexión. Lo que escribiste sigue aquí: toca de nuevo.' };
@@ -60,10 +62,10 @@ function Falla({ donde, onListo }) {
 /** Lo mismo que la línea de arriba, en «Tú»: para quien la quitó (Dlx, 28/12/2026: «que se pueda quitar») */
 export function DePrueba({ cerrar }) {
   const ex = examenDe(useRacha(true));
-  const hay = ex && PIDE[ex.e];
-  if (W.__lgTodos && !hay) return null;
+  const hay = ex && PIDE[ex.e], dia = cuando(ex);
+  if (W.__lgTodos && !hay && !dia) return null;
   return (
-    <p className="pie2">{hay ? <button type="button" className="lk" onClick={() => { cerrar(); abrirExamen(); }}>{PIDE[ex.e]}</button> : null}{W.__lgTodos ? null : <><button type="button" className="lk" onClick={() => { cerrar(); W.dispatchEvent(new Event('lg:falla')); }}>Algo falla</button>
+    <p className="pie2">{hay ? <button type="button" className="lk" onClick={() => { cerrar(); abrirExamen(); }}>{PIDE[ex.e]}</button> : null}{dia ? <span>El examen abre el {dia}</span> : null}{W.__lgTodos ? null : <><button type="button" className="lk" onClick={() => { cerrar(); W.dispatchEvent(new Event('lg:falla')); }}>Algo falla</button>
       <button type="button" className="lk" onClick={aLaDeHoy}>Ver la página de hoy</button></>}</p>
   );
 }
@@ -81,14 +83,14 @@ export function Probando({ dc, ruta, seccion, ir }) {
   return (
     <>
       {fuera || W.__lgTodos ? null : <div className={'pbn' + (ex && PIDE[ex.e] ? ' con' : '')} role="region" aria-label="Página de prueba">
-        <p><b>Página nueva, de prueba.</b><span> Lo que hagas aquí es de verdad: compras, comentarios y votos cuentan.</span></p>
+        <p><b>Página nueva, de prueba.</b><span> {cuando(ex) ? 'Tu examen abre el ' + cuando(ex) + '.' : 'Lo que hagas aquí es de verdad: compras, comentarios y votos cuentan.'}</span></p>
         {ex && PIDE[ex.e] ? <button type="button" onClick={abrirExamen}>{PIDE[ex.e]}</button> : null}
         <button type="button" onClick={() => setAbre(true)}>Algo falla</button>
         <button type="button" className="pbn-h" onClick={aLaDeHoy}>Ver la de hoy</button>
         <button type="button" className="pbn-x" aria-label="Quitar este aviso" title="Quitar este aviso" onClick={quitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
       </div>}
       <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo="¿Qué falla?">{abre ? <Falla donde={donde} onListo={() => setAbre(false)} /> : null}</Hoja>
-      {ex ? <Suspense fallback={null}><Examen ex={ex} dc={dc} ir={ir} ruta={ruta} /></Suspense> : <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>}
+      {ex && ex.e !== 'pronto' ? <Suspense fallback={null}><Examen ex={ex} dc={dc} ir={ir} ruta={ruta} /></Suspense> : <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>}
     </>
   );
 }

@@ -26,6 +26,8 @@ import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
 import { callaBeat, suenaBeat } from './lobby_beat.js';
 import { VentanaRapear, svDe } from './lobby_rapea.jsx';
+import { Portada } from './lobby_portada.jsx';
+import { useAncha } from './comunidad_util.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
 import { estadoLiga } from './ligas_util.jsx';
 import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
@@ -147,8 +149,8 @@ function Comunidades({ liga, ir }) {
 // ── el escenario ──
 /** El nombre llena el ancho, sin pasar de un tercio de la pantalla. En dos renglones si es largo y tiene dos palabras.
  * ⚠️ En el celular hay un tope aparte: con tres letras («DLX») se comía la pantalla y no se veía lo demás (Dlx, 29/12/2026)
- * `letra`: la de su AKA, si es Premium */
-function Nombre({ texto, alMedir, letra }) {
+ * `letra`: la de su AKA, si es Premium. `tope`: el alto que no pasa (la portada del celular, donde va al lado de la tarjeta) */
+function Nombre({ texto, alMedir, letra, tope }) {
   const ref = useRef(null);
   const lineas = useMemo(() => {
     const l = String(texto || '').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu, '').trim() || String(texto || '');
@@ -169,7 +171,7 @@ function Nombre({ texto, alMedir, letra }) {
       nom.style.fontSize = '100px';
       const w = Math.max(1, ...S.map((s) => s.offsetWidth)), Wd = nom.clientWidth;
       // 📱 en el celular el nombre no pasa de ahí (Dlx, 29/12: «DLX ocupa bastante espacio y no se aprecia lo demás»)
-      const t = W.innerWidth <= 740 ? (letra ? 76 : 88) : Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34) * (letra ? 0.86 : 1), 400));
+      const t = tope ? tope : W.innerWidth <= 740 ? (letra ? 76 : 88) : Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34) * (letra ? 0.86 : 1), 400));
       const z = Math.min((100 * Wd) / w, S.length > 1 ? t * 0.62 : t);
       nom.style.fontSize = z + 'px';
       if (alMedir) alMedir(z, !!letra);
@@ -182,7 +184,7 @@ function Nombre({ texto, alMedir, letra }) {
     W.addEventListener('resize', f);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
     return () => { vive = false; W.removeEventListener('resize', f); };
-  }, [lineas, alMedir, letra]);
+  }, [lineas, alMedir, letra, tope]);
   const tilde = /[ÁÉÍÓÚÑáéíóúñ]/.test(lineas[0] || '');
   return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (letra ? ' pro' : tilde ? ' lb-tilde' : '')} style={letra ? { fontFamily: "'" + letra + "',Anton,sans-serif" } : undefined} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
 }
@@ -356,7 +358,7 @@ function Debajo({ liga, ir, dc, C, hayEvento }) {
 }
 
 function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, rapear }) {
-  const sec = useRef(null);
+  const sec = useRef(null), ancha = useAncha();
   const yaPremium = useYaPremium(), cualLetra = useLetraMia();
   const alMedir = useCallback((z, pro) => { if (sec.current) sec.current.style.setProperty('--en', (z * (pro ? 0.16 : W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
@@ -380,46 +382,65 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
       {estado && estado.on ? <button type="button" id="an2" onClick={() => abrirAnotar(e)}>{ev.mio ? 'Anotado' : 'Anotarme'}</button> : <button type="button" onClick={() => ir('eventos')}>Ver</button>}
     </div>
   ) : null;
+  const debajo = !dc ? (
+    <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
+      <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
+      <span><b>Entra con tu cuenta</b><small>Para anotarte, votar y tener tu tarjeta</small></span>
+    </button>
+  ) : !verificado ? (
+    <button type="button" className="vs tr" onClick={() => ir('cuenta/verificar')}>
+      <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
+      <span><b>Verifica tu cuenta</b><small>Con eso guardamos tu nombre y tu tarjeta es sólo tuya</small></span>
+    </button>
+  ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} />;
+  const lado = (
+    <div className="lad">
+      <Noticias liga={liga} ir={ir} />
+      {crew ? (
+        <MiCrew liga={liga} crew={crew} k={dc && dc.clave} ir={ir} />
+      ) : nCrews ? (
+        <button type="button" className="vs crw" onClick={() => ir('crews')}>
+          <img src="/ul-192.webp" alt="" className="lb-ul" />
+          <span><b>Únete a una crew</b><small>Ya hay {nCrews}. O arma la tuya con tus amigos</small></span>
+        </button>
+      ) : null}
+    </div>
+  );
+  const tiraT2 = liga.d.r2 ? <img className="lb-t3" src={liga.d.r2 + '/web/t2-tira.webp'} alt="Temporada 2, en febrero" width="1040" height="256" loading="lazy" decoding="async" /> : null;
+  const letra = verificado && yaPremium ? nombreLetra(cualLetra) : '';
+  // 📱 hasta 740 px, la portada que eligió Dlx el 30/12/2026 (lobby_portada.jsx): la nota y las otras tres tarjetas no van
+  if (!ancha) {
+    return (
+      <section className={'esn pd' + (verificado ? '' : ' nueva')}>
+        <Portada liga={liga} ir={ir} dc={dc} f={f} nombre={<Nombre texto={nombre} letra={letra} tope={letra ? 54 : 58} />} carta={conCartas ? CARTAS.find((x) => f.c.includes(x)) : ''}
+          ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} textos={cruce ? CRUCE[cruce.estado] || CRUCE.esperas : null} rapear={rapear} hayAhora={hayAhora} debajo={debajo} />
+        <div className="an">
+          {tiraT2}
+          <div className="tri">{lado}</div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className={'esn' + (verificado ? '' : ' nueva')} ref={sec}>
       {fondo ? <Foto className="fdo" src={fondo} lazy={false} fetchpriority="high" /> : null}
       {/* 🎨 pintado en la pared (Dlx, 29/12/2026: «hay que poner también en algún lado temporada 2, quizás estilo callejero») */}
       {liga.d.r2 ? <img className="lb-t2" src={liga.d.r2 + '/web/t2-pared.webp'} alt="Temporada 2, en febrero" width="620" height="397" loading="lazy" decoding="async" /> : null}
       <div className="an">
-        <Nombre texto={nombre} alMedir={alMedir} letra={verificado && yaPremium ? nombreLetra(cualLetra) : ''} />
+        <Nombre texto={nombre} alMedir={alMedir} letra={letra} />
         <div className="tri">
           <div className="lad">
             <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} rapear={rapear} />
-            {!dc ? (
-              <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
-                <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
-                <span><b>Entra con tu cuenta</b><small>Para anotarte, votar y tener tu tarjeta</small></span>
-              </button>
-            ) : !verificado ? (
-              <button type="button" className="vs tr" onClick={() => ir('cuenta/verificar')}>
-                <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
-                <span><b>Verifica tu cuenta</b><small>Con eso guardamos tu nombre y tu tarjeta es sólo tuya</small></span>
-              </button>
-            ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} />}
+            {debajo}
           </div>
           <div className="med">
             {conCartas ? <Abanico liga={liga} k={dc.clave} ir={ir} tira={tira} />
               : !dc ? <SinTarjeta titulo="Entra y empieza la tuya" texto="Entra con tu cuenta y verifícate: ahí sale la primera." />
               : !verificado ? <SinTarjeta titulo="Verifícate y sale la primera" texto="La de Servidor sale al verificarte. La de Temporada, con el nivel 1 del Pase." />
               : <SinTarjeta titulo="Llega al nivel 1 del Pase y es tuya" texto="Sale con el nivel 1 del Pase. Dos Tareas del día alcanzan." />}
-            {liga.d.r2 ? <img className="lb-t3" src={liga.d.r2 + '/web/t2-tira.webp'} alt="Temporada 2, en febrero" width="1040" height="256" loading="lazy" decoding="async" /> : null}
+            {tiraT2}
           </div>
-          <div className="lad">
-            <Noticias liga={liga} ir={ir} />
-            {crew ? (
-              <MiCrew liga={liga} crew={crew} k={dc && dc.clave} ir={ir} />
-            ) : nCrews ? (
-              <button type="button" className="vs crw" onClick={() => ir('crews')}>
-                <img src="/ul-192.webp" alt="" className="lb-ul" />
-                <span><b>Únete a una crew</b><small>Ya hay {nCrews}. O arma la tuya con tus amigos</small></span>
-              </button>
-            ) : null}
-          </div>
+          {lado}
         </div>
       </div>
     </section>

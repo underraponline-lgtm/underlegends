@@ -5,6 +5,9 @@
 // 🔌 APAGADO DE FÁBRICA, y no se prende con menos preguntas de las que toma. Lo prende sólo Dlx: reparte Pases Premium.
 // 🔒 ESTE REPO ES PÚBLICO: acá NO hay ni una pregunta. Viven en el objeto (`probadores.examen`) y se escriben desde el Dashboard. A quien
 //    lo rinde le viajan las suyas con las opciones mezcladas, nunca cuál es la buena; al contestar sabe cuántas acertó, no cuáles.
+// ⏱️ UNA PREGUNTA A LA VEZ, CADA UNA CON SU RELOJ (Dlx, el mismo día): «que guarde su progreso si alguien cliquea X por accidente, pero
+//    tampoco quiero que la gente haga trampa… que abra otra página, o sea que sea con tiempo, tiempo por pregunta». El reloj es de acá:
+//    cerrar la ventana no lo para. Lo contestado queda, la pregunta que se dejó abierta se vence, y la siguiente no empieza hasta que la pide.
 // ♻️ `INTENTOS` intentos, uno por día: el segundo empieza por las preguntas que no le tocaron en el primero.
 // 🎁 AL PASAR, un vale de Premium en su Inventario (origen `examen:<id>`, UNO por persona para siempre) que usa en la temporada que
 //    elija: la T1 cierra a los pocos días, y abrírselo solo le gastaría el premio.
@@ -15,6 +18,11 @@ export const PASA = 7;
 export const MAX_PREGUNTAS = 60;
 //: después de cerrar su grupo, cuántos días más se puede rendir
 export const GRACIA = 5;
+//: lo que se perdona de red: el reloj de la pantalla arranca cuando llega la pregunta, y el de acá, cuando sale
+export const MARGEN = 6000;
+
+/** ⏱️ Los segundos de una pregunta: leerla con sus respuestas (3 palabras por segundo, sin apuro en un celular), 3 para decidir y 7 de más */
+export const segundos = (p) => Math.min(45, Math.max(15, Math.ceil([p.t, ...p.ops].join(' ').split(/\s+/).length / 3) + 10));
 
 const todos = (o, sql, ...x) => o.sql.exec(sql, ...x).toArray();
 const diaET = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
@@ -23,13 +31,16 @@ const entre = (x, a, b, sino) => (Number.isInteger(x) && x >= a && x <= b ? x : 
 
 export function tablas(sql) {
   sql.exec("CREATE TABLE IF NOT EXISTS prob_examen (quien TEXT NOT NULL, intento INTEGER NOT NULL, t INTEGER NOT NULL, fin INTEGER NOT NULL DEFAULT 0, hoja TEXT NOT NULL, "
-    + "res TEXT NOT NULL DEFAULT '', bien INTEGER NOT NULL DEFAULT 0, pasa INTEGER NOT NULL, paso INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (quien, intento)) WITHOUT ROWID");
+    + "res TEXT NOT NULL DEFAULT '', bien INTEGER NOT NULL DEFAULT 0, pasa INTEGER NOT NULL, paso INTEGER NOT NULL DEFAULT 0, "
+    + "i INTEGER NOT NULL DEFAULT 0, desde INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (quien, intento)) WITHOUT ROWID");
+  // `i`: por cuál va · `desde`: cuándo empezó el reloj de ésa (0 = todavía no la pidió)
+  for (const c of ['i', 'desde']) { try { sql.exec('ALTER TABLE prob_examen ADD COLUMN ' + c + ' INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ } }
 }
 
 export function config(o) {
   const x = (o.leer('probadores') || {}).examen || {}, preguntas = Array.isArray(x.preguntas) ? x.preguntas : [];
   const n = entre(x.n, 3, 20, N);
-  return { si: x.si && preguntas.length >= n ? 1 : 0, n, pasa: entre(x.pasa, 1, n, Math.min(PASA, n)), preguntas };
+  return { si: x.si && preguntas.length >= n ? 1 : 0, n, pasa: entre(x.pasa, 1, n, Math.min(PASA, n)), abre: String(x.abre || ''), preguntas };
 }
 
 /** Las preguntas del Dashboard, revisadas: `[preguntas, '']` o `[null, por qué no]`. `b` es cuál de las opciones es la buena. */
@@ -56,8 +67,10 @@ const suyos = (o, quien) => todos(o, 'SELECT * FROM prob_examen WHERE quien = ? 
 
 /**
  * 👤 Lo que ve quien terminó sus tareas (`prob.ex`), o `undefined` con el examen apagado:
- *   {e: 'rendir', n, pasa, intento, de}         todavía no lo empezó
- *   {e: 'va', n, pasa, intento, de, xs: [{t, ops}]}  lo empezó: las mismas preguntas aunque recargue
+ *   {e: 'pronto', d}                            prendido, pero abre ese día
+ *   {e: 'rendir', n, pasa, intento, de, s: [a, b]}  todavía no lo empezó; `s`, entre cuántos segundos tiene cada pregunta
+ *   {e: 'va', n, pasa, intento, de, i, s, q, x: {t, ops}}  va por la `i`: `s` segundos en total y `q` milisegundos que le quedan
+ *   {e: 'va', n, pasa, intento, de, i, tarde: 1}  a la anterior se le acabó el tiempo; la `i` empieza cuando la pida (`i` = `n`: ya no hay más)
  *   {e: 'manana', bien, n, pasa}                no llegó, y puede otra vez desde mañana
  *   {e: 'no', bien, n, pasa}                    se le acabaron los intentos
  *   {e: 'paso', bien, n}                        pasó: su Premium está en el Inventario
@@ -67,35 +80,66 @@ export function tuyo(o, quien, ahora = Date.now()) {
   if (u && u.paso) return { e: 'paso', bien: u.bien, n: JSON.parse(u.hoja).length };
   if (!c.si) return undefined;
   const de = INTENTOS;
-  if (u && !u.fin) return { e: 'va', n: JSON.parse(u.hoja).length, pasa: u.pasa, intento: u.intento, de, xs: JSON.parse(u.hoja).map((p) => ({ t: p.t, ops: p.ops })) };
+  if (u && !u.fin) {
+    const hoja = JSON.parse(u.hoja), p = hoja[u.i], va = { e: 'va', n: hoja.length, pasa: u.pasa, intento: u.intento, de };
+    if (corre(u, p, ahora)) return Object.assign(va, { i: u.i, s: p.s, q: Math.max(0, p.s * 1000 - (ahora - u.desde)), x: { t: p.t, ops: p.ops } });
+    return Object.assign(va, { i: u.desde ? u.i + 1 : u.i, tarde: 1 });
+  }
   if (u) {
     const n = JSON.parse(u.hoja).length;
     if (u.intento >= INTENTOS) return { e: 'no', bien: u.bien, n, pasa: u.pasa };
     if (diaET(u.fin) >= diaET(ahora)) return { e: 'manana', bien: u.bien, n, pasa: u.pasa };
   }
-  return { e: 'rendir', n: c.n, pasa: c.pasa, intento: (u ? u.intento : 0) + 1, de };
+  if (c.abre && diaET(ahora) < c.abre) return { e: 'pronto', d: c.abre };
+  const s = c.preguntas.map(segundos);
+  return { e: 'rendir', n: c.n, pasa: c.pasa, intento: (u ? u.intento : 0) + 1, de, s: [Math.min(...s), Math.max(...s)] };
 }
 
-/** ▶️ Empezar. La hoja se guarda ENTERA (con cuál es la buena): si Dlx corrige una pregunta en el medio, a nadie le cambia la suya. */
+//: el reloj de la pregunta que tiene adelante sigue corriendo
+const corre = (u, p, ahora) => !!(u.desde && p && ahora - u.desde <= p.s * 1000 + MARGEN);
+
+/** Anotar una respuesta y pasar a la siguiente (`sigue`: con el reloj andando). En la última se corrige. */
+function anota(o, u, bien, sigue, ahora) {
+  const hoja = JSON.parse(u.hoja), res = u.res + (bien ? '1' : '0'), i = u.i + 1, q = [u.quien, u.intento];
+  if (i < hoja.length) { o.sql.exec('UPDATE prob_examen SET res = ?, i = ?, desde = ? WHERE quien = ? AND intento = ? AND fin = 0', res, i, sigue ? ahora : 0, ...q); return; }
+  const n = [...res].filter((x) => x === '1').length, paso = n >= u.pasa ? 1 : 0;
+  o.sql.exec('UPDATE prob_examen SET res = ?, i = ?, desde = 0, fin = ?, bien = ?, paso = ? WHERE quien = ? AND intento = ? AND fin = 0', res, i, ahora, n, paso, ...q);
+  if (paso) premiar(o, u.quien, ahora);
+}
+
+/**
+ * ▶️ Empezar, o seguir donde quedó. La hoja se guarda ENTERA (con cuál es la buena): si Dlx corrige una pregunta en el medio, a nadie le
+ * cambia la suya. Con el reloj andando no toca nada: devuelve la misma pregunta con lo que le queda.
+ */
 export function empezar(o, quien, ahora = Date.now()) {
   const yo = tuyo(o, quien, ahora);
-  if (!yo || yo.e !== 'rendir') return { error: yo && yo.e === 'va' ? '' : 'no_va' };
+  if (yo && yo.e === 'va') {
+    const u = suyos(o, quien).pop();
+    if (corre(u, JSON.parse(u.hoja)[u.i], ahora)) return { error: '' };
+    // la que dejó abierta se venció: cuenta como fallada, y empieza la que sigue
+    if (u.desde) anota(o, u, 0, true, ahora); else o.sql.exec('UPDATE prob_examen SET desde = ? WHERE quien = ? AND intento = ? AND fin = 0', ahora, u.quien, u.intento);
+    return { error: '' };
+  }
+  if (!yo || yo.e !== 'rendir') return { error: 'no_va' };
   const c = config(o), vistas = new Set(suyos(o, quien).flatMap((x) => JSON.parse(x.hoja).map((p) => p.id)));
   const orden = [...mezcla(c.preguntas.filter((p) => !vistas.has(p.id))), ...mezcla(c.preguntas.filter((p) => vistas.has(p.id)))].slice(0, c.n);
-  const hoja = mezcla(orden).map((p) => { const m = mezcla(p.ops.map((_, i) => i)); return { id: p.id, t: p.t, ops: m.map((i) => p.ops[i]), b: m.indexOf(p.b) }; });
-  o.sql.exec('INSERT OR IGNORE INTO prob_examen (quien, intento, t, hoja, pasa) VALUES (?, ?, ?, ?, ?)', String(quien), yo.intento, ahora, JSON.stringify(hoja), c.pasa);
+  const hoja = mezcla(orden).map((p) => { const m = mezcla(p.ops.map((_, i) => i)); return { id: p.id, t: p.t, ops: m.map((i) => p.ops[i]), b: m.indexOf(p.b), s: segundos(p) }; });
+  o.sql.exec('INSERT OR IGNORE INTO prob_examen (quien, intento, t, hoja, pasa, desde) VALUES (?, ?, ?, ?, ?, ?)', String(quien), yo.intento, ahora, JSON.stringify(hoja), c.pasa, ahora);
   return { error: '' };
 }
 
-/** ✅ Contestar: `r` es la opción que eligió en cada una. Se corrige una sola vez. `{error}` vacío si entró. */
+/**
+ * ✅ Contestar UNA: `r` es `[cuál pregunta, qué opción]`, y un tercer 1 si lo mandó el reloj al llegar a cero (con lo que tenía marcado, o -1
+ * si nada): esa cuenta, y la siguiente espera a que la pida. Tarde o de otra pregunta no se anota. `{error}` vacío si entró.
+ */
 export function contestar(o, quien, r, ahora = Date.now()) {
   const u = suyos(o, quien).pop();
   if (!u || u.fin) return { error: 'no_va' };
-  const hoja = JSON.parse(u.hoja);
-  if (!Array.isArray(r) || r.length !== hoja.length || !r.every((x, i) => Number.isInteger(x) && x >= 0 && x < hoja[i].ops.length)) return { error: 'faltan respuestas' };
-  const res = hoja.map((p, i) => (r[i] === p.b ? 1 : 0)), bien = res.reduce((a, b) => a + b, 0), paso = bien >= u.pasa ? 1 : 0;
-  o.sql.exec('UPDATE prob_examen SET fin = ?, res = ?, bien = ?, paso = ? WHERE quien = ? AND intento = ? AND fin = 0', ahora, res.join(''), bien, paso, String(quien), u.intento);
-  if (paso) premiar(o, String(quien), ahora);
+  const p = JSON.parse(u.hoja)[u.i];
+  if (!Array.isArray(r) || r.length < 2 || r.length > 3 || !r.every(Number.isInteger) || r[1] < -1 || r[1] >= p.ops.length) return { error: 'faltan respuestas' };
+  // de una pestaña vieja, dos toques seguidos, o ya vencida: se le muestra por dónde va
+  if (r[0] !== u.i || !corre(u, p, ahora)) return { error: 'otra' };
+  anota(o, u, r[1] === p.b, r[1] >= 0 && !r[2], ahora);
   return { error: '' };
 }
 
@@ -119,16 +163,23 @@ export function panel(o) {
     JSON.parse(f.hoja).forEach((p, i) => { const x = por.get(p.id) || [0, 0]; x[0] += 1; if (f.res[i] === '0') x[1] += 1; por.set(p.id, x); });
     if (!gente[f.quien] || f.intento > gente[f.quien].intento) gente[f.quien] = { intento: f.intento, bien: f.bien, n: f.res.length, paso: f.paso, t: f.fin };
   }
-  return { examen: { si: c.si, n: c.n, pasa: c.pasa, de: INTENTOS, max: MAX_PREGUNTAS, preguntas: c.preguntas.map((p) => Object.assign({}, p, { veces: (por.get(p.id) || [0])[0], mal: (por.get(p.id) || [0, 0])[1] })) }, gente };
+  return { examen: { si: c.si, n: c.n, pasa: c.pasa, abre: c.abre, de: INTENTOS, max: MAX_PREGUNTAS, preguntas: c.preguntas.map((p) => Object.assign({}, p, { s: segundos(p), veces: (por.get(p.id) || [0])[0], mal: (por.get(p.id) || [0, 0])[1] })) }, gente };
 }
 
-/** ⚙️ Guardar desde el Dashboard: `{preguntas?, n?, pasa?, si?}`. `{x}` lo que se guarda, o `{error}`. */
+/** ⚙️ Guardar desde el Dashboard: `{preguntas?, n?, pasa?, abre?, si?}`. `{x}` lo que se guarda, o `{error}`. */
 export function guardar(o, d, ahora = Date.now()) {
   const x = Object.assign({}, (o.leer('probadores') || {}).examen);
   if (d.preguntas !== undefined) { const [ps, mal] = validar(d.preguntas, x.preguntas || [], ahora); if (mal) return { error: mal }; x.preguntas = ps; }
   if (d.n !== undefined) { if (entre(d.n, 3, 20, 0) !== d.n) return { error: 'toma entre 3 y 20 preguntas' }; x.n = d.n; }
   const n = entre(x.n, 3, 20, N);
   if (d.pasa !== undefined) { if (entre(d.pasa, 1, n, 0) !== d.pasa) return { error: 'para pasar, entre 1 y ' + n }; x.pasa = d.pasa; }
+  // el día que abre, en hora del este: '' = apenas terminen sus tareas
+  if (d.abre !== undefined) {
+    const f = String(d.abre || '');
+    const dia = new Date(f + 'T12:00:00Z');
+    if (f && (!/^\d{4}-\d\d-\d\d$/.test(f) || Number.isNaN(dia.getTime()) || dia.toISOString().slice(0, 10) !== f)) return { error: 'ese día no existe' };
+    x.abre = f;
+  }
   if (d.si !== undefined) x.si = d.si ? 1 : 0;
   if (x.si && (x.preguntas || []).length < n) {
     if (d.si) return { error: 'para prenderlo hacen falta al menos ' + n + ' preguntas' };

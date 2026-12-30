@@ -4,8 +4,11 @@
 .exw .fd-v{--fv:#ffd84d}
 .exw.kv .fd-v{--fv:#29b298}
 .exw.kn .fd-v{--fv:#1d1d25}
+.exw.km .fd-v{--fv:#e41373}
 .exw .fd-v .ex-n{display:grid;justify-items:center;rotate:-4deg}
-.ex-n b{font-size:264px;line-height:.78;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;animation:exn .26s var(--sale) both}
+.ex-n b{font-size:264px;line-height:.78;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+/* el número sólo late en los últimos segundos: el reloj entero saltando cansa */
+.ex-n.late b{animation:exn .22s var(--sale) both}
 .ex-n span{margin-top:22px;padding:7px 20px 9px;background:#0b0b0c;color:#fff;font-size:30px;line-height:1;font-weight:900;text-transform:uppercase;word-spacing:.08em}
 .exw .ex-tk{position:absolute;left:26px;right:26px;bottom:26px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 .ex-tk i{height:16px;border:3px solid #0b0b0c}
@@ -23,6 +26,8 @@
 .ex-op label:has(input:focus-visible){outline:4px solid #fff;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.ex-op label:not(.si):hover{background:#3a3a47}}
 .exw .fd-p>p.ex-mal{color:#ffd84d;font-weight:800}
+/* con una pregunta abierta el reloj corre: esta franja va antes que la del tutorial */
+.nv:has(.ex-ya) .tq:not(.ex-f){visibility:hidden}
 @keyframes exn{from{opacity:0;transform:scale(1.18)}}
 @media(max-width:900px){.ex-n b{font-size:200px}}
 @media(max-width:740px){
@@ -40,5 +45,5 @@
 .exw .fd-p>p:empty{display:none}
 }
 @media(max-width:740px) and (max-height:700px){.ex-n b{font-size:84px}.ex-n span{font-size:21px;margin-bottom:3px}.fdw.exw.pre h2.gr{font-size:27px}.ex-op{gap:6px;grid-auto-rows:minmax(54px,1fr)}.ex-op label{min-height:54px}}
-@media(prefers-reduced-motion:reduce){.ex-n b{animation:none}}
-.calma .ex-n b{animation:none}
+@media(prefers-reduced-motion:reduce){.ex-n.late b{animation:none}}
+.calma .ex-n.late b{animation:none}

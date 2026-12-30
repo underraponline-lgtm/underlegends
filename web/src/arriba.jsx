@@ -1553,7 +1553,7 @@ export function gruposHistorias(liga) {
       );
     }
     grupos.push({
-      id: 'vivo-' + e.sv + '-' + limpio(e.nombre).toLowerCase(), tipo: 'vivo', nombre: 'En vivo · ' + siglaDe(e.sv), logo: liga.logo(e.sv), nom: limpio(e.nombre), firma: 'vivo:' + e.nombre + e.cuando,
+      id: 'vivo-' + e.sv + '-' + limpio(e.nombre).toLowerCase(), tipo: 'vivo', sv: e.sv, nombre: 'En vivo · ' + siglaDe(e.sv), logo: liga.logo(e.sv), nom: limpio(e.nombre), firma: 'vivo:' + e.nombre + e.cuando,
       slides: [Slide('EN VIVO AHORA · ' + siglaDe(e.sv), <><img className={'st-logo' + (enVivo ? '' : ' grande')} alt="" src={liga.logo(e.sv, true)} /><h3 className={'st-h' + (enVivo ? '' : ' grande')}>{limpio(e.nombre)}</h3>
         {/* 🕘 la hora sola (18/11/2026): `dia()` de algo que empezó antes de tu medianoche daba «Empezó a las martes 17 · …».
             Sin hora que se pueda leer (`sin_hora`), su «cuando» es el de publicación: «Anunciado …» */}

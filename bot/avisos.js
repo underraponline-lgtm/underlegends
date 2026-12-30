@@ -25500,8 +25500,9 @@ export class Avisos {
     const P = this.paseDatos();
     const temp = (P.cfg && P.cfg.temp) || '';
     const pr = temp ? this.pasePremium(quien, temp) : null;
-    const vales = k ? this.sql.exec('SELECT origen, motivo, dado, usado_temp, usado_t FROM premium_vale WHERE k = ? ORDER BY dado, origen',
-      k).toArray() : [];
+    // 🎓 el del examen de la prueba es de la CUENTA (`examen:<id>`): quien nunca compitió no tiene clave y no lo veía (30/12/2026)
+    const vales = this.sql.exec("SELECT origen, motivo, dado, usado_temp, usado_t FROM premium_vale WHERE (k = ? AND k <> '') OR origen = ? ORDER BY dado, origen",
+      k, 'examen:' + quien).toArray();
     // 🎁 la prueba no cuenta como «ya lo tienes»: con ella el vale se usa (y la prueba pasa a ser la temporada entera)
     return { k, temp, premium: !!(temp && this.premiumTemporada(quien, temp)), miembro: P.miembros.has(quien),
       vales: vales.map((r) => ({ id: r.origen, m: r.motivo, dado: r.dado, usado: r.usado_temp || '', t: r.usado_t || 0 })) };
@@ -25519,7 +25520,7 @@ export class Avisos {
     // (revisión del 16/11/2026)
     const k = this.claveDe(quien) || (quien === DUENO ? DUENO_K : '');
     const r = this.sql.exec('SELECT k, usado_temp FROM premium_vale WHERE origen = ?', id).toArray()[0];
-    if (!r || !k || r.k !== k) return { error: 'no_es_tuyo' };
+    if (!r || (id !== 'examen:' + quien && (!k || r.k !== k))) return { error: 'no_es_tuyo' };
     if (r.usado_temp) return { error: 'usado' };
     const P = this.paseDatos();
     const temp = P.cfg && P.cfg.temp;

@@ -211,23 +211,49 @@ else {
   r = await exa({ preguntas: PR, si: true });
   ok(r.prob.examen.si === 1 && r.prob.examen.preguntas.length === 14 && P.tuyo(o, DANI).ex.e === 'rendir', 'prendido, a quien terminó le toca', r.prob && r.prob.examen);
   ok((await yo(ANA, 'examen')).error === 'no', 'quien no es probador, no');
-  const h1 = (await yo(DANI, 'examen')).prob.ex, h1b = P.tuyo(o, DANI).ex;
-  ok(h1.e === 'va' && h1.xs.length === 10 && h1.pasa === 7 && !/"b":|"id":/.test(JSON.stringify(h1)) && JSON.stringify(h1) === JSON.stringify(h1b), 'diez preguntas, sin decir cuál es la buena, y las mismas si recarga');
-  ok(new Set(h1.xs.map((x) => x.ops.findIndex((y) => y.startsWith('buena')))).size > 1, 'con las opciones mezcladas');
-  const contesta = (h, bien) => h.xs.map((x, i) => { const b = x.ops.findIndex((y) => y.startsWith('buena')); return i < bien ? b : (b + 1) % 4; });
-  ok((await yo(DANI, 'responder', { r: [0, 1] })).error === 'faltan respuestas' && (await yo(DANI, 'responder', { r: Array(10).fill(9) })).error === 'faltan respuestas', 'a medias o con una opción que no existe no se corrige');
-  let ex = (await yo(DANI, 'responder', { r: contesta(h1, 6) })).prob.ex;
-  ok(ex.e === 'manana' && ex.bien === 6 && (await yo(DANI, 'examen')).error === 'no_va' && (await yo(DANI, 'responder', { r: contesta(h1, 10) })).error === 'no_va', 'con seis no pasa, y ni repite hoy ni corrige lo ya contestado', ex);
+  // el día que abre
+  r = await exa({ abre: '2099-01-03' });
+  ok(!r.error && P.tuyo(o, DANI).ex.e === 'pronto' && P.tuyo(o, DANI).ex.d === '2099-01-03' && (await yo(DANI, 'examen')).error === 'no_va' && (await exa({ abre: '2027-13-40' })).error, 'antes del día que abre se ve cuándo es y no se rinde; un día que no existe, no');
+  await exa({ abre: '' });
+  ok(JSON.stringify(P.tuyo(o, DANI).ex.s) === '[15,15]', 'y dice entre cuántos segundos tiene cada una', P.tuyo(o, DANI).ex);
+  // ⏱️ una a la vez, con su reloj. `T` es la hora de la prueba
+  let T = Date.now();
+  const pide = (op, r2) => { const j = P.responder(o, { quien: DANI, op, r: r2 }, T); o.probFreno = null; return Object.assign({ er: j.error || '' }, (j.prob || {}).ex); };
+  const cual = (e, bien) => { const b = e.x.ops.findIndex((y) => y.startsWith('buena')); return bien ? b : (b + 1) % 4; };
+  let e = pide('examen');
+  ok(e.e === 'va' && e.i === 0 && e.n === 10 && e.s === 15 && e.q === 15000 && e.x.ops.length === 4 && !/"b":|"id":|"xs":/.test(JSON.stringify(e)), 'empieza con una sola pregunta y su tiempo, sin decir cuál es la buena', e);
+  const t0 = e.x.t; T += 5000; e = pide('examen');
+  ok(e.x.t === t0 && e.q === 10000, 'cerrar y volver no para el reloj: la misma pregunta con lo que le queda', e);
+  ok(pide('responder', [0]).er === 'faltan respuestas' && pide('responder', [0, 9]).er === 'faltan respuestas' && pide('responder', [3, 0]).er === 'otra' && P.tuyo(o, DANI, T).ex.i === 0, 'una opción que no existe o de otra pregunta no se anota');
+  const vistas = new Set([t0]), donde = new Set([cual(e, 1)]);
+  e = pide('responder', [0, cual(e, 1)]);
+  ok(e.i === 1 && e.q === 15000 && !vistas.has(e.x.t), 'al contestar llega la siguiente con su reloj entero', e);
+  T += 15000 + 7000; vistas.add(e.x.t);
+  ok(P.tuyo(o, DANI, T).ex.tarde === 1 && P.tuyo(o, DANI, T).ex.i === 2 && !P.tuyo(o, DANI, T).ex.x && pide('responder', [1, 0]).er === 'otra', 'vencida: ya no se contesta, y la siguiente espera sin mostrarse');
+  T += 3600000; e = pide('examen');
+  ok(e.i === 2 && e.q === 15000 && e.x, 'y empieza recién cuando la pide', e);
+  T += 15000; vistas.add(e.x.t); e = pide('responder', [2, cual(e, 1), 1]);
+  ok(e.er === '' && e.i === 3 && e.tarde === 1 && !e.x, 'lo que mandó el reloj al llegar a cero cuenta, y espera', e);
+  e = pide('examen'); vistas.add(e.x.t); e = pide('responder', [3, -1, 1]); e = pide('examen');
+  // va 2 bien de 4: con cuatro más llega a seis
+  for (let i = 4; i < 10; i++) { vistas.add(e.x.t); donde.add(cual(e, 1)); e = pide('responder', [i, cual(e, i < 8)]); }
+  ok(e.e === 'manana' && e.bien === 6 && e.n === 10 && pide('examen').er === 'no_va' && pide('responder', [9, 0]).er === 'no_va', 'con seis no pasa, y ni repite hoy ni corrige lo ya contestado', e);
+  ok(vistas.size === 10 && donde.size > 1, 'diez distintas y con las opciones mezcladas', [vistas.size, [...donde]]);
   const vales = () => o.sql.exec("SELECT * FROM premium_vale WHERE origen LIKE 'examen:%'").toArray();
   const man = Date.now() + DIA;
   ok(!vales().length && P.tuyo(o, DANI, man).ex.e === 'rendir' && P.tuyo(o, DANI, man + 6 * DIA).e === 'paso', 'mañana puede otra vez aunque su grupo ya cerró; una semana después, no');
-  const h2 = P.responder(o, { quien: DANI, op: 'examen' }, man).prob.ex, nuevas = h2.xs.filter((x) => !h1.xs.some((y) => y.t === x.t)).length;
-  ok(h2.intento === 2 && nuevas === 4, 'el segundo trae primero las que no le tocaron', nuevas);
-  ex = P.responder(o, { quien: DANI, op: 'responder', r: contesta(h2, 7) }, man).prob.ex;
+  T = man; e = pide('examen'); const it = e.intento; let nuevas = 0;
+  for (let i = 0; i < 9; i++) { if (!vistas.has(e.x.t)) nuevas += 1; e = pide('responder', [i, cual(e, i < 7)]); }
+  if (!vistas.has(e.x.t)) nuevas += 1;
+  // la última se vence con la página cerrada: se corrige cuando vuelve
+  T += 60000;
+  ok(P.tuyo(o, DANI, T).ex.i === 10 && P.tuyo(o, DANI, T).ex.tarde === 1, 'la última vencida: no hay más', P.tuyo(o, DANI, T).ex);
+  const ex = pide('examen');
+  ok(it === 2 && nuevas === 4, 'el segundo trae primero las que no le tocaron', nuevas);
   const v = vales();
   ok(ex.e === 'paso' && ex.bien === 7 && v.length === 1 && v[0].k === 'dani' && !v[0].usado_por, 'con siete pasa y el Premium queda en su Inventario, sin gastar', [ex, v]);
   const pe = (await due({ op: 'ver' })).prob, gd = pe.gente.find((x) => x.id === DANI);
-  ok(gd.ex.paso === 1 && gd.ex.intento === 2 && gd.premio > 0 && pe.examen.preguntas.reduce((a, x) => a + x.mal, 0) === 7, 'el Dashboard ve quién pasó y en qué pregunta falla la gente', [gd, pe.examen.preguntas.map((x) => x.mal)]);
+  ok(gd.ex.paso === 1 && gd.ex.intento === 2 && gd.premio > 0 && pe.examen.preguntas.reduce((a, x) => a + x.mal, 0) === 7 && pe.examen.preguntas[0].s === 15, 'el Dashboard ve quién pasó, en qué pregunta falla la gente y cuánto tiempo tiene cada una', [gd, pe.examen.preguntas.map((x) => x.mal)]);
   await due({ op: 'quitar', id: DANI });
   ok(!o.sql.exec('SELECT 1 AS x FROM prob_examen').toArray().length && vales().length === 1, 'al quitarlo se va su examen y no su premio');
   await exa({ si: false }); await due({ op: 'fechas', grupo: 3 });

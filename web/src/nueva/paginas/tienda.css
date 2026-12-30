@@ -66,3 +66,5 @@
 }
 /* los enlaces de «Y para esto también», altos para el dedo */
 @media(max-width:740px){.tt .td-ot .lk{min-height:44px;display:inline-flex;align-items:center}}
+/* «El 31 abren dos más»: con la columna angosta de la computadora, una debajo de la otra (30/12/2026) */
+@media(min-width:1081px) and (max-width:1519px){.tt .ed2{grid-template-columns:1fr;gap:6px}}

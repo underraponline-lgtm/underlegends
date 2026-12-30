@@ -997,3 +997,8 @@
 @media(min-width:741px) and (max-width:1080px){.lb .cuad>:nth-child(3):last-child{grid-column:1/-1}.lb .cuad>.lb-una:nth-child(3):last-child{grid-template-columns:minmax(0,1fr)}.lb .cuad>.lb-una:nth-child(3):last-child .dro img{right:34px}.lb .cuad>:nth-child(3):last-child .dro small{max-width:22em}.lb .cuad>:nth-child(3):last-child .dro .gr{max-width:none}}
 /* «¿Dónde rapeas?» llena el alto que ya se guarda para las plazas: antes sobraba papel vacío debajo */
 @media(min-width:741px){.lb .lb-fij{display:grid}.lb .lb-fij>.lb-pln{align-self:stretch}}
+/* la foto trae su alto en la etiqueta (64): dentro del aro llenaba el ancho y no el alto, y salía ovalada (30/12/2026) */
+.lb .his .lb-mia .aro .nv-cara{width:100%!important;height:100%!important}
+/* el círculo «En vivo»: el cartel en un renglón y el nombre sin pisar al de al lado (30/12/2026) */
+.lb .his i{white-space:nowrap}
+.lb .his .viv b{max-width:88px;overflow:hidden;text-overflow:ellipsis}

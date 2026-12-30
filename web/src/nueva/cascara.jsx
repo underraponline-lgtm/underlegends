@@ -241,24 +241,21 @@ function Yo({ liga, dc, ir, cerrar }) {
   const verificado = !!dc.clave;
   const crew = f ? liga.crewDe(f) : null;
   const du = f && Array.isArray(f.du) && f.du[1] ? Math.round((f.du[0] / f.du[1]) * 100) : null;
-  const datos = f ? [['títulos', f.oro], ['podios', f.pod], ['eventos', f.ev], ['duelos ganados', du === null ? null : du + '%']].filter((x) => x[1] !== null && x[1] !== undefined) : [];
+  const datos = f ? [['títulos', f.oro], ['podios', f.pod], ['eventos', f.ev], ['ganados', du === null ? null : du + '%'], ['semis', f.sem], ['misiones', f.mis]].filter((x) => x[1] !== null && x[1] !== undefined).slice(0, 4) : [];
   return (
     <div id="h-yo">
       {verificado ? (
         <>
-          <div className="yoc">
-            {liga.cartaDe(dc.clave) ? <Tarjeta k={dc.clave} carta={liga.cartaDe(dc.clave)} chica lazy={false} /> : <Cara k={dc.clave} n={dc.n} t={118} lazy={false} />}
+          {/* 🃏 la tarjeta al centro y tus números a los lados (Dlx, 30/12/2026: «nos quedamos con la D»); un número lleva a todos */}
+          <div className="yoc yod">
+            {liga.cartaDe(dc.clave) ? <Tarjeta k={dc.clave} carta={liga.cartaDe(dc.clave)} chica lazy={false} /> : <Cara k={dc.clave} n={dc.n} t={146} lazy={false} />}
+            {datos.length ? <ul>{datos.map(([t, v]) => <li key={t}><button type="button" onClick={() => aNumeros(va, dc.clave)}><b>{typeof v === 'number' ? num(v) : v}</b>{t}</button></li>)}</ul> : null}
             <div>
               <h2 className="gr">{liga.nombreDe(dc.clave, dc.n)}</h2>
-              <p className="gra">
-                {f && f.pos ? 'Puesto ' + f.pos : null}{f && f.pos && f.rg ? ', ' : null}{f && f.rg ? 'rango ' + f.rg : null}
-                {crew ? <><br />{limpio(crew.crew)}</> : null}
-              </p>
-              <Boton chico onClick={() => va('r/' + encodeURIComponent(dc.clave))}>Ver mi perfil</Boton>
+              <p className="gra">{[[f && f.pos ? 'Puesto ' + f.pos : '', f && f.rg ? 'rango ' + f.rg : ''].filter(Boolean).join(', '), crew ? limpio(crew.crew) : ''].filter(Boolean).map((x) => <span key={x}>{x}</span>)}</p>
+              <button type="button" className="lk" onClick={() => va('r/' + encodeURIComponent(dc.clave))}>Ver mi perfil</button>
             </div>
           </div>
-          {datos.length ? <dl className="ydl">{datos.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{typeof v === 'number' ? num(v) : /%$/.test(v) ? <>{v.slice(0, -1)}<small>%</small></> : v}</dd></div>)}
-            <div className="ynu"><button type="button" aria-label="Todos tus números" onClick={() => aNumeros(va, dc.clave)}><i aria-hidden="true" /><span>Todos</span></button></div></dl> : null}
         </>
       ) : (
         <>

@@ -4,8 +4,11 @@
 // servidor (bot/examen_probadores.js): aquí se dibujan, y al terminar se sabe cuántas acertó y nunca cuáles.
 //
 // 🔒 Este repo es público: aquí NO va ni una pregunta, tampoco de ejemplo.
+// ⏱️ Llega una pregunta a la vez, cada una con su reloj, y el que manda es el del servidor: cerrar con la X guarda lo contestado y no para la
+// que quedó abierta (Dlx: «que guarde su progreso… pero tampoco quiero que la gente haga trampa… que sea con tiempo»). Al llegar a cero se
+// manda lo que estaba marcado, y la siguiente espera a que la pida.
 // La franja es la misma de los tres toques (`toques.css`). «Ahora no» la quita por hoy; el examen sigue en la línea de arriba y en «Tú».
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usarCss } from '../css.js';
 import { cargaTapa } from '../tapa.js';
 import { Boton } from './piezas.jsx';
@@ -15,15 +18,14 @@ import CSS_TOQUES from './toques.css?inline';
 import CSS from './examen.css?inline';
 
 const W = typeof window !== 'undefined' ? window : {};
-const LETRAS = 'ABCDE', HOY_NO = 'lg:ex-no', LLEVO = 'lg:ex-r';
+const LETRAS = 'ABCDE', HOY_NO = 'lg:ex-no', APURO = 5;
 const ERROR = { espera: 'Vas muy rápido. Espera unos minutos y sigue: lo que llevas está guardado.', no: 'Tu cuenta ya no está en la prueba. Cuéntaselo a quien te invitó.', cerrado: 'Tu turno ya cerró. Gracias por ayudar.',
   no_va: 'Este examen ya se entregó. Recarga la página para ver cómo te fue.', sin_sesion: 'Tu sesión se cerró. Entra otra vez: lo que llevas está guardado.', red: 'Sin conexión. Lo que llevas está guardado: toca de nuevo.' };
 //: lo que ya ocupa el pie: la franja del tutorial y el aviso de versión
 const OTRA = '.tq:not(.ex-f)', sombra = () => { const e = document.getElementById('inicio-nuevo'); return e && e.shadowRoot; };
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 const leer = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
-const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento: se contesta de corrido */ } };
-const quita = (k) => { try { localStorage.removeItem(k); } catch (e) { /* nada que borrar */ } };
+const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento: vuelve a salir */ } };
 
 const mandar = (cuerpo) => fetch('/api/avisos/probador', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) })
   .then((r) => r.json()).catch(() => ({ error: 'red' }))
@@ -32,28 +34,45 @@ const mandar = (cuerpo) => fetch('/api/avisos/probador', { method: 'POST', crede
     return j;
   });
 
-/** Lo que lleva contestado de ESTE intento: con otras preguntas u otra cuenta, se empieza de cero */
-const marcaDe = (ex, yo) => yo + '|' + ex.intento + '|' + ex.xs.map((x) => x.t.length + x.ops.join('').length).join('.');
-const loQueLlevo = (ex, yo) => { const g = leer(LLEVO); return g && g.m === marcaDe(ex, yo) && Array.isArray(g.r) ? ex.xs.map((x, i) => (Number.isInteger(g.r[i]) && g.r[i] < x.ops.length ? g.r[i] : null)) : ex.xs.map(() => null); };
-
-const Numero = ({ a, pie }) => <div className="ex-n"><b className="gr" key={a}>{a}</b><span className="gr">{pie}</span></div>;
+const Numero = ({ a, pie, late }) => <div className={'ex-n' + (late ? ' late' : '')}><b className="gr" key={a}>{a}</b><span className="gr">{pie}</span></div>;
+const Rayas = ({ n, i }) => <div className="ex-tk" aria-hidden="true">{Array.from({ length: n }, (_, j) => <i key={j} className={j < i ? 'si' : j === i ? 'va' : undefined} />)}</div>;
 
 export default function Examen({ ex, dc, ir, ruta }) {
   usarCss('n-toques', CSS_TOQUES);
   usarCss('n-examen', CSS);
-  const yo = (dc && dc.id) || '', puede = ex.e === 'rendir' || ex.e === 'va', calla = esQuieta(ruta) || ['videos', 'reels'].includes(ruta.pagina), marca = ex.e === 'va' ? marcaDe(ex, yo) : '';
-  const [abre, setAbre] = useState(false), [fin, setFin] = useState(null), [ofrece, setOfrece] = useState(false);
-  const [va, setVa] = useState(false), [mal, setMal] = useState(''), [H, setH] = useState({ m: '', r: [], i: 0 });
-  // las respuestas de este intento: al empezar (o al recargar a medias) se sigue en la primera sin contestar
-  let h = H;
-  if (marca && H.m !== marca) { const r = loQueLlevo(ex, yo), x = r.indexOf(null); h = { m: marca, r, i: x < 0 ? ex.n - 1 : x }; setH(h); }
-  const pide = async (cuerpo, bien) => {
-    setVa(true); setMal('');
+  const puede = ex.e === 'rendir' || ex.e === 'va', calla = esQuieta(ruta) || ['videos', 'reels'].includes(ruta.pagina), cuenta = (dc && dc.id) || '';
+  const [abre, setAbre] = useState(false), [fin, setFin] = useState(null), [ofrece, setOfrece] = useState(false), [va, setVa] = useState(false), [mal, setMal] = useState('');
+  // `P`: la pregunta que tiene adelante, con la hora en que se le acaba. Sólo la que acaba de llegar: una guardada traería el reloj viejo
+  const [P, setP] = useState(null), [el, setEl] = useState(-1), [seg, setSeg] = useState(0), marcada = useRef(-1), sono = useRef(false), ocup = useRef(false);
+  const elige = (j) => { marcada.current = j; setEl(j); };
+  const pide = async (cuerpo) => {
+    if (ocup.current) return;
+    ocup.current = true; setVa(true); setMal('');
     const j = await mandar(cuerpo), f = j.prob && j.prob.ex;
-    setVa(false);
-    if (j.error || !f) setMal(ERROR[j.error] || 'No salió. Toca de nuevo.'); else bien(f);
+    ocup.current = false; setVa(false);
+    // «otra»: esa pregunta ya no va (otra pestaña, o se venció en el camino). Se sigue por donde diga el servidor
+    if ((j.error && j.error !== 'otra') || !f) { setMal(ERROR[j.error] || 'No salió. Toca de nuevo.'); return; }
+    elige(-1); sono.current = false;
+    if (f.e === 'va' && f.x) { setSeg(Math.ceil(f.q / 1000)); setP({ i: f.i, x: f.x, fin: Date.now() + f.q }); } else { setP(null); if (f.e !== 'va') setFin(f); }
   };
-  useEffect(() => { const f = () => { setFin(null); setMal(''); setAbre(true); }; W.addEventListener('lg:examen', f); return () => W.removeEventListener('lg:examen', f); }, []);
+  const abrir = () => { setFin(null); setMal(''); setAbre(true); if (ex.e === 'va' && !P) pide({ op: 'examen' }); };
+  const ab = useRef(abrir), pd = useRef(pide);
+  ab.current = abrir; pd.current = pide;
+  useEffect(() => { const f = () => ab.current(); W.addEventListener('lg:examen', f); return () => W.removeEventListener('lg:examen', f); }, []);
+  // otra cuenta en la misma pestaña: la pregunta era de la anterior
+  useEffect(() => { setP(null); setFin(null); setAbre(false); }, [cuenta]);
+  // el reloj sigue también con la ventana cerrada: por la hora y no por vueltas, que un celular dormido no da
+  useEffect(() => {
+    if (!P) return undefined;
+    const f = () => {
+      const q = P.fin - Date.now();
+      setSeg(Math.max(0, Math.ceil(q / 1000)));
+      if (q <= 0 && !sono.current && !ocup.current) { sono.current = true; pd.current({ op: 'responder', r: [P.i, marcada.current, 1] }); }
+    };
+    const t = setInterval(f, 200);
+    document.addEventListener('visibilitychange', f);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', f); };
+  }, [P]);
   // la franja: con la página a la vista y sin otra cosa abierta, y no más por hoy si dijo «Ahora no»
   useEffect(() => {
     if (!puede || calla || abre || leer(HOY_NO) === hoyET()) { setOfrece(false); return undefined; }
@@ -61,12 +80,13 @@ export default function Examen({ ex, dc, ir, ruta }) {
     let n = 0;
     const t = setInterval(() => {
       const r = sombra();
-      if (cargaTapa() || document.hidden || !r || r.querySelector('dialog[open],#lis,.nvv,' + OTRA)) { setOfrece(false); return; }
+      if (cargaTapa() || document.hidden || !r || r.querySelector('dialog[open],#lis,.nvv' + (P ? '' : ',' + OTRA))) { setOfrece(false); return; }
       n += 1;
-      if (n > 4) setOfrece(true);
-    }, 900);
+      // con una pregunta abierta el reloj corre: la franja vuelve enseguida
+      if (n > (P ? 0 : 4)) setOfrece(true);
+    }, P ? 250 : 900);
     return () => clearInterval(t);
-  }, [puede, calla, abre]);
+  }, [puede, calla, abre, P]);
   useEffect(() => {
     const r = sombra(), nv = r && r.querySelector('.nv');
     if (!ofrece || !nv) return undefined;
@@ -85,40 +105,41 @@ export default function Examen({ ex, dc, ir, ruta }) {
       h: paso ? <><p><b>Ganaste un Pase Premium</b> y ya está guardado en tu Inventario. Vale una temporada entera, la que tú elijas.</p><p>Gracias por probar la página.</p></>
         : no ? <p>Se pasaba con {fin.pasa} y ya usaste tus intentos. Lo que probaste nos sirvió igual. Gracias.</p>
           : <><p>Se pasa con {fin.pasa}. <b>Mañana tienes otro intento.</b></p><p>Mientras tanto, recorre lo que no llegaste a abrir. En la Guía está lo principal de cada página.</p></> };
-  } else if (marca) {
-    const { r, i } = h, p = ex.xs[i], ult = i === ex.n - 1;
-    const pon = (x) => { setH(x); setMal(''); }, elige = (o) => { const n = r.map((x, j) => (j === i ? o : x)); pon({ m: marca, r: n, i }); poner(LLEVO, { m: marca, r: n }); };
-    const sigue = () => {
-      const falta = r.indexOf(null);
-      if (!ult) pon({ m: marca, r, i: i + 1 }); else if (falta >= 0) { pon({ m: marca, r, i: falta }); setMal('Te faltaba ésta.'); } else pide({ op: 'responder', r }, (f) => { quita(LLEVO); setFin(f); });
-    };
-    V = { k: 'a', paso: i, titulo: p.t,
-      v: <><Numero a={i + 1} pie={'de ' + ex.n} /><div className="ex-tk" aria-hidden="true">{ex.xs.map((_, j) => <i key={j} className={(r[j] != null ? 'si' : '') + (j === i ? ' va' : '')} />)}</div></>,
-      p: <><Boton chico tono={ult ? 'v' : 'm'} cargando={va} disabled={r[i] == null} onClick={sigue}>{ult ? 'Entregar' : 'Siguiente'}</Boton>
-        {i ? <button type="button" className="lk" disabled={va} onClick={() => pon({ m: marca, r, i: i - 1 })}>Atrás</button> : null}{dicho(ult && r[i] != null ? 'Al entregar ya no se cambia.' : '')}</>,
-      h: <div className="ex-op" role="radiogroup" aria-label={p.t}>{p.ops.map((o, j) => (
-        <label key={i + ':' + j} className={r[i] === j ? 'si' : undefined}><input type="radio" name={'ex' + i} checked={r[i] === j} disabled={va} onChange={() => elige(j)} /><b className="gr" aria-hidden="true">{LETRAS[j]}</b><span>{o}</span></label>))}</div> };
+  } else if (P) {
+    const { i, x } = P, ult = i === ex.n - 1, cero = seg <= 0;
+    V = { k: seg <= APURO ? 'm' : 'a', paso: i, pre: 1, titulo: x.t,
+      v: <><div role="timer" aria-label={seg + ' segundos'}><Numero a={seg} pie={seg === 1 ? 'segundo' : 'segundos'} late={seg <= APURO} /></div><Rayas n={ex.n} i={i} /></>,
+      // en cero ya se mandó sola: el botón queda por si no hubo red
+      p: <><Boton chico tono={ult ? 'v' : 'm'} cargando={va} disabled={!cero && el < 0} onClick={() => pide(cero ? { op: 'examen' } : { op: 'responder', r: [i, el] })}>{cero ? 'Seguir' : ult ? 'Entregar' : 'Siguiente'}</Boton>{dicho('Pregunta ' + (i + 1) + ' de ' + ex.n)}</>,
+      h: <div className="ex-op" role="radiogroup" aria-label={x.t}>{x.ops.map((o, j) => (
+        <label key={i + ':' + j} className={el === j ? 'si' : undefined}><input type="radio" name={'ex' + i} checked={el === j} disabled={va || cero} onChange={() => elige(j)} /><b className="gr" aria-hidden="true">{LETRAS[j]}</b><span>{o}</span></label>))}</div> };
+  } else if (ex.e === 'va') {
+    const ya = ex.i >= ex.n;
+    V = { k: 'a', paso: 'sigue' + ex.i, titulo: ex.tarde ? 'Se acabó el tiempo' : 'Vas por la ' + (ex.i + 1), v: <><Numero a={Math.min(ex.i + 1, ex.n)} pie={'de ' + ex.n} /><Rayas n={ex.n} i={ex.i} /></>,
+      p: <><Boton chico tono={ya ? 'v' : 'm'} cargando={va} onClick={() => pide({ op: 'examen' })}>{ya ? 'Ver cómo te fue' : ex.tarde ? 'Ir a la ' + (ex.i + 1) : 'Seguir'}</Boton>{dicho('')}</>,
+      h: ya ? <p>Era la última. Lo que contestaste está guardado.</p>
+        : ex.tarde ? <><p>Si tenías una marcada, ésa cuenta.</p><p><b>La {ex.i + 1} todavía no empieza.</b> Su reloj arranca cuando toques el botón.</p></>
+          : <p>Lo que contestaste está guardado. <b>El reloj de esta pregunta sigue corriendo.</b></p> };
   } else if (ex.e === 'rendir') {
-    const ultimo = ex.intento > 1;
-    // empezar no gasta el intento: lo gasta entregar
+    const ultimo = ex.intento > 1, [a, b] = ex.s || [15, 25];
     V = { k: 'a', paso: 'antes', titulo: ultimo ? 'Tu último intento' : 'Lo último: el examen', v: <Numero a={ex.n} pie="preguntas" />,
-      p: <><Boton chico cargando={va} onClick={() => pide({ op: 'examen' }, () => {})}>Empezar</Boton>{dicho('')}</>,
+      p: <><Boton chico cargando={va} onClick={() => pide({ op: 'examen' })}>Empezar</Boton>{dicho('')}</>,
       h: <><p>Son sobre la página que acabas de probar. Si aciertas {ex.pasa} o más, te llevas un <b>Pase Premium</b> en ese momento.</p>
-        <ul className="fd-ok"><li><span><b>Sin reloj</b>Tómate lo que quieras en cada una.</span></li>
-          <li><span><b>Puedes cerrar y seguir después</b>Lo que lleves contestado queda guardado.</span></li>
+        <ul className="fd-ok"><li><span><b>Cada pregunta tiene su reloj</b>{a === b ? a + ' segundos' : 'De ' + a + ' a ' + b + ' segundos, según lo larga que sea'}. No se vuelve a la anterior.</span></li>
+          <li><span><b>Si cierras, se guarda</b>Pero el reloj de la pregunta abierta sigue corriendo.</span></li>
           <li><span><b>{ultimo ? 'No hay otro después' : 'Tienes ' + ex.de + ' intentos'}</b>{ultimo ? 'Si algo no lo recuerdas, míralo antes de empezar.' : 'El segundo, desde el día siguiente.'}</span></li></ul></> };
   }
-  const llevo = marca ? h.r.filter((x) => x != null).length : 0;
+  const aMedias = ex.e === 'va';
   return (
     <>
       {ofrece && puede && !abre ? (
-        <aside className="tq sin ex-f" aria-label="El examen de la prueba">
-          <div className="tq-t"><h2>{marca ? 'Dejaste el examen a medias' : ex.intento > 1 ? 'Te queda un intento' : 'Falta lo último: ' + ex.n + ' preguntas'}</h2>
-            <p>{!marca ? 'Son sobre la página.' : llevo ? 'Llevas ' + llevo + ' de ' + ex.n + '.' : 'Son ' + ex.n + ' preguntas.'} Con {ex.pasa} bien te llevas un Pase Premium.</p></div>
-          <div className="tq-b"><button type="button" className="tq-s" onClick={() => { poner(HOY_NO, hoyET()); setOfrece(false); }}>Ahora no</button><button type="button" className="tq-v" onClick={() => setAbre(true)}>{marca ? 'Seguir' : 'Hacerlo'}</button></div>
+        <aside className={'tq sin ex-f' + (P ? ' ex-ya' : '')} aria-label="El examen de la prueba">
+          <div className="tq-t"><h2>{P ? 'Tu pregunta sigue abierta: ' + seg + ' s' : aMedias ? 'Dejaste el examen a medias' : ex.intento > 1 ? 'Te queda un intento' : 'Falta lo último: ' + ex.n + ' preguntas'}</h2>
+            <p>{aMedias ? 'Vas por la ' + Math.min(ex.i + 1, ex.n) + ' de ' + ex.n + '.' : 'Son sobre la página.'} Con {ex.pasa} bien te llevas un Pase Premium.</p></div>
+          <div className="tq-b">{P ? null : <button type="button" className="tq-s" onClick={() => { poner(HOY_NO, hoyET()); setOfrece(false); }}>Ahora no</button>}<button type="button" className="tq-v" onClick={abrir}>{aMedias ? 'Seguir' : 'Hacerlo'}</button></div>
         </aside>
       ) : null}
-      {V ? <Ventana abierta={abre} alCerrar={() => { setAbre(false); setMal(''); }} k={V.k} className={'exw' + (marca && !fin ? ' pre' : '')} paso={V.paso} titulo={V.titulo} v={V.v} p={V.p}>{V.h}</Ventana> : null}
+      {V ? <Ventana abierta={abre} alCerrar={() => { setAbre(false); setMal(''); }} k={V.k} className={'exw' + (V.pre ? ' pre' : '')} paso={V.paso} titulo={V.titulo} v={V.v} p={V.p}>{V.h}</Ventana> : null}
     </>
   );
 }

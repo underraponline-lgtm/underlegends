@@ -799,3 +799,6 @@
 @media(max-width:740px){.so-t2 a{min-height:190px}}
 @media(max-width:430px){.so-t2 b{font-size:clamp(25px,7vw,30px);overflow-wrap:break-word}.so-t2 a{padding-inline:12px}}
 @media(max-width:350px){.so-t2{grid-template-columns:minmax(0,1fr)}.so-t2 a{min-height:150px}}
+/* la guerra sin huecos: la última estira lo que falta de su fila, según cuántas haya (30/12/2026) */
+@media(min-width:1181px){.so-gg>li:last-child:nth-child(3n+1):not(.so-mia){grid-column:1/-1}.so-gg>li:last-child:nth-child(3n+2){grid-column:span 2}}
+@media(max-width:1180px) and (min-width:741px){.so-gg.con>li:last-child:nth-child(even){grid-column:1/-1}.so-gg:not(.con)>li:last-child:nth-child(even){grid-column:auto}}

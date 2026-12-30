@@ -14,3 +14,7 @@
 .gu#gum .gu-dy .gu-ot{display:block;margin:0;border:0}
 .gu#gum .gu-dy .gu-ot .lk{color:#0b0b0c}
 @media(min-width:641px){.gu .gu-bus{max-width:579px}}
+/* el día ancho es el del evento dorado, no siempre el jueves (30/12/2026) */
+.gu .gd-do{display:flex}
+.gu .gd-do li{flex:1 1 0;min-width:0}
+.gu .gd-do .or{flex-grow:1.9}

@@ -66,7 +66,7 @@ export function mide(h) {
     const t = v.querySelector('.ta-nom');
     if (!t || !v.clientWidth) return;
     t.style.fontSize = '';
-    const w = t.scrollWidth, m = v.clientWidth - 8;
+    const w = t.scrollWidth, m = Math.floor(v.clientWidth * 0.88);
     if (w > m) t.style.fontSize = ((parseFloat(W.getComputedStyle(t).fontSize) * m) / w).toFixed(1) + 'px';
   });
   h.querySelectorAll('.yt h3').forEach((t) => {
