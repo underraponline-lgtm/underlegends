@@ -92621,19 +92621,19 @@
      ],
      [
       [
-       "Agustín la reliquia 🇺🇾",
+       "EIDP",
        "odiceo"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "EIDP",
+      "ganador: ✅ Decidir"
      ],
      [
       [
-       "hvnzo🇨🇱",
-       "Dcet 🇻🇪"
+       "hvnzo",
+       "Dcet"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: hvnzo🇨🇱; cobra: Dcet 🇻🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -92758,7 +92758,17 @@
     1250
    ],
    [
+    "Dcet",
+    "Octavos",
+    1250
+   ],
+   [
     "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "EIDP",
     "Octavos",
     1250
    ],
@@ -92781,10 +92791,985 @@
     "_Mateo",
     "Octavos",
     1250
+   ],
+   [
+    "hvnzo",
+    "Octavos",
+    1250
+   ],
+   [
+    "odiceo",
+    "Octavos",
+    1250
    ]
   ],
   "ver": {
    "min": 91,
+   "v": 1
+  }
+ },
+ "855": {
+  "dia": "2026-12-03",
+  "escala": "8-15",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1578114429202075791"
+  ],
+  "n": 855,
+  "nombre": "(sin titulo)",
+  "participantes": 10,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "DarnBless",
+       "Marcos"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "Gus",
+       "Fin"
+      ],
+      "Gus",
+      ""
+     ],
+     [
+      [
+       "Efimero",
+       "Xplicit",
+       "Aritmetico"
+      ],
+      "Efimero",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Kuni",
+       "K-Oz",
+       "Tmax Turbo [PN]"
+      ],
+      "Kuni",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "DarnBless",
+       "Gus"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "Kuni",
+       "Efimero"
+      ],
+      "Kuni",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "DarnBless",
+       "Kuni"
+      ],
+      "DarnBless",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "DarnBless",
+    "Campeón",
+    7500
+   ],
+   [
+    "Kuni",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Efimero",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Gus",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Aritmetico",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 86,
+   "org": "juega",
+   "v": 1
+  }
+ },
+ "856": {
+  "dia": "2026-12-07",
+  "escala": "8-15",
+  "fecha": "07/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1579548379996880927"
+  ],
+  "n": 856,
+  "nombre": "(sin titulo)",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "asuka langley 🇪🇸",
+       "ZiarKI"
+      ],
+      "asuka langley 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Krish"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "Shadow"
+      ],
+      "ONZASS",
+      ""
+     ],
+     [
+      [
+       "Xplicit",
+       "Jaber"
+      ],
+      "Xplicit",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "asuka langley 🇪🇸",
+       "Fin"
+      ],
+      "asuka langley 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "Xplicit"
+      ],
+      "ONZASS",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Xplicit 🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "asuka langley 🇪🇸",
+       "ONZASS"
+      ],
+      "asuka langley 🇪🇸",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "asuka langley 🇪🇸",
+    "Campeón",
+    7500
+   ],
+   [
+    "ONZASS",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Fin",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Xplicit",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZiarKI",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 61,
+   "v": 1
+  }
+ },
+ "857": {
+  "dia": "2026-12-21",
+  "escala": "8-15",
+  "fecha": "21/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1584637515141226721"
+  ],
+  "n": 857,
+  "nombre": "FMS Concepcion",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Fin"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Marcos",
+       "Jaber"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "ZiarKI"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Kalu🇨🇱"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Marcos"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Dios"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Marcos"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Panchok"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dios",
+    "Tercero",
+    4000
+   ],
+   [
+    "Marcos",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kalu🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZiarKI",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 45,
+   "v": 1
+  }
+ },
+ "858": {
+  "dia": "2026-12-23",
+  "escala": "8-15",
+  "fecha": "23/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1585376081786044417"
+  ],
+  "n": 858,
+  "nombre": "FMS ESPAÑA",
+  "participantes": 10,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "ARDEAN",
+       "LSO"
+      ],
+      "ARDEAN",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "K-Oz, MARCOCAS🇪🇸"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "Efimero",
+       "alvarz, Jaber"
+      ],
+      "Efimero",
+      "Revivido: Guanche🇮🇨"
+     ],
+     [
+      [
+       "Panchok 🇨🇱  afinpapa 🇪🇸",
+       "alvarz"
+      ],
+      "Panchok 🇨🇱  afinpapa 🇪🇸",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dominick",
+       "ARDEAN"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "Efimero",
+       "Panchok 🇨🇱  afinpapa 🇪🇸"
+      ],
+      "Efimero",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Efimero",
+       "Dominick"
+      ],
+      "Efimero",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "Efimero",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dominick",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ARDEAN",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok 🇨🇱  afinpapa 🇪🇸",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LSO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    1000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    1000
+   ],
+   [
+    "MARCOCAS🇪🇸",
+    "Cuartos",
+    1000
+   ]
+  ],
+  "ver": {
+   "min": 48,
+   "org": "juega",
+   "v": 1
+  }
+ },
+ "859": {
+  "dia": "2026-12-23",
+  "escala": "8-15",
+  "fecha": "23/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1585389193365037059"
+  ],
+  "n": 859,
+  "nombre": "FMS ESPAÑA 3:10 PM",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "alamrd🇪🇸"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Krish",
+       "K-Oz"
+      ],
+      "Krish",
+      ""
+     ],
+     [
+      [
+       "black live",
+       "Dominick"
+      ],
+      "black live",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "saquenme del sotano de afin🇮🇨"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "Krish"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "black live"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "LAST"
+      ],
+      "1200",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Krish",
+    "Semifinal",
+    3500
+   ],
+   [
+    "black live",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alamrd🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "saquenme del sotano de afin🇮🇨",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 36,
+   "org": "juega",
+   "v": 1
+  }
+ },
+ "860": {
+  "dia": "2026-12-25",
+  "escala": "8-15",
+  "fecha": "25/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1586109252651450511"
+  ],
+  "n": 860,
+  "nombre": "FMS ESPAÑA",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Gus",
+       "Dios"
+      ],
+      "Gus",
+      ""
+     ],
+     [
+      [
+       "Marcos",
+       "Julda"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "Solar",
+       "LAST"
+      ],
+      "Player",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gus",
+       "Marcos"
+      ],
+      "Gus",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "Jaber"
+      ],
+      "Player",
+      "Walk-in 1: Jaber🇪🇸"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gus",
+       "Player"
+      ],
+      "Gus",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "Gus",
+    "Campeón",
+    7500
+   ],
+   [
+    "Player",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Solar",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 51,
+   "v": 1
+  }
+ },
+ "861": {
+  "dia": "2026-12-29",
+  "escala": "8-15",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1587610475644981249"
+  ],
+  "n": 861,
+  "nombre": "FMS VRG",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Campoy"
+      ],
+      "Trot",
+      "Revivido: Campoy🇲🇽"
+     ],
+     [
+      [
+       "LAST",
+       "Jaber"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Marcos",
+       "Krish"
+      ],
+      "Dios",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Campoy",
+       "joakko"
+      ],
+      "Campoy",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "LAST"
+      ],
+      "Trot",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Dios"
+      ],
+      "Campoy",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "LAST"
+      ],
+      "Dios",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Campoy"
+      ],
+      "Trot",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "Trot",
+    "Campeón",
+    7500
+   ],
+   [
+    "Campoy",
+    "Subcampeón",
+    4500
+   ],
+   [
+    "Dios",
+    "Tercero",
+    4000
+   ],
+   [
+    "LAST",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "joakko",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 36,
    "v": 1
   }
  }

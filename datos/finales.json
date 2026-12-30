@@ -3993,7 +3993,20 @@
     "ronda": "OCTAVOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1798589639798
+   },
+   "1": {
+    "por": "org",
+    "t": 1798589645545
+   }
+  },
+  "respondidas": {
+   "0": "Agustín la reliquia 🇺🇾",
+   "1": "(nadie siguió)"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "URBF",

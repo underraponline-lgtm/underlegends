@@ -87755,5 +87755,1030 @@
    ]
   ],
   "v": 2
+ },
+ "855": {
+  "antes": {
+   "Aritmetico": [
+    258,
+    574,
+    false
+   ],
+   "DarnBless": [
+    67,
+    81,
+    false
+   ],
+   "Efimero": [
+    354,
+    144,
+    true
+   ],
+   "Fin": [
+    83,
+    107,
+    false
+   ],
+   "Gus": [
+    81,
+    102,
+    false
+   ],
+   "K-Oz": [
+    185,
+    316,
+    false
+   ],
+   "Kuni": [
+    96,
+    122,
+    false
+   ],
+   "Marcos": [
+    43,
+    47,
+    false
+   ],
+   "Tmax Turbo [PN]": [
+    114,
+    148,
+    false
+   ],
+   "Xplicit": [
+    148,
+    210,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "DarnBless",
+    "Marcos",
+    "DarnBless"
+   ],
+   [
+    "Gus",
+    "Fin",
+    "Gus"
+   ],
+   [
+    "Efimero",
+    "Xplicit",
+    "Efimero"
+   ],
+   [
+    "Efimero",
+    "Aritmetico",
+    "Efimero"
+   ],
+   [
+    "Kuni",
+    "K-Oz",
+    "Kuni"
+   ],
+   [
+    "Kuni",
+    "Tmax Turbo [PN]",
+    "Kuni"
+   ],
+   [
+    "DarnBless",
+    "Gus",
+    "DarnBless"
+   ],
+   [
+    "Kuni",
+    "Efimero",
+    "Kuni"
+   ],
+   [
+    "DarnBless",
+    "Kuni",
+    "DarnBless"
+   ]
+  ],
+  "ev_antes": {
+   "Aritmetico": 2,
+   "DarnBless": 53,
+   "Efimero": 17,
+   "Fin": 12,
+   "Gus": 28,
+   "K-Oz": 5,
+   "Kuni": 12,
+   "Marcos": 40,
+   "Tmax Turbo [PN]": 26,
+   "Xplicit": 12
+  },
+  "fecha": "03/12",
+  "nombre": "(sin titulo)",
+  "num": 855,
+  "participantes": 10,
+  "sello": {
+   "DarnBless": "6b2e8fc9821c:8f98b039cb0e"
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:46Z",
+  "tabla": [
+   [
+    "DarnBless",
+    "Campeón",
+    7500
+   ],
+   [
+    "Kuni",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Gus",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Efimero",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Aritmetico",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "856": {
+  "antes": {
+   "Fin": [
+    83,
+    107,
+    false
+   ],
+   "Jaber": [
+    140,
+    199,
+    false
+   ],
+   "Krish": [
+    104,
+    135,
+    false
+   ],
+   "ONZASS": [
+    74,
+    92,
+    false
+   ],
+   "Shadow": [
+    85,
+    109,
+    false
+   ],
+   "Xplicit": [
+    148,
+    210,
+    false
+   ],
+   "ZiarKI": [
+    509,
+    416,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "asuka langley 🇪🇸",
+    "ZiarKI",
+    "asuka langley 🇪🇸"
+   ],
+   [
+    "Fin",
+    "Krish",
+    "Fin"
+   ],
+   [
+    "ONZASS",
+    "Shadow",
+    "ONZASS"
+   ],
+   [
+    "Xplicit",
+    "Jaber",
+    "Xplicit"
+   ],
+   [
+    "asuka langley 🇪🇸",
+    "Fin",
+    "asuka langley 🇪🇸"
+   ],
+   [
+    "ONZASS",
+    "Xplicit",
+    "ONZASS"
+   ],
+   [
+    "asuka langley 🇪🇸",
+    "ONZASS",
+    "asuka langley 🇪🇸"
+   ]
+  ],
+  "ev_antes": {
+   "Fin": 12,
+   "Jaber": 5,
+   "Krish": 32,
+   "ONZASS": 29,
+   "Shadow": 47,
+   "Xplicit": 12,
+   "ZiarKI": 5
+  },
+  "fecha": "07/12",
+  "nombre": "(sin titulo)",
+  "num": 856,
+  "participantes": 9,
+  "sello": {
+   "asuka langley 🇪🇸": ""
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:48Z",
+  "tabla": [
+   [
+    "asuka langley 🇪🇸",
+    "Campeón",
+    7500
+   ],
+   [
+    "ONZASS",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Fin",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Xplicit",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ZiarKI",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "857": {
+  "antes": {
+   "Dios": [
+    19,
+    19,
+    false
+   ],
+   "Fin": [
+    83,
+    107,
+    false
+   ],
+   "Jaber": [
+    140,
+    199,
+    false
+   ],
+   "MCO": [
+    3,
+    3,
+    false
+   ],
+   "Marcos": [
+    43,
+    47,
+    false
+   ],
+   "Panchok": [
+    5,
+    5,
+    false
+   ],
+   "ZiarKI": [
+    509,
+    416,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCO",
+    "Fin",
+    "MCO"
+   ],
+   [
+    "Marcos",
+    "Jaber",
+    "Marcos"
+   ],
+   [
+    "Dios",
+    "ZiarKI",
+    "Dios"
+   ],
+   [
+    "Panchok",
+    "Kalu🇨🇱",
+    "Panchok"
+   ],
+   [
+    "MCO",
+    "Marcos",
+    "MCO"
+   ],
+   [
+    "Panchok",
+    "Dios",
+    "Panchok"
+   ],
+   [
+    "Dios",
+    "Marcos",
+    "Dios"
+   ],
+   [
+    "MCO",
+    "Panchok",
+    "MCO"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 55,
+   "Fin": 12,
+   "Jaber": 5,
+   "MCO": 87,
+   "Marcos": 40,
+   "Panchok": 48,
+   "ZiarKI": 5
+  },
+  "fecha": "21/12",
+  "nombre": "FMS Concepcion",
+  "num": 857,
+  "participantes": 8,
+  "sello": {
+   "MCO": "67d9ab35aa66:8f98b039cb0e"
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:48Z",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dios",
+    "Tercero",
+    4000
+   ],
+   [
+    "Marcos",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZiarKI",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kalu🇨🇱",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "858": {
+  "antes": {
+   "ARDEAN": [
+    116,
+    153,
+    false
+   ],
+   "Dominick": [
+    38,
+    41,
+    false
+   ],
+   "Efimero": [
+    354,
+    144,
+    true
+   ],
+   "Jaber": [
+    140,
+    199,
+    false
+   ],
+   "K-Oz": [
+    185,
+    316,
+    false
+   ],
+   "LSO": [
+    443,
+    307,
+    true
+   ],
+   "alvarz": [
+    222,
+    405,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "ARDEAN",
+    "LSO",
+    "ARDEAN"
+   ],
+   [
+    "Dominick",
+    "K-Oz, MARCOCAS🇪🇸",
+    "Dominick"
+   ],
+   [
+    "Efimero",
+    "alvarz, Jaber",
+    "Efimero"
+   ],
+   [
+    "Panchok 🇨🇱  afinpapa 🇪🇸",
+    "alvarz",
+    "Panchok 🇨🇱  afinpapa 🇪🇸"
+   ],
+   [
+    "Dominick",
+    "ARDEAN",
+    "Dominick"
+   ],
+   [
+    "Efimero",
+    "Panchok 🇨🇱  afinpapa 🇪🇸",
+    "Efimero"
+   ],
+   [
+    "Efimero",
+    "Dominick",
+    "Efimero"
+   ]
+  ],
+  "ev_antes": {
+   "ARDEAN": 10,
+   "Dominick": 79,
+   "Efimero": 17,
+   "Jaber": 5,
+   "K-Oz": 5,
+   "LSO": 6,
+   "alvarz": 4
+  },
+  "fecha": "23/12",
+  "nombre": "FMS ESPAÑA",
+  "num": 858,
+  "participantes": 10,
+  "sello": {
+   "Efimero": ""
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:48Z",
+  "tabla": [
+   [
+    "Efimero",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dominick",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ARDEAN",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok 🇨🇱  afinpapa 🇪🇸",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LSO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    1000
+   ],
+   [
+    "MARCOCAS🇪🇸",
+    "Cuartos",
+    1000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    1000
+   ]
+  ],
+  "v": 2
+ },
+ "859": {
+  "antes": {
+   "1200": [
+    341,
+    100,
+    true
+   ],
+   "Dominick": [
+    38,
+    41,
+    false
+   ],
+   "K-Oz": [
+    185,
+    316,
+    false
+   ],
+   "Krish": [
+    104,
+    135,
+    false
+   ],
+   "LAST": [
+    40,
+    43,
+    false
+   ],
+   "black live": [
+    200,
+    359,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "1200",
+    "alamrd🇪🇸",
+    "1200"
+   ],
+   [
+    "Krish",
+    "K-Oz",
+    "Krish"
+   ],
+   [
+    "black live",
+    "Dominick",
+    "black live"
+   ],
+   [
+    "LAST",
+    "saquenme del sotano de afin🇮🇨",
+    "LAST"
+   ],
+   [
+    "1200",
+    "Krish",
+    "1200"
+   ],
+   [
+    "LAST",
+    "black live",
+    "LAST"
+   ],
+   [
+    "1200",
+    "LAST",
+    "1200"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 31,
+   "Dominick": 79,
+   "K-Oz": 5,
+   "Krish": 32,
+   "LAST": 51,
+   "black live": 4
+  },
+  "fecha": "23/12",
+  "nombre": "FMS ESPAÑA 3:10 PM",
+  "num": 859,
+  "participantes": 8,
+  "sello": {
+   "1200": ""
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:48Z",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Krish",
+    "Semifinal",
+    3500
+   ],
+   [
+    "black live",
+    "Semifinal",
+    3500
+   ],
+   [
+    "alamrd🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "saquenme del sotano de afin🇮🇨",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "860": {
+  "antes": {
+   "Dios": [
+    19,
+    19,
+    false
+   ],
+   "Gus": [
+    81,
+    102,
+    false
+   ],
+   "Jaber": [
+    140,
+    199,
+    false
+   ],
+   "Julda": [
+    55,
+    62,
+    false
+   ],
+   "LAST": [
+    40,
+    43,
+    false
+   ],
+   "Marcos": [
+    43,
+    47,
+    false
+   ],
+   "Player": [
+    56,
+    64,
+    false
+   ],
+   "Solar": [
+    533,
+    441,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Gus",
+    "Dios",
+    "Gus"
+   ],
+   [
+    "Marcos",
+    "Julda",
+    "Marcos"
+   ],
+   [
+    "Player",
+    "Solar",
+    "Player"
+   ],
+   [
+    "Player",
+    "LAST",
+    "Player"
+   ],
+   [
+    "Gus",
+    "Marcos",
+    "Gus"
+   ],
+   [
+    "Player",
+    "Jaber",
+    "Player"
+   ],
+   [
+    "Gus",
+    "Player",
+    "Gus"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 55,
+   "Gus": 28,
+   "Jaber": 5,
+   "Julda": 29,
+   "LAST": 51,
+   "Marcos": 40,
+   "Player": 36,
+   "Solar": 1
+  },
+  "fecha": "25/12",
+  "nombre": "FMS ESPAÑA",
+  "num": 860,
+  "participantes": 8,
+  "sello": {
+   "Gus": "2cd997cee540:8f98b039cb0e"
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:48Z",
+  "tabla": [
+   [
+    "Gus",
+    "Campeón",
+    7500
+   ],
+   [
+    "Player",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Solar",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jaber",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
+ },
+ "861": {
+  "antes": {
+   "Campoy": [
+    374,
+    187,
+    true
+   ],
+   "Dios": [
+    19,
+    19,
+    false
+   ],
+   "Jaber": [
+    140,
+    199,
+    false
+   ],
+   "Krish": [
+    104,
+    135,
+    false
+   ],
+   "LAST": [
+    40,
+    43,
+    false
+   ],
+   "Marcos": [
+    43,
+    47,
+    false
+   ],
+   "Trot": [
+    60,
+    68,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Trot",
+    "Campoy",
+    "Trot"
+   ],
+   [
+    "LAST",
+    "Jaber",
+    "LAST"
+   ],
+   [
+    "Dios",
+    "Marcos",
+    "Dios"
+   ],
+   [
+    "Dios",
+    "Krish",
+    "Dios"
+   ],
+   [
+    "Campoy",
+    "joakko",
+    "Campoy"
+   ],
+   [
+    "Trot",
+    "LAST",
+    "Trot"
+   ],
+   [
+    "Campoy",
+    "Dios",
+    "Campoy"
+   ],
+   [
+    "Trot",
+    "Campoy",
+    "Trot"
+   ],
+   [
+    "Dios",
+    "LAST",
+    "Dios"
+   ]
+  ],
+  "ev_antes": {
+   "Campoy": 5,
+   "Dios": 55,
+   "Jaber": 5,
+   "Krish": 32,
+   "LAST": 51,
+   "Marcos": 40,
+   "Trot": 34
+  },
+  "fecha": "29/12",
+  "noche": true,
+  "nombre": "FMS VRG",
+  "num": 861,
+  "participantes": 9,
+  "sello": {
+   "Trot": "811f4bac82b9:8f98b039cb0e"
+  },
+  "sv": "KUR",
+  "t": "2026-12-30T00:24:49Z",
+  "tabla": [
+   [
+    "Trot",
+    "Campeón",
+    7500
+   ],
+   [
+    "Campoy",
+    "Subcampeón",
+    4500
+   ],
+   [
+    "Dios",
+    "Tercero",
+    4000
+   ],
+   [
+    "LAST",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "joakko",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
