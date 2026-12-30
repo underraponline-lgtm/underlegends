@@ -3291,6 +3291,20 @@
    "cuando": "2026-12-29 7:40 PM ET",
    "por": "el ciclo (R23)",
    "nota": "es el tercer puesto (Fin y Xplicit 🇨🇱 perdieron las semis) y la llave no dice quién lo ganó: los dos quedan como semifinalistas, el promedio de 3.º y 4.º"
+  },
+  "llavescompeticiondefreestyle|WOF|02/12|cuartos|chop|rubick": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · cuartos · Chop🇭🇳 🆚 rubick",
+   "cuando": "2026-12-30 12:37 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavescompeticiondefreestyle|WOF|02/12|semifinales|dominick|kourier": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · semifinales · Kourier 🇲🇽 🆚 Dominick 🇵🇪",
+   "por": "el ciclo (R33)",
+   "nota": "la final ya se jugó sin ninguno de los dos (jack vs marcador de marcos 🇪🇸): los dos cobran la semifinal, el promedio de 3.º y 4.º",
+   "cuando": "2026-12-30 12:37 AM ET"
   }
  },
  "anuncios_fuera": {
@@ -5292,6 +5306,13 @@
    "cuando": "2026-12-29 6:23 PM ET",
    "por": "el ciclo (R21)",
    "nota": "la cuenta @benjaclink31 (en Discord: «Hinjkybesuk», «VocesDeLokendo») · en la Lista: BNA se anotó como «Benjamin la reliquia» para ese evento, no es staff de URBF y esa noche no jugó con su nombre"
+  },
+  "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · 1Lobatn 🇦🇷": {
+   "es": "Lobatn",
+   "antes": "1Lobatn",
+   "cuando": "2026-12-30 12:37 AM ET",
+   "por": "el ciclo (R21)",
+   "nota": "la cuenta @gotoearnings_baxx10 · en la Lista: Lobatn se anotó como «1Lobatn» para ese evento, no es staff de WOF y esa noche no jugó con su nombre"
   }
  },
  "sacados_quien": {

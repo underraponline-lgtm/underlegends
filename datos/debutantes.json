@@ -27,6 +27,17 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
+  "1Lobatn": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:47:33+00:00",
+   "did": "",
+   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
+   "n": 862,
+   "sv": "WOF",
+   "vence": "2026-12-09T19:47:33+00:00",
+   "vencido": true
+  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -6327,6 +6338,17 @@
    "vence": "2026-11-21T20:22:29+00:00",
    "vencido": true
   },
+  "jack": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:47:33+00:00",
+   "did": "",
+   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
+   "n": 862,
+   "sv": "WOF",
+   "vence": "2026-12-09T19:47:33+00:00",
+   "vencido": true
+  },
   "jazi": {
    "avisado": "2026-10-30",
    "chat": "2026-10-30",
@@ -6509,6 +6531,17 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": true
+  },
+  "marcador de marcos": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:47:33+00:00",
+   "did": "",
+   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
+   "n": 862,
+   "sv": "WOF",
+   "vence": "2026-12-09T19:47:33+00:00",
    "vencido": true
   },
   "martines": {

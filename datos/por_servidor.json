@@ -197,6 +197,17 @@
     "racha": "1/1"
    }
   },
+  "1Lobatn 🇦🇷": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0"
+   }
+  },
   "23": {
    "CH": {
     "duelos": "1/2",
@@ -3922,8 +3933,7 @@
     "pts": 3750,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -9210,8 +9220,7 @@
     "pts": 6188,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "DW": {
@@ -11269,10 +11278,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4950,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -11295,10 +11301,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Leonart": {
@@ -12428,8 +12431,7 @@
     "pts": 3750,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -12643,12 +12645,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 2,
     "ovr": 47,
     "pod": 2,
-    "pts": 21695,
-    "racha": "3/3",
+    "pts": 26945,
+    "racha": "2/2",
     "tg": {
      "dv": true,
      "fin": 2
@@ -16462,10 +16464,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Pcyka": {
@@ -19229,11 +19228,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 4688,
+    "pts": 7688,
     "racha": "0/0",
     "tg": {
      "dv": true
@@ -20101,10 +20100,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Thakhedaa": {
@@ -21924,10 +21920,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Yor": {
@@ -23316,6 +23309,20 @@
     "racha": "0/0"
    }
   },
+  "jack": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 9375,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
+   }
+  },
   "jazi": {
    "CH": {
     "duelos": "1/2",
@@ -23651,6 +23658,20 @@
     "pod": 0,
     "pts": 2812,
     "racha": "0/0"
+   }
+  },
+  "marcador de marcos 🇪🇸": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 9375,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    }
   },
   "martines": {

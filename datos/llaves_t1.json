@@ -93764,5 +93764,113 @@
    "min": 36,
    "v": 1
   }
+ },
+ "862": {
+  "dia": "2026-12-02",
+  "escala": "8-15",
+  "fecha": "02/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1577773239134851184"
+  ],
+  "n": 862,
+  "nombre": "LLAVES COMPETICIÓN DE FREESTYLE",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dominick",
+       "Sin Limites"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "1Lobatn 🇦🇷"
+      ],
+      "Kourier",
+      ""
+     ],
+     [
+      [
+       "Chop🇭🇳",
+       "rubick"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "marcador de marcos 🇪🇸",
+       "MCO"
+      ],
+      "marcador de marcos 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "Kourier 🇲🇽",
+       "Dominick 🇵🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "jack",
+       "marcador de marcos 🇪🇸"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "jack",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "marcador de marcos 🇪🇸",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "1Lobatn 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 89,
+   "v": 1
+  }
  }
 }

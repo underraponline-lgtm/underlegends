@@ -3,14 +3,14 @@
  "ahora": {
   "decidir": {
    "batalla": 4,
-   "evento": 24,
-   "nombre": 31
+   "evento": 22,
+   "nombre": 29
   },
   "duplicados": 0,
-  "esperan": 16,
-  "esperan_campeon": 15
+  "esperan": 15,
+  "esperan_campeon": 14
  },
- "cuando": "2026-12-30T02:57:51Z",
+ "cuando": "2026-12-30T05:28:16Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -421,17 +421,17 @@
    }
   },
   {
-   "abierta": 8,
+   "abierta": 7,
    "decidir": {
     "batalla": 1,
-    "evento": 5,
+    "evento": 3,
     "nombre": 6
    },
    "desde": "2026-11-30",
    "en_curso": false,
-   "esperan": 4,
-   "esperan_campeon": 4,
-   "eventos": 29,
+   "esperan": 3,
+   "esperan_campeon": 3,
+   "eventos": 30,
    "finales": {
     "cont": 7,
     "nopub": 3,
@@ -440,10 +440,10 @@
    "hasta": "2026-12-07",
    "no_cuenta": 1,
    "org": 2,
-   "persona": 8,
+   "persona": 10,
    "recalculados": 9,
    "reglas": 1,
-   "sin_campeon": 0,
+   "sin_campeon": 1,
    "solo": 10,
    "sv": {
     "ACAD": {
@@ -474,11 +474,11 @@
      "solo": 1
     },
     "DDF": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 2,
      "nopub": 0,
      "org": 0,
-     "persona": 1,
+     "persona": 2,
      "reglas": 0,
      "solo": 0
     },
@@ -556,10 +556,10 @@
     },
     "WOF": {
      "abierta": 1,
-     "eventos": 3,
+     "eventos": 4,
      "nopub": 1,
      "org": 0,
-     "persona": 1,
+     "persona": 2,
      "reglas": 0,
      "solo": 1
     }
@@ -793,11 +793,11 @@
    }
   },
   {
-   "abierta": 5,
+   "abierta": 4,
    "decidir": {
     "batalla": 0,
     "evento": 1,
-    "nombre": 7
+    "nombre": 5
    },
    "desde": "2026-12-21",
    "en_curso": false,
@@ -811,7 +811,7 @@
    },
    "hasta": "2026-12-28",
    "no_cuenta": 0,
-   "org": 1,
+   "org": 2,
    "persona": 2,
    "recalculados": 3,
    "reglas": 2,
@@ -846,10 +846,10 @@
      "solo": 1
     },
     "FFA": {
-     "abierta": 2,
+     "abierta": 1,
      "eventos": 5,
      "nopub": 0,
-     "org": 0,
+     "org": 1,
      "persona": 1,
      "reglas": 2,
      "solo": 0

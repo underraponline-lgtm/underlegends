@@ -21961,6 +21961,14 @@
      0,
      0
     ],
+    "1Lobatn 🇦🇷": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "AGUSTÍN51K": [
      0,
      2,
@@ -22827,7 +22835,7 @@
     ],
     "MCO": [
      4,
-     10,
+     11,
      0,
      0,
      1,
@@ -23299,7 +23307,7 @@
     ],
     "Sin Limites": [
      0,
-     3,
+     4,
      0,
      0,
      0,
@@ -23545,6 +23553,14 @@
      0,
      0
     ],
+    "jack": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "kardex": [
      1,
      1,
@@ -23563,6 +23579,14 @@
     ],
     "manu🇦🇷": [
      1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     0,
      1,
      0,
      0,
@@ -23693,6 +23717,7 @@
     "Saiko": 600,
     "Sankabel": 300,
     "Shadow": 900,
+    "Sin Limites": 600,
     "Six": 300,
     "Snow": 300,
     "Tam": 300,
@@ -24246,12 +24271,12 @@
     },
     "MCO": {
      "d": [
-      1,
+      2,
       5
      ],
      "s": [
       "FFA",
-      "FRZ"
+      "WOF"
      ]
     },
     "MD": {
@@ -24723,6 +24748,12 @@
     ],
     "19 FLEIVA WACK": [
      "Crk",
+     "escena",
+     null,
+     0
+    ],
+    "1Lobatn 🇦🇷": [
+     "Sin Limites",
      "escena",
      null,
      0
@@ -27170,6 +27201,12 @@
      null,
      0
     ],
+    "jack": [
+     "Sin Limites",
+     "escena",
+     null,
+     0
+    ],
     "jazi": [
      "compare",
      "escena",
@@ -27196,6 +27233,12 @@
     ],
     "manu🇦🇷": [
      "Yunque la Ataraxia",
+     "escena",
+     null,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     "Sin Limites",
      "escena",
      null,
      0
@@ -28492,6 +28535,16 @@
       "CH"
      ]
     },
+    "CrisZJ": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "WOF",
+      "DDS"
+     ]
+    },
     "Cronox": {
      "d": [
       5,
@@ -29013,6 +29066,12 @@
    },
    "presas": {
     "1200": [
+     "CrisZJ",
+     "escena",
+     null,
+     0
+    ],
+    "1Lobatn 🇦🇷": [
      "Sin Limites",
      "escena",
      null,
@@ -29387,7 +29446,7 @@
      0
     ],
     "CrisZJ": [
-     "Sin Limites",
+     "Molusco",
      "escena",
      null,
      0
@@ -30136,7 +30195,7 @@
      0
     ],
     "Majiztral": [
-     "Sin Limites",
+     "CrisZJ",
      "escena",
      null,
      0
@@ -31020,6 +31079,12 @@
      null,
      0
     ],
+    "jack": [
+     "Sin Limites",
+     "escena",
+     null,
+     0
+    ],
     "kardex": [
      "Julda",
      "escena",
@@ -31034,6 +31099,12 @@
     ],
     "manu🇦🇷": [
      "Yunque la Ataraxia",
+     "escena",
+     null,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     "Sin Limites",
      "escena",
      null,
      0
@@ -35840,7 +35911,7 @@
      ],
      "s": [
       "FFA",
-      "CH"
+      "WOF"
      ]
     },
     "MaYeuTyK": {
@@ -38454,7 +38525,7 @@
   "Selek": 600,
   "Senticide": 900,
   "Shadow": 1500,
-  "Sin Limites": 4600,
+  "Sin Limites": 5200,
   "Six": 9500,
   "Skala": 300,
   "Snow": 8600,

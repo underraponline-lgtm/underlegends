@@ -121354,6 +121354,164 @@
     "santiki"
    ],
    "escribio": {}
+  },
+  {
+   "id": "f570f3bf6a",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · #862",
+   "que": "¿Quién ganó en cuartos?\nChop🇭🇳 🆚 rubick",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1798609067322,
+   "filas": [
+    2445
+   ],
+   "variantes": [
+    "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · cuartos · Chop🇭🇳 🆚 rubick"
+   ],
+   "escribio": {
+    "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · cuartos · Chop🇭🇳 🆚 rubick"
+   }
+  },
+  {
+   "id": "c1f4cbcde1",
+   "tipo": "Nombre desconocido",
+   "sec": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · #862",
+   "que": "¿Quién es «1Lobatn 🇦🇷»?",
+   "r": "Es Lobatn (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @gotoearnings_baxx10 · en la Lista: Lobatn se anotó como «1Lobatn» para ese evento, no es staff de WOF y esa noche no jugó con su nombre",
+   "t": 1798609067322,
+   "filas": [
+    2447
+   ],
+   "variantes": [
+    "1Lobatn 🇦🇷"
+   ],
+   "escribio": {
+    "quien": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · 1Lobatn 🇦🇷"
+   }
+  },
+  {
+   "id": "a8c3f0936f",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · #862",
+   "que": "¿Quién ganó en semifinales?\nKourier 🇲🇽 🆚 Dominick 🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R33 · una semifinal sin ganador cuya final ya se jugó: la respuesta no cambia quién llegó",
+   "rk": "R33",
+   "por": "el ciclo",
+   "porque": "la final ya se jugó sin ninguno de los dos (jack vs marcador de marcos 🇪🇸): los dos cobran la semifinal, el promedio de 3.º y 4.º",
+   "t": 1798609067322,
+   "filas": [
+    2446
+   ],
+   "variantes": [
+    "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · semifinales · Kourier 🇲🇽 🆚 Dominick 🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · semifinales · Kourier 🇲🇽 🆚 Dominick 🇵🇪"
+   }
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798609067322,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798609067322,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798609067322,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798609067322,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "4270be5e8d",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «santiki»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798609067322,
+   "filas": [
+    2208
+   ],
+   "variantes": [
+    "santiki"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -121726,6 +121884,8 @@
   "e0ad2db233": "2026-12-29",
   "562a5755a6": "2026-12-29",
   "7f89759073": "2026-12-29",
+  "0476fb4fa8": "2026-12-30",
+  "775020a7a7": "2026-12-30",
   "ef62d2d37e": "",
   "cd0383e8f7": "",
   "63f02e5d88": "",
@@ -121760,6 +121920,8 @@
   "70e5e965fc": "2026-12-19",
   "2846fbd6b5": "2026-12-21",
   "4c0b56b5ea": "2026-12-22",
+  "f6771c2593": "2026-12-30",
+  "5072f8be60": "2026-12-30",
   "0f56b709ec": "",
   "5e2b7e1199": "",
   "414520a686": "2026-12-05",

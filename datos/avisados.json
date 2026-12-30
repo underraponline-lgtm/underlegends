@@ -88780,5 +88780,81 @@
    ]
   ],
   "v": 2
+ },
+ "862": {
+  "antes": {
+   "MCO": [
+    3,
+    3,
+    false
+   ],
+   "Sin Limites": [
+    27,
+    28,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dominick",
+    "Sin Limites",
+    "Dominick"
+   ],
+   [
+    "Kourier",
+    "1Lobatn 🇦🇷",
+    "Kourier"
+   ],
+   [
+    "marcador de marcos 🇪🇸",
+    "MCO",
+    "marcador de marcos 🇪🇸"
+   ],
+   [
+    "jack",
+    "marcador de marcos 🇪🇸",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "MCO": 88,
+   "Sin Limites": 72
+  },
+  "fecha": "02/12",
+  "nombre": "LLAVES COMPETICIÓN DE FREESTYLE",
+  "num": 862,
+  "participantes": 11,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-12-30T05:25:30Z",
+  "tabla": [
+   [
+    "jack",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "marcador de marcos 🇪🇸",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1Lobatn 🇦🇷",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
