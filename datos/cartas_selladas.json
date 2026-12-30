@@ -1023,7 +1023,7 @@
   "Juasmio": {
    "competitivo": "0063a42c88aa:3ecd57e98763",
    "pais": "486429905324:8e42e041cfae",
-   "servidor": "290c32dacbf5:3c7f4a9186a5:552866",
+   "servidor": "0fa231ae1bdd:3c7f4a9186a5:552866",
    "temporada": "a738877ad936:a2f271582eab"
   },
   "Julda": {
@@ -1240,13 +1240,13 @@
   "Leiter": {
    "competitivo": "18d27efceef0:3ecd57e98763",
    "pais": "a3d62b5c42d0:8e42e041cfae",
-   "servidor": "c0071447de77:3c7f4a9186a5:8f7549",
+   "servidor": "5a6923475073:3c7f4a9186a5:8f7549",
    "temporada": "0c7c7647ae6d:a2f271582eab"
   },
   "Lemolia": {
    "competitivo": "28497006961a:3ecd57e98763",
    "pais": "3a91257d3beb:8e42e041cfae",
-   "servidor": "bf4cd5d26622:3c7f4a9186a5:12faed",
+   "servidor": "36f25891d0d1:3c7f4a9186a5:12faed",
    "temporada": "bb05d52bc945:a2f271582eab"
   },
   "Leonart": {
@@ -1363,10 +1363,10 @@
    "temporada": "6c8f63139640:a2f271582eab"
   },
   "MCO": {
-   "competitivo": "ab253b335edb:3ecd57e98763",
-   "pais": "404af1992f7a:8e42e041cfae",
-   "servidor": "310167cef530:3c7f4a9186a5:56d2e1",
-   "temporada": "eb37fa68780d:a2f271582eab"
+   "competitivo": "a1200139a46f:3ecd57e98763",
+   "pais": "56652c34fa82:8e42e041cfae",
+   "servidor": "1adfb9255547:3c7f4a9186a5:56d2e1",
+   "temporada": "ff753812d5d4:a2f271582eab"
   },
   "MD": {},
   "METORITO": {},
@@ -1782,7 +1782,7 @@
   "Paup": {
    "competitivo": "657670e9bc4f:3ecd57e98763",
    "pais": "f32a91fcadb5:8e42e041cfae",
-   "servidor": "353163e9025b:3c7f4a9186a5:1f00d0",
+   "servidor": "adfbfe5b874c:3c7f4a9186a5:1f00d0",
    "temporada": "01a433598ddd:a2f271582eab"
   },
   "Perrin": {
@@ -2088,10 +2088,10 @@
    "temporada": "144988368acb:a2f271582eab"
   },
   "Sin Limites": {
-   "competitivo": "30aacb82b42d:3ecd57e98763",
-   "pais": "327a80af28e7:8e42e041cfae",
-   "servidor": "96d125d0e2db:3c7f4a9186a5:56d2e1",
-   "temporada": "2697ac2a6ef2:a2f271582eab"
+   "competitivo": "736ce3406082:3ecd57e98763",
+   "pais": "9a85301916e0:8e42e041cfae",
+   "servidor": "34ca9260c3c6:3c7f4a9186a5:56d2e1",
+   "temporada": "6c1f94164828:a2f271582eab"
   },
   "Six": {
    "competitivo": "efa476e6ab9e:3ecd57e98763",
@@ -2213,7 +2213,7 @@
   "ThaiXNova": {
    "competitivo": "5ab73853e0fd:3ecd57e98763",
    "pais": "4117ed0eaf2a:8e42e041cfae",
-   "servidor": "2f8ebbbfd8a5:3c7f4a9186a5:980594",
+   "servidor": "7269e9d0fea1:3c7f4a9186a5:980594",
    "temporada": "8ae98f526b0b:a2f271582eab"
   },
   "The Rando": {
@@ -2736,5 +2736,5 @@
    "servidor": "7f8885a35a6d:3c7f4a9186a5:71cf5a"
   }
  },
- "cuando": "2026-12-30T05:43:54+00:00"
+ "cuando": "2026-12-30T05:50:33+00:00"
 }
