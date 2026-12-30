@@ -464,6 +464,15 @@ def cabeza_carga():
 """.replace('@CONF@', c).replace('@CGV@', carga_nueva()[2]))
 
 
+def fin_ms(cual):
+    """El cierre de esa temporada (`comun/temporada.fin()`) en milisegundos, para el navegador. «0» si no tiene fecha."""
+    if BASE not in sys.path:
+        sys.path.insert(0, BASE)
+    from comun import temporada
+    f = temporada.instante(temporada.fin(cual.lower()))
+    return str(int(f.timestamp() * 1000)) if f else '0'
+
+
 #: ⏳ LA PANTALLA DE CARGA (Dlx, 17/10/2026: «¿y si hacemos una pestaña de carga?»): lo primero del <body>. Desde el
 #: 12/11/2026, con los fondos de la temporada (Dlx: «como lo hace Brawl Stars pero con nuestros integrantes»)
 def html_carga():
@@ -511,6 +520,8 @@ def html_carga():
   }
   try {
     h.classList.add('lg-carga-js');
+    // 🌙 con la temporada cerrada ya no está en juego (comun/temporada.fin())
+    if (@FIN@ && Date.now() >= @FIN@) el.querySelector('.lg-sello').textContent = 'Temporada @NUM@';
     var C = window.__lgC || { p: [] }, src = window.__lgFondo || '';
     var t0 = Date.now(), quieto = false, primera = true;
     try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -699,7 +710,7 @@ def html_carga():
   } catch (e) { entro(); }
 })();
 </script>
-""".replace('@TEMP@', temp).replace('@NUM@', temp.lstrip('T')).replace('@TIPS@', tips).replace('@CGV@', carga_nueva()[2]))
+""".replace('@TEMP@', temp).replace('@NUM@', temp.lstrip('T')).replace('@FIN@', fin_ms(temp)).replace('@TIPS@', tips).replace('@CGV@', carga_nueva()[2]))
 
 
 #: 🔑 LA LIGA VIVE EN `/freestyle-rap` (Dlx, 01/10/2026: «/freestyle-rap, put it like that, better»): Under Legends

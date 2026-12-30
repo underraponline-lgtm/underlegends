@@ -27,6 +27,7 @@ import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
+import { vuelve } from '../../../../bot/pretemporada.js';
 import { useAltoDe } from '../alto.jsx';
 import { PorPartes, useLuego } from '../partes.jsx';
 import { loDeLigas, tablasDeLigas } from './ranking_ligas.js';
@@ -174,7 +175,7 @@ const R = {
     v: (f) => num(f.ovr || 0), u: 'OVR', chico: (f) => mil(f.pts || 0) + ' puntos',
     d: (f, c) => (c.sem && semDe(c.sem, f.k) ? '+' + num(semDe(c.sem, f.k)) + ' esta semana' : mil(f.pts || 0) + ' puntos'),
     m: (f) => pl(f.ev || 0, 'evento') + ', ' + mil(f.pts || 0) + ' puntos',
-    e: (L) => 'Suma todo lo que haces. ' + L[0].nn + ' va primero: compitió en ' + pl(L[0].ev || 0, 'evento') + '.',
+    e: (L, c) => 'Suma todo lo que haces. ' + L[0].nn + (c.liga.pre ? ' terminó' : ' va') + ' primero: compitió en ' + pl(L[0].ev || 0, 'evento') + '.',
     h: ['Puntos por cada evento, según tu puesto y cuánta gente fue', 'Tus podios y cuánto ganas', 'Lo que cobras en Se busca'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(f.ev || 0))], ['Esta semana', (f, c) => <Barras g={c.sem && c.sem.g && c.sem.g[f.k]} />]],
     corte: (c) => [16, 'Hasta aquí entran a la Clausura', 'ligas/clausura', 'los 16 primeros' + (c.fin ? ' al ' + c.fin : ''), 'Dentro de la Clausura', 'entrar a la Clausura'],
@@ -184,7 +185,7 @@ const R = {
       const n = porEv ? Math.max(1, Math.ceil(((b.pts || 0) - (a.pts || 0)) / porEv)) : 0;
       const T = Object.fromEntries((((c.liga.d.guia || {}).puntos || {}).tablas || {})['16+'] || []);
       return [n ? 'A tu ritmo son ' + pl(n, 'evento') + ' más' : '', T['Campeón'] && T.Semifinal ? 'Ganar uno de 16 raperos da ' + num(T['Campeón']) + ' puntos. Llegar a semis, ' + num(T.Semifinal) : 'Llegar más lejos en un evento suma más que ir a varios',
-        c.liga.pre ? 'Los eventos con más gente dan más puntos' : 'Las misiones de la semana también suman'].filter(Boolean);
+        'Las misiones de la semana también suman'].filter(Boolean);
     },
     nu: () => ['1 evento', 'Con tu primer evento entras a la tabla'],
   },
@@ -192,7 +193,7 @@ const R = {
     t: 'Competitivo', s: 'A quién le va mejor', c: 'm', q: '¿A quién le va mejor?', carta: 'competitivo',
     L: (c) => gente((c.liga.d.tabla || []).filter((f) => rgDe(c, f)), (a, b) => (b.sc || 0) - (a.sc || 0)),
     v: (f) => coma(f.sc), u: 'Score', d: (f) => 'con ' + pl(evcDe(f), 'evento'), m: (f) => pl(evcDe(f), 'evento') + (f.wr ? ', gana ' + wrDe(f) + '%' : ''),
-    e: (L) => 'Mide cómo te va, no cuánto compites. ' + L[0].nn + ' manda con sólo ' + pl(evcDe(L[0]), 'evento') + '.',
+    e: (L, c) => 'Mide cómo te va, no cuánto compites. ' + L[0].nn + (c.liga.pre ? ' terminó primero' : ' manda') + ' con sólo ' + pl(evcDe(L[0]), 'evento') + '.',
     h: ['Cuántos puntos sacas por evento', 'Qué tan seguido llegas a semis y cuántos ganas', 'Si te va bien en varios servidores, no en uno solo'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(evcDe(f)))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
     corte: () => [16, 'Hasta aquí entran al evento de enero', 'ligas/competitivo', 'los 16 primeros', 'Dentro del evento de enero', 'entrar al evento de enero'],
@@ -292,7 +293,7 @@ const R = {
     hay: (c) => (c.liga.d.tabla || []).some((f) => f.osv),
     L: (c) => gente((c.liga.d.tabla || []).filter((f) => f.osv && f.sv === c.e.svr && !f.fc), ordenOsv),
     v: (f) => num(f.osv), u: 'OVR ahí', d: (f) => 'OVR ' + f.osv + ' en ' + siglaDe(f.sv), m: (f) => 'OVR ' + f.osv + ' en ' + siglaDe(f.sv),
-    e: (L) => 'Sólo cuenta lo que hiciste ahí. ' + L[0].nn + ' va primero.',
+    e: (L, c) => 'Sólo cuenta lo que hiciste ahí. ' + L[0].nn + (c.liga.pre ? ' terminó primero.' : ' va primero.'),
     h: ['Cuenta sólo lo que hiciste en ese servidor', 'Es el número de tu tarjeta de Servidor'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(f.ev || 0))], ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'Sin puesto')]],
     g: (a, b) => ((b.osv || 0) > (a.osv || 0) ? 'Te faltan ' + (b.osv - a.osv) + ' de OVR ahí' : 'Van empatados'),
@@ -391,7 +392,7 @@ const R = {
       return Object.assign({}, f || {}, { k: x.k, n: x.n, nn: limpio(x.n), cc: x.cc, sv: x.sv, cz: x.pts || 0, caz: x.caz || 0, czd: x.czd || 0, sob: x.sob || 0, p: i + 1 });
     }),
     v: (f) => num(f.cz), u: 'Cobrado', d: (f) => 'Cobró ' + num(f.cz), m: (f, c) => (f.k && c.liga.T[f.k] ? 'Rango ' + (rgDe(c, f) || 'en camino') : 'En la Liga'),
-    e: (L) => 'Lo que cobraron por ganarles a los de Se busca. ' + L[0].nn + ' va primero.',
+    e: (L, c) => 'Lo que cobraron por ganarles a los de Se busca. ' + L[0].nn + (c.liga.pre ? ' terminó primero.' : ' va primero.'),
     h: ['Cada buscado tiene un precio', 'Le ganas en un evento y lo cobras', 'También suma a tu Temporada'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'Sin puesto')]],
     g: (a, b) => (b.cz > a.cz ? 'Te faltan ' + num(b.cz - a.cz) + ' por cobrar' : 'Van empatados'),
@@ -400,6 +401,10 @@ const R = {
     vacio: () => 'Todavía nadie cazó a un buscado.',
   },
 };
+// 🌙 CON LA TEMPORADA CERRADA ESTAS TABLAS YA NO SE MUEVEN (lo de después del cierre no suma, `comun/temporada.cuenta()`): hablan en
+// pasado y no ofrecen cómo pasar a nadie. El Global, la Actividad y las de Ligas siguen vivas
+const CIERRAN = [R.tem, R.com, R.elo, R.cre, R.pai, R.ser, R.due, R.pod, R.rac, R.caz];
+const cerro = (r, liga) => !!liga.pre && CIERRAN.includes(r);
 
 const PCAT = [['tem', 'Temporada'], ['com', 'Competitivo'], ['elo', 'ELO'], ['glo', 'Global']];
 const SIGLA_CARTA = { temporada: 'PTS', competitivo: 'EFI', servidor: 'cada ícono' };
@@ -581,10 +586,19 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila, co
         </form>
         <div className="rs">
           {!t ? <p>Si fuiste a un evento, ya tienes puesto. O mira el de ellos:</p> : null}
-          {t && !H.length ? <p>No hay nadie con «{bus.trim()}» entre los {num(tabla.length)} primeros. Con tu primer evento entras.</p> : null}
+          {t && !H.length ? <p>No hay nadie con «{bus.trim()}» entre los {num(tabla.length)} primeros.{c.liga.pre ? '' : ' Con tu primer evento entras.'}</p> : null}
           {(t ? (H.length ? H : su.slice(0, 2)) : su).map(fi)}
         </div>
         <div className="ac"><Boton tono="m" onClick={() => ir('cuenta')}>Entrar</Boton></div>
+      </div>
+    );
+  }
+  if (!yo && !g0 && cerro(r, c.liga)) {
+    return (
+      <div className="kpe">
+        <h2>Esta tabla ya cerró</h2>
+        <p className="cc"><span /><span>Quedó como terminó la Temporada {String(c.liga.temp || '1').replace(/\D/g, '')}. Empieza de cero con {vuelve(c.liga.d.fase)}.</span></p>
+        <div className="ac"><Boton tono="m" onClick={() => ir('eventos')}>Ver eventos</Boton></div>
       </div>
     );
   }
@@ -600,30 +614,31 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila, co
       </div>
     );
   }
+  const ya = cerro(r, c.liga);
   const arriba = R0[i - 1];
   const detras = R0[i + 1];
   const tuyo = !mira;
   const corte = r.corte ? r.corte(c) : null;
-  const mv = r === R.tem && yo.mv > 0 ? yo.mv : 0;
+  const mv = r === R.tem && !ya && yo.mv > 0 ? yo.mv : 0;
   const linea = mv ? (tuyo ? 'Subiste ' : 'Subió ') + mv + ' esta semana' : yo.p === 1 ? 'Nadie arriba' : yo.p <= 3 && r !== R.asc ? 'En el podio'
-    : corte && yo.p <= corte[0] ? corte[4] : corte ? 'A ' + (yo.p - corte[0]) + ' de ' + corte[5] : 'de ' + num(R0.length);
+    : corte && yo.p <= corte[0] ? corte[4] : corte && !ya ? 'A ' + (yo.p - corte[0]) + ' de ' + corte[5] : 'de ' + num(R0.length);
   const persona = (t) => (tuyo ? t : t.replace(/^Te /, 'Le ').replace(/^A tu ritmo/, 'A su ritmo'));
-  const falta = arriba ? r.g(yo, arriba, c) : '';
+  const falta = arriba ? (ya ? r.g(yo, arriba, c).replace(' faltan ', ' faltaron ').replace(/^Van /, 'Quedaron ') : r.g(yo, arriba, c)) : '';
   return (
     <div className="kpe">
       <h2>{g0 === 'crew' ? 'Tu crew' : g0 === 'pais' ? 'Tu país' : tuyo ? 'Tu puesto' : yo.nn}</h2>
       <p className={'nu' + (yo.p > 99 ? ' la' : '')}><b>{yo.p}</b><span>{linea}</span></p>
-      {como && arriba ? <ul>{r.s2(yo, arriba, c).map((t) => <li key={t}>{persona(t)}</li>)}</ul> : arriba ? (
+      {como && arriba && !ya ? <ul>{r.s2(yo, arriba, c).map((t) => <li key={t}>{persona(t)}</li>)}</ul> : arriba ? (
         <>
-          <p className="cc"><Quien f={arriba} t={56} /><span><b>{persona(falta)}</b>{/empatad|iguales/.test(falta) ? '. ' + arriba.nn + ' va justo arriba' : ' para pasar a ' + arriba.nn}</span></p>
-          {detras && !g0 ? <p className="cc de"><Quien f={detras} t={40} /><span><b>{detras.nn}</b>{tuyo ? ' viene detrás de ti' : ' viene justo atrás'}</span></p> : null}
+          <p className="cc"><Quien f={arriba} t={56} /><span><b>{persona(falta)}</b>{/empatad|iguales/.test(falta) ? '. ' + arriba.nn + (ya ? ' quedó justo arriba' : ' va justo arriba') : ' para pasar a ' + arriba.nn}</span></p>
+          {detras && !g0 ? <p className="cc de"><Quien f={detras} t={40} /><span><b>{detras.nn}</b>{ya ? (tuyo ? ' quedó detrás de ti' : ' quedó justo atrás') : tuyo ? ' viene detrás de ti' : ' viene justo atrás'}</span></p> : null}
         </>
       ) : R0.slice(1, 3).map((z, j) => {
         const d = (r.g(z, yo, c) || '').replace(/^(Te|Les?) faltan? /, '');
-        return <p className="cc" key={idDe(z)}><Quien f={z} t={56} /><span><b>{z.nn}</b>{(j ? ' va tercero' : ' viene justo atrás') + (/^[\d.,]+ /.test(d) ? ', a ' + d : '')}</span></p>;
+        return <p className="cc" key={idDe(z)}><Quien f={z} t={56} /><span><b>{z.nn}</b>{(j ? (ya ? ' quedó tercero' : ' va tercero') : ya ? ' quedó justo atrás' : ' viene justo atrás') + (/^[\d.,]+ /.test(d) ? ', a ' + d : '')}</span></p>;
       })}
       <div className="ac">
-        {arriba ? <Boton tono="m" onClick={() => setComo(!como)}>{como ? 'Volver' : g0 ? '¿Cómo subimos?' : tuyo ? '¿Cómo lo paso?' : '¿Cómo lo pasa?'}</Boton> : null}
+        {arriba && !ya ? <Boton tono="m" onClick={() => setComo(!como)}>{como ? 'Volver' : g0 ? '¿Cómo subimos?' : tuyo ? '¿Cómo lo paso?' : '¿Cómo lo pasa?'}</Boton> : null}
         {!arriba && !tuyo && destino(yo) ? <Boton tono="m" onClick={() => ir(destino(yo))}>Ver su perfil</Boton> : null}
         {tuyo ? (!arriba ? <Boton tono="m" onClick={irAMiFila}>Ver mi fila</Boton> : <button type="button" className="lk" onClick={irAMiFila}>Ver mi fila</button>)
           : <button type="button" className="lk" onClick={() => ponMira('')}>No soy yo</button>}
@@ -928,7 +943,7 @@ export default function Ranking({ liga, ruta, ir }) {
               return (
                 <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)} style={{ '--k': TONO[x.c][0], '--kt': TONO[x.c][1] }}>
                   <b className="gr">{x.t}</b>
-                  <small>{p ? 'Va primero ' + p.nn : x.s}</small>
+                  <small>{p ? (cerro(x, liga) ? 'Terminó primero ' : 'Va primero ') + p.nn : x.s}</small>
                   <i>{p ? <Quien f={p} t={56} /> : null}</i>
                 </button>
               );

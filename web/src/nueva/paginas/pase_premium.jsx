@@ -160,7 +160,7 @@ export function Premium({ liga, dc, M, ir }) {
     ['Pídelo hoy', 2, <Fragment key="a"><Sorteo liga={liga} dc={dc} miembro={miembro} tiene={tiene} ir={ir} /><Prueba dc={dc} P={P} ir={ir} /></Fragment>],
     ['Gánalo compitiendo', 4, <Fragment key="b">{K('Evento de Nuevos', 'Compite en uno en DRA, el servidor de Under Legends, y es tuyo toda la temporada.', 'Ver los eventos', 'eventos')}{K('Campeón de una liga', 'Una temporada por cada título. Se guarda en tu Inventario y la usas cuando quieras.', 'Ver las ligas', 'ligas')}
       {K('Eventos que regalan Pase', 'Algunos eventos de los servidores Tier 1 se lo dan a su campeón.', 'Ver los eventos', 'eventos')}
-      {K('Cierra la temporada arriba', 'El #1 del Competitivo, el #1 de la Temporada y los tres primeros de la Superliga y de la Clausura ganan el Premium de la próxima temporada.', 'Ver la Superliga', 'ligas/superliga')}</Fragment>],
+      {K('Cierra la temporada arriba', 'El #1 del Competitivo, el #1 de la Temporada y los tres primeros de la Clausura ganan el Premium de la próxima temporada.', 'Ver la Clausura', 'ligas/clausura')}</Fragment>],
     ['Ayuda a la Liga', 2, <Fragment key="c">{K('Staff de la web', 'Es tuyo mientras sigas activo ayudando en la página.', 'Postularme', 'postula/web')}{K('Recibidor de DRA', 'Recibe a tres personas nuevas que compitan en los 14 días siguientes.', 'Postularme', 'postula')}</Fragment>],
   ];
   return (

@@ -17,6 +17,7 @@ import { pedirLista } from './eventos_util.jsx';
 import { useDetalle } from './ligas_util.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { quieto } from '../../anima.js';
+import { cierreMs } from '../../../../bot/pretemporada.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const mayus = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
@@ -35,6 +36,12 @@ function verUH(k) {
   try { const a = vistosUH(); if (!a.includes(k)) localStorage.setItem('lg:lobby-uh', JSON.stringify({ dia: hoyET(), k: a.concat([k]) })); } catch (e) { /* vale para esta visita */ }
 }
 const ligasVivo = () => (window.VIVO && window.VIVO.ligas) || [];
+/** Lo que anunció la Liga en los últimos siete días. 🌙 Con la temporada cerrada se va el «Lunes de la Liga» de la semana que ya
+ *  pasó: promete multiplicadores que no suman, y el nuevo llega recién el lunes a las 11 AM (30/12/2026) */
+function novedadesDe(liga) {
+  const fin = liga.pre ? cierreMs(liga.d.fase) || 0 : 0;
+  return ((liga.d && liga.d.novedades) || []).filter((x) => x && x.tit && liga.ahora - utc(x.t) < 7 * 864e5 && !(/lunes de la liga/i.test(x.tit) && utc(x.t) < fin));
+}
 export function UltimaHora({ liga, ir }) {
   const [v0] = useState(vistosUH);
   // 🔴 las batallas de liga de ahora viajan con `/api/avisos/vivo` (`window.VIVO.ligas`), que la página ya pide cada minuto
@@ -48,7 +55,7 @@ export function UltimaHora({ liga, ir }) {
       b: 'En ' + punto(limpio(x.n || 'su liga')) }));
     liga.cancelacionesVisibles().forEach((c) => out.push({ k: 'c' + c.id, sv: c.sv, a: 'Se canceló ' + punto(limpio(c.n || 'un evento')), b: '', ir: 'eventos' }));
     liga.pausados().forEach(({ e }) => out.push({ k: 'p' + e.link, sv: e.sv, a: punto(limpio(e.nombre || 'Un evento') + ' está en pausa'), b: '', ir: 'eventos' }));
-    ((liga.d && liga.d.novedades) || []).filter((x) => x && x.tit).slice(0, 3).forEach((x) => out.push({ k: 'n' + limpio(x.tit), sv: '', a: punto(limpio(x.tit)), b: '', link: x.link || '' }));
+    novedadesDe(liga).slice(0, 3).forEach((x) => out.push({ k: 'n' + limpio(x.tit), sv: '', a: punto(limpio(x.tit)), b: '', link: x.link || '' }));
     // 🏆 los MES AWARDS abren el 1 a las 6 PM ET y duran tres días; en enero de 2027, hasta el 10 (`bot/mes_awards.py`)
     const hoy = String(liga.diaClave(liga.ahora)), dia = Number(hoy.slice(8, 10)), horaET = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'America/New_York' }).format(new Date(liga.ahora)));
     const hasta = (m) => (m === '2027-01' ? 10 : 4), sig = new Date(Date.UTC(+hoy.slice(0, 4), +hoy.slice(5, 7), 1)), quedan = Math.round((sig - Date.parse(hoy)) / 864e5), mSig = sig.toISOString().slice(0, 7);
@@ -637,8 +644,8 @@ function noticiasDe(liga) {
   // primero la caza, como en la maqueta; y entre los títulos, el de quien tiene foto
   const conFoto = (x) => (x.it.tipo === 'caza' ? 2 : 0) + (x.caras.some((c) => c.k && liga.avUrl(c.k, 1024)) ? 1 : 0);
   N.sort((a, b) => conFoto(b) - conFoto(a));
-  for (const x of (liga.d && liga.d.novedades) || []) {
-    if (!x || !x.tit || !x.tx || !(hace(x.t) < 7)) continue;
+  for (const x of novedadesDe(liga)) {
+    if (!x.tx) continue;
     N.push({ of: x, tit: limpio(x.tit), tx: limpio(x.tx), t: x.t });
   }
   return N.slice(0, 5);
