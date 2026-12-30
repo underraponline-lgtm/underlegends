@@ -535,6 +535,50 @@
     }
    ],
    "sv": "URBF"
+  },
+  "1587610475644981249": {
+   "dia": "2026-12-29",
+   "h": [
+    {
+     "a": "Marcos",
+     "de": "host",
+     "min": 1.1,
+     "seg": 0.63,
+     "t": "reemplazo"
+    },
+    {
+     "a": "Jaber",
+     "de": "host",
+     "l": [
+      "Jaber",
+      "LAST"
+     ],
+     "min": 3.8,
+     "r": "Cuartos",
+     "seg": 0.63,
+     "t": "gano"
+    },
+    {
+     "a": "Marcos",
+     "de": "host",
+     "min": 7.0,
+     "seg": 0.63,
+     "t": "reemplazo"
+    },
+    {
+     "a": "Trot",
+     "de": "host",
+     "l": [
+      "Trot",
+      "LAST"
+     ],
+     "min": 17.1,
+     "r": "Semifinales",
+     "seg": 0.9,
+     "t": "gano"
+    }
+   ],
+   "sv": "KUR"
   }
  },
  "vistas": [
@@ -554,6 +598,7 @@
   "2026-12-28-bac03037f4",
   "2026-12-29-c644efc5c2",
   "2026-12-29-dd5cf7eebb",
+  "2026-12-30-10587cd7e4",
   "2026-12-30-40eff163c2"
  ]
 }
