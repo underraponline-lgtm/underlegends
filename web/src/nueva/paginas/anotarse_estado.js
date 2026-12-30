@@ -1,6 +1,7 @@
 // LO TUYO EN «ANOTARSE»: si está prendido y en cuáles te anotaste desde la página. Sin dibujo ni CSS, para que lo use también lo que
 // sólo pregunta (la tira de «Tu próximo evento», `proximo.jsx`). La ventana y su botón: `eventos_anotar.jsx`.
 import { useEffect, useState } from 'react';
+import { alCambiar } from '../../al_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 // ── lo tuyo: si está prendido y en cuáles te anotaste desde la página. Una vez por visita, y otra después de cada cambio
@@ -22,6 +23,7 @@ export function pedirEstado(otra) {
   }
   return estadoP;
 }
+alCambiar(['ajustes'], () => { if (estadoP) pedirEstado(true); });
 // lo que volvió de «Entrar y anotarme» y ya se mostró: no se vuelve a abrir solo
 let vuelto = null;
 export const yaVolvio = (a) => { vuelto = a; };

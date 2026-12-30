@@ -85,11 +85,14 @@ export function BarraTema({ liga }) {
   if (!id) return null;
   return <div className="tm-ba" role="status"><span>Estás probando <b>{nomTema(liga, id)}</b></span><button type="button" onClick={() => abrirTemas(id)}>Comprarlo</button><button type="button" onClick={() => probarTema('')}>Quitarlo</button></div>;
 }
+/** De quién es la página, al principio del pie: el lugar de tu tema o, sin uno, Under Legends */
 export function PieTema({ liga }) {
   useAjx();
-  const id = temaPuesto();
-  if (!id) return null;
-  return <div className="tm-pie">{esDeLiga(id) ? null : <Escudo sv={id} t={58} />}<b className="gr">{lugarTema(id)}</b><span>{esDeLiga(id) ? 'Tema ' + TEMAS[id][6] : 'La casa de ' + nomTema(liga, id)}</span></div>;
+  const id = temaPuesto(), sv = id && !esDeLiga(id);
+  return (
+    <div className="pi-m">{sv ? <Escudo sv={id} t={58} /> : <img src="/ul-blanco.png" alt="" width="58" height="58" loading="lazy" />}
+      <p><b className="gr">{id ? lugarTema(id) : 'Under Legends'}</b><span>{!id ? 'Rap en español' : sv ? 'La casa de ' + nomTema(liga, id) : 'Tema ' + TEMAS[id][6]}</span></p></div>
+  );
 }
 /** «Tu tema» de tu menú: el puesto y, de un toque, los que ya son tuyos */
 export function TuTema({ liga, dc, cerrar }) {

@@ -69,10 +69,16 @@ export default function Toques({ liga, dc, ir, alCerrar }) {
     if (va !== 'espera') return undefined;
     const quiere = pedido(true);
     if (!quiere && !unaPorDia('toques')) { alCerrar(); return undefined; }
-    let n = 0;
+    let n = 0, m = 0;
     const t = setInterval(() => {
       const r = raiz();
       if (cargaTapa() || document.hidden || !r || r.querySelector('dialog[open]')) return;
+      // 📋 a quien le toca probar la página (probando.jsx) no se le ofrece además esto: sus tareas ya la recorren. Se espera un rato a saberlo
+      if (dc && !quiere) {
+        if (r.querySelector('.prb')) { clearInterval(t); alCerrar(); return; }
+        const p = W.RACHA && W.RACHA.prob;
+        if ((!W.RACHA || (p && ['va', 'invitado'].includes(p.e))) && m++ < 4) return;
+      }
       const hay = PASOS.filter(blanco);
       // las salas llegan un rato después que el resto: hasta 5 segundos se las espera
       if (hay.length < 3 && n++ < 5) return;

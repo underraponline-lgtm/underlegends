@@ -10,7 +10,10 @@
 // La franja es la misma de los tres toques (`toques.css`). «Ahora no» la quita por hoy; el examen sigue en la línea de arriba y en «Tú».
 import { useEffect, useRef, useState } from 'react';
 import { usarCss } from '../css.js';
+import { abrirOrigen } from '../drops.jsx';
+import { PREMIO, gana, puntos, tramos } from '../premios_examen.js';
 import { cargaTapa } from '../tapa.js';
+import { useEncuesta } from './encuesta.jsx';
 import { Boton } from './piezas.jsx';
 import { esQuieta } from './rutas.js';
 import { Tiras, Ventana } from './ventana.jsx';
@@ -20,7 +23,7 @@ import CSS from './examen.css?inline';
 const W = typeof window !== 'undefined' ? window : {};
 const LETRAS = 'ABCDE', HOY_NO = 'lg:ex-no', APURO = 5;
 const ERROR = { espera: 'Vas muy rápido. Espera unos minutos y sigue: lo que llevas está guardado.', no: 'Tu cuenta ya no está en la prueba. Cuéntaselo a quien te invitó.', cerrado: 'Tu turno ya cerró. Gracias por ayudar.',
-  no_va: 'Este examen ya se entregó. Recarga la página para ver cómo te fue.', sin_sesion: 'Tu sesión se cerró. Entra otra vez: lo que llevas está guardado.', red: 'Sin conexión. Lo que llevas está guardado: toca de nuevo.' };
+  'faltan respuestas': 'Falta contestar una. Vuelve atrás y revisa.', no_va: 'Este examen ya se entregó. Recarga la página para ver cómo te fue.', sin_sesion: 'Tu sesión se cerró. Entra otra vez: lo que llevas está guardado.', red: 'Sin conexión. Lo que llevas está guardado: toca de nuevo.' };
 //: lo que ya ocupa el pie: la franja del tutorial y el aviso de versión
 const OTRA = '.tq:not(.ex-f)', sombra = () => { const e = document.getElementById('inicio-nuevo'); return e && e.shadowRoot; };
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
@@ -34,16 +37,44 @@ const mandar = (cuerpo) => fetch('/api/avisos/probador', { method: 'POST', crede
     return j;
   });
 
+/** 💬 Lo que quiera decir al final (Dlx: «al final del examen un comentario opcional»). Se manda con su botón, o con el principal si lo dejó
+ * escrito: nadie pierde lo que escribió por tocar «Seguir» */
+function useDicho() {
+  const [tx, setTx] = useState(''), [est, setEst] = useState(''), va = useRef(false);
+  const manda = async () => {
+    if (va.current || est === 'ok' || tx.trim().length < 3) return;
+    va.current = true; setEst('va');
+    const j = await mandar({ op: 'comentar', tx: tx.trim() });
+    va.current = false; setEst(j.error ? 'mal' : 'ok');
+  };
+  const caja = est === 'ok' ? <p className="ex-co ya" role="status"><b>Llegó. Gracias.</b></p> : (
+    <form className="ex-co" onSubmit={(e) => { e.preventDefault(); manda(); }}>
+      <label htmlFor="ex-co">¿Qué le cambiarías a la página? <span>Si quieres</span></label>
+      <textarea id="ex-co" rows={3} maxLength={600} value={tx} onChange={(e) => { setTx(e.target.value); if (est === 'mal') setEst(''); }} />
+      <button type="submit" className="lk" disabled={tx.trim().length < 3 || est === 'va'}>{est === 'va' ? 'Mandando' : 'Mandarlo'}</button>
+      {est === 'mal' ? <span role="alert">No salió. Toca otra vez.</span> : null}
+    </form>);
+  return [caja, manda];
+}
 const Numero = ({ a, pie, late }) => <div className={'ex-n' + (late ? ' late' : '')}><b className="gr" key={a}>{a}</b><span className="gr">{pie}</span></div>;
+/** 🪜 Los premios, del mejor al de por entregarlo (Dlx: «acomodar mejor las recompensas… si uno no alcanza el Pase, que tenga otras») */
+const Escalera = ({ ex, r2 }) => (
+  <ul className="ex-es">{tramos(ex).map((t) => { const [a, b] = t.x, P = PREMIO[a], foto = a === 'premium' ? 'k-insignia-premium' : P && P[2]; return (
+    <li key={t.de} className={a === 'premium' ? 'pr' : undefined}><span>{r2 && foto ? <img src={r2 + '/web/' + foto + '.webp'} alt="" width="52" height="52" /> : <i aria-hidden="true" />}</span>
+      <div><b>{P ? P[0] + (b ? ' y ' + PREMIO[b][0] : '') : puntos(t.pts)}</b><small>{P ? P[1] : 'Por terminarlo'}</small></div><em className="gr">{t.de}</em></li>); })}</ul>
+);
 const Rayas = ({ n, i }) => <div className="ex-tk" aria-hidden="true">{Array.from({ length: n }, (_, j) => <i key={j} className={j < i ? 'si' : j === i ? 'va' : undefined} />)}</div>;
 
-export default function Examen({ ex, dc, ir, ruta }) {
+export default function Examen({ ex, dc, r2, ir, ruta }) {
   usarCss('n-toques', CSS_TOQUES);
   usarCss('n-examen', CSS);
   const puede = ex.e === 'rendir' || ex.e === 'va', calla = esQuieta(ruta) || ['videos', 'reels'].includes(ruta.pagina), cuenta = (dc && dc.id) || '';
   const [abre, setAbre] = useState(false), [fin, setFin] = useState(null), [ofrece, setOfrece] = useState(false), [va, setVa] = useState(false), [mal, setMal] = useState('');
   // `P`: la pregunta que tiene adelante, con la hora en que se le acaba. Sólo la que acaba de llegar: una guardada traería el reloj viejo
   const [P, setP] = useState(null), [el, setEl] = useState(-1), [seg, setSeg] = useState(0), marcada = useRef(-1), sono = useRef(false), ocup = useRef(false);
+  const [dicho, mandaDicho] = useDicho();
+  const raiz = useRef(null);
+  const enc = useEncuesta({ enc: fin || P ? null : ex.enc, cuenta, mal, Numero, Rayas, manda: async (r) => { setMal(''); const j = await mandar({ op: 'encuesta', r }); if (j.error) setMal(ERROR[j.error] || 'No salió. Toca de nuevo.'); return !j.error; } });
   const elige = (j) => { marcada.current = j; setEl(j); };
   const pide = async (cuerpo) => {
     if (ocup.current) return;
@@ -95,51 +126,60 @@ export default function Examen({ ex, dc, ir, ruta }) {
     return () => { if (!r.querySelector(OTRA)) nv.classList.remove('tq-va'); };
   }, [ofrece]);
 
-  const dicho = (t) => <p className={mal ? 'ex-mal' : undefined} role={mal ? 'alert' : undefined}>{mal || t}</p>;
+  const pie = (t) => <p className={mal ? 'ex-mal' : undefined} role={mal ? 'alert' : undefined}>{mal || t}</p>;
   let V = null;
   if (fin) {
-    const paso = fin.e === 'paso', no = fin.e === 'no', faltan = Math.max(1, (fin.pasa || 0) - fin.bien), irA = (a) => { setAbre(false); ir(a); };
-    V = { k: paso ? 'v' : 'n', paso: 'fin', titulo: paso ? '¡Pasaste!' : no ? 'Esta vez no se dio' : faltan === 1 ? 'Te faltó una' : 'Te faltaron ' + faltan,
-      v: <>{paso ? <Tiras /> : null}<Numero a={fin.bien} pie={'de ' + fin.n + ' bien'} /></>,
-      p: paso ? <Boton chico tono="v" onClick={() => irA('inventario')}>Ver mi Premium</Boton> : no ? <Boton chico tono="b" onClick={() => setAbre(false)}>Seguir en la página</Boton> : <Boton chico tono="b" onClick={() => irA('guia')}>Abrir la Guía</Boton>,
-      h: paso ? <><p><b>Ganaste un Pase Premium</b> y ya está guardado en tu Inventario. Vale una temporada entera, la que tú elijas.</p><p>Gracias por probar la página.</p></>
-        : no ? <p>Se pasaba con {fin.pasa} y ya usaste tus intentos. Lo que probaste nos sirvió igual. Gracias.</p>
-          : <><p>Se pasa con {fin.pasa}. <b>Mañana tienes otro intento.</b></p><p>Mientras tanto, recorre lo que no llegaste a abrir. En la Guía está lo principal de cada página.</p></> };
-  } else if (P) {
+    // `dio`: lo que ganó en este intento ('baul', 'nido', 'star' o 'puntos') · `sin`: pasó y no hay Premium guardado (1, ya se repartieron; 2, se lo da Dlx)
+    const paso = fin.e === 'paso', no = fin.e === 'no', faltan = Math.max(1, (fin.pasa || 0) - fin.bien), irA = (a) => { mandaDicho(); setAbre(false); ir(a); };
+    const G = PREMIO[fin.dio], abre1 = () => { mandaDicho(); setAbre(false); Promise.resolve(abrirOrigen(raiz.current, G[3])).catch(() => {}); };
+    const drop = !fin.dio ? null : G ? <p><b>{paso ? 'Y además, un ' + G[0] + '.' : 'Te ganaste un ' + G[0] + '.'}</b> {G[1]}{G[3].startsWith('cofre') ? ', y 2.000 Puntos' : ''}.{paso ? <> <button type="button" className="lk" onClick={abre1}>Abrirlo</button></> : ' Si lo dejas para después, queda guardado con tus Drops.'}</p>
+      : <p><b>Te llevas {puntos(fin.pts)}</b> por terminarlo. Ya están en tu cuenta.</p>;
+    const foto = r2 && (paso ? 'k-insignia-premium' : G && G[2]), sigue = <button type="button" className="lk" onClick={() => { mandaDicho(); setAbre(false); }}>Seguir en la página</button>;
+    V = { k: paso ? 'v' : fin.dio ? 'a' : 'n', paso: 'fin', titulo: paso ? '¡Pasaste!' : G ? '¡Te ganaste un ' + G[0] + '!' : fin.dio ? '¡Te llevas ' + fin.pts + ' Puntos!' : no ? 'Esta vez no se dio' : fin.pasa ? (faltan === 1 ? 'Te faltó una' : 'Te faltaron ' + faltan) : 'El examen ya cerró',
+      v: <>{paso || fin.dio ? <Tiras /> : null}{foto && fin.n ? <div className="ex-pz"><img src={r2 + '/web/' + foto + '.webp'} alt="" /><span className="gr">{fin.bien} de {fin.n} bien</span></div> : fin.n ? <Numero a={fin.bien} pie={'de ' + fin.n + ' bien'} /> : null}</>,
+      p: G && !paso ? <><Boton chico tono="v" onClick={abre1}>Abrirlo ahora</Boton>{sigue}</> : paso && !fin.sin ? <Boton chico tono="v" onClick={() => irA('inventario')}>Ver mi Premium</Boton> : no || paso || !fin.n ? <Boton chico tono="b" onClick={() => { mandaDicho(); setAbre(false); }}>Seguir en la página</Boton> : <Boton chico tono="b" onClick={() => irA('guia')}>Abrir la Guía</Boton>,
+      h: <>{paso ? null : drop}{paso ? (fin.sin === 1 ? <p>Los Pases Premium de esta prueba ya se habían repartido cuando entregaste. Igual quedaste entre los que mejor conocen la página.</p>
+        : fin.sin ? <p><b>Ganaste un Pase Premium.</b> Dlx te lo guarda en tu Inventario.</p>
+          : <p><b>Ganaste un Pase Premium</b> y ya está guardado en tu Inventario. Vale una temporada entera, la que tú elijas.</p>)
+        : no ? <p>El Pase Premium era con {fin.pasa}{fin.ult ? ', y hoy era el último día.' : ', y ya usaste tus intentos.'} Lo que probaste nos sirvió igual.</p>
+          : fin.n ? <p>El Pase Premium es con {fin.pasa}. <b>Mañana tienes otro intento.</b> Mientras tanto, recorre lo que no llegaste a abrir.</p> : <p>Gracias por probar la página.</p>}
+      {paso ? drop : null}{dicho}</> };
+  } else if (enc) V = enc;
+  else if (P) {
     const { i, x } = P, ult = i === ex.n - 1, cero = seg <= 0;
     V = { k: seg <= APURO ? 'm' : 'a', paso: i, pre: 1, titulo: x.t,
       v: <><div role="timer" aria-label={seg + ' segundos'}><Numero a={seg} pie={seg === 1 ? 'segundo' : 'segundos'} late={seg <= APURO} /></div><Rayas n={ex.n} i={i} /></>,
       // en cero ya se mandó sola: el botón queda por si no hubo red
-      p: <><Boton chico tono={ult ? 'v' : 'm'} cargando={va} disabled={!cero && el < 0} onClick={() => pide(cero ? { op: 'examen' } : { op: 'responder', r: [i, el] })}>{cero ? 'Seguir' : ult ? 'Entregar' : 'Siguiente'}</Boton>{dicho('Pregunta ' + (i + 1) + ' de ' + ex.n)}</>,
+      p: <><Boton chico tono={ult ? 'v' : 'm'} cargando={va} disabled={!cero && el < 0} onClick={() => pide(cero ? { op: 'examen' } : { op: 'responder', r: [i, el] })}>{cero ? 'Seguir' : ult ? 'Entregar' : 'Siguiente'}</Boton>{pie('Pregunta ' + (i + 1) + ' de ' + ex.n)}</>,
       h: <div className="ex-op" role="radiogroup" aria-label={x.t}>{x.ops.map((o, j) => (
         <label key={i + ':' + j} className={el === j ? 'si' : undefined}><input type="radio" name={'ex' + i} checked={el === j} disabled={va || cero} onChange={() => elige(j)} /><b className="gr" aria-hidden="true">{LETRAS[j]}</b><span>{o}</span></label>))}</div> };
   } else if (ex.e === 'va') {
     const ya = ex.i >= ex.n;
     V = { k: 'a', paso: 'sigue' + ex.i, titulo: ex.tarde ? 'Se acabó el tiempo' : 'Vas por la ' + (ex.i + 1), v: <><Numero a={Math.min(ex.i + 1, ex.n)} pie={'de ' + ex.n} /><Rayas n={ex.n} i={ex.i} /></>,
-      p: <><Boton chico tono={ya ? 'v' : 'm'} cargando={va} onClick={() => pide({ op: 'examen' })}>{ya ? 'Ver cómo te fue' : ex.tarde ? 'Ir a la ' + (ex.i + 1) : 'Seguir'}</Boton>{dicho('')}</>,
+      p: <><Boton chico tono={ya ? 'v' : 'm'} cargando={va} onClick={() => pide({ op: 'examen' })}>{ya ? 'Ver cómo te fue' : ex.tarde ? 'Ir a la ' + (ex.i + 1) : 'Seguir'}</Boton>{pie('')}</>,
       h: ya ? <p>Era la última. Lo que contestaste está guardado.</p>
         : ex.tarde ? <><p>Si tenías una marcada, ésa cuenta.</p><p><b>La {ex.i + 1} todavía no empieza.</b> Su reloj arranca cuando toques el botón.</p></>
           : <p>Lo que contestaste está guardado. <b>El reloj de esta pregunta sigue corriendo.</b></p> };
   } else if (ex.e === 'rendir') {
     const ultimo = ex.intento > 1, [a, b] = ex.s || [15, 25];
-    V = { k: 'a', paso: 'antes', titulo: ultimo ? 'Tu último intento' : 'Lo último: el examen', v: <Numero a={ex.n} pie="preguntas" />,
-      p: <><Boton chico cargando={va} onClick={() => pide({ op: 'examen' })}>Empezar</Boton>{dicho('')}</>,
-      h: <><p>Son sobre la página que acabas de probar. Si aciertas {ex.pasa} o más, te llevas un <b>Pase Premium</b> en ese momento.</p>
-        <ul className="fd-ok"><li><span><b>Cada pregunta tiene su reloj</b>{a === b ? a + ' segundos' : 'De ' + a + ' a ' + b + ' segundos, según lo larga que sea'}. No se vuelve a la anterior.</span></li>
-          <li><span><b>Si cierras, se guarda</b>Pero el reloj de la pregunta abierta sigue corriendo.</span></li>
-          <li><span><b>{ultimo ? 'No hay otro después' : 'Tienes ' + ex.de + ' intentos'}</b>{ultimo ? 'Si algo no lo recuerdas, míralo antes de empezar.' : 'El segundo, desde el día siguiente.'}</span></li></ul></> };
+    V = { k: 'a', paso: 'antes', cl: 'esc', titulo: ultimo ? 'Tu último intento' : 'Lo último: el examen', v: <Numero a={ex.n} pie="preguntas" />,
+      p: <><Boton chico cargando={va} onClick={() => pide({ op: 'examen' })}>Empezar</Boton>{pie('')}</>,
+      h: <><p>Sobre la página que acabas de probar.</p>
+        <Escalera ex={ex} r2={r2} />
+        <p><b>Cada pregunta tiene su reloj</b>: {a === b ? a : 'de ' + a + ' a ' + b} segundos. {ultimo ? 'Es tu último intento: suma sólo si subes de premio.' : 'Tienes ' + ex.de + ' intentos, uno por día.'}</p></> };
   }
   const aMedias = ex.e === 'va';
   return (
     <>
+      <i hidden ref={raiz} />
       {ofrece && puede && !abre ? (
         <aside className={'tq sin ex-f' + (P ? ' ex-ya' : '')} aria-label="El examen de la prueba">
-          <div className="tq-t"><h2>{P ? 'Tu pregunta sigue abierta: ' + seg + ' s' : aMedias ? 'Dejaste el examen a medias' : ex.intento > 1 ? 'Te queda un intento' : 'Falta lo último: ' + ex.n + ' preguntas'}</h2>
-            <p>{aMedias ? 'Vas por la ' + Math.min(ex.i + 1, ex.n) + ' de ' + ex.n + '.' : 'Son sobre la página.'} Con {ex.pasa} bien te llevas un Pase Premium.</p></div>
+          <div className="tq-t"><h2>{P ? 'Tu pregunta sigue abierta: ' + seg + ' s' : aMedias ? 'Dejaste el examen a medias' : ex.intento > 1 ? 'Te queda un intento' : ex.enc ? 'Falta lo último: tu opinión y el examen' : 'Falta lo último: ' + ex.n + ' preguntas'}</h2>
+            <p>{aMedias ? 'Vas por la ' + Math.min(ex.i + 1, ex.n) + ' de ' + ex.n + ': ' + gana(ex) : gana(ex).replace(/^c/, 'C')}</p></div>
           <div className="tq-b">{P ? null : <button type="button" className="tq-s" onClick={() => { poner(HOY_NO, hoyET()); setOfrece(false); }}>Ahora no</button>}<button type="button" className="tq-v" onClick={abrir}>{aMedias ? 'Seguir' : 'Hacerlo'}</button></div>
         </aside>
       ) : null}
-      {V ? <Ventana abierta={abre} alCerrar={() => { setAbre(false); setMal(''); }} k={V.k} className={'exw' + (V.pre ? ' pre' : '')} paso={V.paso} titulo={V.titulo} v={V.v} p={V.p}>{V.h}</Ventana> : null}
+      {V ? <Ventana abierta={abre} alCerrar={() => { setAbre(false); setMal(''); }} k={V.k} className={'exw' + (V.pre ? ' pre' : '') + (V.cl ? ' ' + V.cl : '')} paso={V.paso} titulo={V.titulo} v={V.v} p={V.p}>{V.h}</Ventana> : null}
     </>
   );
 }

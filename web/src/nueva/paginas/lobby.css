@@ -564,9 +564,9 @@
 .lb .dia[data-s=z] figure{margin-left:0}
 .lb .dia figure.do:after{background:linear-gradient(rgba(8,8,10,0) 74%,#08080a)}
 .lb .dia[data-s=z] figure:after{background:linear-gradient(rgba(8,8,10,0) 74%,#08080a)}
-.lb .dia figure.li{background:var(--m);display:block}
-.lb .dia figure.li img{object-fit:contain;height:78%;margin-top:3%}
-.lb .dia figure.li:after{background:linear-gradient(rgba(8,8,10,0) 74%,#08080a)}
+.lb .dia figure.li{position:absolute;inset:0;background:#08080a;display:block}
+.lb .dia figure.li img{object-fit:cover;object-position:50% 60%}
+.lb .dia figure.li:after{background:linear-gradient(rgba(8,8,10,.2),rgba(8,8,10,.62) 40%,rgba(8,8,10,.72) 80%,#08080a)}
 .lb .res .sin{color:#b9b9b4}
 .lb .dia .vtd{font-weight:800;min-height:48px;white-space:nowrap}
 .lb .doc .sem button{background:#f6f6f6;color:#111}
@@ -982,11 +982,20 @@
 .fdw.fpr .lb-ps{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:22px}
 .fdw.fpr .fd-c .lk{color:#fff}
 @media(max-width:740px){.fdw.fpr .lb-ps{gap:10px;padding:14px;max-width:360px}.fdw.fpr .lb-ps>*{--t:58px;width:58px!important;height:58px!important}}
-/* 🎨 «Temporada 2», pintado en la pared del escenario: a la izquierda del nombre; en el celular, bajo la tarjeta */
-.lb .lb-t2{position:absolute;z-index:-1;left:max(14px,calc(50% - 800px));top:26px;width:clamp(170px,17vw,290px);height:auto;pointer-events:none}
+/* 🎨 «Temporada 2», pintado en la pared del escenario: a la izquierda del nombre; en el celular, bajo la tarjeta. A la derecha, tu puesto */
+.lb .lb-t2{position:absolute;z-index:-1;left:max(14px,calc(50% - 800px));top:14px;width:clamp(160px,15.6vw,264px);pointer-events:none}
+.lb .lb-pto{position:absolute;z-index:1;right:max(14px,calc(50% - 800px));top:12px;width:clamp(160px,15.6vw,264px);padding:0;font-size:clamp(74px,7.4vw,126px);transition:scale .18s var(--sale)}
+.lb .lb-pto>.gf{width:74%;margin:0 auto -.26em}
+.lb .lb-pto .gf-n{rotate:-4deg}
+.lb .lb-pto:active{scale:.98}
+@media(hover:hover){.lb .lb-pto:hover{scale:1.03}}
 .lb .lb-t3{display:none}
-@media(max-width:740px){.lb .lb-t2{display:none}.lb .lb-t3{display:block;width:min(330px,88%);height:auto;margin:18px auto 2px;pointer-events:none}}
-@media(min-width:741px) and (max-width:1100px){.lb .lb-t2{display:none}}
+@media(max-width:740px){.lb .lb-t2,.lb .lb-pto{display:none}.lb .lb-t3{display:block;width:min(330px,88%);margin:18px auto 2px;pointer-events:none}}
+@media(min-width:741px) and (max-width:1100px){.lb .lb-t2,.lb .lb-pto{display:none}}
+/* la noticia, pegada con cinta como la nota de al lado */
+.lb .dia .cin{top:-20px;left:44%;rotate:-2deg}
+/* quién tienes al lado en la temporada */
+.lb .lb-al .nv-cara,.lb .lb-al img{width:52px!important;height:52px!important;border-radius:50%;object-fit:cover}
 /* lo que cambia al elegir otra ciudad u otro ranking: guarda el alto del más largo (`AltoFijo`) */
 .lb .lb-fij{display:flow-root}
 .lb .bus>p{width:100%}
@@ -1002,3 +1011,5 @@
 /* el círculo «En vivo»: el cartel en un renglón y el nombre sin pisar al de al lado (30/12/2026) */
 .lb .his i{white-space:nowrap}
 .lb .his .viv b{max-width:88px;overflow:hidden;text-overflow:ellipsis}
+/* tableta acostada: aire a los costados para el regalo y ULAYA, parejo para que la tarjeta siga al centro (30/12/2026) */
+@media(min-width:900px) and (max-width:1180px){.lb .tri{padding-inline:48px}}

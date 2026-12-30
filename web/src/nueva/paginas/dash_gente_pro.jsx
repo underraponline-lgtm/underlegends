@@ -8,8 +8,9 @@ import { useEffect, useState } from 'react';
 import { limpio, siglaDe } from '../../liga.js';
 import { pedirRacha } from '../../racha.js';
 import { Barra } from '../../probador_barra.jsx';
-import { Bt, Caja, Cargando, Fila, Ini, Tab, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
-import Examen from './dash_examen.jsx';
+import { PREMIO, gana, puntos, tramos } from '../../premios_examen.js';
+import { Bt, Caja, Cargando, Fila, Ini, Sel, Sw, Tab, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
+import Examen, { Dia } from './dash_examen.jsx';
 import { comoTermino } from './dash_examen_util.js';
 import { AMano0, copia, cuandoDicho, fechaLarga, mayus, plana, tiene } from './dash_gente_piezas.jsx';
 
@@ -22,14 +23,64 @@ const invitacion = (p, g, n, ex) => 'Qué más, ' + limpio(p.n) + '. Necesito un
   + 'Entra aquí con tu Discord y toca «Quiero probar»:\n' + LINK + '\n\n'
   + (g && g.desde ? (g.desde === g.hasta ? 'Tu turno es el ' + fechaLarga(g.desde) + '.' : 'Tu turno va del ' + fechaLarga(g.desde) + ' al ' + fechaLarga(g.hasta) + '.') + ' ' : '')
   // con el examen prendido, terminar no alcanza: se le dice desde el principio
-  + (ex.si ? 'Al final hay ' + ex.n + ' preguntas sobre la página: con ' + ex.pasa + ' bien, te llevas un Pase Premium y lo usas en la temporada que quieras.' : 'Si terminas las tareas, te toca el Pase Premium de la Temporada 2.');
+  + (ex.si ? 'Al final hay ' + ex.n + ' preguntas sobre la página: ' + gana(deEx(ex)) : 'Si terminas las tareas, te toca el Pase Premium de la Temporada 2.');
+//: el examen del panel, con la forma que leen los textos de los premios (`escala()` de bot/examen_probadores.js)
+const deEx = (x) => ({ n: x.n, pasa: x.pasa, pts: x.puntos, esc: x.esc });
 const RAZON = { cuesta: (r) => 'lo escribió en un chat el ' + fechaLarga(r.d), seguido: (n) => 'entró ' + mil(n) + ' de los últimos 14 días',
   nuevo: (n) => (n < 1 ? 'entró por primera vez hoy' : 'entró por primera vez hace ' + pl(n, 'día', 'días')), repre: (s) => 'representa a ' + s.map(siglaDe).join(' y ') };
 const turno = (g, hoy) => (!g.desde ? 'Sin fechas todavía' : g.abierto ? (g.hasta === hoy ? 'Abierto, cierra hoy' : 'Abierto hasta el ' + fechaLarga(g.hasta)) : g.desde > hoy ? 'Del ' + fechaLarga(g.desde) + ' al ' + fechaLarga(g.hasta) : 'Cerró el ' + fechaLarga(g.hasta));
 
+const anuncio = (d, P) => '**Ya puedes entrar a la página nueva de la Liga, antes que todos.**\n\n'
+  + 'Son ' + pl(d.tareas.length, 'tarea corta', 'tareas cortas') + ' para conocerla y un examen de ' + d.examen.n + ' preguntas:\n'
+  + tramos(deEx(d.examen)).map((t) => '- ' + t.de + ': **' + (t.x.length ? 'un ' + t.x.map((x) => PREMIO[x][0]).join(' y un ') : puntos(t.pts)) + '**\n').join('')
+  + (P.premios ? '\nEl Pase es para los primeros ' + P.premios + ' que lo pasen.' : '') + (P.hasta ? '\nTienes hasta el ' + fechaLarga(P.hasta) + '.' : '')
+  + '\n\nEntra con tu cuenta verificada: <' + LINK + '>';
+
+/* ── 📣 abierta a todos (30/12/2026): Dlx, «que todos tengan la oportunidad de ganar el Pase» ── */
+const TOPES = [['0', 'Sin tope'], ['15', '15'], ['25', '25'], ['50', '50']];
+function Abierta({ d, hacer, ocup }) {
+  const P = d.publica, L = d.gente.filter((p) => p.g === 4), [seg, dos] = useDosToques(), [c, setC] = useState(''), [mas, setMas] = useState(false);
+  const de = (...e) => L.filter((p) => e.includes(p.e)).length, pasaron = L.filter((p) => p.ex && p.ex.paso).length, faltan = d.examen.preguntas.length < d.examen.n, listo = P.hasta && P.hasta >= d.hoy && !faltan;
+  const manda = (publica, t) => hacer({ op: 'publica', publica }, t, pedirRacha), tx = anuncio(d, P), op = TOPES.some((x) => x[0] === String(P.premios)) ? TOPES : [...TOPES, [String(P.premios), String(P.premios)]];
+  return (
+    <Caja t="Abierta a todos">
+      <p>Quien esté verificado ve la invitación, entra a la página nueva con un toque y hace las tareas y el examen.</p>
+      <ul className="sf-aj dg-tres">
+        <Fila t={P.si ? (P.abierto ? 'Abierta' : 'Prendida, y su último día ya pasó') : 'Cerrada'} d={!d.todo ? 'La abre Dlx' : P.si ? 'Si la cierras, quien ya entró sigue' : faltan ? 'Faltan preguntas en el examen' : !P.hasta ? 'Elige primero hasta qué día' : 'Al abrirla se prende también el examen'}>
+          {seg === 'a' ? <Bt k="f m" disabled={ocup} onClick={() => dos('a', () => manda({ si: true }, 'Listo: está abierta a todos.'))}>¿Seguro? La ve toda la Liga</Bt>
+            : <Sw on={!!P.si} t="Abrir la prueba a todos" ocup={ocup || !d.todo || (!P.si && !listo)} pon={(si) => (si ? dos('a', () => {}) : manda({ si: false }, 'Listo: ya no entra nadie más.'))} />}</Fila>
+        <Fila t="Hasta qué día" d={P.hasta ? 'Hasta las 11:59 PM, hora del este' : 'El examen cierra ese mismo día'}><Dia key={P.hasta} et="Hasta qué día está abierta" v={P.hasta || ''} hoy={d.hoy} ocup={ocup || !d.todo} pon={(v) => (v ? manda({ hasta: v }, 'Listo, hasta ese día.') : null)} /></Fila>
+        <Fila t="Cuántos Pases" d={P.premios ? 'Para los primeros que pasen. ' + pl(P.dados, 'dado', 'dados') : 'A todo el que pase. ' + pl(P.dados, 'dado', 'dados')}><Sel v={String(P.premios)} t="Cuántos Pases Premium" ocup={ocup || !d.todo} op={op} pon={(v) => manda({ premios: Number(v) }, 'Listo.')} /></Fila>
+      </ul>
+      {L.length ? <ul className="sf-n4">{[[L.length, 'entró', 'entraron'], [de('termino'), 'terminó', 'terminaron'], [L.filter((p) => p.ex).length, 'hizo el examen', 'hicieron el examen'], [pasaron, 'ganó el Pase', 'ganaron el Pase']].map(([a, u, v]) => <li key={v}><strong className="gr">{a}</strong><span>{a === 1 ? u : v}</span></li>)}</ul> : null}
+      {mas ? <ul className="sf-fs">{L.map((p) => <Persona key={p.id} p={p} g={P} d={d} hacer={hacer} ocup={ocup} dos={dos} seg={seg} />)}</ul> : null}
+      <div className="sf-bs"><Bt k="v" onClick={async () => { const r = await copia(tx); setC(r); if (r === 'si') setTimeout(() => setC(''), 2500); }}>{c === 'si' ? 'Copiado' : 'Copiar el anuncio'}</Bt>{L.length ? <Bt k="f" onClick={() => setMas(!mas)}>{mas ? 'Ocultar la lista' : 'Ver quiénes'}</Bt> : null}</div>
+      {c === 'mano' ? <AMano0 t={tx} et="El anuncio, para copiar a mano" /> : null}
+    </Caja>
+  );
+}
+/** Las cuentas del formulario de antes del examen, de la más marcada a la menos */
+function Opinan({ e }) {
+  const [n, setN] = useState(3), top = (q) => q.ops.filter((x) => x[2]).sort((a, b) => b[2] - a[2]).slice(0, 5);
+  return (
+    <Caja t="Lo que opinan"><p>{e.n ? 'De ' + pl(e.n, 'persona', 'personas') + '. Lo contestan antes del examen.' : 'Lo contestan antes del examen. Todavía nadie llegó.'}</p>
+      {e.n ? <div className="dg-op">{e.q.map((q) => <section key={q.id}><h4>{q.t}</h4><ul className="sf-br">{top(q).map(([id, t, c], i) => <li key={id} className={i ? undefined : 'o'}><span>{t}</span><b>{c}</b><i style={{ '--w': c / e.n }} /></li>)}</ul></section>)}</div> : null}
+      {e.tx.length ? <><h4>Qué le cambiarían o le sumarían</h4><ul className="sf-fs">{e.tx.slice(0, n).map((x) => <li key={x.t + x.n}><div><b>{limpio(x.n)}</b><span>«{x.tx}» {cuandoDicho(x.t)}</span></div></li>)}</ul></> : null}
+      {e.tx.length > n ? <div className="sf-bs"><Bt k="l" onClick={() => setN(n + 20)}>Ver más</Bt></div> : null}</Caja>
+  );
+}
+function Finales({ xs }) {
+  const [n, setN] = useState(4);
+  return (
+    <Caja t="Lo que dijeron al final"><p>El comentario de después del examen. Es opcional.</p>
+      {xs.length ? <ul className="sf-fs">{xs.slice(0, n).map((x) => <li key={x.i}><div><b>{limpio(x.n)}</b><span>«{x.tx}» {cuandoDicho(x.t)}</span></div></li>)}</ul> : <p>Todavía nadie dejó uno.</p>}
+      {xs.length > n ? <div className="sf-bs"><Bt k="l" onClick={() => setN(n + 20)}>Ver más</Bt></div> : null}</Caja>
+  );
+}
+
 /* ── los tres grupos ── */
 function Persona({ p, g, d, hacer, ocup, dos, seg }) {
-  const [c, setC] = useState(''), n = d.tareas.length, tx = invitacion(p, g, n, d.examen), q = 'q' + p.id, [fin, darle] = comoTermino(p, d.examen);
+  const [c, setC] = useState(''), n = d.tareas.length, tx = invitacion(p, g, n, d.examen), q = 'q' + p.id, [fin, darle] = comoTermino(p, d.examen, d.publica);
   const como = { invitado: 'Falta que acepte', acepto: 'Aceptó y no empezó', va: 'Va por la ' + Math.min(n, p.h + 1) + ' de ' + n, termino: fin, salio: 'Se salió' }[p.e];
   return (
     <li className="dg-pp"><Ini k={p.k} n={p.n} z={40} /><div><b>{limpio(p.n)}</b><span>{p.e === 'termino' && p.premio ? <em>{como}</em> : como}</span></div>
@@ -77,9 +128,9 @@ function Traban({ d, hacer, ocup, editar, ver }) {
     r.llego_de && r.llego < r.llego_de ? (r.llego_de === 1 ? 'Dijo que sí 1' : 'Dijeron que sí ' + r.llego_de) + ' y ' + (r.llego ? 'sólo ' + r.llego + (r.llego === 1 ? ' abrió ' : ' abrieron ') : 'nadie abrió ') + (sen.get(r.s) || 'esa parte') : ''].filter(Boolean).join('. ');
   return (
     <section className="sf-c w dg-tr"><h3 className="gr">Dónde se traban</h3>
-      {hay ? <Tab et="De qué grupo" on={String(d.grupo)} va={(k) => hacer({ op: 'ver', g_res: Number(k) })} L={[['0', 'Los tres'], ['1', 'Grupo 1'], ['2', 'Grupo 2'], ['3', 'Grupo 3']]} /> : null}
+      {hay ? <Tab et="De qué grupo" on={String(d.grupo)} va={(k) => hacer({ op: 'ver', g_res: Number(k) })} L={[['0', 'Todos'], ['1', 'Grupo 1'], ['2', 'Grupo 2'], ['3', 'Grupo 3'], ...(d.publica && d.publica.n ? [['4', 'Abierta']] : [])]} /> : null}
       {con.length ? <ul className="sf-br">{con.map((r) => { const v = r.n ? r.si / r.n : 0, q = que(r); return <li key={r.id} className={v < 0.5 ? undefined : 'o'}><span>{r.t}</span><b>{r.n ? r.si + ' de ' + r.n : 'Sin contestar'}</b><i style={{ '--w': v }} />{q ? <small>{q}.</small> : null}</li>; })}</ul>
-        : <p>Todavía no respondió nadie{d.grupo ? ' del grupo ' + d.grupo : ''}. Aquí salen las tareas, de la que menos logran a la que más.</p>}
+        : <p>Todavía no respondió nadie{d.grupo === 4 ? ' de la abierta a todos' : d.grupo ? ' del grupo ' + d.grupo : ''}. Aquí salen las tareas, de la que menos logran a la que más.</p>}
       {con.length && sin ? <p className="dg-p">{pl(sin, 'tarea', 'tareas')} sin respuestas todavía.</p> : null}
       {notas.length ? <><h4>Lo que escribieron</h4>{notas.slice(0, mas ? 200 : 3).map((x, i) => <p key={x.t + ':' + i}>«{x.tx}» {limpio(x.n)}{x.pag ? ', en ' + pag(x.pag) : ''}. <small>{x.de}</small></p>)}</> : null}
       <div className="sf-bs">{notas.length > 3 ? <Bt k="l" onClick={() => setMas(!mas)}>{mas ? 'Ver menos' : 'Ver los ' + notas.length}</Bt> : null}<Bt k="l" disabled={ocup} onClick={editar}>Cambiar las tareas</Bt><Bt k="l" onClick={ver}>Cómo lo ven ellos</Bt></div>
@@ -114,7 +165,7 @@ function Vista({ tareas, cerrar }) {
 function Sumar({ d, dir, g1, hacer, ocup }) {
   const [b, setB] = useState(''), [n, setN] = useState(6), q = plana(b), ya = new Map(d.gente.map((x) => [x.id, x.g]));
   const sug = [].concat(...Object.keys(RAZON).map((k) => (d.sug[k] || []).map((x) => ({ id: x.id, n: x.n, por: mayus(Object.keys(RAZON).filter((y) => y in x.r).map((y) => RAZON[y](x.r[y])).join('. ')), tx: (x.r.cuesta || {}).tx }))));
-  const L = q.length > 1 ? dir.filter((p) => p[2] && plana(p[1]).includes(q)).slice(0, 8).map((p) => ({ id: p[2], n: p[1], k: p[0], por: ya.has(p[2]) ? 'Está en el grupo ' + ya.get(p[2]) : 'En la Lista' })) : sug.slice(0, n);
+  const L = q.length > 1 ? dir.filter((p) => p[2] && plana(p[1]).includes(q)).slice(0, 8).map((p) => ({ id: p[2], n: p[1], k: p[0], por: ya.has(p[2]) ? (ya.get(p[2]) === 4 ? 'Ya entró por la abierta a todos' : 'Está en el grupo ' + ya.get(p[2])) : 'En la Lista' })) : sug.slice(0, n);
   const kDe = (id) => (dir.find((p) => p[2] === id) || [])[0];
   return (
     <Caja t="A quién añadir">
@@ -132,7 +183,7 @@ function Sumar({ d, dir, g1, hacer, ocup }) {
 /* ── quién ve la página nueva ── */
 const PUERTAS = [['yo', 'Tú', 'Sólo tu cuenta'], ['staff', 'El staff de la página', 'Quien tiene un rol en el Dashboard'], ['probadores', 'Los probadores', 'Los que aceptaron, mientras su grupo está abierto'], ['socios', 'Los servidores socios', 'El dueño de cada uno, su staff del panel y sus representantes']];
 function Puertas({ d, dir, hacer, ocup }) {
-  const [seg, dos] = useDosToques(), ab = new Set(d.grupos.filter((g) => g.abierto).map((g) => g.g));
+  const [seg, dos] = useDosToques(), ab = new Set(d.grupos.filter((g) => g.abierto).map((g) => g.g)); if (d.publica && d.publica.abierto) ab.add(4);
   const n = { yo: 1, staff: dir.filter((p) => tiene(p, 'owner', 'admin', 'moderador', 'asistente')).length, probadores: d.gente.filter((p) => ab.has(p.g) && p.e !== 'invitado' && p.e !== 'salio').length, socios: dir.filter((p) => tiene(p, 'socio', 'repre')).length };
   // de los socios se cuentan los que se saben: el staff que cada dueño puso en su panel no viaja al Dashboard
   const entran = (k) => (k === 'socios' ? 'Entran ' + mil(n[k]) + ' o más' : n[k] === 1 ? 'Entra 1' : 'Entran ' + mil(n[k]));
@@ -169,16 +220,18 @@ export default function Probadores({ D, dir }) {
     return true;
   };
   if (!d) return mal ? <Caja t="No se pudo abrir"><p>{mal}</p><Bt k="v" onClick={trae}>Probar de nuevo</Bt></Caja> : <Cargando />;
-  const n = (...e) => d.gente.filter((p) => e.includes(p.e)).length, deben = d.gente.filter((p) => p.e === 'termino' && comoTermino(p, d.examen)[1]), en = g1 || (d.grupos.find((g) => g.abierto) || {}).g || 1;
+  const n = (...e) => d.gente.filter((p) => e.includes(p.e)).length, deben = d.gente.filter((p) => p.e === 'termino' && comoTermino(p, d.examen, d.publica)[1]), en = g1 || (d.grupos.find((g) => g.abierto) || {}).g || 1;
   return (
     <>
       <ul className="sf-n4">{[[d.gente.length, 'invitado', 'invitados'], [n('acepto', 'va', 'termino'), 'aceptó', 'aceptaron'], [n('va', 'termino'), 'empezó', 'empezaron'], [n('termino'), 'terminó', 'terminaron']].map(([a, u, v]) => <li key={v}><strong className="gr">{a}</strong><span>{a === 1 ? u : v}</span></li>)}</ul>
       {deben.length ? <p className="dg-p">{d.examen.si ? 'Pasaron el examen y no les llegó el Premium: ' : 'Les toca el Pase: '}{deben.map((p) => limpio(p.n)).join(', ')}. Se lo das tú y aquí marcas «Ya se lo di».</p> : null}
+      {d.publica ? <Abierta d={d} hacer={hacer} ocup={ocup} /> : null}
       <div className="sf-g2"><Grupos d={d} g1={en} setG1={setG1} hacer={hacer} ocup={ocup} /><Traban d={d} hacer={hacer} ocup={ocup} editar={() => setAbre(abre === 't' ? '' : 't')} ver={() => setAbre(abre === 'v' ? '' : 'v')} /></div>
       {abre === 't' ? <Tareas key={JSON.stringify(d.tareas)} d={d} hacer={hacer} ocup={ocup} cerrar={() => setAbre('')} /> : abre === 'v' ? <Vista tareas={d.tareas} cerrar={() => setAbre('')} /> : null}
       <Examen d={d} hacer={hacer} ocup={ocup} />
+      {d.encuesta ? <Opinan e={d.encuesta} /> : null}
       <Sumar d={d} dir={dir} g1={en} hacer={hacer} ocup={ocup} />
-      <div className="sf-g2">{d.nueva ? <Puertas d={d} dir={dir} hacer={hacer} ocup={ocup} /> : null}<Fallas xs={d.fallas || []} hacer={hacer} ocup={ocup} /></div>
+      <div className="sf-g2">{d.nueva ? <Puertas d={d} dir={dir} hacer={hacer} ocup={ocup} /> : null}<div><Finales xs={d.finales || []} /><Fallas xs={d.fallas || []} hacer={hacer} ocup={ocup} /></div></div>
     </>
   );
 }

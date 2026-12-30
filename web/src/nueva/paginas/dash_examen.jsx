@@ -5,12 +5,14 @@
 // 🔌 Prenderlo reparte Pases Premium: sólo Dlx. Las preguntas las puede escribir también un admin.
 import { useRef, useState } from 'react';
 import { useNoBaja } from '../alto.jsx';
-import { Bt, Caja, Fila, Sel, Sw, pl, useDosToques } from './dash_nucleo.jsx';
+import { Bt, Caja, Fila, Sel, Sw, mil, pl, useDosToques } from './dash_nucleo.jsx';
 import { Ventana } from './dash_consola.jsx';
 import { leerPegado, limpias, queFalta, sumar } from './dash_examen_util.js';
 
 const POR = 6, LETRA = ['A', 'B', 'C', 'D', 'E'];
 const EJEMPLO = 'Aquí va la pregunta\n* La respuesta correcta\n- Otra respuesta\n- Otra más\n\nAquí va la siguiente\n- Una respuesta\n* La correcta';
+//: los otros premios: la llave del ajuste, el nombre y qué trae
+const OTROS = [['baul', 'Baúl', 'También a quien gana el Pase'], ['nido', 'Nido', 'Para quien no llega al Baúl'], ['drop', 'Star Dragon', 'Para quien no llega al Nido']];
 const hasta = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => [String(a + i), String(a + i)]);
 
 /** Una pregunta: su texto, sus respuestas y cuál es la buena */
@@ -34,10 +36,10 @@ function Una({ p, i, ocup, guardar, quitar }) {
   );
 }
 
-/** El día que abre. Escribiendo el año a mano, el campo pasa por 0002, 0020 y 0202: se guarda sólo de hoy en adelante, o vacío */
-function Dia({ v, hoy, ocup, pon }) {
+/** Un día: el que abre, o el último. Escribiendo el año a mano, el campo pasa por 0002, 0020 y 0202: se guarda sólo de hoy en adelante, o vacío */
+export function Dia({ v, hoy, ocup, pon, et }) {
   const [x, setX] = useState(v);
-  return <input type="date" className="sf-in" aria-label="El día que abre" min={hoy} value={x} disabled={ocup} onChange={(e) => { const n = e.target.value; setX(n); if (n !== v && (!n || n >= hoy)) pon(n); }} />;
+  return <input type="date" className="dx-dia" aria-label={et} min={hoy} value={x} disabled={ocup} onChange={(e) => { const n = e.target.value; setX(n); if (n !== v && (!n || n >= hoy)) pon(n); }} />;
 }
 
 /** Varias de una vez, pegadas de un texto */
@@ -71,11 +73,17 @@ export default function Examen({ d, hacer, ocup }) {
         <Fila t={x.si ? 'Prendido' : 'Apagado'} d={faltan ? 'Para prenderlo ' + (faltan === 1 ? 'falta una pregunta' : 'faltan ' + faltan + ' preguntas') : !d.todo ? 'Lo prende Dlx' : x.si ? 'Lo rinde quien termine sus tareas' : inv ? 'Préndelo antes de copiar las invitaciones: la invitación cambia' : 'Al terminar, les toca el Pase y se lo das tú'}>
           <Sw on={!!x.si} t="Tomar el examen" ocup={ocup || !d.todo || (!x.si && faltan > 0)} pon={(si) => manda({ si }, si ? 'Listo: el examen está prendido.' : 'Listo: el examen está apagado.')} /></Fila>
         <Fila t="El día que abre" d={x.abre ? 'Desde las 12 AM, hora del este' : 'Sin día: apenas terminen sus tareas'}>
-          <Dia v={x.abre || ''} hoy={d.hoy} ocup={ocup} pon={(v) => manda({ abre: v }, v ? 'Listo, abre ese día.' : 'Listo, sin día.')} /></Fila>
+          <Dia et="El día que abre" v={x.abre || ''} hoy={d.hoy} ocup={ocup} pon={(v) => manda({ abre: v }, v ? 'Listo, abre ese día.' : 'Listo, sin día.')} /></Fila>
+        <Fila t="El último día" d={x.cierra ? 'Hasta las 11:59 PM, hora del este' : 'Sin día: unos días después de su turno'}>
+          <Dia et="El último día para rendirlo" v={x.cierra || ''} hoy={d.hoy} ocup={ocup} pon={(v) => manda({ cierra: v }, v ? 'Listo, ese es el último día.' : 'Listo, sin último día.')} /></Fila>
         <Fila t="Cuántas le tocan a cada quien" d={P.length > x.n ? 'Al azar, de las ' + P.length + ' que hay' : 'Las mismas para todos: con más guardadas, cambian'}>
-          <Sel v={String(x.n)} t="Cuántas le tocan a cada quien" ocup={ocup} op={hasta(3, 20)} pon={(v) => manda({ n: Number(v), ...(x.pasa > v ? { pasa: Number(v) } : {}) }, 'Listo, ahora son ' + v + '.')} /></Fila>
-        <Fila t="Con cuántas bien se pasa" d={'Tienen ' + x.de + ' intentos, uno por día'}>
-          <Sel v={String(x.pasa)} t="Con cuántas bien se pasa" ocup={ocup} op={hasta(1, x.n)} pon={(v) => manda({ pasa: Number(v) }, 'Listo, se pasa con ' + v + '.')} /></Fila>
+          <Sel v={String(x.n)} t="Cuántas le tocan a cada quien" ocup={ocup} op={hasta(3, 20)} pon={(v) => manda({ n: Number(v), ...(x.pasa > v ? { pasa: Number(v) } : {}), ...(['baul', 'nido', 'drop'].reduce((o, k) => (x[k] > v ? { ...o, [k]: Number(v) } : o), {})) }, 'Listo, ahora son ' + v + '.')} /></Fila>
+        <Fila t="Con cuántas ganan el Pase Premium" d={'Tienen ' + x.de + ' intentos, uno por día'}>
+          <Sel v={String(x.pasa)} t="Con cuántas ganan el Pase Premium" ocup={ocup} op={hasta(1, x.n)} pon={(v) => manda({ pasa: Number(v) }, 'Listo, se pasa con ' + v + '.')} /></Fila>
+        {OTROS.map(([k, n, d]) => <Fila key={k} t={'Con cuántas ganan un ' + n} d={x[k] ? d : 'No se da ninguno'}>
+          <Sel v={String(x[k] || 0)} t={'Con cuántas ganan un ' + n} ocup={ocup} op={[['0', 'No dar'], ...hasta(1, x.n)]} pon={(v) => manda({ [k]: Number(v) }, Number(v) ? 'Listo, el ' + n + ' es con ' + v + '.' : 'Listo, ya no se da un ' + n + '.')} /></Fila>)}
+        <Fila t="Cuántos Puntos por entregarlo" d={x.puntos ? 'Si no llegan a ningún otro premio' : 'Quien no llega a un premio no se lleva nada'}>
+          <Sel v={String(x.puntos || 0)} t="Cuántos Puntos por entregarlo" ocup={ocup} op={[['0', 'No dar'], ...[250, 500, 1000, 2000].concat([250, 500, 1000, 2000, 0].includes(x.puntos) ? [] : [x.puntos]).map((v) => [String(v), mil(v)])]} pon={(v) => manda({ puntos: Number(v) }, Number(v) ? 'Listo, son ' + mil(Number(v)) + ' Puntos.' : 'Listo, ya no se dan Puntos.')} /></Fila>
       </ul>
       <h4>{P.length ? pl(P.length, 'pregunta', 'preguntas') : 'Todavía no hay preguntas'}</h4>
       {P.length ? <ol className="sf-fs dx-ls" ref={lista} start={en * POR + 1}>{P.slice(en * POR, en * POR + POR).map((p, k) => { const i = en * POR + k; return (

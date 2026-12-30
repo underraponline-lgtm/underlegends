@@ -59,11 +59,13 @@ export function sumar(antes, nuevas) {
 export const limpias = (xs) => xs.map((p) => ({ ...(p.id ? { id: p.id } : {}), t: una(p.t), ops: p.ops.map(una), b: p.b }));
 
 /** Cómo va alguien que terminó sus tareas: `[qué dice, si falta darle el Pase a mano]` */
-export function comoTermino(p, ex) {
+export function comoTermino(p, ex, pub) {
   const x = p.ex, n = x ? x.bien + ' de ' + x.n : '';
+  // 📣 entró por la abierta a todos, con tope, y pasó cuando ya se habían repartido: no se le debe nada
+  if (x && x.paso && !p.premio && p.g === 4 && pub && pub.premios && pub.dados >= pub.premios) return ['Pasó con ' + n + ', ya sin Pases por dar', false];
   if (x && x.paso) return p.premio ? ['Pasó el examen con ' + n + '. Ya tiene su Premium', false] : ['Pasó el examen con ' + n + ', pero no le llegó el Premium', true];
   if (p.premio) return ['Terminó. Ya tiene el Pase', false];
   if (!ex.si) return ['Terminó. Le toca el Pase', true];
   if (!x) return ['Terminó. Le falta el examen', false];
-  return x.intento < ex.de ? ['Sacó ' + n + ' y le queda ' + (ex.de - x.intento === 1 ? 'un intento' : ex.de - x.intento + ' intentos'), false] : ['No pasó el examen: ' + n, false];
+  return x.intento < ex.de ? ['Sacó ' + n + ' y le queda ' + (ex.de - x.intento === 1 ? 'un intento' : ex.de - x.intento + ' intentos'), false] : [(['baul', 'nido', 'drop'].some((k) => ex[k] && x.bien >= ex[k]) ? 'Ganó otro premio con ' : 'No pasó el examen: ') + n, false];
 }

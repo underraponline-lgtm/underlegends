@@ -15,8 +15,13 @@ import sys
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'src')
 SALE = os.path.join(SRC, 'nueva', 'historias.css')
-PREFIJOS = ('hv-', 'st-', 'hx-', 'h-')
-SUELTAS = {'st', 'h', 'mas', 'bandera', 'con-esc', 'crew', 'gente', 'orbe', 'largo', 'grande', 'ini', 'on', 'ahora', 'sube', 'baja', 'hecho', 'carga', 'dos', 'izq', 'der', 'app', 'noche'}
+PREFIJOS = ('hv-', 'st-', 'hx-', 'h-', 'cfl-', 'mk-')
+# las que sólo cambian a una de las de arriba (`li.p1` del podio, `.st-tag.oro`, la corona del campeón, «menos animaciones»). Solas no
+# entran: `.oro` o `.vivo` sueltas son de otras páginas. ⚠️ Sin `cfl-hist` los comentarios flotantes ocupaban lugar en vez de flotar: el
+# cuerpo se achicaba, el visor los sacaba, volvía a crecer y los ponía de nuevo, y la historia temblaba (Dlx, 30/12/2026)
+CAMBIAN = {'p1', 'oro', 'vivo', 'lejos', 'tuyo', 'armando', 'calma', 'es-corona', 'ct-host', 'con-bandera', 'mono',
+           'chica', 'mini', 'a', 'b', 'c', 'd', 'd0', 'd1', 'd2', 'tapado'}   # los marcos de las tarjetas (marcos.jsx)
+SUELTAS = {'mk', 'st', 'h', 'mas', 'bandera', 'con-esc', 'crew', 'gente', 'orbe', 'largo', 'grande', 'ini', 'on', 'ahora', 'sube', 'baja', 'hecho', 'carga', 'dos', 'izq', 'der', 'app', 'noche'}
 # lo que dibujan las piezas de adentro: caras, tarjetas, botones, comentarios, el voto y la ventana de video
 PIEZAS = ('piezas.jsx', 'escudo.jsx', 'video.jsx', 'quiengana.jsx', 'flotantes.jsx', 'medio.jsx', 'fondo_propio.jsx')
 
@@ -70,13 +75,13 @@ def armar():
         # las que no nombran clases (`*`, `img`, `button`) son la base de la página: van también, sin peso
         if not c:
             return bool(re.match(r'(\*|[a-z][\w]*)(?![\w-]*\()', s)) and not s.startswith(('html', 'body', 'from', 'to'))
-        return all(x in cl or x.startswith(PREFIJOS) for x in c)
+        return all(x in cl or x.startswith(PREFIJOS) or (x in CAMBIAN and any(y.startswith(PREFIJOS) for y in c)) for x in c)
 
     def pone(s):
-        # `.app` y `.noche` son la caja misma
+        # `.app`, `.noche` y `.calma` son la caja misma
         if '.' not in s:
             return ':where(.hsv) ' + s
-        return '.hsv' + s if re.match(r'\.(app|noche)\b', s) else '.hsv ' + s
+        return '.hsv' + s if re.match(r'\.(app|noche|calma)\b', s) else '.hsv ' + s
 
     def reglas(t):
         sale = []
@@ -106,6 +111,10 @@ def armar():
     todo += '\n' + '\n'.join('@keyframes hsv-%s{%s}' % (k, v) for k, v in kf.items())
     # cinco clases: `.hsv.app:not(.solo-og):not(.solo-marco)` tiene cuatro y dejaba una pantalla vacía bajo el pie
     todo += '\n.hsv.hsv.hsv.hsv.app{display:contents}'
+    # el aumento de las pantallas anchas (1,1 · 1,2 · 1,35) también mira el alto: con 880 px a 1,2 quedaban 733 y la del campeón se cortaba
+    for ancho, tramos in ((1440, ((860, 1),)), (1680, ((940, 1.1), (860, 1))), (2200, ((1056, 1.2), (940, 1.1), (860, 1)))):
+        for alto, z in tramos:
+            todo += '\n@media (min-width: %dpx) and (max-height: %.2fpx){.hsv.app{zoom:%s}}' % (ancho, alto - .02, z)
     # en el celular se pasa tocando los costados, como en la maqueta
     todo += '\n@media (max-width: 599px){.hsv.hsv .hv-fl{display:none}}'
     return '/* sale de herramientas/css_historias.py: no se edita a mano */\n' + todo + '\n'

@@ -45,7 +45,7 @@ export function alias(partes) {
 }
 
 /**
- * 🤫 LAS PÁGINAS QUIETAS: ni radio, ni nada flotando, ni pantalla de carga (Dlx, 28/12/2026: son las mismas para las tres
+ * 🤫 LAS PÁGINAS QUIETAS: sin círculos de premios ni pantalla de carga; la radio sí va, desde el 30/12/2026. Antes: ni radio, ni nada flotando, ni pantalla de carga (Dlx, 28/12/2026: son las mismas para las tres
  * cosas). La lista es `quietas` de `rutas.json`, y la leen esto y el primer script de la página (`web/montar.py`). De
  * «Tu cuenta», tu perfil, Lo tuyo y el Inventario sí llevan todo; Ajustes y Verificarse, no
  */

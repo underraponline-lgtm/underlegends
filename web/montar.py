@@ -717,6 +717,30 @@ EN_RAIZ = ('cuenta', 'cambios', 'ajustes', 'dashboard')
 def script():
     raiz = ','.join('"%s":1' % n for n in EN_RAIZ)
     return ('''(function () {
+  // 🛟 SI CLOUDFLARE SE QUEDA SIN CUPO, LA COPIA (30/12/2026; Dlx: «que el sistema se mantenga por sí solo… en caso de una emergencia»).
+  // Los archivos de la página se sirven siempre; lo que se acaba son los pedidos a `/api/`. Ahí Pages contesta otra cosa —un error, o
+  // esta misma página en vez de los datos—: si pasa en una de estas rutas, que son públicas, va lo que dejó el ciclo en R2
+  // (`bot/copia.py`, que vigila que las dos listas sean la misma). `__lgCopia` le dice a la página que lo diga arriba.
+  // ⚠️ Va antes que cualquier pedido: el del lobby sale cuatro líneas más abajo
+  try {
+    var COPIA = 'lobby perfiles muro caras ligas semanas tags competencias historias-hoy salon avisos/crews avisos/pases avisos/precios';
+    var DE_COPIA = window.__copia || 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/copia/', pedirF = window.fetch;
+    if (pedirF) window.fetch = function (u, o) {
+      var p = pedirF.apply(this, arguments), m = /^(?:https?:\\/\\/[^\\/]+)?\\/api\\/([a-z\\/-]+)(?:\\?|$)/.exec(String((u && u.url) || u));
+      if (!m || (' ' + COPIA + ' ').indexOf(' ' + m[1] + ' ') < 0 || (o && o.method && o.method !== 'GET')) return p;
+      var va = function (r, e) {
+        return pedirF(DE_COPIA + m[1].replace(/\\//g, '_') + '.json').then(function (c) {
+          if (!c.ok) throw e || new Error('copia');
+          if (m[1] === 'lobby') { window.__lgCopia = Date.now(); try { window.dispatchEvent(new Event('lg:copia')); } catch (x) { /* sin aviso */ } }
+          return c;
+        }).catch(function () { if (r) return r; throw e; });
+      };
+      return p.then(function (r) {
+        if (r.ok && /json/.test(r.headers.get('content-type') || '')) { if (m[1] === 'lobby' && window.__lgCopia) { window.__lgCopia = 0; window.dispatchEvent(new Event('lg:copia')); } return r; }
+        return va(r);
+      }, function (e) { return va(null, e); });
+    };
+  } catch (e) { /* sin la copia: como siempre */ }
   // ⚡ EL LOBBY, PEDIDO YA (10/11/2026): salía recién cuando corría nucleo.js, después de bajar y correr seis scripts
   // (llave_vivo.js solo son 96 KB). Acá sale apenas se lee la página, y nucleo.js usa ESTA promesa (`__lobbyP`) en vez
   // de pedirlo otra vez: el Response se lee una sola vez. Un `<link rel=preload>` no: si el navegador no lo reconoce como

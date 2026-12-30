@@ -8,12 +8,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RED_NOMBRE } from '../redes_ico.jsx';
 import { Boton, Hoja } from './piezas.jsx';
+import { alCambiar } from '../al_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const E = { d: null, p: null, oyen: new Set() };
 const avisar = () => E.oyen.forEach((f) => f(E.d));
 const pon = (j) => { if (j && j.ok && Array.isArray(j.escalones)) { E.d = j; avisar(); } return j; };
-const pedir = (cuerpo) => fetch('/api/redes-premio', cuerpo
+const pedir = (cuerpo, ya) => fetch('/api/redes-premio' + (ya ? '?r=' + Date.now() : ''), cuerpo
   ? { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }
   : { credentials: 'same-origin', headers: { accept: 'application/json' } })
   .then((r) => r.json().catch(() => null)).catch(() => null);
@@ -30,7 +31,8 @@ export function useRedesPremio() {
   return d;
 }
 /** Volver a pedirlo (al entrar o salir de la cuenta) */
-export function refrescarRedesPremio() { E.p = pedir().then(pon); return E.p; }
+export function refrescarRedesPremio() { E.p = pedir(null, true).then(pon); return E.p; }
+alCambiar(['ajustes'], () => { if (E.p) refrescarRedesPremio(); });
 
 const ERRORES = {
   entrar: 'Entra con tu cuenta para llevarte los premios.',

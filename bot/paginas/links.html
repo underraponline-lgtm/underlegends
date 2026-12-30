@@ -235,6 +235,33 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
   if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(de)) de = 'links';
   document.querySelectorAll('a.web').forEach(function (a) { a.href = a.getAttribute('href') + '?de=' + de; });
 
+  // 📏 CUÁNTOS LA ABREN Y QUÉ TOCAN (Dlx, 30/12/2026: «hay que rastrear la página de los links»). Antes sólo se sabía de
+  // quien pasaba a la web: ni cuántos la abrían, ni quién tocaba Discord. Va a los mismos contadores de los toques
+  // (`clics`, por día y nunca quién), con de qué red vino: `links:abre instagram`, `links:discord instagram`.
+  // Lo lee el Dashboard, en Números → De dónde llegan. Ni los robots, ni las copias de prueba, ni el navegador de Dlx
+  var cuenta = function (que) {
+    try {
+      if (navigator.webdriver || location.hostname !== 'underlegends.pages.dev') return;
+      if (String((JSON.parse(localStorage.getItem('lg:dc') || 'null') || {}).id || '') === '739338101603696681') return;
+      var c = {}; c['links:' + que + ' ' + de.slice(0, 22)] = 1;
+      var p = JSON.stringify({ p: [['clics', { c: c }]] });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/avisos/junto', new Blob([p], { type: 'application/json' })))) {
+        fetch('/api/avisos/junto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: p, keepalive: true }).catch(function () {});
+      }
+    } catch (e) { /* sin contar, los botones andan igual */ }
+  };
+  // abrirla, una vez por día y por navegador
+  try {
+    var dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    if (localStorage.getItem('lg:links') !== dia) { localStorage.setItem('lg:links', dia); cuenta('abre'); }
+  } catch (e) { cuenta('abre'); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href');
+    if (!h) return;
+    var m = /freestyle-rap\/([a-z]+(?:\/ropa)?)/.exec(h);
+    cuenta(m ? m[1].replace('/', ' ') : a.classList.contains('prim') ? 'discord' : (a.getAttribute('aria-label') || 'otro').toLowerCase().slice(0, 14));
+  });
+
   // LOS CLIPS POR TURNOS (Dlx, 06/12/2026: «que el clip de cada cuadrado se reproduzca pero por turnos y con un cooldown
   // entre cada uno y otro al finalizar todas; esta última un poquito más larga»). De a uno, en el orden de la pantalla:
   // clip (3,5 s), pausa CORTA, el siguiente; al terminar la vuelta, pausa LARGA y otra vez. El clip se baja recién en su

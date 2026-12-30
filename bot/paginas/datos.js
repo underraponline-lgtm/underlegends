@@ -123,10 +123,11 @@ function llavesHechas() {
   });
   return s;
 }
-function pedirVivo() {
+// `ya`: lo de ahora, sin la copia del borde (un cambio del Dashboard: web/src/al_dia.js)
+function pedirVivo(ya) {
   if (!window.LlaveVivo) return;
   VIVO_PEDIDO = Date.now();
-  fetch('/api/avisos/vivo', { headers: { accept: 'application/json' } })
+  fetch('/api/avisos/vivo' + (ya === true ? '?r=' + VIVO_PEDIDO : ''), { headers: { accept: 'application/json' } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       VIVO = d || { llaves: [] };
@@ -147,7 +148,8 @@ function programarVivo() {
   VIVO_TIMER = setTimeout(function () {
     if (document.visibilityState === 'hidden') { programarVivo(); return; }
     pedirVivo();
-  }, Object.keys(VIVO_L).length || cerca ? 60000 : 300000);
+    // 🧯 en el modo ahorro (bot/ahorro.py), la mitad de seguido
+  }, (Object.keys(VIVO_L).length || cerca ? 60000 : 300000) * (window.__ahorro && window.__ahorro.n && window.__ahorro.dia === new Date().toISOString().slice(0, 10) ? 2 : 1));
 }
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible' && D && Date.now() - VIVO_PEDIDO > 55000) pedirVivo();

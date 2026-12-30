@@ -5,6 +5,7 @@
 // ⚠️ «La música de la Lista» y «Separar lo que no tiene letra» las hace ese programa cuando se corre: los interruptores le dicen si las hace.
 // ⚠️ Decir que sí a una canción mandada NO la pone en la radio: el audio lo sube `bot/radio.py --lista`. El sí le avisa a la persona que ya
 // suena, así que se toca después de subirla, y por eso el botón dice «Ya suena».
+import { guardeAlgo } from '../../al_dia.js';
 import { useEffect, useState } from 'react';
 import { limpio, norm } from '../../liga.js';
 import { Bt, Caja, Cargando, Sel, Sw, Tab, pide, porque, useDosToques } from './dash_nucleo.jsx';
@@ -17,6 +18,7 @@ async function mando(cuerpo) {
   try {
     const r = await fetch('/api/radio/mando', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
     const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok && cuerpo.accion && cuerpo.accion !== 'ver') guardeAlgo();
     return r.ok && j.ok ? j : { ok: false, status: r.status, error: j.error || String(r.status) };
   } catch (e) { return { ok: false, status: 0, error: 'red' }; }
 }

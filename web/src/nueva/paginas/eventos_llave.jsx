@@ -102,7 +102,7 @@ function lineas(L, sg) {
   const vieja = L.querySelector('svg.ln');
   if (vieja) vieja.remove();
   if (L.classList.contains('ev-v5')) return;
-  const o = L.getBoundingClientRect();
+  const o = L.getBoundingClientRect(), z = L.currentCSSZoom || 1;   // de 1520 px para arriba la página va ampliada: lo medido se divide
   const R = Array.from(L.querySelectorAll('.ev-rd'));
   const ids = (b) => String(b.dataset.q || '').split('|').filter(Boolean);
   let p = '';
@@ -120,8 +120,8 @@ function lineas(L, sg) {
       }));
       to.forEach((si, d) => {
         const a = m.getBoundingClientRect(), b = d.getBoundingClientRect();
-        const X = a.right - o.left + L.scrollLeft, Y = a.top + a.height / 2 - o.top + L.scrollTop;
-        const Z = b.left - o.left + L.scrollLeft, V = b.top + b.height / 2 - o.top + L.scrollTop;
+        const X = (a.right - o.left) / z + L.scrollLeft, Y = (a.top + a.height / 2 - o.top) / z + L.scrollTop;
+        const Z = (b.left - o.left) / z + L.scrollLeft, V = (b.top + b.height / 2 - o.top) / z + L.scrollTop;
         p += '<path class="' + (si ? 'si' : '') + '" d="M' + X + ' ' + Y + 'H' + (X + Z) / 2 + 'V' + V + 'H' + Z + '"/>';
       });
     });

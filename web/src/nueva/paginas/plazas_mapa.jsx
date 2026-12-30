@@ -27,11 +27,14 @@ function crear(el, avisar) {
   let S = { CL: [], PA: {}, ZC: null, YO: null, ZPA: '', FIL: 0, M: null, r2: '', err: false };
   let V = { s: 1, x: 0, y: 0 }, MW = 0, MH = 0, qan = 0, qdib = 0, modoV = 'yo', act = false, vivo = true, LYO = 1;
   const ancho = () => W.innerWidth || 1200;
+  // ⚠️ de 1520 px para arriba la página va ampliada (`zoom`), y `getBoundingClientRect()` contesta ya ampliado: los puntos se ponen en
+  // medidas de adentro, así que todo lo que se mide se divide. Sin esto salían corridos un 12 % respecto al mapa (30/12/2026)
+  const zu = () => MP.currentCSSZoom || 1;
   const hueco = () => {
     if (ancho() < 900) return { l: 26, r: 70, t: 66, b: 44 };
     const g = MP.parentElement, p = g && g.querySelector('.pl-pa'), i = g && g.querySelector('.pl-iz'), m = MP.getBoundingClientRect();
     if (!p || !i) return { l: 40, r: 40, t: 64, b: 170 };
-    return { l: i.getBoundingClientRect().right - m.left + 44, r: m.right - p.getBoundingClientRect().left + 64, t: 64, b: 170 };
+    return { l: (i.getBoundingClientRect().right - m.left) / zu() + 44, r: (m.right - p.getBoundingClientRect().left) / zu() + 64, t: 64, b: 170 };
   };
   const sMin = () => { const h = hueco(); return Math.max(0.05, Math.min((MW - h.l - h.r) / ANCHO, (MH - h.t - h.b) / ALTO) * 0.98); };
   const acota = (v) => {
@@ -142,6 +145,12 @@ function crear(el, avisar) {
     const Mv = O.filter((o) => o.px > (pc ? hu.l - 10 : 12) && o.py > 12 && o.px < (pc ? MW - hu.r + 40 : MW - 12) && o.py < MH - 12);
     // rótulos sin encimarse: derecha, izquierda, abajo, arriba
     const B = Mv.map((o) => [o.px - 25, o.py - 25, o.px + 25, o.py + 25]);
+    // en la computadora, los botones del zoom y la columna de círculos (van pegados al panel blanco)
+    if (pc) {
+      const m = MP.getBoundingClientRect(), q = MP.querySelector('.pl-ctl'), c = q && q.getBoundingClientRect(), bl = MW - hu.r + 64;
+      if (c && c.width) B.push([(c.left - m.left) / zu() - 4, (c.top - m.top) / zu() - 4, (c.right - m.left) / zu() + 4, (c.bottom - m.top) / zu() + 4]);
+      B.push([bl - 92, MH - 360, bl, MH]);
+    }
     if (!pc) B.push([MW - 70, 0, MW, 190], [0, MH - 52, 190, MH], [0, 0, W.innerWidth < 360 ? 268 : 330, 52]);
     const yoSuelto = S.YO && !S.YO.enCiudad;
     if (yoSuelto) {
@@ -206,7 +215,7 @@ function crear(el, avisar) {
     vaA(vista(b), ya);
   };
   const mide = () => {
-    const r = MP.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+    const r = MP.getBoundingClientRect(), w = Math.round(r.width / zu()), h = Math.round(r.height / zu());
     if (!w || (w === MW && h === MH)) return;
     const pr = !MW; MW = w; MH = h;
     const d = Math.min(2, W.devicePixelRatio || 1); CV.width = w * d; CV.height = h * d;
@@ -226,7 +235,7 @@ function crear(el, avisar) {
   // dedo y mouse
   const D = new Map();
   let mov = false, ult = 0, vel = [0, 0], pd = 0, tw = 0;
-  const pos = (e) => { const r = MP.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const pos = (e) => { const r = MP.getBoundingClientRect(); return [(e.clientX - r.left) / zu(), (e.clientY - r.top) / zu()]; };
   const baja = (e) => {
     if (e.target.closest('.pl-ctl,.pl-sue') || e.button > 0) return;
     cancelAnimationFrame(qan); D.set(e.pointerId, pos(e)); mov = false; vel = [0, 0]; ult = performance.now();

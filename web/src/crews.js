@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 // 🔢 `num()` para los Puntos de Tienda del error (18/11/2026): `toLocaleString('es')` no agrupa los de 4 cifras, y decía
 // «cuesta 2500» al lado del botón «Fundar · 2.500». liga.js no importa este archivo: no se forma un ciclo
 import { num } from './liga.js';
+import { alCambiar } from './al_dia.js';
 import { comparten, svsDe } from './parati.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -50,6 +51,8 @@ export function pedirCrews(forzar = false) {
     otra();
   }).catch(() => { espera.mal(); E.pidiendo = false; E.todasNo = 'red'; avisar(); otra(); });
 }
+
+alCambiar(['crews', 'ajustes'], () => { if (E.todas) pedirCrews(true); });
 
 /** Lo que falta para tener la lista de crews: una promesa (que también se cumple si falla), o `null` si ya está */
 export function faltanCrews() {

@@ -108,6 +108,7 @@ import * as PX from './panel_extras.js';
 import * as ACO from './acordar.js';
 // 📻 la radio de la página (27/12/2026): bot/radio.js
 import * as RD from './radio.js';
+import * as ALD from './al_dia.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026): bot/redes_premio.js
 import * as RDP from './redes_premio.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
@@ -5795,7 +5796,7 @@ const EL_WORKER = {
     if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
     // ✍️ las impoescritas: prender, apagar y la tabla, con la clave del ciclo (bot/escritas.py)
     // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
-    if (camino === '/radio' || camino.startsWith('/radio/')) return RD.ruta(req, env, esCiclo, sesionDe, { dueno: DUENO, base: R2 });
+    if (camino === '/radio' || camino.startsWith('/radio/')) return ALD.tras(req, env, ctx, camino, (q) => RD.ruta(q, env, esCiclo, sesionDe, { dueno: DUENO, base: R2 }));
     if (camino === '/gustos' || camino.startsWith('/gustos/')) return GU.ruta(req, env, sesionDe, (q) => q.headers.get('x-lg-ses') || '');
     if (camino === '/acordar') return ACO.ruta(req, env, sesionDe);
     if (camino === '/panel-extras') return PX.ruta(req, env, sesionDe);
@@ -5839,7 +5840,7 @@ const EL_WORKER = {
     // 📸 las fotos para los videos: la sesión del dueño y nadie más. bot/fotos_video.js
     if (camino === '/fotos-video') return FV.ruta(req, env, sesionDe, DUENO);
     // 🗳️ votar las rimas de un video: el staff de la página y la Directiva, con su sesión. bot/voto_rimas.js
-    if (camino === '/voto' || camino.startsWith('/voto/')) return RV.ruta(req, env, sesionDe, DUENO);
+    if (camino === '/voto' || camino.startsWith('/voto/')) return ALD.tras(req, env, ctx, camino, (q) => RV.ruta(q, env, sesionDe, DUENO));
     // 🎬 las mejores rimas de cada video, sin la letra (27/12/2026): apagado de fábrica
     if (camino === '/minutazos') return RV.rutaPublica(req, env, esCiclo);
     // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
@@ -5863,7 +5864,7 @@ const EL_WORKER = {
     if (camino === '/avisos/junto') return juntoPagina(req, env);
     if (camino.startsWith('/avisos/')) {
       // 🏠 anotarte al evento de nuevos o al de regreso desde la página (26/12/2026). bot/lobby_eventos.js
-      const ra = camino === '/avisos/lobby-evento' ? await LE.ruta(req, env, quienPide) : await rutaAvisos(req, env, camino);
+      const ra = camino === '/avisos/lobby-evento' ? await LE.ruta(req, env, quienPide) : await ALD.tras(req, env, ctx, camino, (q) => rutaAvisos(q, env, camino));   // 📡 bot/al_dia.js
       if (!sesionAlargada(req)) return ra;
       // 🔁 la sesión se alargó con este pedido: se lo dice a Pages, que repone la cookie (ver `SESION_DIAS` en avisos.js)
       const con = new Response(ra.body, ra);

@@ -4,6 +4,7 @@
 import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 import { escudoDe } from './escudo.jsx';
+import { alCambiar } from './al_dia.js';
 import { limpio, srcLogo } from './liga.js';
 
 let fondos = null, fondosT = 0, fondosP = null;
@@ -24,6 +25,12 @@ export function useFondos() {
   }, []);
   return f;
 }
+
+alCambiar(['fondos'], () => {
+  if (!fondos) return;
+  fetch('/api/avisos/fondos?r=' + Date.now(), { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null)
+    .then((d) => { if (d && d.f) { fondos = d.f; fondosT = Date.now(); oyentes.forEach((f) => f(fondos)); } });
+});
 
 const pedir = async (ruta, cuerpo) => {
   const r = await fetch('/api/avisos/' + ruta, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo || {}) });

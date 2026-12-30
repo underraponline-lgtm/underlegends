@@ -14,9 +14,19 @@
 //    día, con tope de `NOTAS_TOTAL` en toda la prueba. El tiempo se cuenta en el navegador y viaja con la respuesta. Nada de KV. Lo que
 //    ve el probador viaja en `/api/avisos/racha` (`prob`), que la página ya pide si entró: ni un pedido más por visita.
 
+// 📣 Y LA PRUEBA ABIERTA A TODOS (30/12/2026). Dlx: «tendríamos que lanzarlo públicamente y hacer que lo de las tareas y exámenes». Un cuarto
+//    grupo, `PUBLICO`, al que entra solo quien está verificado y toca «Quiero probar». Apagada de fábrica, la prende sólo Dlx. Se gana
+//    con el examen: 9 de 10, el Pase Premium; desde 5, un Star Dragon. Sin tope de fábrica («que todos tengan la oportunidad»); si Dlx le
+//    pone uno (`publica.premios`), es para los primeros que pasan, y a quien él invitó se le da siempre.
+
 import * as EX from './examen_probadores.js';
+import * as ENC from './encuesta_probadores.js';
 
 export const GRUPOS = [1, 2, 3];
+//: el grupo de los que entran solos, y cuántos Premium se reparten entre ellos si no se dice otra cosa
+export const { PUBLICO, PREMIOS } = EX;
+//: cuánta gente puede entrar sola
+export const MAX_PUBLICO = 300;
 export const MAX_GENTE = 30;
 export const MAX_TAREAS = 12;
 export const NOTAS_DIA = 10;
@@ -81,6 +91,7 @@ export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS prob_falla (i INTEGER PRIMARY KEY, quien TEXT NOT NULL, ruta TEXT NOT NULL, t INTEGER NOT NULL, tx TEXT NOT NULL, '
     + 'listo INTEGER NOT NULL DEFAULT 0)');
   EX.tablas(sql);
+  ENC.tablas(sql);
 }
 
 const uno = (o, sql, ...x) => o.sql.exec(sql, ...x).toArray()[0] || null;
@@ -92,6 +103,9 @@ export function config(o) {
   const c = o.leer('probadores') || {};
   const grupos = {};
   for (const g of GRUPOS) { const x = (c.grupos || {})[g] || {}; grupos[g] = { desde: x.desde || '', hasta: x.hasta || '' }; }
+  // apagarla no saca a nadie: quien ya entró sigue hasta el último día. `si` sólo dice si entra gente nueva
+  const P = c.publica || {};
+  grupos[PUBLICO] = { desde: P.desde || '', hasta: P.hasta || '' };
   return { grupos, tareas: Array.isArray(c.tareas) && c.tareas.length ? c.tareas : DE_FABRICA };
 }
 
@@ -101,6 +115,20 @@ export function abierto(c, grupo, ahora = Date.now()) {
   return !!(g && g.desde && g.hasta && g.desde <= hoy && hoy <= g.hasta);
 }
 
+/** 📣 `{si, desde, hasta, premios, dados, quedan}` de la prueba abierta a todos. `premios` en 0, sin tope (y `quedan`, 1). `dados` se cuenta al entregar: así no se cuenta en cada visita */
+export function publica(o) {
+  const x = (o.leer('probadores') || {}).publica || {}, premios = Number.isInteger(x.premios) ? x.premios : PREMIOS, dados = Number(x.dados) || 0;
+  return { si: x.si ? 1 : 0, desde: x.desde || '', hasta: x.hasta || '', premios, dados, quedan: premios ? Math.max(0, premios - dados) : 1 };
+}
+//: ¿entra gente nueva ahora? Prendida, en sus días y con premios por dar: sin ellos la invitación prometería algo que ya no hay
+const entran = (o, c, ahora) => { const P = publica(o); return !!(P.si && P.quedan && abierto(c, PUBLICO, ahora)); };
+//: lo que promete la invitación, con los números de ahora
+const invita = (o) => { const P = publica(o), x = EX.config(o); return Object.assign({ pub: 1, hasta: P.hasta, ex: { n: x.n, pasa: x.pasa, esc: EX.escala(x), pts: x.puntos } }, P.premios ? { quedan: P.quedan } : {}); };
+//: verificado y con nombre en la Liga: sin eso no hay a quién guardarle el premio
+const conoce = (o, q) => !!((o.claveDe && o.claveDe(q)) || nombres(o).has(q));
+//: a quien se le pasó el turno de su grupo sin terminar, y la prueba está abierta a todos, le vale la de todos
+const grupoDe = (o, c, p, ahora) => (p.grupo !== PUBLICO && !p.termino && !abierto(c, p.grupo, ahora) && entran(o, c, ahora) ? PUBLICO : p.grupo);
+
 /**
  * 🚪 EL ENGANCHE PARA LA VERSIÓN NUEVA. ¿Le toca a esta persona ver lo que todavía no es de todos? Sólo si la añadieron, aceptó, no se
  * salió y su grupo está abierto. Es lo que hay que preguntar en el Worker antes de contestar algo nuevo; en la página, `esProbador()`
@@ -109,7 +137,9 @@ export function abierto(c, grupo, ahora = Date.now()) {
 export function esProbador(o, quien, ahora = Date.now()) {
   if (!QUIEN.test(String(quien || ''))) return false;
   const p = genteDe(o, quien);
-  return !!(p && p.acepto && !p.salio && abierto(config(o), p.grupo, ahora));
+  if (!p || !p.acepto || p.salio) return false;
+  const c = config(o);
+  return abierto(c, grupoDe(o, c, p, ahora), ahora);
 }
 
 // 🚪 QUIÉN VE LA VERSIÓN APARTE (Dlx, 27/12/2026: «abrimos lo que son beta testers… equipo del staff de la página web y también a los
@@ -133,10 +163,11 @@ export function veNueva(o, quien, { dueno = '', roles = [], maneja = null, ahora
   return si ? 1 : undefined;
 }
 
-//: terminó sus tareas, no se salió, y su grupo está abierto o cerró hace poco
-const puedeRendir = (c, p, ahora) => {
-  const g = c.grupos[p.grupo], hoy = diaET(ahora);
-  return !!(p.acepto && !p.salio && p.termino && g && g.hasta && (!g.desde || g.desde <= hoy) && diasEntre(g.hasta, hoy) <= EX.GRACIA);
+//: terminó sus tareas, no se salió, y su grupo está abierto o cerró hace poco; si el examen tiene último día, hasta ése (y diez minutos: a quien lo
+// empezó a las 11:55 PM no se le corta en el medio)
+const puedeRendir = (o, c, p, ahora) => {
+  const g = c.grupos[p.grupo], hoy = diaET(ahora), ult = EX.config(o).cierra;
+  return !!(p.acepto && !p.salio && p.termino && g && g.hasta && (!g.desde || g.desde <= hoy) && (ult ? diaET(ahora - 10 * 60000) <= ult : diasEntre(g.hasta, hoy) <= EX.GRACIA));
 };
 
 const hechas = (o, quien) => new Set(todos(o, 'SELECT tarea FROM prob_tarea WHERE quien = ?', String(quien)).map((x) => x.tarea));
@@ -145,29 +176,45 @@ const hechas = (o, quien) => new Set(todos(o, 'SELECT tarea FROM prob_tarea WHER
  * 👤 LO QUE VE CADA QUIEN, en `/api/avisos/racha` (`prob`). `undefined` si no lo añadieron: así no viaja nada para el resto.
  *   {e: 'cerrado', d}  añadido, y su grupo todavía no abre · {e: 'paso'} ya cerró (las dos, sólo a quien entra por la invitación)
  *   {e: 'invitado', n} abierto y sin aceptar · {e: 'salio'} se salió · {e: 'listo', n} terminó
- *   {e: 'va', i, n, id, t} su tarea de ahora: la `i` de `n`
- * Con el examen prendido, `listo` trae además `ex` (bot/examen_probadores.js, `tuyo()`).
+ *   {e: 'va', i, n, id, t, s} su tarea de ahora: la `i` de `n`; `s`, en qué parte de la página está la respuesta (para preguntar si la abrió)
+ *   {e: 'invitado', n, pub: 1, quedan, hasta, ex} la prueba abierta a todos, a quien no estaba invitado: `quedan` sólo si hay tope, `ex` con
+ *   cuántas se gana cada cosa · {e: 'sinver'} abierta, y falta verificarse
+ * Con el examen prendido, `listo` trae además `ex` (bot/examen_probadores.js, `tuyo()`), y ahí `sin`: pasó y no hay Premium guardado (1: ya se
+ * habían repartido; 2: se lo tiene que dar Dlx). {e: 'agotado'}: se repartieron antes de que lo empezara.
  */
 export function tuyo(o, quien, ahora = Date.now()) {
-  const p = QUIEN.test(String(quien || '')) ? genteDe(o, quien) : null;
-  if (!p) return undefined;
-  const c = config(o);
+  if (!QUIEN.test(String(quien || ''))) return undefined;
+  const p = genteDe(o, quien), c = config(o);
+  if (!p) {
+    if (!entran(o, c, ahora)) return undefined;
+    return conoce(o, String(quien)) ? Object.assign({ e: 'invitado', n: c.tareas.length }, invita(o)) : { e: 'sinver' };
+  }
+  const grupo = grupoDe(o, c, p, ahora), pub = grupo === PUBLICO;
   // 🎓 quien terminó sus tareas ve su examen (`ex`), también unos días después de cerrar su grupo
-  const listo = () => { const ex = EX.tuyo(o, quien, ahora); return Object.assign({ e: 'listo', n: c.tareas.length }, ex ? { ex } : {}); };
-  if (!abierto(c, p.grupo, ahora)) {
-    const g = c.grupos[p.grupo];
+  const listo = () => {
+    let ex = EX.tuyo(o, quien, ahora);
+    // ya tiene su premio (Dlx se lo dio por terminar, cuando el examen no estaba): no se le pide otra cosa
+    if (ex && p.premio && ex.e !== 'paso') ex = undefined;
+    if (ex && ex.e === 'paso' && !p.premio) ex.sin = pub && !publica(o).quedan ? 1 : 2;
+    if (ex && pub && ['rendir', 'manana', 'pronto'].includes(ex.e) && !publica(o).quedan) ex = { e: 'agotado' };
+    // 📋 primero, qué le pareció la página: sin eso el examen no empieza (bot/encuesta_probadores.js)
+    if (ex && ex.e === 'rendir' && !ENC.hecha(o, quien)) ex.enc = ENC.PREGUNTAS;
+    return Object.assign({ e: 'listo', n: c.tareas.length }, pub ? { pub: 1 } : {}, ex ? { ex } : {});
+  };
+  if (!abierto(c, grupo, ahora)) {
+    const g = c.grupos[grupo];
     const hoy = diaET(ahora);
-    if (puedeRendir(c, p, ahora)) { const x = listo(); if (x.ex) return x; }
+    if (puedeRendir(o, c, p, ahora)) { const x = listo(); if (x.ex) return x; }
     return g.hasta && g.hasta < hoy ? { e: 'paso' } : { e: 'cerrado', d: g.desde > hoy ? g.desde : '' };
   }
   const n = c.tareas.length;
   if (p.salio) return { e: 'salio' };
-  if (!p.acepto) return { e: 'invitado', n };
+  if (!p.acepto) return Object.assign({ e: 'invitado', n }, pub ? invita(o) : {});
   if (p.termino) return listo();
   const ya = hechas(o, quien);
   const k = c.tareas.findIndex((t) => !ya.has(t.id));
   if (k < 0) return listo();
-  return { e: 'va', i: c.tareas.filter((t) => ya.has(t.id)).length + 1, n, id: c.tareas[k].id, t: c.tareas[k].t };
+  return { e: 'va', i: c.tareas.filter((t) => ya.has(t.id)).length + 1, n, id: c.tareas[k].id, t: c.tareas[k].t, s: c.tareas[k].s || '' };
 }
 
 /** 🧯 ¿Tocó demasiadas veces? En memoria: si el objeto se reinicia, empieza de cero. */
@@ -208,7 +255,7 @@ export function falla(o, d, ve, ahora = Date.now()) {
   return { ok: true, id: uno(o, 'SELECT MAX(i) AS i FROM prob_falla').i };
 }
 
-export const OPS = ['aceptar', 'si', 'no', 'trabo', 'salir', 'examen', 'responder'];
+export const OPS = ['aceptar', 'si', 'no', 'trabo', 'salir', 'examen', 'responder', 'comentar', 'encuesta'];
 
 /**
  * ✋ LO QUE TOCA EL PROBADOR: `{quien, op, tarea, seg, pag, tx}` (`quien` lo puso el Worker, de la sesión). Contesta siempre con su
@@ -217,8 +264,17 @@ export const OPS = ['aceptar', 'si', 'no', 'trabo', 'salir', 'examen', 'responde
 export function responder(o, d, ahora = Date.now()) {
   const quien = String((d && d.quien) || ''), op = String((d && d.op) || '');
   if (!QUIEN.test(quien) || !OPS.includes(op)) return { error: 'faltan datos' };
-  const p = genteDe(o, quien);
-  if (!p) return { error: 'no' };
+  let p = genteDe(o, quien);
+  if (!p) {
+    // 📣 la prueba abierta a todos: entra solo, con su propia cuenta y sin que nadie lo añada
+    if (op !== 'aceptar' || deMas(o, quien, ahora)) return { error: 'no' };
+    if (!entran(o, config(o), ahora)) return { error: publica(o).si ? 'cerrado' : 'no' };
+    if (!conoce(o, quien)) return { error: 'sinver', prob: { e: 'sinver' } };
+    if (o.esBaja && o.esBaja(quien)) return { error: 'no' };
+    if (Number(uno(o, 'SELECT COUNT(*) AS n FROM prob_gente WHERE grupo = ?', PUBLICO).n) >= MAX_PUBLICO) return { error: 'lleno' };
+    o.sql.exec('INSERT OR IGNORE INTO prob_gente (quien, grupo, alta) VALUES (?, ?, ?)', quien, PUBLICO, ahora);
+    p = genteDe(o, quien);
+  }
   const con = (extra) => Object.assign({ ok: true, prob: tuyo(o, quien, ahora) }, extra);
   if (deMas(o, quien, ahora)) return { error: 'espera', prob: tuyo(o, quien, ahora) };
   if (op === 'salir') {
@@ -226,16 +282,37 @@ export function responder(o, d, ahora = Date.now()) {
     return con();
   }
   const c = config(o);
+  // 💬 lo que quiso decir al final (Dlx, 30/12/2026: «al final del examen un comentario opcional»): uno por persona, el último que mandó
+  if (op === 'comentar') {
+    const tx = texto(d.tx, 600);
+    if (!p.termino) return { error: 'no_va', prob: tuyo(o, quien, ahora) };
+    if (tx.length < 3) return { error: 'texto', prob: tuyo(o, quien, ahora) };
+    o.sql.exec("DELETE FROM prob_nota WHERE quien = ? AND tipo = 'final'", quien);
+    o.sql.exec("INSERT INTO prob_nota (quien, tarea, t, tipo, pag, tx) VALUES (?, 'examen', ?, 'final', '', ?)", quien, ahora, tx);
+    return con();
+  }
+  // 📋 qué le pareció, antes del examen: una vez por persona
+  if (op === 'encuesta') {
+    if (!p.termino) return { error: 'no_va', prob: tuyo(o, quien, ahora) };
+    const y = ENC.revisa(d.r, texto);
+    if (!y) return { error: 'faltan respuestas', prob: tuyo(o, quien, ahora) };
+    ENC.guardar(o, quien, y, ahora);
+    return con();
+  }
   if (op === 'examen' || op === 'responder') {
-    if (!puedeRendir(c, p, ahora)) return { error: 'no_va', prob: tuyo(o, quien, ahora) };
+    if (!puedeRendir(o, c, p, ahora)) return { error: 'no_va', prob: tuyo(o, quien, ahora) };
+    // empezar uno sólo si es lo que ve: con el premio ya dado, o con los de todos repartidos, no hay nada que rendir
+    if (op === 'examen') { const z = (tuyo(o, quien, ahora) || {}).ex; if (!z || !['rendir', 'va'].includes(z.e)) return { error: 'no_va', prob: tuyo(o, quien, ahora) }; if (z.enc) return { error: 'encuesta', prob: tuyo(o, quien, ahora) }; }
     const x = op === 'examen' ? EX.empezar(o, quien, ahora) : EX.contestar(o, quien, d.r, ahora);
     return x.error ? { error: x.error, prob: tuyo(o, quien, ahora) } : con();
   }
-  if (!abierto(c, p.grupo, ahora)) return { error: 'cerrado', prob: tuyo(o, quien, ahora) };
+  const grupo = grupoDe(o, c, p, ahora);
+  if (!abierto(c, grupo, ahora)) return { error: 'cerrado', prob: tuyo(o, quien, ahora) };
   if (op === 'aceptar') {
     // volver después de salirse también es aceptar: sigue donde estaba
-    if (!p.acepto || p.salio) o.sql.exec('UPDATE prob_gente SET acepto = CASE WHEN acepto > 0 THEN acepto ELSE ? END, salio = 0, ini = ? WHERE quien = ?', ahora, ahora, quien);
-    return con();
+    if (!p.acepto || p.salio) o.sql.exec('UPDATE prob_gente SET acepto = CASE WHEN acepto > 0 THEN acepto ELSE ? END, salio = 0, ini = ?, grupo = ? WHERE quien = ?', ahora, ahora, grupo, quien);
+    // 🚪 si ya le toca la página nueva, se le dice acá: la barra lo pasa sin esperar a la próxima vuelta
+    return con(puertas(o).probadores && esProbador(o, quien, ahora) ? { nueva: 1 } : {});
   }
   const yo = tuyo(o, quien, ahora);
   if (yo.e !== 'va') return { error: 'no_va', prob: yo };
@@ -354,7 +431,7 @@ export function sugerencias(o, { ahora = Date.now(), dueno = '', todo = false } 
 export function panel(o, { grupo = 0, dueno = '', roles = [], ahora = Date.now() } = {}) {
   const c = config(o), nom = nombres(o);
   const gente = todos(o, 'SELECT * FROM prob_gente ORDER BY grupo, alta');
-  const g = GRUPOS.includes(Number(grupo)) ? Number(grupo) : 0;
+  const g = [...GRUPOS, PUBLICO].includes(Number(grupo)) ? Number(grupo) : 0;
   const de = new Map(gente.map((p) => [p.quien, p]));
   const filasT = todos(o, 'SELECT * FROM prob_tarea').filter((f) => de.has(f.quien));
   const filas = filasT.filter((f) => !g || de.get(f.quien).grupo === g);
@@ -370,6 +447,11 @@ export function panel(o, { grupo = 0, dueno = '', roles = [], ahora = Date.now()
       return { id: p.quien, n, k, g: p.grupo, h, premio: Number(p.premio) || 0, alta: p.alta, ex: ex.gente[p.quien] || null,
         e: p.termino ? 'termino' : p.salio ? 'salio' : !p.acepto ? 'invitado' : h ? 'va' : 'acepto' };
     }),
+    publica: Object.assign(publica(o), { abierto: abierto(c, PUBLICO, ahora), n: gente.filter((p) => p.grupo === PUBLICO).length }),
+    // 💬 lo que dijeron al terminar, de todos los grupos
+    finales: notas.filter((x) => x.tipo === 'final').map((x) => ({ i: x.i, t: x.t, tx: x.tx, n: x.n, g: x.g })),
+    // 📋 qué les pareció, antes del examen
+    encuesta: ENC.panel(o, (q) => { const x = de.get(q); return x ? { n: (nom.get(q) || ['Alguien'])[0], g: x.grupo } : null; }),
     examen: ex.examen, tareas: c.tareas, fabrica: c.tareas === DE_FABRICA ? 1 : 0, senales: SENALES, grupo: g, hoy: diaET(ahora), topes: { gente: MAX_GENTE, tareas: MAX_TAREAS, dias: MAX_DIAS },
     res: resultados(c.tareas, filas, notas, comprobador(o, c.tareas, filas)),
     sug: sugerencias(o, { ahora, dueno, todo: roles.includes('owner') }), todo: roles.includes('owner') ? 1 : 0, nueva: puertas(o),
@@ -379,7 +461,7 @@ export function panel(o, { grupo = 0, dueno = '', roles = [], ahora = Date.now()
   };
 }
 
-export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio', 'nueva', 'falla', 'examen'];
+export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio', 'nueva', 'falla', 'examen', 'publica'];
 
 /** Las tareas que mandó el Dashboard, revisadas: `[tareas, '']` o `[null, por qué no]`. Una nueva llega sin `id`. */
 export function validarTareas(xs, antes, ahora = Date.now()) {
@@ -408,7 +490,7 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
     if (!QUIEN.test(id) || !GRUPOS.includes(d.grupo)) return { error: 'elige a la persona y su grupo' };
     if (!nombres(o).has(id)) return { error: 'esa persona no está en la Lista con su Discord' };
     if (o.esBaja && o.esBaja(id)) return { error: 'esa persona pidió que borremos sus datos' };
-    if (!genteDe(o, id) && Number(uno(o, 'SELECT COUNT(*) AS n FROM prob_gente').n) >= MAX_GENTE) return { error: 'ya hay ' + MAX_GENTE + ' probadores' };
+    if (!genteDe(o, id) && Number(uno(o, 'SELECT COUNT(*) AS n FROM prob_gente WHERE grupo <> ?', PUBLICO).n) >= MAX_GENTE) return { error: 'ya hay ' + MAX_GENTE + ' probadores' };
     // si ya estaba, sólo cambia de grupo: lo que respondió queda
     o.sql.exec('INSERT INTO prob_gente (quien, grupo, alta) VALUES (?, ?, ?) ON CONFLICT(quien) DO UPDATE SET grupo = excluded.grupo', id, d.grupo, ahora);
   } else if (op === 'quitar') {
@@ -438,6 +520,33 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
     const x = EX.guardar(o, d.examen || {}, ahora);
     if (x.error) return { error: x.error };
     guardar({ examen: x.x });
+  } else if (op === 'publica') {
+    // 📣 abrirla enseña la página nueva a cualquiera y reparte Premium: sólo Dlx
+    if (!d.roles.includes('owner')) return { error: 'eso lo abre sólo Dlx' };
+    const y = d.publica || {}, P = Object.assign({}, (o.leer('probadores') || {}).publica), hoy = diaET(ahora);
+    if (y.premios !== undefined) { if (!Number.isInteger(y.premios) || y.premios < 0 || y.premios > 60) return { error: 'los Premium van de 0 a 60' }; P.premios = y.premios; }
+    if (y.hasta !== undefined) {
+      if (!fechaReal(String(y.hasta))) return { error: 'elige hasta qué día' };
+      if (y.hasta < hoy) return { error: 'ese día ya pasó' };
+      if (diasEntre(hoy, y.hasta) >= MAX_DIAS) return { error: 'no más de ' + MAX_DIAS + ' días' };
+      P.hasta = y.hasta;
+    }
+    if (y.si !== undefined) {
+      if (y.si && (!P.hasta || P.hasta < hoy)) return { error: 'primero elige hasta qué día' };
+      if (y.si) {
+        // sin examen no hay cómo ganarse el Premium que la invitación promete: se prenden juntos
+        const x = EX.guardar(o, { si: 1 }, ahora);
+        if (x.error) return { error: x.error };
+        // y la página nueva para quien acepta: sin esa puerta, las tareas se harían en la de hoy
+        guardar({ examen: x.x, nueva: Object.assign(puertas(o), { probadores: 1 }) });
+        if (!P.desde || P.desde > hoy) P.desde = hoy;
+      }
+      P.si = y.si ? 1 : 0;
+    }
+    // el examen cierra el mismo día que la prueba, salvo que tenga otro puesto a mano
+    const antesP = publica(o).hasta, cie = EX.config(o).cierra;
+    if (P.si && P.hasta && (!cie || cie === antesP) && cie !== P.hasta) { const x = EX.guardar(o, { cierra: P.hasta }, ahora); if (x.error) return { error: x.error }; guardar({ examen: x.x }); }
+    guardar({ publica: P });
   } else if (op === 'falla') {
     o.sql.exec('UPDATE prob_falla SET listo = ? WHERE i = ?', d.si ? ahora : 0, Number(d.i) || 0);
   } else if (op === 'fabrica') {
@@ -454,13 +563,14 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
 /** 🗑️ «Olvidarme», y quitar a alguien desde el Dashboard: se va todo lo suyo. */
 export function olvidar(o, quien) { for (const t of TABLAS_QUIEN) o.sql.exec('DELETE FROM ' + t + ' WHERE quien = ?', String(quien)); }
 /** 🔁 perdió su cuenta y tiene otra: sus tareas la siguen (`mudarCuenta()` de bot/avisos.js) */
-export const TABLAS_QUIEN = ['prob_gente', 'prob_tarea', 'prob_nota', 'prob_falla', 'prob_examen'];
+export const TABLAS_QUIEN = ['prob_gente', 'prob_tarea', 'prob_nota', 'prob_falla', 'prob_examen', 'prob_encuesta'];
 /** 🧹 cada noche: lo que respondieron no se guarda para siempre */
 export function limpiar(o, ahora = Date.now()) {
   const corte = ahora - GUARDA_DIAS * DIA_MS;
   o.sql.exec('DELETE FROM prob_nota WHERE t < ?', corte);
   o.sql.exec('DELETE FROM prob_falla WHERE t < ?', corte);
   EX.limpiar(o, corte);
+  ENC.limpiar(o, corte);
   o.sql.exec('DELETE FROM prob_tarea WHERE fin < ?', corte);
   o.sql.exec('DELETE FROM prob_gente WHERE alta < ? AND ini < ?', corte, corte);
 }
@@ -477,7 +587,7 @@ async function leerPedido(req, tope) {
 
 /** 🌐 `POST /avisos/probador`: con tu sesión, sobre lo tuyo. Un `quien` en el pedido no se lee. */
 export async function ruta(req, env, quienPide) {
-  const d = await leerPedido(req, 2048);
+  const d = await leerPedido(req, 4096);
   if (!d || !OPS.includes(d.op)) return json({ error: 'faltan datos' }, 400);
   const q = await quienPide(req, env, {});
   if (!q.id) return json({ error: q.error }, q.estado);
@@ -493,6 +603,6 @@ export async function rutaDueno(req, env, quienPide, rolesPanel) {
   const roles = await rolesPanel(q.id);
   if (!esDelPanel(roles)) return json({ error: 'no' }, 403);
   try {
-    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, puerta: d.puerta, i: d.i, g_res: d.g_res, examen: d.examen, roles });
+    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, puerta: d.puerta, i: d.i, g_res: d.g_res, examen: d.examen, publica: d.publica, roles });
   } catch (e) { return json({ error: 'objeto' }, 502); }
 }

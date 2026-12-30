@@ -394,6 +394,12 @@ def salud():
                 resuelto('filas', 'Las filas del objeto volvieron a tener margen (%.1f millones hoy).' % (leidas / 1e6))
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude mirar el disparador ni KV (%s)' % str(e)[:80])
+    # 3c · 🧯 el modo ahorro: si el día se acerca al tope, la página y el bot bajan el ritmo solos (`bot/ahorro.py`)
+    try:
+        import ahorro
+        ahorro.correr(avisar=alertar, resuelto=resuelto)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude medir el gasto del día (%s)' % str(e)[:80])
     # 4 · 🗑️ (era el recordatorio de A7, el Score a 40–99: A7 se deshizo el 05/10/2026 y la memoria dice «no reproponer».
     #     Se sacó el 29/11, en la revisión de pendientes: un DM pidiendo aplicar algo ya descartado hace daño)
     # 5 · 🔔 LAS BATALLAS QUE ESPERAN EN ✅ DECIDIR

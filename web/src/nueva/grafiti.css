@@ -1,0 +1,13 @@
+/* 🎨 lo pintado con aerosol (grafiti.jsx): cada capa es una fila del mismo archivo. La blanca va como imagen; las demás son una máscara con el
+   color del tema: `--m` el contorno, `--g2` el relleno, `--v` la raya */
+.gf{position:relative;display:block}
+.gf i{position:absolute;inset:0;-webkit-mask:var(--gi) 0 var(--gy)/100% var(--gn) no-repeat;mask:var(--gi) 0 var(--gy)/100% var(--gn) no-repeat}
+.gf .g0,.gf-n .g0 i{background:var(--m)}
+.gf .g2,.gf-n .g2 i{background:var(--g2,var(--a))}
+.gf .g3{background:var(--v)}
+.gf .g1{-webkit-mask:none;mask:none;background:var(--gi) 0 var(--gy)/100% var(--gn) no-repeat}
+/* el número: `font-size` es el alto de la fila. Las tres capas, una encima de otra */
+.gf-n{position:relative;display:block;width:calc(var(--ga)*1em);height:1em;margin-inline:auto}
+.gf-n>span{position:absolute;inset:0;display:flex;justify-content:center}
+.gf-n i{flex:none;height:1em;-webkit-mask:var(--gi) var(--gx) var(--gy)/1100% 300% no-repeat;mask:var(--gi) var(--gx) var(--gy)/1100% 300% no-repeat}
+.gf-n .g1 i{-webkit-mask:none;mask:none;background:var(--gi) var(--gx) var(--gy)/1100% 300% no-repeat}

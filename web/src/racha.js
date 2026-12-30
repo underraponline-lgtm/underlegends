@@ -6,6 +6,7 @@
 // abrir la página y no en cada vista.
 import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
+import { alCambiar } from './al_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 
@@ -61,6 +62,9 @@ export function pedirRacha() {
   });
   return pidiendo;
 }
+
+// 📡 los interruptores que viajan con la racha (la prueba, los premios, la página nueva): al cambiar desde el Dashboard
+alCambiar(['ajustes'], () => { if (yoId() && W.RACHA !== undefined) pedirRacha(); });
 
 /** 🔥 Cobrar el premio de hoy de la racha (`que: 'dia'`, o `'gira'` con la ruleta) o el paso de la bienvenida (`'bienvenida'`). Devuelve la racha
  * nueva (y la deja en `W.RACHA`, con `lg:racha`), con `cobrado` o `error` */

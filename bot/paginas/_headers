@@ -54,6 +54,8 @@
   Cache-Control: public, max-age=3600
 /logos_sv/*
   Cache-Control: public, max-age=3600
+/ap/*
+  Cache-Control: public, max-age=604800
 /nueva/f/*
   Cache-Control: public, max-age=2592000
 /inicio/f/*

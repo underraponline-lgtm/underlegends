@@ -7,11 +7,13 @@ import { Probador } from '../probador.jsx';
 import { usarCss } from '../css.js';
 import { useRacha } from '../racha.js';
 import CSS from './probando.css?inline';
+import CSS_TAREAS from './tareas.css?inline';
 
 const W = typeof window !== 'undefined' ? window : {};
 // 🎓 su examen, si le toca: sólo lo baja quien terminó las tareas con el examen prendido
 const Examen = lazy(() => import('./examen.jsx'));
-const examenDe = (r) => { const p = r && r.prob; return p && p.e === 'listo' && p.ex ? p.ex : null; };
+//: `agotado` y `cerro`: ya no hay nada que rendir, y no se le ofrece
+const examenDe = (r) => { const p = r && r.prob; return p && p.e === 'listo' && p.ex && !['agotado', 'cerro'].includes(p.ex.e) ? p.ex : null; };
 const PIDE = { rendir: 'Hacer el examen', va: 'Seguir el examen' };
 //: prendido y todavía sin abrir: hasta ese día ve lo de siempre, con cuándo es
 const cuando = (ex) => (ex && ex.e === 'pronto' ? new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ex.d + 'T12:00:00Z')).replace(',', '') : '');
@@ -70,9 +72,11 @@ export function DePrueba({ cerrar }) {
   );
 }
 
+//: donde trabaja el equipo no se invita ni se dan tareas: taparían lo que están resolviendo
+const EQUIPO = ['dashboard', 'mods'];
 const FUERA = 'lg:prueba-no';
-export function Probando({ dc, ruta, seccion, ir }) {
-  usarCss('n-probando', CSS);
+export function Probando({ dc, r2, ruta, seccion, ir }) {
+  usarCss('n-probando', CSS + CSS_TAREAS);
   const [abre, setAbre] = useState(false);
   const [fuera, setFuera] = useState(() => { try { return !!localStorage.getItem(FUERA); } catch (e) { return false; } });
   useEffect(() => { const f = () => setAbre(true); W.addEventListener('lg:falla', f); return () => W.removeEventListener('lg:falla', f); }, []);
@@ -90,7 +94,7 @@ export function Probando({ dc, ruta, seccion, ir }) {
         <button type="button" className="pbn-x" aria-label="Quitar este aviso" title="Quitar este aviso" onClick={quitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
       </div>}
       <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo="¿Qué falla?">{abre ? <Falla donde={donde} onListo={() => setAbre(false)} /> : null}</Hoja>
-      {ex && ex.e !== 'pronto' ? <Suspense fallback={null}><Examen ex={ex} dc={dc} ir={ir} ruta={ruta} /></Suspense> : <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>}
+      {ex && ex.e !== 'pronto' ? <Suspense fallback={null}><Examen ex={ex} dc={dc} r2={r2} ir={ir} ruta={ruta} /></Suspense> : EQUIPO.includes(ruta.pagina) ? null : <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>}
     </>
   );
 }

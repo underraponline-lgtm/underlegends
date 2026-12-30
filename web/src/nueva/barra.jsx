@@ -2,7 +2,7 @@
 // corre hasta la palabra que tocas, el menú que se abre al pasar el mouse, y en el celular el bloque blanco que se corre al
 // botón de la página en la que estás, con el evento de hoy en el centro.
 //
-// ⚠️ Las clases `cbq1…cbq8` son las de la maqueta: cuando la barra no entra, se va apretando de a un paso (menos aire, sin
+// ⚠️ Las clases `cbq1…cbq8` son las de la maqueta (la 9 y la 10 son nuestras): cuando la barra no entra, se va apretando de a un paso (menos aire, sin
 // Plazas, sin Tienda, sólo el dragón, Premium sin su palabra…) hasta que entra. Allá van en `<html>`; acá, en la cabecera.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -16,7 +16,7 @@ const W = window;
 const CEL = 740;
 
 /** La raya, lo que entra y el menú al pasar el mouse. `mega`/`setMega`: qué menú está abierto (-1, ninguno) */
-export function useBarra(caja, mega, setMega, marcada) {
+export function useBarra(caja, mega, setMega, marcada, pagina) {
   const abierto = useRef(-1);
   abierto.current = mega;
   const espera = useRef(0);
@@ -38,7 +38,7 @@ export function useBarra(caja, mega, setMega, marcada) {
   const mide = useCallback(() => {
     const cab = caja.current, an = cab && cab.querySelector('.an');
     if (!an) return;
-    for (let i = 1; i < 9; i++) cab.classList.remove('cbq' + i);
+    for (let i = 1; i < 11; i++) cab.classList.remove('cbq' + i);
     // en el celular el menú no está en la barra: no hay nada que medir
     if (W.innerWidth <= CEL) { const ln = cab.querySelector('.cbl'); cab.style.removeProperty('--cbx'); if (ln) ln.style.opacity = 0; return; }
     const cabe = () => {
@@ -46,16 +46,39 @@ export function useBarra(caja, mega, setMega, marcada) {
       return [...an.children].every((e) => !e.offsetWidth || getComputedStyle(e).position === 'fixed' || e.getBoundingClientRect().right <= f);
     };
     for (let i = 1; i < 9 && !cabe(); i++) cab.classList.add('cbq' + i);
-    // el menú, en el medio de la pantalla: se corre lo que haga falta sin pisar el logo ni a Premium
+    // las palabras del menú Y Premium, juntas, en el medio de la pantalla: se ven como una sola cosa, y centrar sólo las palabras
+    // dejaba el conjunto corrido a la derecha (Dlx, 30/12/2026). Se mide lo PINTADO —desde la primera letra hasta el borde de
+    // Premium—, no las cajas con su aire. Se corre lo que haga falta sin pisar el logo ni la lupa.
     const nav = cab.querySelector('#nav');
-    cab.style.removeProperty('--cbx');
-    if (nav && nav.offsetWidth) {
-      const z = nav.getBoundingClientRect().width / nav.offsetWidth || 1, n = nav.getBoundingClientRect(), a = an.getBoundingClientRect();
-      const vecino = (lado) => { let e = nav[lado]; while (e && (!e.offsetWidth || getComputedStyle(e).position === 'fixed')) e = e[lado]; return e; };
-      const iz = vecino('previousElementSibling'), de = vecino('nextElementSibling'), aire = 12 * z;
-      const falta = (a.left + a.right) / 2 - (n.left + n.right) / 2;
-      const min = iz ? Math.min(0, iz.getBoundingClientRect().right + aire - n.left) : falta, max = de ? Math.max(0, de.getBoundingClientRect().left - aire - n.right) : falta;
-      cab.style.setProperty('--cbx', (Math.max(min, Math.min(max, falta)) / z).toFixed(1) + 'px');
+    const centra = () => {
+      cab.style.removeProperty('--cbx');
+      if (!nav || !nav.offsetWidth) return 0;
+      const z = nav.getBoundingClientRect().width / nav.offsetWidth || 1, a = an.getBoundingClientRect(), aire = (cab.classList.contains('cbq9') ? 6 : 12) * z;
+      const pre = cab.querySelector('.nvprb'), fin = pre && pre.offsetWidth ? pre : nav;
+      const L = [...nav.querySelectorAll('button')].filter((b) => b.offsetWidth), pad = L.length ? parseFloat(getComputedStyle(L[0]).paddingLeft) * z : 0;
+      const n0 = nav.getBoundingClientRect().left + pad, n1 = fin.getBoundingClientRect().right - (fin === nav ? pad : 0);
+      const vecino = (e, lado) => { let x = e[lado]; while (x && (!x.offsetWidth || getComputedStyle(x).position === 'fixed')) x = x[lado]; return x; };
+      const iz = vecino(nav, 'previousElementSibling'), de = vecino(fin, 'nextElementSibling');
+      const falta = (a.left + a.right) / 2 - (n0 + n1) / 2;
+      const min = iz ? Math.min(0, iz.getBoundingClientRect().right + aire - n0) : falta, max = de ? Math.max(0, de.getBoundingClientRect().left - aire - n1) : falta;
+      const va = Math.max(min, Math.min(max, falta));
+      cab.style.setProperty('--cbx', (va / z).toFixed(1) + 'px');
+      return (falta - va) / z;
+    };
+    // si choca antes de llegar al medio, primero se aprieta y recién al final se corre: contra el logo, el nombre se guarda y
+    // queda el dragón; contra los botones, se guardan palabras (todas siguen en «Menú») y al final la de Premium
+    for (let n = 0, f = centra(); n < 10 && Math.abs(f) > 3; n++) {
+      const sig = (f < 0 ? [1, 4, 2, 3, 7, 8, 5, 6, 9, 10] : [1, 2, 3, 7, 8, 5, 6, 9, 10]).find((k) => !cab.classList.contains('cbq' + k));
+      if (!sig) break;
+      cab.classList.add('cbq' + sig);
+      f = centra();
+    }
+    // si al guardar palabras quedó lugar, el nombre vuelve
+    if (cab.classList.contains('cbq4')) {
+      cab.classList.remove('cbq4');
+      const ma = cab.querySelector('.ma'), b1 = [...cab.querySelectorAll('#nav button')].find((b) => b.offsetWidth);
+      const pegado = () => ma && b1 && b1.getBoundingClientRect().left - ma.getBoundingClientRect().right < 20;
+      if (!cabe() || Math.abs(centra()) > 3 || pegado()) { cab.classList.add('cbq4'); centra(); }
     }
     pon(activa());
   }, [caja, pon, activa]);
@@ -85,6 +108,14 @@ export function useBarra(caja, mega, setMega, marcada) {
     antes.current = marcada;
     return trasAcomodar(caja.current, () => { mide(); sobreQue(null); });
   }, [marcada, sobreQue, mide]);
+  // ULAYA vive arriba en las páginas quietas y flota en las demás: entre dos que no están en el menú (Tu cuenta → Ajustes) no
+  // cambia la palabra marcada pero sí lo que ocupa la barra, y el menú quedaba 37 px corrido (30/12/2026)
+  const donde = useRef(pagina);
+  useLayoutEffect(() => {
+    if (donde.current === pagina) return undefined;
+    donde.current = pagina;
+    return trasAcomodar(caja.current, mide);
+  }, [pagina, mide, caja]);
   useEffect(() => () => clearTimeout(espera.current), []);
 
   const entra = (e) => {

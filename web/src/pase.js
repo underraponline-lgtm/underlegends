@@ -7,6 +7,7 @@
 import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 import { num } from './liga.js';
+import { alCambiar } from './al_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 
@@ -90,6 +91,8 @@ export function refrescarPases() {
   return fetch('/api/avisos/pases?r=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
     .then((d) => { if (d && d.n) { pases = d; pasesT = Date.now(); guarda(d); } try { W.dispatchEvent(new Event('lg:pases')); } catch (e) { /* nada */ } return pases; });
 }
+
+alCambiar(['pases'], () => { if (pases) refrescarPases(); W.dispatchEvent(new Event('lg:saldo')); });
 
 /** El nivel, el título y el color del Pase de un perfil, para su nombre; `null` si no tiene */
 export function usePaseDe(k) {

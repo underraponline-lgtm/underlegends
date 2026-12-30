@@ -2,6 +2,7 @@
 // fue quedando con todas las vistas; el 27/10/2026 app.js se borró (la tanda 4). La cañería —los datos, la cuenta,
 // votar, la Tienda— sigue en scripts clásicos (bot/paginas/comun, cuenta, tienda, social, datos y nucleo.js): esto
 // la lee de `window` y se entera de cada cambio envolviendo sus funciones (ver `envolver()`).
+import { deCopia, vigilarAlDia } from './al_dia.js';
 import { contar } from './contar.js';
 import { LLEGO_DE, anotarLlegada, anotarPaso, codigoPestana, contarClic, esDuenoAca } from './toques.js';
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -162,6 +163,8 @@ const ModsPagina = pag(() => import('./mods_pag.jsx').then((m) => ({ default: m.
 // 📣 EL AVISO DE LA PÁGINA (el Dashboard de Dlx, 04/10/2026): viaja con `/api/avisos/vivo`, que datos.js ya pide al
 // abrir y cada pocos minutos (`window.VIVO.aviso`). Cada uno lo puede cerrar; uno nuevo vuelve a aparecer
 function avisoDe() {
+  const c = deCopia();   // 🛟 con la copia de emergencia (web/montar.py) manda ése
+  if (c) return c;
   const a = window.VIVO && window.VIVO.aviso;
   return a && a.texto && Date.parse(a.hasta) > Date.now() ? a : null;
 }
@@ -474,6 +477,7 @@ export default function App() {
     const sigo = () => setSigoV((v) => v + 1);
     // cambiar la hora, la zona o el formato en Ajustes: todo lo que tiene horas se vuelve a dibujar
     const ajustes = () => setAhora(new Date());
+    vigilarAlDia();   // 📡 los cambios del Dashboard (al_dia.js)
     window.addEventListener('lg:ajustes', ajustes);
     window.addEventListener('lg:cuenta', cuenta);
     // 🛠️ «Ver como» de Mods cambia quién mira (`quienMira()` de liga.js): la página se vuelve a armar
@@ -482,6 +486,7 @@ export default function App() {
     window.addEventListener('lg:datos', datos);
     window.addEventListener('lg:enc', votos);
     window.addEventListener('lg:vivo', vivo);
+    window.addEventListener('lg:copia', vivo);
     window.addEventListener('lg:ruta', ruta);
     window.addEventListener('hashchange', ruta);
     // `lg:dir`: atrás/adelante y los links `#/…` que ataja el script del principio (la dirección cambia sin recargar)
@@ -519,7 +524,7 @@ export default function App() {
     return () => {
       document.removeEventListener('visibilitychange', alVolver);
       window.removeEventListener('lg:datos', datos); window.removeEventListener('lg:enc', votos);
-      window.removeEventListener('lg:vivo', vivo); window.removeEventListener('lg:ruta', ruta);
+      window.removeEventListener('lg:vivo', vivo); window.removeEventListener('lg:copia', vivo); window.removeEventListener('lg:ruta', ruta);
       window.removeEventListener('hashchange', ruta); window.removeEventListener('storage', ruta);
       window.removeEventListener('lg:dir', ruta);
       window.removeEventListener('lg:cuenta', cuenta); window.removeEventListener('lg:sigo', sigo); window.removeEventListener('lg:mods', cuenta);

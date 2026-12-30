@@ -173,9 +173,22 @@ function useBajando(activo) {
   return g;
 }
 
-export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
+/** Lo que flota. En las páginas quietas (`quieta`), sólo la radio: va en todas (Dlx, 30/12/2026: «la radio quisiera que esté en todas las páginas
+ *  también»). Es la misma pieza en unas y en otras para que al pasar de una página a otra no se corte */
+export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya, quieta }) {
   usarCss('n-flotantes', css);
-  const lobby = !!ruta && ruta.nombre === 'lobby';
+  const lobby = !!ruta && ruta.nombre === 'lobby', X = useAjx();
+  // «Esconder los círculos flotantes» (Ajustes → Accesibilidad): nada flota. La radio también se apaga sola desde «Radio»
+  if (X.sinflo) return null;
+  return (
+    <div className={'nv-fl' + (quieta ? ' f-qui' : lobby ? ' f-lob' : conUlaya ? ' f-ula' : '')}>
+      {X.noradio ? null : <Radio liga={liga} ir={ir} conBarra={lobby} chica={quieta} />}
+      {quieta ? null : <Circulos liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={onRedes} lobby={lobby} />}
+    </div>
+  );
+}
+
+function Circulos({ liga, dc, ir, ruta, onRedes, lobby }) {
   const D = useDrops(dc);
   const [So, entro] = useSorteo(dc);
   const V = useVotos();
@@ -188,10 +201,10 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const [gr, setGr] = useState(false);
   const [inv, setInv] = useState(null);      // dónde va la ventanita de Invita, o `null`
   const [R, setR] = useState(null);
-  const [ra, setRa] = useState(null);
   const [ce, setCe] = useState(() => W.innerWidth <= 740);
   const justo = !useAncha(1520);     // sin margen a los costados: la columna cae encima de la página
-  const raiz = useRef(null), flo = useRef(null), fijo = useRef(false), t1 = useRef(0);
+  const t1x = useAncha(741), t2x = useAncha(1181), tableta = t1x && !t2x;     // en tableta van en el regalo desde el principio: sueltos tapaban la flecha de las novedades y «Únete a una crew» (30/12/2026)
+  const flo = useRef(null), fijo = useRef(false), t1 = useRef(0);
   useEffect(() => { const f = () => setCe(W.innerWidth <= 740); W.addEventListener('resize', f); return () => W.removeEventListener('resize', f); }, []);
   const r2 = (liga.d && liga.d.r2) || '';
   const drop = r2 ? <Foto src={r2 + '/web/dr-drop.webp'} width="68" height="48" lazy={false} /> : null;
@@ -200,20 +213,20 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const H = [];
   if (plaza && vista !== plaza.id && !(ruta && ruta.pagina === 'plazas')) H.push({ id: 'av', et: 'Plaza ' + plaza.et, al: 'Hay una plaza de rap cerca de ti ' + plaza.en, dib: PIN });
   const nd = D ? (D.cerrados || []).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || '')))).length : 0;
-  if (nd) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
+  // en la página de los Drops ya están todos a la vista: el círculo sobraba y tapaba uno
+  if (nd && !(ruta && ruta.pagina === 'pase' && ruta.partes && ruta.partes[0] === 'drops')) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
   if (Cam) H.push({ id: 'dia', et: 'Tu camino', al: Cam.t + ', paso ' + Math.min(lleva + 1, Cam.P.length) + ' de ' + Cam.P.length, dib: <Chico C={Cam} />, n: Cam.P.some((x) => x.cobra) ? 1 : 0 });
   else if (diaR) { const n = (Ra.racha && Ra.racha.actual) || 0; H.push({ id: 'dia', et: diaR[2] ? n + (n === 1 ? ' día' : ' días') : 'Gira', al: diaR[2] ? 'La ruleta de hoy: ya giraste' : 'La ruleta de hoy', dib: <RuletaChica />, n: diaR[2] ? 0 : 1 }); }
   const E = liga.pre ? null : ['x2', 'elegido', 'libre'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
   if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: So.sorteo.premio ? 'Sorteo abierto: ' + So.sorteo.premio : 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
-  // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en columna; en el celular, uno solo y,
-  // si tienes Drops sin abrir, el Drop arriba (Dlx, 30/12/2026: «ahí debería estar también el drop»)
-  const MIO = ['dia', 'drop', 'enc', 'sor'], IZQ = ['drop', 'dia', 'enc'];
+  // dónde va cada uno: en la computadora, en columna a la derecha en todas las páginas, también en el Lobby (Dlx, 30/12/2026: «el drop, gira y el
+  // tercero, si es que hay un tercero, deberían estar a la derecha»); en el celular, uno solo y, si tienes Drops sin abrir, el Drop arriba
+  const MIO = ['dia', 'drop', 'enc', 'sor'];
   const uno = ce ? MIO.filter((k) => k !== 'drop').map((k) => H.find((x) => x.id === k && (x.n || k !== 'dia' || Cam))).find(Boolean) || H.find((x) => x.id === 'dia') : null;
-  const der = ce ? [H.find((x) => x.id === 'drop'), uno].filter(Boolean) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
-  const izq = !ce && lobby ? H.filter((x) => IZQ.includes(x.id)) : [];
-  const gru = H.filter((x) => !der.includes(x) && !izq.includes(x));
+  const der = ce ? [H.find((x) => x.id === 'drop'), uno].filter(Boolean) : H.filter((x) => MIO.includes(x.id));
+  const gru = H.filter((x) => !der.includes(x));
 
   useSeAbre(Cam, lleva, lobby, () => setVen('dia'));
   const guarda = useCallback(() => { clearTimeout(t1.current); fijo.current = false; setGr(false); setInv(null); }, []);
@@ -233,7 +246,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   // tocar afuera o Esc lo guarda
   useEffect(() => {
     if (!gr && !inv) return undefined;
-    const r = raiz.current.getRootNode();
+    const r = flo.current.getRootNode();
     const f = (e) => { if (!e.target.closest || !e.target.closest('.flo,.flo-p')) guarda(); };
     const k = (e) => { if (e.key !== 'Escape') return; guarda(); const b = flo.current && flo.current.querySelector('.f-g'); if (b) b.focus({ preventScroll: true }); };
     r.addEventListener('pointerdown', f); W.addEventListener('keydown', k);
@@ -242,17 +255,10 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const raton = (f) => (e) => { if (e.pointerType === 'mouse') f(e); };
   const entraR = raton(() => { clearTimeout(t1.current); if (!gr) t1.current = setTimeout(() => setGr(true), 120); });
   const saleR = raton(() => { clearTimeout(t1.current); if (!fijo.current) t1.current = setTimeout(guarda, 340); });
-  const guar = useBajando(ce || (justo && !lobby)), lista = guar ? der.concat(gru) : gru, cuantos = lista.length;
-  const pasaRa = useCallback((x) => setRa((a) => (JSON.stringify(a) === JSON.stringify(x) ? a : x)), []);
-  const X = useAjx();
-  // «Esconder los círculos flotantes» (Ajustes → Accesibilidad): nada flota. La radio también se apaga sola desde «Radio»
-  if (X.sinflo) return null;
-  const abajoIzq = ra && ra.izq ? ra.y + ra.h + 24 : 106;
+  const guar = useBajando(ce || justo) || tableta, lista = guar ? der.concat(gru) : gru, cuantos = lista.length;
   return (
-    <div className={'nv-fl' + (lobby ? ' f-lob' : conUlaya ? ' f-ula' : '')} ref={raiz}>
-      {X.noradio ? null : <Radio liga={liga} ir={ir} conBarra={lobby} alMover={pasaRa} />}
-      {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '') + (guar ? ' guar' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
-      {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
+    <>
+      {der.length ? <aside className={'cir' + (!ce ? ' fila' : '') + (guar ? ' guar' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       <aside ref={flo} className={'flo' + (gr ? ' f-gr' : '')} aria-label="Tus premios y traer gente" onPointerEnter={entraR} onPointerLeave={saleR}>
         <button type="button" className="f-g" aria-expanded={gr} aria-label={cuantos ? 'Tus premios de hoy, faltan ' + cuantos : 'Tus premios de hoy'}
           onClick={() => { clearTimeout(t1.current); setInv(null); if (gr && fijo.current) { guarda(); return; } fijo.current = true; setGr(true); }}>{REGALO}<Equis /><i className="f-n" hidden={!cuantos}>{cuantos}</i></button>
@@ -272,6 +278,6 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
       {ven === 'dia' && Cam ? <Camino liga={liga} dc={dc} C={Cam} ir={ir} onRedes={onRedes} alCerrar={() => setVen('')} /> : null}
       {ven === 'dia' && !Cam && diaR ? <Ruleta liga={liga} R={Ra} alCerrar={() => setVen('')} /> : null}
       {ven === 'enc' && enc ? <Encuesta liga={liga} E={enc} alCerrar={() => { setVen(''); setEnc(null); }} /> : null}
-    </div>
+    </>
   );
 }

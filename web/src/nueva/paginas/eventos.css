@@ -699,3 +699,23 @@
 .lv-tw{overflow:clip}.nv-alto>.lv-tb{display:block;height:auto;overflow:visible}
 /* en el celular, tres tarjetas se comían el cuadro y el nombre del evento quedaba de a una letra por renglón (30/12/2026) */
 @media(max-width:820px){.ft-pr .nv-tj{padding-inline:0}.ft-pr>span>*+*{margin-left:-52px}}
+/* 👥 las tarjetas de un equipo (30/12/2026): el solape de la maqueta era de `img+img`, y acá cada una va en su `.nv-tj`,
+   con 22 px de aire a cada lado: en un trío quedaban de 8 px */
+.lv-tj>.nv-tj{flex:none;padding:0}
+.lv-tj>.nv-tj img{width:auto}
+.lv-tj>.nv-tj+.nv-tj{margin-left:-54px;rotate:5deg}
+.lv-tj.d2>.nv-tj:first-child,.lv-tj.d3>.nv-tj:first-child{rotate:-4deg}
+.lv-tj.d3>.nv-tj+.nv-tj{margin-left:-84px}
+@media(max-width:820px){.lv-tj>.nv-tj+.nv-tj{margin-left:-70px}
+.lv-tj.d3>.nv-tj img{height:132px}
+.lv-ri .lv-tj.d3>.nv-tj img{height:112px}
+.lv-tj.d3>.nv-tj+.nv-tj{margin-left:-58px}
+.lv-ri .lv-tj.d3>.nv-tj+.nv-tj{margin-left:-48px}}
+/* y las de «Lo que pasó»: lo mismo, el abanico de la maqueta contaba `img` sueltas (30/12/2026) */
+.ev-tj>.nv-tj{display:contents}
+.ev-tj>.nv-tj img{height:100%;width:auto}
+.ev-tj.d2>.nv-tj img{height:80%}
+.ev-tj.d2>.nv-tj+.nv-tj img{rotate:6deg;margin-right:0;margin-left:-20px}
+.ev-tj.d3>.nv-tj img{height:66%}
+.ev-tj.d3>.nv-tj:nth-child(2) img{height:78%;rotate:0deg;z-index:2}
+.ev-tj.d3>.nv-tj:nth-child(3) img{rotate:8deg;margin:0}

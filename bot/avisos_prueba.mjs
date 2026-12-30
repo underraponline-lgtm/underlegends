@@ -1440,6 +1440,13 @@ const ok = (cond, que, det) => {
     ok(cr.n['ranking:→ perfil'][0] === 5 && cr.n['inicio:ver llave'][0] === 1 && !cr.n['x:<b>'] && !cr.n['tienda:comprar']
       && A.claveClic('Ranking:x') === '' && A.claveClic('eventos:inscribite ya') === 'eventos:inscribite ya',
     'los toques se suman por sección y etiqueta; una etiqueta rara o una cantidad imposible no entra', JSON.stringify(cr.n));
+    // 🔗 la página de los links va aparte: con 80 etiquetas más tocadas encima, igual tiene que verse (30/12/2026)
+    for (let i = 0; i < 90; i++) o.sql.exec('INSERT INTO clics (dia, k, n) VALUES (?, ?, 50) ON CONFLICT(dia, k) DO NOTHING', A.diaET(), 'ranking:relleno ' + 'abcdefghij'[i % 10] + 'klmnopqrs'[Math.floor(i / 10)]);
+    o.sql.exec('INSERT INTO clics (dia, k, n) VALUES (?, ?, 2)', A.diaET(), A.claveClic('links:discord instagram'));
+    const cl = o._clicsResumen();
+    ok(cl.links['discord instagram'][0] === 2 && !cl.n['links:discord instagram'] && Object.keys(cl.links).length === 1,
+      'la página de los links se ve en el Dashboard aunque otras cosas se toquen más', JSON.stringify(cl.links));
+    o.sql.exec("DELETE FROM clics WHERE k LIKE 'ranking:relleno%' OR k LIKE 'links:%'");
     o.medidasGuardar(Date.now(), true);
     ok((o.leer('medidas') || {}).kv && o.medidasVer().kv['cfg:*'] === md.kv['cfg:*'],
       'guardar lo medido no lo cuenta dos veces');
@@ -5576,6 +5583,19 @@ const ok = (cond, que, det) => {
     const t1 = o.dropAbrir(N, tid);
     ok(t1.cofre === 4 && t1.nuevos.length === 4 && t1.nuevos[0].tipo === 'nido' && t1.nuevos[0].min === 3 && t1.nuevos.every((x) => A.esMerito(x.origen)),
       'el Tesoro trae un Nido desde Disco de Oro, y lo de un cofre por ganar sigue siendo por ganar', JSON.stringify(t1.nuevos));
+    // 🐉 varios en un pedido, y el cofre con lo suyo ya abierto (30/12/2026, «abrir todos»)
+    const V = '300000000000000014';
+    o.dropDar(V, 'cofre5:1:varios', 0); o.dropDar(V, 'dia:varios:1', 0); o.dropDar(V, 'nido:varios', A.NIDO_MIN);
+    const vids = o.sql.exec('SELECT id FROM drops WHERE quien = ? ORDER BY id', V).toArray().map((x) => x.id);
+    const vs = o.dropVarios(V, [...vids, vids[0], 999999999]);
+    ok(vs.ok && vs.v.length === 4 && vs.v[0].tipo === 'cofre' && vs.v[0].dentro.length === vs.v[0].nuevos.length && vs.v[0].dentro.every((x, i) => x.ok && x.id === vs.v[0].nuevos[i].id)
+      && vs.v[1].tipo === 'drop' && vs.v[2].tipo === 'nido' && vs.v[3].error === 'no_existe'
+      && o.sql.exec('SELECT COUNT(*) AS n FROM drops WHERE quien = ? AND abierto = 0', V).toArray()[0].n === 0,
+      'varios de una: cada uno con lo suyo en su orden, el cofre abre lo que trae, los repetidos van una vez y el ajeno no se abre', JSON.stringify(vs).slice(0, 400));
+    const vPts = o.sql.exec("SELECT COALESCE(SUM(monto), 0) AS n FROM tienda WHERE quien = ?", V).toArray()[0].n;
+    const vs2 = o.dropVarios(V, vids);
+    ok(vs2.v.every((x) => x.ya) && o.sql.exec("SELECT COALESCE(SUM(monto), 0) AS n FROM tienda WHERE quien = ?", V).toArray()[0].n === vPts, 'pedirlos otra vez no paga dos veces');
+    ok(o.dropVarios(V, []).error && o.dropVarios('x', [1]).error, 'sin ids o sin persona no abre nada');
     // lo que se gana compitiendo no pasa por el tope ni cuenta para él: con la semana llena (T, 10.000+), paga entero
     const sem0 = o.dropSemana(T);
     let m1 = null;

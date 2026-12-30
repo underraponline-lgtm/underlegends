@@ -38,6 +38,7 @@ import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rue
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { bajarPlazas, plazasListas } from '../plazas_datos.js';
 import { quieto } from '../../anima.js';
+import { Cifras, Graf } from '../grafiti.jsx';
 
 // las historias se bajan aparte, con el Lobby ya dibujado; mientras tanto (o si fallan) quedan los servidores solos
 const AlInicio = lazy(() => import('./lobby_promo.jsx').catch(() => ({ default: () => null })));
@@ -159,7 +160,7 @@ function Comunidades({ liga, ir }) {
 }
 
 // ── el escenario ──
-/** El nombre llena el ancho, sin pasar de un tercio de la pantalla. En dos renglones si es largo y tiene dos palabras.
+/** El nombre, sin pasar de un tercio del alto ni de la mitad del ancho de la pantalla. En dos renglones si es largo y tiene dos palabras.
  * ⚠️ En el celular hay un tope aparte: con tres letras («DLX») se comía la pantalla y no se veía lo demás (Dlx, 29/12/2026)
  * `letra`: la de su AKA, si es Premium. `tope`: el alto que no pasa (la portada del celular, donde va al lado de la tarjeta) */
 function Nombre({ texto, alMedir, letra, tope }) {
@@ -185,7 +186,10 @@ function Nombre({ texto, alMedir, letra, tope }) {
       const w = Math.max(1, ...S.map((s) => s.offsetWidth)), Wd = nom.clientWidth;
       // 📱 en el celular el nombre no pasa de ahí (Dlx, 29/12: «DLX ocupa bastante espacio y no se aprecia lo demás»)
       const t = tope ? tope : W.innerWidth <= 740 ? (letra ? 76 : 88) : Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34) * (letra ? 0.86 : 1), 400));
-      const z = Math.min((100 * Wd) / w, S.length > 1 ? t * 0.62 : t);
+      // 🖥️ y en la computadora no pasa de la mitad del ancho: «DLX» respira, pero uno de siete letras llenaba la pared y ahogaba lo demás (Dlx,
+      // 30/12/2026: «debería ser más pequeño… para que no sofoque todo»)
+      const ancho = W.innerWidth <= 740 ? Wd : Math.min(Wd, Math.max(540, Wd * 0.46));
+      const z = Math.min((100 * ancho) / w, S.length > 1 ? t * 0.62 : t);
       nom.style.fontSize = z + 'px';
       if (alMedir) alMedir(z, !!letra);
     };
@@ -299,7 +303,7 @@ function Abanico({ liga, k, ir, tira }) {
   const cual = tengo[frente];
   const pais = cual === 'pais' && f.cc ? liga.paisDe(f.cc) : null;
   // lo que dice debajo: dónde vas y qué te falta, con los números de hoy
-  const of = liga.oficiales(), yoI = of.findIndex((x) => x.k === k), arriba = yoI > 0 ? of[yoI - 1] : null;
+  const of = liga.oficiales(), arriba = alLado(liga, k).arriba;
   const comp = cual === 'competitivo' && f.rg ? of.filter((x) => x.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0)).findIndex((x) => x.k === k) + 1 : 0;
   const sube = f.rg ? ((liga.d && liga.d.rangos) || []).filter((r) => r.min > (f.sc || 0)).sort((a, b) => a.min - b.min)[0] : null;
   const gano = f.oro || f.pod ? num(f.oro || 0) + (f.oro === 1 ? ' título' : ' títulos') + ' y ' + num(f.pod || 0) + (f.pod === 1 ? ' podio' : ' podios') : '';
@@ -344,8 +348,34 @@ function SinTarjeta({ titulo, texto }) {
   );
 }
 
+/** Tu fila y las dos de al lado, por puesto. Quien no viaja en las 200 del lobby las tiene en los perfiles, que App.jsx ya baja para él */
+function alLado(liga, k) {
+  let of = liga.oficiales(), i = of.findIndex((f) => f.k === k);
+  if (i < 0 && W.PERF && W.PERF.p) {
+    of = of.concat(Object.values(W.PERF.p).map((p) => p && p.f).filter((f) => f && f.pos && !liga.T[f.k])).sort((a, b) => a.pos - b.pos);
+    i = of.findIndex((f) => f.k === k);
+  }
+  return i < 0 ? {} : { yo: of[i], arriba: of[i - 1], abajo: of[i + 1] };
+}
+/** A quién alcanzas y quién te alcanza, con los puntos que los separan */
+function AlLado({ liga, ir, yo, arriba, abajo }) {
+  const a = arriba || abajo;
+  if (!yo || !a) return null;
+  const mis = Number(yo.pts) || 0, d = Math.abs((Number(a.pts) || 0) - mis), n = limpio(a.n);
+  const pts = (x) => num(x) + (x === 1 ? ' punto' : ' puntos');
+  const atras = arriba && abajo ? Math.max(0, mis - (Number(abajo.pts) || 0)) : -1;
+  return (
+    <button type="button" className="vs crw lb-al" onClick={() => ir('r/' + encodeURIComponent(a.k))}>
+      <Cara k={a.k} n={a.n} t={0} />
+      <span><b>{arriba ? 'Alcanza a ' + n : 'Vas primero'}</b>
+        <span className="bar2" style={{ '--w': Math.max(4, Math.min(100, Math.round((arriba ? mis / (Number(a.pts) || 1) : 1) * 100))) + '%', display: 'block' }}><i /></span>
+        <small>{arriba ? (d ? 'Te lleva ' + pts(d) : 'Van iguales') : n + ' te sigue a ' + pts(d)}.{atras >= 0 ? ' ' + limpio(abajo.n) + (atras ? ' te sigue a ' + num(atras) : ' va igual que tú') + '.' : ''}</small></span>
+    </button>
+  );
+}
+
 /** Debajo de la nota: tu cruce de la semana («Contra…»); en un día sin evento, la gente de tu nivel */
-function Debajo({ liga, ir, dc, C, hayEvento }) {
+function Debajo({ liga, ir, dc, C, hayEvento, ancha }) {
   const k = dc.clave;
   const D = C ? dondeEstoy(C, k) : null;
   const p = D && D.prox;
@@ -359,7 +389,9 @@ function Debajo({ liga, ir, dc, C, hayEvento }) {
       </button>
     );
   }
-  if (hayEvento) return null;
+  // con un evento cerca, quién tienes al lado en la temporada (Dlx, 30/12/2026: «abajo debería aparecer algo… el siguiente rival que tienes a tus
+  // costados»): antes ahí no iba nada y quedaba el hueco
+  if (hayEvento) return ancha ? <AlLado liga={liga} ir={ir} {...alLado(liga, k)} /> : null;
   const of = liga.oficiales(), i = of.findIndex((f) => f.k === k);
   const cerca = i < 0 ? [] : [of[i - 1], of[i + 1], of[i - 2], of[i + 2]].filter(Boolean).slice(0, 3);
   if (!cerca.length) return null;
@@ -407,7 +439,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
       <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
       <span><b>Verifica tu cuenta</b><small>Con eso guardamos tu nombre y tu tarjeta es sólo tuya</small></span>
     </button>
-  ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} />;
+  ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} ancha={ancha} />;
   const lado = (
     <div className="lad">
       <Noticias liga={liga} ir={ir} />
@@ -421,7 +453,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
       ) : null}
     </div>
   );
-  const tiraT2 = liga.d.r2 ? <img className="lb-t3" src={liga.d.r2 + '/web/t2-tira.webp'} alt="Temporada 2, en febrero" width="1040" height="256" loading="lazy" decoding="async" /> : null;
+  const tiraT2 = <Graf p="t2-tira" className="lb-t3" tx="Temporada 2, en febrero" />;
   const letra = verificado && yaPremium ? nombreLetra(cualLetra) : '';
   // 📱 hasta 740 px, la portada que eligió Dlx el 30/12/2026 (lobby_portada.jsx): la nota y las otras tres tarjetas no van
   if (!ancha) {
@@ -440,7 +472,9 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
     <section className={'esn' + (verificado ? '' : ' nueva')} ref={sec}>
       {fondo ? <Foto className="fdo" src={fondo} lazy={false} fetchpriority="high" /> : null}
       {/* 🎨 pintado en la pared (Dlx, 29/12/2026: «hay que poner también en algún lado temporada 2, quizás estilo callejero») */}
-      {liga.d.r2 ? <img className="lb-t2" src={liga.d.r2 + '/web/t2-pared.webp'} alt="Temporada 2, en febrero" width="620" height="397" loading="lazy" decoding="async" /> : null}
+      <Graf p="t2" className="lb-t2" tx="Temporada 2, en febrero" />
+      {/* y al otro lado, tu puesto (Dlx, 30/12/2026: «solamente tu posición en la temporada así en grande, grafitero») */}
+      {f && f.pos ? <button type="button" className="lb-pto" aria-label={'Vas en el puesto ' + f.pos + ' de la temporada. Ver el Ranking'} onClick={() => ir('ranking')}><Graf p="puesto" /><Cifras n={f.pos} /></button> : null}
       <div className="an">
         <Nombre texto={nombre} alMedir={alMedir} letra={letra} />
         <div className="tri">

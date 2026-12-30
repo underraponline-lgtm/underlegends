@@ -25,7 +25,44 @@
 .ex-op label.si{background:var(--a);color:#0b0b0c}
 .ex-op label:has(input:focus-visible){outline:4px solid #fff;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.ex-op label:not(.si):hover{background:#3a3a47}}
+.ex-co{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;margin-top:22px}
+.ex-co label{grid-column:1/-1;font-weight:800}
+.ex-co label span{font-weight:500;color:#a9a9b6;margin-left:4px}
+.ex-co textarea{grid-column:1/-1;width:100%;box-sizing:border-box;resize:none;padding:12px 14px;border:0;border-radius:0;background:#e6e6ea;color:#111;font:600 17px/1.35 Archivo,sans-serif}
+.ex-co textarea:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+.ex-co .lk{justify-self:start;min-height:44px;color:#fff}
+.ex-co .lk:disabled{color:#8a8a96;cursor:default}
+.ex-co.ya{display:block}
 .exw .fd-p>p.ex-mal{color:#ffd84d;font-weight:800}
+/* 📋 qué te pareció (encuesta.jsx): las mismas respuestas, con un cuadrito que se marca. Con más de cuatro, en dos columnas */
+.ex-pi{margin:6px 0 0;color:#c9c9d4}
+.ex-en{margin-top:14px;grid-auto-rows:minmax(54px,1fr)}
+.ex-en.dos{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(46px,1fr)}
+.ex-en.dos label{min-height:46px}
+.ex-en label{grid-template-columns:26px minmax(0,1fr);gap:12px;min-height:54px;padding:6px 12px;font-size:18px}
+.ex-en i{width:26px;height:26px;border:3px solid #6f6f7e;background:#0b0b0d;display:grid;place-items:center}
+.ex-en label:has([type=radio]) i{border-radius:50%}
+.ex-en .si i{border-color:#0b0b0c}
+.ex-en .si i:after{content:"";width:12px;height:12px;background:var(--a)}
+.ex-en label:has([type=radio]).si i:after{border-radius:50%}
+.ex-en .no{color:#8a8a96;cursor:default}
+@media(hover:hover) and (pointer:fine){.ex-en label.no:hover{background:#24242d}}
+.ex-tx{flex:1 1 auto;width:100%;box-sizing:border-box;min-height:120px;max-height:260px;resize:none;margin-top:14px;padding:14px 16px;border:0;border-radius:0;background:#e6e6ea;color:#111;font:600 18px/1.4 Archivo,sans-serif}
+.ex-tx:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+/* 🪜 la escalera de premios: del mejor al de por entregarlo */
+.ex-es{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px}
+.ex-es li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:62px;padding:5px 16px 5px 8px;background:#24242d}
+.ex-es span{display:grid;place-items:center;width:52px;height:52px}
+.ex-es img{display:block;width:52px;height:52px;object-fit:contain}
+.ex-es i{width:34px;height:34px;border-radius:50%;background:var(--a);box-shadow:inset 0 0 0 5px #b98a00}
+.ex-es b{display:block;font-weight:900;font-size:19px;line-height:1.15}
+.ex-es small{display:block;font-size:16px;line-height:1.25;color:#c9c9d4}
+.ex-es em{font-style:normal;font-size:22px;white-space:nowrap}
+.ex-es .pr{background:var(--a);color:#0b0b0c}
+.ex-es .pr small{color:#3a3207}
+.exw .fd-v .ex-pz{display:grid;justify-items:center;rotate:-3deg}
+.ex-pz img{display:block;width:min(300px,78%);height:auto}
+.ex-pz span{margin-top:-14px;padding:7px 20px 9px;background:#0b0b0c;color:#fff;font-size:30px;line-height:1;text-transform:uppercase;word-spacing:.08em}
 /* con una pregunta abierta el reloj corre: esta franja va antes que la del tutorial */
 .nv:has(.ex-ya) .tq:not(.ex-f){visibility:hidden}
 @keyframes exn{from{opacity:0;transform:scale(1.18)}}
@@ -44,6 +81,27 @@
 .ex-op label{font-size:18px;min-height:60px}
 .exw .fd-p>p:empty{display:none}
 }
+@media(max-width:740px){
+.exw:is(.enc,.esc) .fd-v{height:112px}
+.exw:is(.enc,.esc) .ex-n b{font-size:84px}
+.exw:is(.enc,.esc) .ex-n span{font-size:21px;margin-bottom:3px}
+.fdw.exw.pre.enc h2.gr{min-height:2em}
+.fdw.exw.esc h2.gr{font-size:31px}
+.ex-pi{font-size:17px;line-height:1.3}
+.ex-en{grid-auto-rows:minmax(48px,1fr);gap:7px}
+.ex-en label{min-height:48px;font-size:17px;line-height:1.15;gap:10px;padding:5px 9px}
+.ex-en i{width:24px;height:24px}
+.ex-es{margin:12px 0;gap:5px}
+.ex-es li{grid-template-columns:42px minmax(0,1fr) auto;gap:10px;min-height:52px;padding:3px 10px 3px 6px}
+.ex-es span,.ex-es img{width:42px;height:42px}
+.ex-es b{font-size:18px}
+.ex-es em{font-size:20px}
+.exw .fd-v .ex-pz{display:flex;align-items:center;gap:6px}
+.exw .fd-v .ex-pz{padding-right:52px}
+.ex-pz img{width:138px}
+.ex-pz span{margin:0;font-size:22px;padding:6px 14px 8px}
+}
 @media(max-width:740px) and (max-height:700px){.ex-n b{font-size:84px}.ex-n span{font-size:21px;margin-bottom:3px}.fdw.exw.pre h2.gr{font-size:27px}.ex-op{gap:6px;grid-auto-rows:minmax(54px,1fr)}.ex-op label{min-height:54px}}
 @media(prefers-reduced-motion:reduce){.ex-n.late b{animation:none}}
 .calma .ex-n.late b{animation:none}
+@media(max-width:740px) and (max-height:700px){.exw:is(.enc,.esc) .fd-v{height:78px}.exw:is(.enc,.esc) .ex-n b{font-size:56px}.ex-es small{display:none}.ex-es li{min-height:46px}.ex-es span,.ex-es img{width:38px;height:38px}.ex-en{gap:5px;margin-top:10px}.ex-en,.ex-en.dos{grid-auto-rows:minmax(44px,1fr)}.ex-en label,.ex-en.dos label{min-height:44px}.fdw.exw.pre.enc h2.gr{font-size:27px}}

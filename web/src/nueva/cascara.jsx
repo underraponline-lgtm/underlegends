@@ -11,7 +11,7 @@ import { limpio, norm, num, siglaDe } from '../liga.js';
 import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
 import { TuNivel, TusFilas, VentanaNivel } from './tu.jsx';
-import { VentanaPremium, useYaPremium } from './premium.jsx';
+import { VentanaPremium } from './premium.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
 import { useYendo } from './mueve.js';
@@ -122,8 +122,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
   const [mega, setMega] = useState(-1);
   const caja = useRef(null);
   const marcada = DE_MENU[useYendo(ruta.pagina)] || '';
-  const yaPremium = useYaPremium();
-  const barra = useBarra(caja, mega, setMega, marcada);
+  const barra = useBarra(caja, mega, setMega, marcada, ruta.pagina);
   const enVivo = !!(liga.d && liga.vivo().length);
   const insignia = liga.d && liga.d.r2 ? liga.d.r2 + '/web/k-insignia-premium.webp' : '';
   useEffect(() => { setMega(-1); }, [ruta.pagina, ruta.partes.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -157,7 +156,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
           <i className="cbl" aria-hidden="true" />
         </nav>
         {/* sin cuenta no sale Premium arriba (así está en el dibujo): lo primero es entrar */}
-        {!dc ? null : <button type="button" className="nvprb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>{yaPremium && !ruta.pagina ? 'Eres Premium' : 'Premium'}</span></button>}
+        {!dc ? null : <button type="button" className="nvprb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>Premium</span></button>}
         <button type="button" className="men" aria-expanded={menuAbierto} onClick={onMenu}>{menuAbierto ? 'Cerrar' : 'Menú'}</button>
         {ulaya}
         <button type="button" className="ico" aria-label="Buscar" onClick={() => onAbrir('bus')}><Lupa /></button>
@@ -299,8 +298,9 @@ const ORDEN_REDES = ['instagram', 'tiktok', 'youtube', 'facebook', 'threads', 'x
 const PIE_ANGOSTO = ['', 'cambios', 'dashboard', 'mods', 'guia', 'plazas', 'pro', 'postula', 'postulaciones'];
 const PieEvento = lazy(() => import('./proximo.jsx').then((m) => ({ default: m.PieEvento })));
 const PC = '(min-width:1081px)';
-/** El pie de la computadora (30/12/2026, Dlx: la B, «acomodar mejor todo»): lo próximo, las redes y las páginas, cada cosa en su
- * columna. En el celular, en la tableta y en las páginas serias queda el de siempre */
+/** El pie (30/12/2026, Dlx: «esto de abajo debería estar mejor organizado»): arriba quién es y la temporada; debajo, una columna con su título
+ * para cada cosa. Es el mismo en todas las páginas; el próximo evento sale sólo en computadora y fuera de las páginas serias: en el celular
+ * ya está en la barra de abajo */
 function useCercaDelPie(si) {
   const caja = useRef(null), [ya, setYa] = useState(false), [pc, setPc] = useState(() => !!(W.matchMedia && W.matchMedia(PC).matches));
   useEffect(() => { const m = W.matchMedia && W.matchMedia(PC), f = () => setPc(m.matches); if (!m || !m.addEventListener) return undefined; m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
@@ -324,35 +324,25 @@ function Pie({ liga, ir, onRedes, ruta, quieta }) {
     // el pie dice «el 3 de enero», sin el día de la semana (así lo escribe la maqueta)
     if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t.replace(/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo),? /, ''));
   }
-  const L = {
-    gana: onRedes ? <button key="gana" type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null,
-    guia: <button key="guia" type="button" onClick={() => ir('guia')}>Guía</button>,
-    soporte: <button key="soporte" type="button" onClick={() => ir('soporte')}>Soporte</button>,
-    priv: <a key="priv" href="/privacidad.html">Privacidad</a>,
-    term: <a key="term" href="/terminos.html">Términos</a>,
-    postula: <button key="postula" type="button" onClick={() => ir('postula')}>Postulaciones</button>,
-    colabora: <button key="colabora" type="button" onClick={() => ir('colabora')}>Colabora</button>,
-    cambios: <button key="cambios" type="button" onClick={() => ir('cambios')}>Changelog</button>,
-  };
-  const orden = (ancho ? 'guia soporte cambios postula colabora gana priv term' : 'gana guia soporte priv term postula colabora cambios').split(' ').map((x) => L[x]);
-  const fin = temporada ? <p className="tmp">{temporada}</p> : null;
+  const bo = (a, t) => <button type="button" onClick={() => ir(a)}>{t}</button>;
   // sin nada en los próximos días, el calendario; mientras baja, el lugar vacío del mismo alto
-  const sin = <div className="px px-t"><p><span>Toda la semana</span><b className="gr">Los eventos</b></p><button type="button" className="gr" onClick={() => ir('eventos')}>Verlos</button></div>, espera = <div className="px" />;
+  const sin = <div className="px px-t"><p><b className="gr">Los eventos</b><span>Los de toda la semana</span></p><button type="button" className="gr" onClick={() => ir('eventos')}>Verlos</button></div>, espera = <div className="px" />;
+  const ancha = ['dashboard', 'mods'].includes(ruta.pagina) ? ' pie-to' : PIE_ANGOSTO.includes(ruta.pagina) ? ' pie-an' : '';
   return (
-    <footer ref={caja} className={(ruta.pagina === 'entrada' ? 'pie-en' : PIE_ANGOSTO.includes(ruta.pagina) ? 'pie-an' : '') + (quieta ? '' : ' pie-fl') + (ancho ? ' pie-n' : '')}><PieTema liga={liga} /><div className="an">
-      {ancho ? (ya ? <Suspense fallback={espera}><PieEvento liga={liga} k={(liga.yo && liga.yo.k) || ''} ir={ir} sin={sin} /></Suspense> : espera) : null}
-      {redes.length ? (
-        <nav className="red" aria-label="Nuestras redes">
-          {redes.map(([r, u]) => (
-            <a key={r} aria-label={RED_NOMBRE[r] || r} title={RED_NOMBRE[r] || r} href={u} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{RED_SVG[r]}</svg></a>
-          ))}
-        </nav>
-      ) : null}
-      <div className="leg">
-        {orden}
-        {ancho ? null : fin}
+    <footer ref={caja} className={'pi' + ancha + (ruta.pagina === 'entrada' ? ' pie-en' : '')}><div className="an">
+      <div className="pi-q"><PieTema liga={liga} />{temporada ? <p className="tmp">{temporada}</p> : null}</div>
+      <div className={'pi-g' + (ancho ? ' ev' : '')}>
+        {ancho ? <section><h2 className="gr">Lo próximo</h2>{ya ? <Suspense fallback={espera}><PieEvento liga={liga} k={(liga.yo && liga.yo.k) || ''} ir={ir} sin={sin} /></Suspense> : espera}</section> : null}
+        {redes.length ? (
+          <nav aria-label="Nuestras redes"><h2 className="gr">Síguenos</h2><div className="red">
+            {redes.map(([r, u]) => (
+              <a key={r} aria-label={RED_NOMBRE[r] || r} title={RED_NOMBRE[r] || r} href={u} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{RED_SVG[r]}</svg></a>
+            ))}
+          </div>{onRedes ? <button type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null}</nav>
+        ) : null}
+        <nav className="leg" aria-label="La Liga"><h2 className="gr">La Liga</h2>{bo('guia', 'Guía')}{bo('postula', 'Postulaciones')}{bo('colabora', 'Colabora')}{bo('cambios', 'Changelog')}</nav>
+        <nav className="leg" aria-label="Ayuda"><h2 className="gr">Ayuda</h2>{bo('soporte', 'Soporte')}<a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a></nav>
       </div>
-      {ancho ? fin : null}
     </div></footer>
   );
 }
@@ -447,7 +437,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <Pie liga={liga} ir={ir} ruta={ruta} quieta={seria} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya pide={U.pide} liga={liga} pagina={ruta.pagina} burbuja={burbuja([ruta.pagina].concat(ruta.partes), !!(dc && dc.id))} estilo={U.lugar()} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
-      {dc && dc.clave && !seria ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
+      {dc && dc.clave ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} quieta={seria} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       {dc && !dc.clave && quiereCamino() && !seria ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       {!seria && entroAlguien() ? <Suspense fallback={null}><Moderar ruta={ruta} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Suspense fallback={<p className="gra" role="status">Cargando tus avisos</p>}><Avisos B={B} liga={liga} dc={dc} ir={ir} cerrar={cerrar} rutaDe={rutaDeAviso} /></Suspense> : null}</Hoja>

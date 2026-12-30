@@ -148,12 +148,36 @@ export function PorServidor({ D, S }) {
   );
 }
 
+/** La página de los links (la de la bio): cuántos la abrieron y qué tocaron, 7 días. `D.d.clics.links` = `{'discord instagram': [estos7, antes7]}` */
+const LINK = { discord: 'Discord', eventos: 'Eventos', videos: 'Videos', ranking: 'Rankings', plazas: 'Plazas', tarjetas: 'Tu tarjeta', 'tienda ropa': 'Tienda de ropa', tienda: 'Tienda', youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', threads: 'Threads', x: 'X', twitch: 'Twitch', kick: 'Kick' };
+const RED = { ...LINK, links: 'Sin saber de dónde', yt: 'YouTube', ig: 'Instagram', tt: 'TikTok', fb: 'Facebook' };
+function DeLosLinks({ D }) {
+  const X = (D.d.clics && D.d.clics.links) || null;
+  if (!X) return null;
+  const que = {}, red = {};
+  Object.entries(X).forEach(([k, v]) => {
+    const i = k.lastIndexOf(' '), q = k.slice(0, i), r = k.slice(i + 1), n = v[0] || 0;
+    if (i < 1 || !n) return;
+    if (q === 'abre') (red[r] = red[r] || [0, 0])[0] += n;
+    else { que[q] = (que[q] || 0) + n; (red[r] = red[r] || [0, 0])[1] += n; }
+  });
+  const Q = Object.entries(que).sort((a, b) => b[1] - a[1]), R = Object.entries(red).sort((a, b) => b[1][0] - a[1][0]), ab = suma(R, (x) => x[1][0]);
+  return (
+    <><h4>La página de los links, en 7 días</h4>
+      {ab || Q.length ? <><p>La abrieron {pl(ab, 'vez', 'veces')}{Q.length ? ' y lo que más tocan es ' + (LINK[Q[0][0]] || Mayu(Q[0][0])) + '.' : '. Nadie tocó un botón todavía.'}</p>
+        {Q.length ? <Barras L={Q.slice(0, 12).map(([k, n]) => [LINK[k] || Mayu(k), n])} /> : null}
+        <Tabla et="De qué red vienen" H={['', 'La abrieron', 'Toques']} L={R.map(([k, v]) => [RED[k] || Mayu(k), mil(v[0]), mil(v[1])])} /></> : <p>Todavía no la abrió nadie desde que se cuenta. Empezó el 30 de diciembre.</p>}
+    </>
+  );
+}
+
 /** ── De dónde llegan ── */
 export function Llegan({ D }) {
   const L = ((D.d.uso || {}).llegadas || []).slice().sort((a, b) => b.n - a.n), t = suma(L, (x) => x.n), nom = (x) => Mayu(limpiaT(String(x).replace(/[-_]/g, ' ')));
   return (
     <Vista t={L.length ? 'La mayoría llega por ' + nom(L[0].de) : 'Todavía nadie llegó por un enlace'}><p>Visitas nuevas de los últimos 30 días, por el enlace que tocaron.</p>
       {L.length ? <><Barras L={L.slice(0, 12).map((x) => [nom(x.de), x.n])} />{L.length > 12 ? <Mas t="Ver todos"><Tabla et="De dónde llegan" H={['', 'Visitas nuevas']} L={L.map((x) => [nom(x.de), mil(x.n)])} /></Mas> : null}</> : null}<p>Sólo cuenta quien llega por un enlace con nombre, como los de cada red.</p>
+      <DeLosLinks D={D} />
       <Haz b={D.d.redes ? 'Ver las redes' : null} va={() => D.va('redes')}>{L.length ? nom(L[0].de) + ' trae ' + cien(L[0].n, t) + ' de cada 100. ' + (L.length > 1 ? 'Lo que menos trae es ' + nom(L[L.length - 1].de) + ': revisa si su enlace se ve.' : 'Pon el enlace también en las otras redes.') : 'Pon el enlace de la página en el perfil de cada red.'}</Haz></Vista>
   );
 }

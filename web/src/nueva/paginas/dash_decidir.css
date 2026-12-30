@@ -490,3 +490,5 @@
 /* elegir varias, en el celular: el cuadrito a la izquierda y el texto a su lado */
 @media(max-width:620px){#sfm .sf-mk>.mk{grid-column:1;grid-row:1/3}#sfm .sf-mk>span{grid-column:2;grid-row:1}#sfm .sf-mk>small{grid-column:2;grid-row:2;justify-self:start;text-align:left}
 #sfm .sf-bn .sf-lo{width:60px;height:60px;align-self:center}}
+/* la radio flota abajo a la izquierda: en tableta, la última fila de respuestas empieza después de ella (30/12/2026) */
+@media(min-width:741px) and (max-width:1180px){#sfm .dd-una .sf-ch>:last-child:is(button),#sfm .dd-una .sf-ch>:last-child button{padding-left:58px}}

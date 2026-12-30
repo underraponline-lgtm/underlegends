@@ -43,6 +43,8 @@
 .en .bar .ma{display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:118%;font-size:19px;line-height:1;margin-right:12px}
 .en .bar nav{display:flex;gap:26px;margin-right:auto;font-weight:800}
 .en .bar nav button{min-height:48px;transition:color .15s}
+/* al medio de la pantalla, como en las demás páginas (Dlx, 30/12/2026) */
+@media(min-width:981px){.en .bar nav{position:absolute;left:50%;margin:0;transform:translateX(-50%)}.en .bar .ent{margin-left:auto}}
 .en .bar .ent{flex:none;text-align:center;min-height:48px;padding:0 18px;background:var(--b);color:#111;font-weight:900}
 .en .esc{position:absolute;inset:0}
 .en .bat>.fig,.en .fon{position:absolute;top:var(--ar);left:calc(-5.4*var(--u));width:var(--an);max-width:none;height:calc(var(--an)*.6675);rotate:-17deg}

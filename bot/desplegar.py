@@ -117,7 +117,7 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            # 🏅 `staff_mes.js` desde el 26/12/2026 (el extra de cada mes para el staff, por área): avisos.js
            'staff_mes.js',
            # 🔎 `probadores.js` desde el 26/12/2026 (los probadores de la página): avisos.js
-           'probadores.js', 'examen_probadores.js',
+           'probadores.js', 'examen_probadores.js', 'encuesta_probadores.js', 'al_dia.js',
            # 👍⭐ `muro_votos.js` desde el 27/12/2026 (el me gusta de los comentarios y nominar): avisos.js
            'muro_votos.js',
            # 🙋 `anotarse.js` desde el 27/12/2026 (anotarse a un evento desde la página): worker.js y avisos.js

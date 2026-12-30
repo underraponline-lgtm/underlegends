@@ -1,12 +1,13 @@
 // LOS DROPS, COMO EN LA MAQUETA (`#/pase/drops`): los que te esperan, cómo ganas uno hoy (el del día y los tres por
 // moverte), qué trae cada uno con sus porcentajes, los más raros y lo último que abriste.
 //
-// ⚠️ SE ABREN CON LA ANIMACIÓN DE HOY (`abrirConEscenario()` de web/src/drops.jsx). Aquí no hay ninguna nueva.
+// ⚠️ SE ABREN CON LAS APERTURAS NUEVAS (`../aperturas/`, por `abrirConEscenario()` de web/src/drops.jsx): una historia al azar cada vez.
+// Con más de diez se pueden abrir todos de una (Dlx, 30/12/2026); sin 3D en el aparato, eso lo hace `VariosDrops`.
 // ⚠️ LOS PORCENTAJES SALEN DEL SERVIDOR (`rarezas` y `rarezas_nido` de `/api/avisos/drops`); sin cuenta no llegan, y se
 // muestran los que hoy usa (`BASE`, copia de DROP_RAREZAS y NIDO_RAREZAS de bot/avisos.js).
 // ⚠️ El drop del día se abre en el acto (`/api/avisos/pase-dia`): no queda guardado para después.
-import { useRef, useState } from 'react';
-import { COFRES, abrirConEscenario, pedirDrops, useDrops } from '../../drops.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { COFRES, abrirConEscenario, abrirReal, abrirVarios, calentarApertura, pedirDrops, useDrops } from '../../drops.jsx';
 import { num } from '../../liga.js';
 import { pedirPase } from '../../pase.js';
 import { Boton } from '../piezas.jsx';
@@ -34,7 +35,7 @@ function queEs(x) {
 }
 const dib = (x) => (x.tipo === 'cofre' ? 'c' + Math.max(0, Math.min(4, Number(x.cofre) || 0)) : x.tipo);
 const llama = (x) => (x.tipo === 'star' ? 'Star Dragon' : x.tipo === 'nido' ? 'Nido' : x.tipo === 'cofre' ? COFRES[x.cofre] || 'Cofre' : 'Dragón Drop');
-const deDonde = (x) => { const o = String(x.origen || ''); return /star:pdia/.test(o) ? 'El del domingo' : /^pdia/.test(o) ? 'El del día' : /merito/.test(o) ? 'Por ganar' : /redes/.test(o) ? 'Por seguir las redes' : /pase|pniv/.test(o) ? 'Del Pase' : /^treg|^tdia/.test(o) ? 'De la Tienda' : /dia/.test(o) ? 'Por moverte' : x.tipo === 'drop' ? 'Para abrir' : llama(x); };
+const deDonde = (x) => { const o = String(x.origen || ''); return /star:pdia/.test(o) ? 'El del domingo' : /^pdia/.test(o) ? 'El del día' : /merito/.test(o) ? 'Por ganar' : /examen/.test(o) ? 'Por el examen' : /redes/.test(o) ? 'Por seguir las redes' : /pase|pniv/.test(o) ? 'Del Pase' : /^treg|^tdia/.test(o) ? 'De la Tienda' : /dia/.test(o) ? 'Por moverte' : x.tipo === 'drop' ? 'Para abrir' : llama(x); };
 /** Los porcentajes de cada clase, por rareza. El Star Dragon sale de Épico para arriba: lo de abajo se junta ahí */
 function porc(L, desde = 0) {
   const t = L.reduce((a, x) => a + x, 0) || 1, P = [0, 1, 2, 3, 4, 5].map((i) => (100 * (L[i] || 0)) / t);
@@ -57,21 +58,25 @@ export function Drops({ liga, dc, M, ir, bajar }) {
   const traba = (x) => con && D.miembro === false && /merito/.test(String((x && x.origen) || ''));
   const c = cer.length, dia = P && P.dia, hoyYa = !!(dia && dia.ya), i0 = dia ? dia.i : -1;
   const pasos = (con && D.dia && D.dia.pasos) || 0, hechosDia = (con && D.dia && D.dia.hechos) || [], marcas = (con && D.dia && D.dia.drops) || [1, 3, 6];
-  const abre = (cual, item, pide, fin) => {
+  useEffect(() => { if (c) calentarApertura(); }, [c > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  const abre = (cual, item, pide, fin, mas) => {
     if (va.current) return;
     va.current = true; setOcup(cual); setMsg('');
-    abrirConEscenario(caja.current, item, pide, () => { va.current = false; setOcup(''); setN((n) => n + 1); pedirDrops(); fin && fin(); })
+    abrirConEscenario(caja.current, item, pide, (R) => { va.current = false; setOcup(''); setN((n) => n + 1); pedirDrops(); fin && fin(R); }, { cofres: con ? D.cofres : null, ...mas })
       .catch(() => { va.current = false; setOcup(''); setMsg('No se pudo abrir. Prueba otra vez.'); });
   };
+  const pideUno = (id, m) => abrirReal(id, m).then((j) => { if (j && j.ok) { hechos.current.add(id); setUlt(j); } return j; });
+  const varios = (ids) => abrirVarios(ids).then((v) => { (v || []).forEach((j, i) => { if (j && j.ok) hechos.current.add(ids[i]); }); return v; });
   const abrir = () => {
     const x = cer.filter((y) => !traba(y));
     if (!x.length) { setMsg('Lo ganaste compitiendo: se abre cuando verifiques tu cuenta. Queda guardado.'); return; }
-    abre('uno', x, (id) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { id }) : Promise.resolve(null)).then((j) => { if (j && j.ok) { hechos.current.add(id); setUlt(j); } return j; }));
+    abre('uno', x, pideUno, null, { elegido: true, varios });
   };
-  // con más de diez, también de a diez. Los cofres no: traen drops adentro y se abren de a uno
+  // con más de diez, también todos de una. `lote`: los mismos, en la ventana de siempre, para el aparato que no dibuja en 3D
   const [lote, setLote] = useState(null);
-  const deUna = cer.filter((x) => x.tipo !== 'cofre' && !traba(x)), otros = lote ? deUna.filter((x) => !lote.includes(x)) : deUna;
-  const abrirDiez = () => { if (!va.current && deUna.length) { setMsg(''); setLote(otros.slice(0, DE_A)); } };
+  const todos = cer.filter((x) => !traba(x));
+  const abrirTodos = () => abre('todos', todos, pideUno, (R) => { if (R && R.puntos) setUlt({ puntos: R.puntos }); },
+    { todos: true, varios, sin3D: () => { va.current = false; setOcup(''); setLote(todos.filter((x) => x.tipo !== 'cofre')); } });
   const abrirHoy = () => {
     if (!dia || hoyYa) return;
     const o = (dia.star ? 'star:' : '') + 'pdia:' + dia.dia;
@@ -111,13 +116,13 @@ export function Drops({ liga, dc, M, ir, bajar }) {
         <div className="ps-dq"><div className="ps-dt">
           <p className="ps-dn">{!dc ? 'Hay uno nuevo cada día.' : !D ? 'Buscando los tuyos.' : c ? <><b className="gr">{c}</b> <span>{c === 1 ? 'te espera' : 'te esperan'} para abrir</span></> : ab.length ? 'Los abriste todos.' : 'Tu primero está a un paso.'}</p>
           <div className="ps-ac">{!dc ? <Boton onClick={entrar}>Entrar y abrir uno</Boton> : c ? <Boton cargando={ocup === 'uno'} onClick={abrir}>{c === 1 ? 'Abrir mi drop' : c > DE_A ? 'Abrir uno' : 'Abrir mis ' + c}</Boton> : hoyYa ? <Boton tono="v" onClick={() => bajar('psdg')}>{pasos > 5 ? 'Ver cuándo hay más' : 'Ganar otro hoy'}</Boton> : null}
-            {deUna.length > DE_A ? <Boton tono="b" onClick={abrirDiez}>Abrir 10 de una</Boton> : null}
+            {todos.length > DE_A ? <Boton tono="b" cargando={ocup === 'todos'} onClick={abrirTodos}>Abrir los {todos.length}</Boton> : null}
             {dc && !hoyYa ? deMi('v') : null}
             <p role="status">{msg ? <b>{msg}</b> : ult ? <><b>Te llevaste {ult.titulo ? 'el título «' + ult.titulo + '»' : ult.puntos ? mil(ult.puntos) + ' Puntos' : 'un premio'}.</b> {ult.titulo || !ult.puntos ? 'Ya está en tu Inventario.' : ''}</> : !dc ? 'Entrar es gratis.' : c ? 'El color del huevo dice qué tan raro es.' : dia && !hoyYa ? 'Entras y es tuyo. Mañana hay otro.' : 'Mañana hay otro del día.'}</p></div>
         </div>
         <div className={'ps-dv dn' + Math.max(1, Math.min(5, grupos.length))} aria-hidden="true">{grupos.length ? grupos.map(([x, t]) => <span key={x.id}><Ve liga={liga} k={dib(x)} /><b>{t}</b></span>) : <span className={con && ab.length ? 'va0' : ''}><Ve liga={liga} k="drop" /><b>&nbsp;</b></span>}</div></div>
       </div></section>
-      {lote ? <VariosDrops liga={liga} lote={lote} quedan={otros.length} hecho={(id, j) => { hechos.current.add(id); setUlt(j); }} mas={abrirDiez} alCerrar={() => { setLote(null); pedirDrops(); }} /> : null}
+      {lote ? <VariosDrops liga={liga} lote={lote} hecho={(id, j) => { hechos.current.add(id); setUlt(j); }} alCerrar={() => { setLote(null); pedirDrops(); }} /> : null}
       <section className="ps-dg" id="psdg" aria-labelledby="psd2"><div className="an"><h2 className="gr" id="psd2">Cómo ganas uno hoy</h2><div className="ps-dx">
         <div className="ps-d1"><h3 className="gr">Uno por entrar</h3><p>Cada día que entras te llevas un Dragón Drop. Si abres los seis, el domingo sale un Star Dragon seguro.</p>
           <ol>{DS.map((d, i) => { const t = i === i0 ? hoyYa : !!(dia && dia.semana && dia.semana[i]); return <li key={i} className={(t ? 'si' : '') + (i === i0 ? ' hoy' : '') + (i0 >= 0 && i < i0 && !t ? ' no' : '')}><span><Ve liga={liga} k={i === 6 ? 'star' : 'drop'} /></span><b>{i === i0 ? 'Hoy' : d}</b></li>; })}</ol>{deMi('n')}</div>

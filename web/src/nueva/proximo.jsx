@@ -45,8 +45,8 @@ export function PieEvento({ liga, k, ir, sin }) {
   const { x, mio } = P;
   return (
     <div className="px">
-      <Escudo sv={x.sv} t={84} />
-      <p><span>{P.vivo ? 'Ahora mismo' : (mio ? 'Te anotaste, ' : 'Lo próximo, ') + cuando(liga, x).replace(/^./, (c) => c.toLowerCase())}</span><b className="gr">{limpio(x.nombre)}</b></p>
+      <Escudo sv={x.sv} t={72} />
+      <p><b className="gr">{limpio(x.nombre)}</b><span>{P.vivo ? 'Ahora mismo' : cuando(liga, x) + (mio ? '. Te anotaste' : '')}</span></p>
       <button type="button" className="gr" onClick={() => ir(sitio(x, mio))}>{mio ? 'Verlo' : P.vivo ? 'Entrar' : 'Anotarme'}</button>
     </div>
   );

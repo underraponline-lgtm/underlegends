@@ -200,21 +200,14 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .bus>.gr{line-height:1}
 .nv-hoja h2.gr{line-height:1!important}
 .fil2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
-:where(.nv) footer{background:#030304;padding:18px 0 34px}
 footer svg polygon{fill:#f6f6f6}
-:where(.nv) footer.pie-an .an{width:min(1280px,100%)}
-:where(.nv) footer .an{width:min(1360px,100%);display:flex;align-items:center;justify-content:space-between;gap:20px 34px;flex-wrap:wrap}
 .red{display:flex;gap:10px;flex-wrap:wrap}
 .red a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--b);color:#0a0a0b;--n:var(--b);transition:background-color .15s,color .15s,rotate .2s var(--sale)}
 .red svg{width:26px;height:26px}
 @media(hover:hover){
 .red a:hover{background:var(--m);color:#fff;--n:var(--m);rotate:-8deg}
-.leg button:hover{color:#fff}
 }
-.leg{display:flex;gap:0 24px;font-size:16px;color:#b9b9b4}
-.leg button{min-height:48px}
 :where(.nv) main{overflow-x:clip}
-.leg button{min-width:44px}
 @media(max-width:350px){
 .aba button{font-size:16px;font-stretch:80%}
 }
@@ -391,7 +384,6 @@ footer svg polygon{fill:#f6f6f6}
 .aba .on{background:var(--v);color:#04110e}
 .aba img{width:27px;height:27px;border-radius:50%}
 .ras{height:46px}
-:where(.nv) footer .an{flex-direction:column;align-items:flex-start}
 .red{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;width:100%}
 .red a{width:auto;height:auto;aspect-ratio:1}
 .red svg{width:54%;height:54%}
@@ -420,7 +412,6 @@ footer svg polygon{fill:#f6f6f6}
 :where(.nv) :where(button,a,summary):active{opacity:.75}
 }
 @media(max-width:430px){
-:where(.nv) footer .leg{column-gap:14px!important}
 }
 img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 :where(.nv) main{min-height:100svh}
@@ -434,8 +425,6 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 @media(max-width:374px){
 .aba.aba button{font-stretch:66%}
 }
-:where(.nv) footer .leg.leg{flex-wrap:wrap}
-:where(.nv) footer .leg .tmp{flex-basis:100%;margin:6px 0 0;font-size:16px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rueda{to{rotate:360deg}}
 }
@@ -493,8 +482,6 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 }
 @media(max-width:350px){.mam{display:none}}
 /* el pie deja lugar a la radio y a lo que flota, y en la Entrada crece con la página */
-@media(min-width:741px){:where(.nv) footer.pie-fl{padding-bottom:108px}}
-@media(max-width:740px){:where(.nv) footer.pie-fl{padding-bottom:calc(156px + var(--sb,0px))}}
 @media(min-width:1420px){footer.pie-en{zoom:1.08}}
 @media(min-width:1520px){footer.pie-en{zoom:1.16}}
 @media(min-width:1620px){footer.pie-en{zoom:1.25}}
@@ -548,9 +535,11 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 /* ── la barra de arriba y la de abajo, con el movimiento de la maqueta (une.js de final_27): ver barra.jsx ── */
 @media(min-width:1320px) and (max-width:1440px){.cab .an{gap:8px 7px}#nav>button{font-size:16px}.cab .ma{flex:none;margin-right:4px;font-size:17px}.cab .ma img{max-width:none}}
 @media(min-width:741px){
-/* al medio de la PANTALLA y siempre en el mismo sitio, diga lo que diga Premium y el logo (Dlx, 28 y 29/12/2026).
-   `--cbx` lo pone barra.jsx: cuánto hay que correrlo desde el medio del hueco, sin pisar a nadie */
+/* las palabras y Premium, juntas, al medio de la PANTALLA y siempre en el mismo sitio (Dlx, 28, 29 y 30/12/2026).
+   `--cbx` lo pone barra.jsx: cuánto hay que correrlas desde el medio del hueco, sin pisar a nadie */
 .cab nav#nav{display:flex;position:relative;margin-inline:auto;gap:2px;left:var(--cbx,0px)}
+.cab:not(.cbq6) nav#nav:has(+.nvprb){margin-right:0}
+.cab .nvprb{position:relative;left:var(--cbx,0px);margin-right:auto}
 .cab .ma,.cab.cbq1 .ma{margin-right:0!important}
 .cab .an{flex-wrap:nowrap}
 .cab .an>*,#nav button{flex:none}
@@ -568,6 +557,8 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab.cbq6 .nvprb{display:none}
 .cab.cbq7 #nav [data-m="5"]{display:none}
 .cab.cbq8 .an{column-gap:7px}
+.cab.cbq9 #nav button{padding-inline:5px;font-size:16px}
+.cab.cbq9 .men{margin-left:4px}.cab.cbq9 .ico{width:44px}.cab.cbq10 #nav [data-m="3"]{display:none}.cab.cbq10 .an{column-gap:3px}
 .abh{display:none}
 }
 .cbl{position:absolute;left:0;bottom:3px;width:100px;height:5px;background:var(--m);transform-origin:0 50%;opacity:0;pointer-events:none;clip-path:polygon(0 18%,100% 0,99.4% 82%,.6% 100%)}
@@ -689,27 +680,50 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 :is(.nx-t,.nx-m) button:active{scale:.97}
 @media(hover:hover) and (pointer:fine){:is(.nx-t,.nx-m) button:hover{filter:brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){:is(.nx-t,.nx-m) button{transition:none}}
-/* ── el pie de la computadora (30/12/2026): lo próximo, las redes y las páginas, en tres columnas y con la misma altura ── */
-footer.pie-n.pie-n{padding-top:34px;border-top:1px solid #26262b}
-footer.pie-n.pie-n .an{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 clamp(34px,4.4vw,76px);align-items:center}
-.pie-n .px{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:132px}
-.pie-n .px .nv-escudo{width:84px!important;height:84px!important;border:0;box-shadow:none}
-.pie-n .px p{margin:0;min-width:0}
-.pie-n .px span{display:block;font-size:16px;font-weight:700;line-height:1.25;color:var(--a)}
-.pie-n .px b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;font-size:clamp(32px,2.7vw,44px);line-height:.98;overflow-wrap:anywhere}
-.pie-n .px button{min-height:54px;padding:0 20px;font-size:25px;color:#fff;background:var(--m);rotate:-1deg;transition:scale .14s cubic-bezier(.23,1,.32,1)}
-.pie-n .px button:active{scale:.97}
-.pie-n .px-t{grid-template-columns:auto auto;justify-content:start;gap:28px}
-footer.pie-n .red{display:grid;grid-template-columns:repeat(4,52px);gap:12px}
-footer.pie-n.pie-n .leg.leg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,44px);gap:0 30px;justify-items:start}
-.pie-n .leg :is(a,button){min-height:44px;padding:0;text-align:left}
-/* Privacidad y Términos, juntas en la tercera columna */
-.pie-n .leg a[href*=privacidad]{grid-column:3;grid-row:1}
-.pie-n .leg a[href*=terminos]{grid-column:3;grid-row:2}
-@media(min-width:1520px){footer.pie-n{zoom:1.12}}
-.pie-n .an>.tmp{grid-column:1/-1;margin:22px 0 0;padding-top:16px;border-top:1px solid #26262b;font-size:16px;font-weight:700;color:#b9b9b4}
-@media(hover:hover) and (pointer:fine){.pie-n .px button:hover{background:#fff;color:#0b0b0c}}
-@media(prefers-reduced-motion:reduce){.pie-n .px button{transition:none}}
+/* ── EL PIE (30/12/2026, Dlx: «esto de abajo debería estar mejor organizado»): un solo margen, y una columna con su título para cada cosa ── */
+footer.pi{background:#030304;border-top:1px solid #26262b;padding:40px 0 108px;color:#fff}
+footer.pi .an{width:min(1360px,100%)}
+footer.pi.pie-an .an{width:min(1280px,100%)}
+/* el Dashboard va a todo el ancho, y su pie con él */
+footer.pi.pie-to .an{width:100%;padding-inline:clamp(12px,2.2vw,40px)}
+.pi-q{display:flex;align-items:center;justify-content:space-between;gap:12px 34px;padding-bottom:24px;border-bottom:2px solid #ffffff2b}
+.pi-m{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;min-width:0}
+.pi-m>:is(.nv-escudo,img){width:58px!important;height:58px!important;object-fit:contain}
+.pi p{margin:0;min-width:0}
+.pi-m b{display:block;font-size:40px;line-height:.95}
+.pi-m span{display:block;margin-top:5px;font-size:16px;font-weight:600;line-height:1.25;color:#deded9}
+.pi .tmp{flex:none;font-size:16px;font-weight:700;color:#deded9}
+.pi-g{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:34px clamp(40px,6vw,110px);align-items:start;padding-top:26px}
+.pi-g.ev{grid-template-columns:minmax(0,1fr) auto auto auto;gap:34px clamp(34px,4.2vw,72px)}
+.pi-g h2{margin:0 0 14px;font-size:27px;line-height:1}
+.pi .leg{display:grid;justify-items:start;min-width:120px}
+.pi .leg :is(a,button){display:flex;align-items:center;min-height:44px;padding:0;font-size:17px;font-weight:500;text-align:left;color:#deded9}
+.pi .leg h2{margin-bottom:5px}
+.pi .nv-leg-rp{min-height:48px;margin-top:8px;padding:0;color:#fff;font-weight:800}
+.pi-g.ev .red{display:grid;grid-template-columns:repeat(4,52px);gap:12px}
+.pi .px{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px 18px;align-items:center;min-height:150px;align-content:start}
+.pi .px .nv-escudo{width:72px!important;height:72px!important;border:0;box-shadow:none}
+.pi .px b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(30px,2.5vw,40px);line-height:1;overflow-wrap:anywhere}
+.pi .px span{display:block;margin-top:6px;font-size:16px;font-weight:700;line-height:1.25;color:var(--a)}
+.pi .px button{grid-column:2;justify-self:start;min-height:52px;padding:0 22px;font-size:25px;color:#fff;background:var(--m);rotate:-1deg;transition:scale .14s cubic-bezier(.23,1,.32,1)}
+.pi .px button:active{scale:.97}
+.pi .px-t{grid-template-columns:minmax(0,1fr)}
+.pi .px-t button{grid-column:1}
+@media(hover:hover) and (pointer:fine){.pi .leg :is(a,button):hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.pi .px button:hover{background:#fff;color:#0b0b0c}}
+@media(prefers-reduced-motion:reduce){.pi .px button{transition:none}}
+/* a los costados sobra pantalla y la radio y los círculos no llegan al texto: no hace falta dejarles lugar abajo */
+@media(min-width:1520px){footer.pi:not(.pie-en){zoom:1.12}footer.pi:not(.pie-to){padding-bottom:52px}}
+/* en la tableta la columna de círculos baja hasta el pie, y tapaba «Términos» */
+@media(max-width:1080px) and (min-width:741px){footer.pi{padding-bottom:150px}}
+@media(max-width:1080px) and (min-width:741px){.pi .red{display:grid;grid-template-columns:repeat(4,52px);gap:12px}}
+@media(max-width:740px){
+footer.pi{padding:28px 0 calc(156px + var(--sb,0px))}
+.pi-q{display:grid;gap:14px;padding-bottom:20px}
+.pi-m b{font-size:36px}
+.pi-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px;padding-top:22px}
+.pi-g>:first-child:not(.leg){grid-column:1/-1}
+.pi-g h2{font-size:26px}
+}
 /* «Tú», la D (Dlx, 30/12/2026): la tarjeta al centro y dos números a cada lado */
 #h-yo .yod{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;margin:-26px -28px 0;padding:32px 28px 12px;text-align:center;background:linear-gradient(rgba(12,12,14,.12),#0f0f11 97%),var(--i-ia-callejon,var(--i-escena)) 50% 22%/cover}
 #h-yo .yod>.nv-tj,#h-yo .yod>.nv-cara{width:146px;padding:0}
@@ -724,3 +738,5 @@ footer.pie-n.pie-n .leg.leg{display:grid;grid-auto-flow:column;grid-template-row
 @media(hover:hover){#h-yo .yod>ul button:hover b{color:var(--a)}}
 @media(max-width:740px){#h-yo .yod{margin:-22px -18px 0;padding:26px 18px 12px}#h-yo .yod>ul{inset:12px 12px auto}}
 @media(max-width:350px){#h-yo .yod .gra span+span:before{display:none}}
+/* la Entrada no lleva barra ni botones flotantes: su pie no guarda lugar para ellos (30/12/2026) */
+@media(max-width:1080px){footer.pi.pie-en{padding-bottom:44px}}

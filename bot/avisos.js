@@ -102,6 +102,7 @@ import * as VG from './voto_gente.js';
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
 import * as PB from './probadores.js';
+import { marcarAhorro } from './al_dia.js';
 // 👍⭐ el me gusta de los comentarios y nominar una publicación (27/12/2026). bot/muro_votos.js
 import * as MV from './muro_votos.js';
 // 🙋 anotarse a un evento desde la página (27/12/2026). Apagado de fábrica. bot/anotarse.js
@@ -4625,7 +4626,7 @@ const RUTAS = {
   // y lo que el ciclo averiguó de la cuenta VIEJA de un «perdí mi cuenta» (`pedidosPrueba()`)
   '/avisos/pedidos-prueba': 'POST',
   // 🤝 el puntaje de cada servidor para «Los tiers» del Dashboard (`bot/tiers.py`): lo manda el ciclo, con su clave
-  '/avisos/tiers-ciclo': 'POST',
+  '/avisos/tiers-ciclo': 'POST', '/avisos/ahorro-ciclo': 'POST',
   // 🔁 quién jugó una sola vez y quién se enfrió, con nombre (`bot/primerizos.py`, con su clave): sólo al Dashboard
   '/avisos/primerizos-ciclo': 'POST',
   // 🧊 los que se frenaron, con nombre (`bot/frenado.py`, con su clave), y «Ya le escribí» desde el Dashboard. Ver bot/frenado.js
@@ -8249,7 +8250,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🙋 PARA EL CICLO, CON SU CLAVE (traen Discord IDs): lo aprobado, cómo salió, y pasar lo de una cuenta a otra
   if (ruta === '/avisos/pedidos-ciclo' || ruta === '/avisos/pedidos-estados' || ruta === '/avisos/mudar-cuenta'
-      || ruta === '/avisos/pedidos-prueba' || ruta === '/avisos/tiers-ciclo' || ruta === '/avisos/antiraid-dlx'
+      || ruta === '/avisos/pedidos-prueba' || ruta === '/avisos/tiers-ciclo' || ruta === '/avisos/ahorro-ciclo' || ruta === '/avisos/antiraid-dlx'
       || ruta === '/avisos/pedidos-leer') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
@@ -8259,6 +8260,13 @@ export async function rutaAvisos(req, env, ruta) {
     // 🔴 los tiers traen el panel de cada socio: con 20.000 caracteres daban 413 desde el 21/10/2026, cuando entró LKR, y
     // los paneles se quedaron con los números de ese día (revisión del 04/11/2026). Viene de la clave del ciclo
     if (crudo.length > (ruta === '/avisos/tiers-ciclo' ? 300000 : 20000)) return json({ error: 'demasiado grande' }, 413);
+    // 🧯 el modo ahorro (30/12/2026, bot/ahorro.py): a la página por la señal de R2 y al objeto, que deja de contar toques y pasos
+    if (ruta === '/avisos/ahorro-ciclo') {
+      let a = null;
+      try { a = JSON.parse(crudo); } catch (e) { a = null; }
+      if (!a || !/^\d{4}-\d\d-\d\d$/.test(String(a.dia || '')) || ![0, 1, 2].includes(a.n)) return json({ error: 'datos' }, 400);
+      await marcarAhorro(env, a.dia, a.n);
+    }
     return elObjeto(env).fetch('https://avisos' + ruta.slice('/avisos'.length), { method: 'POST', body: crudo,
       headers: { 'content-type': 'application/json' } });
   }
@@ -9130,11 +9138,12 @@ export async function rutaAvisos(req, env, ruta) {
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token))) ||
-        (ruta === '/avisos/drop-abrir' && !/^[0-9]{1,12}$/.test(String(d.id || '')))) return json({ error: 'faltan datos' }, 400);
+        (ruta === '/avisos/drop-abrir' && !(Array.isArray(d.ids) ? d.ids.length > 0 && d.ids.length <= DROPS_JUNTOS && d.ids.every((x) => /^[0-9]{1,12}$/.test(String(x)))
+          : /^[0-9]{1,12}$/.test(String(d.id || ''))))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     return elObjeto(env).fetch('https://avisos' + ruta.slice('/avisos'.length), {
-      method: 'POST', body: JSON.stringify({ quien: q.id, id: Number(d.id) || 0 }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify({ quien: q.id, id: Number(d.id) || 0, ids: Array.isArray(d.ids) ? d.ids.map(Number) : undefined, todo: d.todo ? 1 : 0 }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🐣 LAS MISIONES PARA NUEVOS Y LAS REDES (13/11/2026): quién, Discord (o la sesión); si está verificado, KV (`d:`); lo
@@ -10872,6 +10881,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
 // es lo que hace atómico el «¿ya avisé este mensaje?»: dos minutos que se
 // pisan no pueden avisar dos veces.
 
+//: cuántos drops se abren como mucho en un pedido (`dropVarios()`)
+const DROPS_JUNTOS = 20;
 //: cuántos pedidos con sesión puede hacer una persona (ver `sesionFreno()`)
 export const SESION_FRENO = { minuto: 180, hora: 2500 };
 export class Avisos {
@@ -11850,6 +11861,12 @@ export class Avisos {
     if (this.estadoMem && this.estadoMem.has(k) && this.estadoMem.get(k) === null) return;
     try { this.sql.exec('DELETE FROM estado WHERE k = ?', k); } catch (e) { /* la vence su tiempo */ }
     if (this.estadoMem) this.estadoMem.set(k, null);
+  }
+
+  /** 🧯 Cuánto hay que ahorrar hoy (0, 1 o 2): lo dejó `bot/ahorro.py`, y es del día de Cloudflare en que se midió */
+  ahorrando(ahora = Date.now()) {
+    const a = this.leer('ahorro');
+    return a && a.dia === new Date(ahora).toISOString().slice(0, 10) ? Number(a.n) || 0 : 0;
   }
 
   /**
@@ -13489,7 +13506,7 @@ export class Avisos {
         const v = ruta === '/libre-crear' ? this.libreCrear(d) : ruta === '/libre-resultado' ? this.libreResultado(d) : this.libreCancelar(d);
         return json(v, v.error ? 400 : 200);
       }
-      if (ruta === '/drop-abrir') { const v = this.dropAbrir(String(d.quien || ''), Number(d.id)); return json(v, v.error ? 400 : 200); }
+      if (ruta === '/drop-abrir') { const v = Array.isArray(d.ids) ? this.dropVarios(String(d.quien || ''), d.ids) : d.todo ? this.dropTodo(String(d.quien || ''), Number(d.id)) : this.dropAbrir(String(d.quien || ''), Number(d.id)); return json(v, v.error ? 400 : 200); }
       if (ruta === '/promo-vio') return this.promoVio(d);
       if (ruta === '/promo-extender') return this.promoExtender(d);
       if (ruta === '/pedir') return this.pedir(d);
@@ -13523,6 +13540,11 @@ export class Avisos {
       if (ruta === '/antiraid-vuelta') return json(await this.antiraidRonda());
       if (ruta === '/ligas-vuelta') return json(await this.ligasRonda());
       // 🤝 el puntaje de los servidores: sólo lo guarda, tal cual, para el Dashboard (nunca sale a la página)
+      if (ruta === '/ahorro-ciclo') {
+        const va = d && d.n ? { dia: String(d.dia), n: d.n, que: String(d.que || '').slice(0, 20), pct: Number(d.pct) || 0 } : null, ya = this.leer('ahorro');
+        if (JSON.stringify(va) !== JSON.stringify(ya)) this.guardar('ahorro', va);
+        return json({ ok: true });
+      }
       if (ruta === '/tiers-ciclo') {
         if (!d || !Array.isArray(d.servidores) || d.servidores.length > 60) return json({ error: 'datos' }, 400);
         // 🔎 y dónde ya está el bot sin ser de la Liga (26/11/2026): el Dashboard los ofrece para sumar con un botón
@@ -13720,7 +13742,7 @@ export class Avisos {
       if (ruta === '/dueno-socios') { if (d && d.accion) await this.socioPaginaDlx(d); return json(this.socioRegistro()); }
       if (ruta === '/socio-pagina') return json(await this.socioPagina(d));
       if (ruta === '/socio-perfil') return json(await this.socioPerfil(d));
-      if (ruta === '/clics') { await this.pasosAnotar(d); return this.clics(d); }
+      if (ruta === '/clics') { if (this.ahorrando()) return json({ ok: true }); await this.pasosAnotar(d); return this.clics(d); }
       // 👣 qué lleva a qué: los números (Dashboard y herramienta) y el camino de una persona (sólo Dlx)
       if (ruta === '/dueno-pasos') return json(d && d.quien ? this.pasosPersona(d.quien) : d && d.sem ? this.pasosSemana(d.sem) : this.pasosResumen());
       if (ruta === '/error-pagina') return this.errorPagina(d);
@@ -21547,6 +21569,23 @@ export class Avisos {
     return { mostrar: true, n };
   }
 
+  /** 🐉 Lo mismo que `dropAbrir()`, y si es un cofre abre también lo que trae: va en `dentro`, en el orden de `nuevos`. Lo pide la
+   *  página nueva (30/12/2026), que muestra de una vez lo que ganaste y no otra cosa cerrada */
+  dropTodo(quien, id) {
+    const v = this.dropAbrir(quien, id);
+    if (v && v.ok && v.tipo === 'cofre') v.dentro = (v.nuevos || []).map((x) => this.dropAbrir(quien, x.id));
+    return v;
+  }
+
+  /** 🐉 VARIOS DE UNA, EN UN SOLO PEDIDO (30/12/2026, Dlx: «si son más de 10 Drops, tengamos la opción de abrir todos»). De a uno,
+   *  60 drops eran más de cien pedidos: se pasaba del techo por persona (`SESION_FRENO`) y a esa persona le fallaba el resto de la
+   *  página por un minuto. Cada uno se decide igual que siempre; `v` lleva lo de cada id, en su orden */
+  dropVarios(quien, ids) {
+    const L = [...new Set((ids || []).map(Number))].slice(0, DROPS_JUNTOS);
+    if (!L.length || !/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
+    return { ok: true, v: L.map((id) => this.dropTodo(quien, id)) };
+  }
+
   /** 🐉 Abrir un drop (`/avisos/drop-abrir`): la rareza y el premio los decide el objeto, una sola vez */
   dropAbrir(quien, id) {
     if (!/^[0-9]{5,25}$/.test(quien) || !Number.isInteger(id)) return { error: 'faltan datos' };
@@ -28175,7 +28214,9 @@ export class Avisos {
         desde(a), desde(b)).toArray()) (out[f.k] = out[f.k] || [0, 0])[i] = f.n;
     }
     const top = Object.entries(out).sort((x, y) => y[1][0] - x[1][0] || y[1][1] - x[1][1]).slice(0, 80);
-    return { n: Object.fromEntries(top), desde: (this.sql.exec('SELECT MIN(dia) AS d FROM clics').toArray()[0] || {}).d || null };
+    // 🔗 la página de los links (`links:<qué> <de qué red>`, 30/12/2026), aparte: con poca gente no llega a las 80 más tocadas
+    const links = Object.fromEntries(Object.entries(out).filter(([k]) => k.startsWith('links:')).map(([k, v]) => [k.slice(6), v]).slice(0, 200));
+    return { n: Object.fromEntries(top), links, desde: (this.sql.exec('SELECT MIN(dia) AS d FROM clics').toArray()[0] || {}).d || null };
   }
 
   /** 📊 Las secciones de los últimos 7 días y de los 7 anteriores, sumadas: `{s: [estos7, anteriores7]}`, y desde

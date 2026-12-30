@@ -10,6 +10,7 @@
 // 🧪 `?prev=ahora`: tres llamadas de muestra en los primeros servidores del lobby, para verlo sin que haya nadie hablando.
 import { useEffect, useState } from 'react';
 import { Ico } from './piezas.jsx';
+import { alCambiar } from './al_dia.js';
 
 const CADA_MS = 60000;
 
@@ -27,14 +28,16 @@ function muestra(liga, ahora) {
 // ⚡ UN SOLO PEDIDO PARA TODOS LOS QUE LO USAN (26/12/2026): también lo miran las tarjetas de los eventos de nuevos y de regreso
 // (lobby_eventos.jsx, el campo `pr`). Lo que llega queda en `window.AHORA` y se avisa con `lg:ahora`
 let ultAhora = 0;
-function pedirAhora() {
-  if (document.hidden || Date.now() - ultAhora < CADA_MS - 5000) return;
+function pedirAhora(ya) {
+  if (ya !== true && (document.hidden || Date.now() - ultAhora < CADA_MS - 5000)) return;
   ultAhora = Date.now();
-  fetch('/api/ahora', { headers: { accept: 'application/json' } })
+  fetch('/api/ahora' + (ya === true ? '?r=' + ultAhora : ''), { headers: { accept: 'application/json' } })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { if (j && Array.isArray(j.ll)) { window.AHORA = j; window.dispatchEvent(new Event('lg:ahora')); } })
     .catch(() => {});
 }
+
+if (typeof window !== 'undefined') alCambiar(['ajustes'], () => { if (window.AHORA) pedirAhora(true); });
 
 /** `{t, ll, pr?}` de `/api/ahora`, al día cada minuto mientras la pestaña se ve. `null` hasta la primera respuesta. */
 export function useAhora() {
@@ -44,10 +47,11 @@ export function useAhora() {
     window.addEventListener('lg:ahora', f);
     f();
     pedirAhora();
-    const t = setInterval(pedirAhora, CADA_MS);
+    const otra = () => pedirAhora();
+    const t = setInterval(otra, CADA_MS);
     // al volver a la pestaña, lo de ahora (si pasó el minuto): no lo de cuando se fue
-    document.addEventListener('visibilitychange', pedirAhora);
-    return () => { window.removeEventListener('lg:ahora', f); clearInterval(t); document.removeEventListener('visibilitychange', pedirAhora); };
+    document.addEventListener('visibilitychange', otra);
+    return () => { window.removeEventListener('lg:ahora', f); clearInterval(t); document.removeEventListener('visibilitychange', otra); };
   }, []);
   return d;
 }

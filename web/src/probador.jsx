@@ -32,7 +32,7 @@ export const vinoAProbar = (() => {
 export function Probador({ dc, pag }) {
   const r = useRacha(!!dc);
   const p = r && r.prob;
-  // sin la invitación en la mano, al que se salió o todavía no le toca no se le dice nada
+  // sin la invitación en la mano, al que se salió, le falta verificarse o todavía no le toca no se le dice nada
   const sirve = p && (p.e === 'invitado' || p.e === 'va' || p.e === 'listo') ? p : vinoAProbar ? (dc ? (r ? p || { e: 'otro' } : null) : { e: 'entrar' }) : null;
   return sirve ? <Suspense fallback={null}><Barra p={sirve} pag={pag} /></Suspense> : null;
 }

@@ -19,6 +19,7 @@ import { HistoriaPago, usePagadas } from './historia_pago.jsx';
 import { VerHistoria, borrarHistoria, fondoH, useHistorias } from './mi_historia.jsx';
 import { Adelanto } from './adelanto.jsx';
 import { cargando } from './partes.jsx';
+import { quieto } from '../anima.js';
 
 const Subir = lazy(() => import('./historia_nueva.jsx').catch(() => ({ default: () => null })));
 
@@ -170,7 +171,7 @@ export default function Historias({ liga, ir }) {
       {sube ? <Suspense fallback={null}><Subir liga={liga} k={yoK} alCerrar={() => setSube(false)} alSubir={() => {}} /></Suspense> : null}
       {paga ? <HistoriaPago liga={liga} x={paga} ir={ir} cerrar={() => setPaga(null)} /> : null}
       {abierta !== null && raiz ? createPortal(
-        <div className="hsv app noche"><Visor liga={liga} grupos={grupos} abierto={Math.max(0, grupos.findIndex((g) => g.id === abierta))} onCerrar={cerrar} onVisto={visto} vistos={vistos} raiz={portal} /></div>, raiz) : null}
+        <div className={'hsv app noche' + (quieto() ? ' calma' : '')}><Visor liga={liga} grupos={grupos} abierto={Math.max(0, grupos.findIndex((g) => g.id === abierta))} onCerrar={cerrar} onVisto={visto} vistos={vistos} raiz={portal} /></div>, raiz) : null}
       {raiz ? createPortal(<div className="hsv app noche"><VentanaVideo /></div>, raiz) : null}
     </>
   );

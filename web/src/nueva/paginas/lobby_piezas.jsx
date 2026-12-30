@@ -643,6 +643,8 @@ function noticiasDe(liga) {
   }
   return N.slice(0, 5);
 }
+/** Lo oficial lleva una escena nuestra detrás, una distinta por novedad (30/12/2026: era una franja rosa con la insignia, y al ancho de la PC quedaba en 17 px) */
+const DE_LIGA = ['ia-plaza', 'ia-callejon', 'ia-metro', 'escena'];
 export function Noticias({ liga, ir }) {
   useComentarios();
   const N = useMemo(() => noticiasDe(liga), [liga]);
@@ -686,10 +688,10 @@ export function Noticias({ liga, ir }) {
   };
   const flecha = (d) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={d} /></svg>;
   return (
-    <div className="dia nti" ref={caja}>
+    <div className="dia nti" ref={caja}><i className="cin" />
       <div className={'hj' + (quieto() ? '' : ' cam')} key={n}>
         <button type="button" onClick={abrir}><span className="gr">{x.of ? corto(x.tit) : x.tit}</span><p>{tx}</p></button>
-        {x.of ? <figure className="li">{r2 ? <Foto src={r2 + '/web/k-insignia-oro.webp'} lazy={false} /> : null}</figure>
+        {x.of ? <figure className="li">{r2 ? <Foto src={r2 + '/web/' + DE_LIGA[N.filter((z) => z.of).indexOf(x) % DE_LIGA.length] + '.webp'} lazy={false} /> : null}</figure>
           : <figure className={x.caras.length > 1 ? 'do' : undefined}>{x.caras.map((c, j) => <Cara key={c.k || j} k={c.k || undefined} n={c.n} t={0} grande lazy={false} />)}</figure>}
       </div>
       {x.it ? (

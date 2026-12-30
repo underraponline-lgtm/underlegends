@@ -3,6 +3,7 @@
 // ⚠️ No se salta ni se adelanta. Entra y sale de a poco, y cede sola cuando se abre un video o una historia. Con la radio
 // apagada (`on: 0` en `/api/radio`) no se dibuja nada.
 // Vive siempre abajo a la izquierda y no se mueve (Dlx, 29/12/2026); el lápiz de moderador va justo encima (`--ra`).
+import { alCambiar } from '../al_dia.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
@@ -24,8 +25,9 @@ const IOS = typeof navigator !== 'undefined' && (/iP(hone|ad|od)/.test(navigator
 let radioP = null, radioT = 0;
 function pedirRadio() {
   if (radioP && Date.now() - radioT < 120000) return radioP;
+  const otra = radioP && !radioT;
   radioT = Date.now();
-  radioP = fetch('/api/radio', { headers: { accept: 'application/json' } }).then(async (r) => {
+  radioP = fetch('/api/radio' + (otra ? '?r=' + radioT : ''), { headers: { accept: 'application/json' } }).then(async (r) => {
     if (!r.ok) return null;
     const j = await r.json().catch(() => null);
     if (!j || !j.ok) return null;
@@ -135,7 +137,8 @@ const chico = () => W.innerWidth <= 740;
 // enlace»). Ahí va como en el celular, sólo el círculo y pegada al borde; al pasar por encima sale el nombre
 const bajo = () => !chico() && W.innerHeight < 820;
 
-export default function Radio({ liga, ir, conBarra, alMover }) {
+/** `chica`: sólo el círculo, sin que el nombre salga solo (páginas de trabajo: tapaba los campos) */
+export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [R, setR] = useState(null);
   const [cn, setCn] = useState(() => (S('cn') == null ? ajx().canal || 0 : Number(S('cn')) || 0));
   const [on, setOn] = useState(() => S('on') !== '0' && !(ajx().callado && S('on') !== '1'));
@@ -155,11 +158,13 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
     let vivo = true;
     // una respuesta que falla no apaga la radio: queda lo que había
     const pide = () => pedirRadio().then((j) => { if (vivo && j) setR(j); });
+    // 📡 «En vivo» del Dashboard: sacar o sumar una canción se oye enseguida
+    const suelta = alCambiar(['radio'], () => { radioT = 0; pide(); });
     pide();
     const t = setInterval(() => { if (!document.hidden) pide(); }, 150000);
     const vis = () => { if (!document.hidden) pide(); };
     document.addEventListener('visibilitychange', vis);
-    return () => { vivo = false; clearInterval(t); document.removeEventListener('visibilitychange', vis); if (P.a) va(0, 400, () => P.a.pause()); };
+    return () => { vivo = false; suelta(); clearInterval(t); document.removeEventListener('visibilitychange', vis); if (P.a) va(0, 400, () => P.a.pause()); };
   }, []);
   const canales = R && R.on ? (R.canales || []).filter((c) => c && (c.l || []).length) : [];
   const canal = canales[Math.min(cn, canales.length - 1)] || null;
@@ -233,7 +238,7 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
   // pantallas grandes. Con el mouse encima vuelve, y quien eligió «Con nombre» lo ve siempre
   const [recien, setRecien] = useState(true);
   useEffect(() => { setRecien(true); const t = setTimeout(() => setRecien(false), 7000); return () => clearTimeout(t); }, [src, hay]);
-  const vista = vi || (chico() || bajo() || !recien ? 'c' : 'n');
+  const vista = vi || (chica || chico() || bajo() || !recien ? 'c' : 'n');
   useLayoutEffect(() => {
     const e = n.current;
     if (!e) return;

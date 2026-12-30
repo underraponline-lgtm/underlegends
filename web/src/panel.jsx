@@ -15,6 +15,7 @@
 // ⚠️ SIN DEGRADÉS: cada panel lleva su color en un fondo teñido y un borde (la regla del remake), no en un degradé.
 // ⚠️ Los comentarios de los personajes de la Liga son BOTS y lo dicen (`bot`): Dlx, «Liga characters as bots yeah».
 import { RZ } from './tienda_rz.js';
+import { alCambiar } from './al_dia.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { diaISO, hora, limpio, num, siglaDe, srcLogo, utc } from './liga.js';
 import { Bandera, Cara, Ico, accion, nombrePais, useCampana } from './piezas.jsx';
@@ -362,7 +363,9 @@ export function useSorteo(dc) {
       guardar(sorteoDeAca(d));
     });
     return () => { vivo = false; };
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [id]);
+  // 📡 abrir, cambiar o cerrar un sorteo desde el Dashboard
+  useEffect(() => alCambiar(['sorteo'], () => pasePost('sorteo', {}).then((d) => { if (d) guardar(sorteoDeAca(d)); })), [id]); // eslint-disable-line react-hooks/exhaustive-deps
   return [S || null, (d) => guardar(sorteoDeAca(d) || S)];
 }
 function SorteoCorto({ liga, dc, S, entro }) {

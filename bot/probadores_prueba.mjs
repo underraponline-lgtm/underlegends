@@ -211,6 +211,19 @@ else {
   r = await exa({ preguntas: PR, si: true });
   ok(r.prob.examen.si === 1 && r.prob.examen.preguntas.length === 14 && P.tuyo(o, DANI).ex.e === 'rendir', 'prendido, a quien terminó le toca', r.prob && r.prob.examen);
   ok((await yo(ANA, 'examen')).error === 'no', 'quien no es probador, no');
+  // de fábrica, 9 para el Pase y 5 para el Drop. Lo que sigue se prueba con 7, y sin Drop
+  ok(r.prob.examen.pasa === 9 && r.prob.examen.drop === 5 && P.tuyo(o, DANI).ex.pasa === 9 && (await exa({ drop: 11 })).error && (await exa({ baul: -1 })).error && (await exa({ puntos: 5000 })).error
+    && JSON.stringify(P.tuyo(o, DANI).ex.esc) === '[[9,"premium","baul"],[8,"baul"],[7,"nido"],[5,"star"]]' && P.tuyo(o, DANI).ex.pts === 500, 'con 9 el Pase y un Baúl, con 8 el Baúl, con 7 un Nido, desde 5 un Star Dragon, y 500 Puntos por entregarlo', P.tuyo(o, DANI).ex);
+  await exa({ pasa: 7, drop: 0, nido: 0, baul: 0, puntos: 0 });
+  ok(JSON.stringify(P.tuyo(o, DANI).ex.esc) === '[[7,"premium"]]', 'los que Dlx apaga no se prometen');
+  // 📋 qué le pareció, antes de empezar
+  const EN = { gusto: ['lobby', 'tienda'], costo: ['nada'], veloz: ['normal'], vuelve: ['si'], falta: 'Más <b>batallas</b>.' };
+  const enc = (q, x) => { o.probFreno = null; return P.responder(o, { quien: q, op: 'encuesta', r: x }); };
+  ok(P.tuyo(o, DANI).ex.enc.length === 5 && (await yo(DANI, 'examen')).error === 'encuesta', 'sin contestar qué le pareció, el examen no empieza');
+  ok([{}, null, [], { ...EN, gusto: [] }, { ...EN, gusto: ['lobby', 'eventos', 'plazas', 'pase'] }, { ...EN, costo: ['nada', 'lobby'] }, { ...EN, veloz: ['otra'] }, { ...EN, vuelve: ['si', 'si'] }].every((x) => enc(DANI, x).error === 'faltan respuestas'), 'vacía, de más, repetida o con algo que no está: no entra');
+  ok(enc(ANA, EN).error === 'no' && enc(DANI, EN).ok && !P.tuyo(o, DANI).ex.enc && enc(DANI, { ...EN, veloz: ['lenta'] }).ok, 'contestada, sigue el examen');
+  r = (await due({ op: 'ver' })).prob.encuesta;
+  ok(r.n === 1 && r.q.length === 4 && r.q[0].ops.find((x) => x[0] === 'tienda')[2] === 1 && r.q[2].ops.map((x) => x[2]).join() === '0,1,0' && r.tx[0].tx === 'Más bbatallas/b.' && r.tx[0].n === 'Dani', 'el Dashboard la suma, y la primera es la que vale', r);
   // el día que abre
   r = await exa({ abre: '2099-01-03' });
   ok(!r.error && P.tuyo(o, DANI).ex.e === 'pronto' && P.tuyo(o, DANI).ex.d === '2099-01-03' && (await yo(DANI, 'examen')).error === 'no_va' && (await exa({ abre: '2027-13-40' })).error, 'antes del día que abre se ve cuándo es y no se rinde; un día que no existe, no');
@@ -255,8 +268,93 @@ else {
   const pe = (await due({ op: 'ver' })).prob, gd = pe.gente.find((x) => x.id === DANI);
   ok(gd.ex.paso === 1 && gd.ex.intento === 2 && gd.premio > 0 && pe.examen.preguntas.reduce((a, x) => a + x.mal, 0) === 7 && pe.examen.preguntas[0].s === 15, 'el Dashboard ve quién pasó, en qué pregunta falla la gente y cuánto tiempo tiene cada una', [gd, pe.examen.preguntas.map((x) => x.mal)]);
   await due({ op: 'quitar', id: DANI });
-  ok(!o.sql.exec('SELECT 1 AS x FROM prob_examen').toArray().length && vales().length === 1, 'al quitarlo se va su examen y no su premio');
+  ok(!o.sql.exec('SELECT 1 AS x FROM prob_examen').toArray().length && !o.sql.exec('SELECT 1 AS x FROM prob_encuesta').toArray().length && vales().length === 1, 'al quitarlo se va su examen y no su premio');
   await exa({ si: false }); await due({ op: 'fechas', grupo: 3 });
+
+  // 📣 LA PRUEBA ABIERTA A TODOS (30/12/2026): entra solo quien está verificado, el Premium es para los primeros que pasan, y la prende Dlx
+  {
+  const GENTE = Array.from({ length: 4 }, (_, i) => ['71000000000000000' + i, 'Solo' + i]), SIN = '720000000000000001';
+  o.guardar('roles_dir', { t: 'x', dir: DIR.concat(GENTE.map(([id, n]) => ({ k: n.toLowerCase(), n, id, a: {} }))) });
+  const [G0, G1, G2, G3] = GENTE.map((x) => x[0]), pb = (x, roles) => due({ op: 'publica', publica: x, roles: roles || ['owner'] });
+  ok(P.tuyo(o, G0) === undefined && (await yo(G0, 'aceptar')).error === 'no', 'abierta a todos: apagada de fábrica, no le viaja nada a nadie');
+  ok((await pb({ si: true, hasta: hoy }, ['admin'])).error && (await pb({ si: true })).error && (await pb({ hasta: dia(-1) })).error && (await pb({ hasta: dia(80) })).error && (await pb({ premios: 99 })).error, 'no la abre un admin, ni sin último día, ni con uno pasado o de meses');
+  await due({ op: 'nueva', puerta: 'probadores', si: false });
+  r = await pb({ si: true, hasta: hoy, premios: 1 });
+  ok(r.prob.nueva.probadores === 1 && r.prob.examen.cierra === hoy, 'y la página nueva para quien acepta; el examen cierra el mismo día', r.prob && r.prob.nueva);
+  ok(!r.error && r.prob.publica.si === 1 && r.prob.publica.abierto && r.prob.publica.quedan === 1 && r.prob.examen.si === 1, 'al abrirla se prende también el examen: sin él no habría cómo ganarse el Premium', r.prob && r.prob.publica);
+  ok(P.tuyo(o, G0).pub === 1 && P.tuyo(o, G0).quedan === 1 && P.tuyo(o, SIN).e === 'sinver' && (await yo(SIN, 'aceptar')).error === 'sinver', 'el verificado ve la invitación; quien no lo está, que falta eso');
+  ok((await yo(G0, 'si')).error === 'no' && !o.sql.exec('SELECT 1 AS x FROM prob_gente WHERE quien = ?', G0).toArray().length, 'verla no anota a nadie: hasta que acepta no hay nada suyo');
+  r = await yo(G0, 'aceptar');
+  ok(r.ok && r.nueva === 1 && r.prob.e === 'va' && 's' in r.prob && P.esProbador(o, G0) && P.veNueva(o, G0) === 1, 'al aceptar entra solo y ya le toca la página nueva', r);
+  await due({ op: 'nueva', puerta: 'probadores', si: false });
+  const rinde = async (q, bien) => {
+    for (const t of P.config(o).tareas) await yo(q, 'si', { tarea: t.id });
+    const p2 = (op, r2) => { const j = P.responder(o, { quien: q, op, r: r2 }); o.probFreno = null; return (j.prob || {}).ex; };
+    enc(q, EN);
+    let f = p2('examen');
+    for (let i = 0; i < 10; i++) f = p2('responder', [i, cual(f, i < bien)]);
+    return f;
+  };
+  await yo(G1, 'aceptar'); await yo(G2, 'aceptar');
+  // G1 lo tiene abierto cuando se reparte el último
+  for (const t of P.config(o).tareas) await yo(G1, 'si', { tarea: t.id });
+  enc(G1, EN); o.probFreno = null; await yo(G1, 'examen');
+  const x0 = await rinde(G0, 7), nVal = vales().length;
+  ok(x0.e === 'paso' && !x0.sin && P.publica(o).dados === 1 && P.publica(o).quedan === 0 && nVal === 2, 'el primero que pasa se lleva el Premium y se descuenta', [x0, P.publica(o), nVal]);
+  ok(P.tuyo(o, G3) === undefined && (await yo(G3, 'aceptar')).error === 'cerrado', 'sin Premium por dar, no se invita a nadie más');
+  let f1 = P.tuyo(o, G1).ex;
+  for (let i = 0; i < 10; i++) { o.probFreno = null; f1 = (await yo(G1, 'responder', { r: [i, cual(f1, true)] })).prob.ex; }
+  ok(f1.e === 'paso' && f1.sin === 1 && vales().length === 2, 'quien lo tenía empezado y pasa después: se le dice que ya se repartieron', f1);
+  o.probFreno = null; for (const t of P.config(o).tareas) await yo(G2, 'si', { tarea: t.id });
+  ok(P.tuyo(o, G2).ex.e === 'agotado' && (await yo(G2, 'examen')).ok !== true, 'y a quien termina las tareas tarde no se le promete uno', P.tuyo(o, G2));
+  // a los que invitó Dlx se les da siempre, y a quien ya lo tiene no se le pide el examen
+  await due({ op: 'fechas', grupo: 1, desde: hoy, hasta: hoy }); await due({ op: 'sumar', id: EVA, grupo: 1 }); await yo(EVA, 'aceptar');
+  const x1 = await rinde(EVA, 8);
+  ok(x1.e === 'paso' && !x1.sin && vales().length === 3 && P.publica(o).dados === 1, 'al invitado se le da igual, y no gasta de los de todos', [x1, P.publica(o)]);
+  await due({ op: 'sumar', id: DANI, grupo: 1 }); await yo(DANI, 'aceptar'); o.probFreno = null;
+  for (const t of P.config(o).tareas) await yo(DANI, 'si', { tarea: t.id });
+  const antesP = P.tuyo(o, DANI).ex.e; await due({ op: 'premio', id: DANI, si: true });
+  ok(antesP === 'rendir' && !('ex' in P.tuyo(o, DANI)), 'con el premio ya dado, no se le pide el examen');
+  // 💬 el comentario del final: opcional, uno por persona, y sólo de quien terminó
+  o.probFreno = null;
+  ok((await yo(G0, 'comentar', { tx: 'a' })).error === 'texto' && (await yo(G0, 'comentar', { tx: 'Me costó encontrar la llave.' })).ok && (await yo(G0, 'comentar', { tx: 'La llave, más arriba.' })).ok, 'el comentario del final entra, y se puede cambiar');
+  r = await due({ op: 'ver' });
+  ok(r.prob.finales.length === 1 && r.prob.finales[0].tx === 'La llave, más arriba.' && r.prob.finales[0].n === 'Solo0' && r.prob.publica.n === 3, 'y se lee en el Dashboard, el último de cada uno', r.prob.finales);
+  // 🪜 la escalera: uno por escalón, también a quien pasa
+  const drops = (q) => o.sql.exec("SELECT origen, min FROM drops WHERE quien = ? AND origen LIKE '%examen%'", q).toArray();
+  await pb({ premios: 0 });
+  ok(P.tuyo(o, G3).pub === 1 && !('quedan' in P.tuyo(o, G3)) && P.tuyo(o, G3).hasta === hoy, 'sin tope: se vuelve a invitar, y no dice que queden', P.tuyo(o, G3));
+  await exa({ pasa: 9, drop: 5, nido: 7, baul: 8, puntos: 500 }); o.probFreno = null; await yo(G3, 'aceptar');
+  const d5 = await rinde(G3, 5);
+  ok(d5.e === 'no' && d5.dio === 'star' && drops(G3).length === 1 && drops(G3)[0].min === 2 && drops(G3)[0].origen === 'star:examen' && !vales().some((x) => x.k === 'solo3'), 'con cinco: un Star Dragon y no el Pase', [d5, drops(G3)]);
+  await exa({ cierra: '' });
+  const m2 = Date.now() + 86400000, p3 = (op, r2) => { const j = P.responder(o, { quien: G3, op, r: r2 }, m2); o.probFreno = null; return (j.prob || {}).ex; };
+  let g3 = p3('examen'); for (let i = 0; i < 10; i++) g3 = p3('responder', [i, cual(g3, i < 9)]);
+  ok(g3.e === 'paso' && g3.bien === 9 && g3.dio === 'baul' && drops(G3).map((x) => x.origen).join() === 'star:examen,cofre5:2:examen' && vales().some((x) => x.k === 'solo3'), 'al otro día, con nueve: el Pase y el Baúl, que es de un escalón más alto', [g3, drops(G3)]);
+  // 📅 el último día para rendirlo
+  await due({ op: 'premio', id: DANI, si: false });
+  ok((await exa({ abre: dia(2), cierra: hoy })).error, 'no puede cerrar antes de abrir');
+  await exa({ cierra: hoy });
+  const tarde = Date.now() + DIA + 30 * 60000;
+  ok(P.tuyo(o, DANI).ex.e === 'rendir' && P.tuyo(o, DANI, tarde).e === 'paso' && P.responder(o, { quien: DANI, op: 'examen' }, tarde).error === 'no_va', 'el último día se rinde y al otro ya no', P.tuyo(o, DANI, tarde));
+  o.probFreno = null; const x2 = await rinde(DANI, 3);
+  const pdt = (q) => o.sql.exec("SELECT monto FROM tienda WHERE quien = ? AND id LIKE 'examen:%'", q).toArray().map((x) => x.monto).join();
+  ok(x2.dio === 'puntos' && x2.pts === 500 && pdt(DANI) === '500' && !drops(DANI).length, 'con tres: los Puntos por entregarlo', [x2, pdt(DANI)]);
+  // el segundo intento da otro sólo si sube de escalón
+  await exa({ cierra: '' });
+  const m3 = Date.now() + DIA, otro = (bien) => { const p4 = (op, r2) => { const j = P.responder(o, { quien: DANI, op, r: r2 }, m3); o.probFreno = null; return (j.prob || {}).ex; }; let f = p4('examen'); for (let i = 0; i < 10; i++) f = p4('responder', [i, cual(f, i < bien)]); return f; };
+  const x3 = otro(2);
+  ok(x3.e === 'no' && !x3.dio && pdt(DANI) === '500', 'otra vez con menos de cinco: no paga dos veces', [x3, pdt(DANI)]);
+  o.sql.exec('DELETE FROM prob_examen WHERE quien = ? AND intento = 2', DANI);
+  const x4 = otro(7);
+  ok(x4.dio === 'nido' && drops(DANI).map((x) => x.origen).join() === 'nido:examen' && A.tipoDrop('nido:examen') === 'nido' && A.cofreDe('cofre5:2:examen') === 2, 'y con siete sube: un Nido', [x4, drops(DANI)]);
+  ok(x2.e === 'no' && x2.ult === 1, 'si no pasa el último día, no se le promete uno mañana', x2);
+  await exa({ cierra: '', si: false });
+  await pb({ si: false });
+  ok(P.tuyo(o, '710000000000000009') === undefined && P.tuyo(o, G2).e === 'listo', 'apagarla no saca a quien ya entró');
+  for (const q of [G0, G1, G2, G3, DANI, EVA]) await due({ op: 'quitar', id: q });
+  await due({ op: 'fechas', grupo: 1 }); o.guardar('roles_dir', { t: 'x', dir: DIR });
+  }
   const pub = (await import('node:fs')).readFileSync(new URL('./examen_probadores.js', import.meta.url), 'utf8');
   ok(!/ops: \['/.test(pub), '🔒 ni una pregunta en el código: el repo es público');
 
@@ -284,7 +382,7 @@ else {
   ok(e3.join() === '401,400,400,200' && llego.length === 1 && llego[0][1].quien === ANA, 'lo del probador: con sesión, sobre lo suyo, y sin nada del Dashboard', [e3, llego]);
   const fs = await import('node:fs');
   const w = fs.readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = fs.readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
-  ok(/'\/api\/avisos\/dueno\/probadores': 'POST'/.test(w) && /'\/api\/avisos\/probador': 'POST'/.test(w) && /'probadores\.js'/.test(dep) && /'examen_probadores\.js'/.test(dep), 'la página llega a las dos rutas y el desplegador sube el módulo');
+  ok(/'\/api\/avisos\/dueno\/probadores': 'POST'/.test(w) && /'\/api\/avisos\/probador': 'POST'/.test(w) && /'probadores\.js'/.test(dep) && /'examen_probadores\.js'/.test(dep) && /'encuesta_probadores\.js'/.test(dep), 'la página llega a las dos rutas y el desplegador sube el módulo');
 }
 console.log(fallas ? '🔴 probadores_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ probadores_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);

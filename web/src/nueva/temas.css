@@ -1,9 +1,7 @@
 /* 🎨 Los temas de la página, regla por regla del artifact (`.tm-*`). `.nv.tm` es la página entera con un tema puesto */
 .nv.tm .cab{background:linear-gradient(90deg,#030304 26%,rgba(3,3,4,.72) 60%,#030304),var(--tx) #030304;border-bottom:4px solid var(--m)}
 .nv.tm .bt:before{clip-path:var(--fb,polygon(0 0,1.6% 11%,0 22%,2% 35%,.3% 48%,1.8% 61%,0 74%,1.7% 87%,.2% 100%,99.8% 100%,98.2% 88%,100% 76%,98.4% 63%,99.7% 50%,98% 37%,100% 25%,98.5% 12%,100% 0))}
-.nv.tm footer{position:relative;border-top:4px solid var(--m);background:linear-gradient(#030304,rgba(3,3,4,.35) 30%,rgba(3,3,4,.9) 70%,#030304),var(--esc) center 45%/cover #030304;padding-top:26px}
-.tm-pie{width:min(1360px,calc(100% - 36px));margin:0 auto 70px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;color:#fff}
-.tm-pie b{font-size:52px;line-height:1}.tm-pie span{font-size:17px;font-weight:700}
+.nv.tm footer{border-top:4px solid var(--m);background:linear-gradient(rgba(3,3,4,.72),rgba(3,3,4,.6) 45%,rgba(3,3,4,.94)),var(--esc) center 45%/cover #030304}
 .tm-ba{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px;padding:7px 16px;background:var(--m);color:#fff;font-size:17px}
 .cab .tm-ba button{min-height:44px;padding:0 16px;background:#030304;color:#fff;border:0;font:800 16px Archivo,sans-serif;cursor:pointer}
 .cab .tm-ba button+button{background:none;text-decoration:underline;text-underline-offset:4px}
@@ -41,7 +39,7 @@
 @media(max-width:740px){
 .tm-ba{flex-wrap:nowrap;gap:8px;padding:6px 14px;font-size:16px;line-height:1.15}.tm-ba>span{flex:1}.tm-ba>span b{display:block}.cab .tm-ba button{padding:0 11px}
 .tm-g{grid-template-columns:1fr 1fr;gap:9px}.tm-c b{font-size:16px;padding-inline:9px}.tm-c small{padding-inline:9px}
-.tm-pie{margin-bottom:46px}.tm-pie b{font-size:42px}.tm-ca{margin-bottom:46px}
+.tm-ca{margin-bottom:46px}
 }
 /* la ventana de los temas no lleva dibujo al lado: cada muestra ya es el dibujo */
 .fdw.tm-v[open]{grid-template:minmax(0,1fr)/minmax(0,1fr)}

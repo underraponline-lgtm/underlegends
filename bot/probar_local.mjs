@@ -4204,6 +4204,8 @@ console.log('\n«CUANDO EL OBJETO NO CONTESTA»\n');
   // 🔥 y la racha se vuelve a pedir sola, tres veces y no más (web/src/racha.js, sin React y con el reloj de mentira)
   const fs = await import('node:fs');
   const fuente = fs.readFileSync(new URL('../web/src/racha.js', import.meta.url), 'utf8').replace(/^import .* from 'react';\r?$/m, '')
+    // 📡 y sin el aviso de «cambió algo en el Dashboard» (web/src/al_dia.js): lo prueba bot/al_dia_prueba.mjs
+    .replace(/^import \{ alCambiar \} from '\.\/al_dia\.js';\r?$/m, 'const alCambiar = () => () => {};')
     // (una dirección `data:` no puede importar un archivo: la espera va pegada adelante)
     .replace(/^import .* from '\.\/espera\.js';\r?$/m, () => fs.readFileSync(new URL('../web/src/espera.js', import.meta.url), 'utf8').replace(/^export /gm, ''));
   const antesW = globalThis.window, relojT = globalThis.setTimeout;

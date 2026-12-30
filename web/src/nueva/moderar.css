@@ -35,3 +35,5 @@
 .mdz-t button[aria-pressed=true]{background:var(--a)}
 @media(max-width:740px){.mdz-d{grid-auto-flow:column;align-items:center}.mdz-d svg{width:56px}.mdz-d b{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.mdz-b{transition:none}}
+/* en el celular, el final del pie sube por encima del lápiz: tapaba «Changelog» */
+@media(max-width:740px){.nv:has(.mdz-b) footer.pi{padding-bottom:calc(224px + var(--sb,0px))}}

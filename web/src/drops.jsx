@@ -54,12 +54,25 @@ function preparar() {
   usarCss('drops-show', CSS_DROPS);
   return import('./drops_show.js');
 }
+// 🐉 LAS APERTURAS NUEVAS (30/12/2026): la página nueva trae las suyas, en 3D y al azar (`nueva/aperturas/`), y las anuncia acá. La de
+// hoy no las conoce y sigue con la de siempre, que también es la que se usa si las nuevas no bajan
+let nuevas = null;
+/** `f`: () => Promise de un módulo con `mostrarDrops`. Devuelve cómo sacarla */
+export function ponerApertura(f) { nuevas = f; return () => { if (nuevas === f) nuevas = null; }; }
+const aperturas = () => (nuevas ? nuevas().catch(() => preparar()) : preparar());
+/** La página de los Drops con alguno por abrir: que el escenario ya esté cuando toquen */
+export function calentarApertura() { if (nuevas) nuevas().then((m) => m.calentar && m.calentar()).catch(() => {}); }
+
 //: dónde se cuelga el escenario: el shadow root de la página (ahí vale su CSS), que sale de cualquier elemento suyo
 function hostDe(el) {
   const raiz = el && el.getRootNode ? el.getRootNode() : null;
   return typeof ShadowRoot !== 'undefined' && raiz instanceof ShadowRoot ? raiz : document.body;
 }
-const abrirReal = (id) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { id }) : Promise.resolve(null));
+//: `m.todo` (la página nueva): si es un cofre, abre también lo que trae
+export const abrirReal = (id, m) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', m && m.todo ? { id, todo: 1 } : { id }) : Promise.resolve(null));
+/** Varios en un pedido (hasta `DE_A_CUANTOS`): lo de cada uno, en su orden, o `null` si no se pudo */
+export const DE_A_CUANTOS = 20;
+export const abrirVarios = (ids) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { ids }) : Promise.resolve(null)).then((j) => (j && j.ok && Array.isArray(j.v) ? j.v : null));
 const refrescar = () => { E.va = false; pedirDrops(); };
 
 // 🐣 LO DE LAS MISIONES PARA NUEVOS (17/11/2026, Dlx a la maqueta, «Tus elecciones»): los cofres de la pista se abren con
@@ -71,7 +84,7 @@ export function abrirOrigen(el, prefijo) {
   return pedirDrops().then((D) => {
     const x = ((D && D.cerrados) || []).map(queEs).find((c) => String(c.origen || '').startsWith(prefijo));
     if (!x) { W.dispatchEvent(new Event('lg:abrir-drops')); return null; }
-    return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [x], { cofres: D.cofres, abrir: abrirReal, alCerrar: refrescar }));
+    return aperturas().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [x], { cofres: D.cofres, abrir: abrirReal, alCerrar: refrescar }));
   });
 }
 /**
@@ -82,9 +95,10 @@ export function abrirOrigen(el, prefijo) {
 export function abrirPrimero(el) {
   E.va = false;
   return pedirDrops().then((D) => {
-    const x = ((D && D.cerrados) || []).map(queEs).find((c) => !(D.miembro === false && /merito/.test(String(c.origen || ''))));
-    if (!x) { W.dispatchEvent(new Event('lg:abrir-drops')); return null; }
-    return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [x], { cofres: D.cofres, abrir: abrirReal, alCerrar: refrescar }));
+    const L = ((D && D.cerrados) || []).map(queEs).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || ''))));
+    if (!L.length) { W.dispatchEvent(new Event('lg:abrir-drops')); return null; }
+    // en la página nueva van todos en fila: al final ofrece el que sigue y, con más de diez, abrirlos todos
+    return aperturas().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), nuevas ? L : [L[0]], { cofres: D.cofres, abrir: abrirReal, varios: abrirVarios, alCerrar: refrescar }));
   });
 }
 /**
@@ -105,7 +119,7 @@ export function abrirCajaNuevo(el, caja, alAbrir) {
     const destapar = () => { if (typeof alAbrir === 'function') { try { alAbrir(); } catch (e) { /* el festejo sigue */ } } };
     const abrir = (id) => (id === item.id ? Promise.resolve(destapar()).then(() => ({ ok: true, tipo: 'cofre', desde: 2, cofre: 2, sube: [], puntos: Number(C.puntos) || 0,
       titulo: C.titulo || '', nuevos: stars, ya: faltan ? [faltan === 1 ? '1 Star Dragon' : faltan + ' Star Dragons'] : [] })) : abrirReal(id));
-    return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [item], { cofres: D && D.cofres, abrir, alCerrar: refrescar }));
+    return aperturas().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [item], { cofres: D && D.cofres, abrir, alCerrar: refrescar }));
   });
 }
 /**
@@ -124,7 +138,7 @@ export function abrirDePrueba(el, rareza) {
     const titulo = ts.length ? ts[Math.floor(Math.random() * ts.length)] : '';
     return { ok: true, id: item.id, tipo: 'drop', rareza: r, nombre: NOMBRES[r], puntos: 0, titulo, sin_tope: 0, semana: { cobrado: 0, de: 0 } };
   });
-  return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [item], { abrir, alCerrar: () => {} }));
+  return aperturas().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [item], { abrir, alCerrar: () => {} }));
 }
 /** 🐉 El dibujo del drop antes de abrirlo (`dropQuieto()` de drops_show.js), como texto SVG: el Pase lo muestra quieto */
 export function dropQuietoSvg(tipo, min) {
@@ -135,8 +149,9 @@ export function dropQuietoSvg(tipo, min) {
  * servidor con el contrato de `drop-abrir`: así el drop del día del Pase (que se cobra y se abre en `/pase-dia`) se ve
  * como todos los demás (6.87; Dlx: «no incluye la animacion ni nada q deberia tener»)
  */
-export function abrirConEscenario(el, item, abrir, alCerrar) {
-  return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), Array.isArray(item) ? item : [item], { abrir, alCerrar }));
+//: `mas`: { todos } abre todos de una; { elegido } no pregunta cuántos (sólo en la página nueva)
+export function abrirConEscenario(el, item, abrir, alCerrar, mas) {
+  return aperturas().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), Array.isArray(item) ? item : [item], { abrir, alCerrar, ...mas }));
 }
 /** 🐣 El momento de un día completo (`mostrarMomento()` de drops_show.js). Devuelve una Promise que se cumple al cerrarse */
 export function abrirMomento(el, datos) {
@@ -246,11 +261,11 @@ export function AbrirDrops({ D, cerrar }) {
     abierto.current = true;
     setMsg('');
     const cola = [cerrados[i], ...cerrados.filter((x, k) => k !== i && !traba(x))];
-    preparar().then(({ mostrarDrops }) => {
+    aperturas().then(({ mostrarDrops }) => {
       // el shadow root de la página: ahí vale su CSS (y un <dialog> modal se dibuja encima de esta ventana igual)
       mostrarDrops(hostDe(caja.current), cola, {
         cofres: D.cofres,
-        abrir: (id) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { id }) : Promise.resolve(null)).then((j) => {
+        abrir: (id, m) => abrirReal(id, m).then((j) => {
           if (j && j.ok) hechos.current.add(id);
           return j;
         }),

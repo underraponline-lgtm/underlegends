@@ -3,6 +3,7 @@
 // artifact; lo nuestro va en `dash.css`.
 //
 // ⚠️ La puerta de verdad es el Worker, que contesta 403: aquí `ve()` sólo decide qué se dibuja.
+import { guardeAlgo } from '../../al_dia.js';
 import { useEffect, useRef, useState } from 'react';
 import { limpio, siglaDe } from '../../liga.js';
 import { Cara, Escudo, useLiga } from '../piezas.jsx';
@@ -20,6 +21,8 @@ export async function pide(ruta, cuerpo) {
     // ⚠️ el objeto contesta sus «no» con un 200 y `error` («esa pregunta ya no está», «sin_cuenta»): sin mirarlo, la página decía «Guardado»
     // y vaciaba la lista (29/12/2026, probando rol por rol)
     const bien = r.ok && j.ok !== false && !j.error;
+    // 📡 lo guardado se ve enseguida en el resto de la página (web/src/al_dia.js)
+    if (bien && cuerpo && Object.keys(cuerpo).length && !/^ver$/.test(cuerpo.op || cuerpo.accion || '')) guardeAlgo();
     return Object.assign({}, j, { ok: bien, status: r.status, error: bien ? '' : String(j.error || r.status) });
   } catch (e) { return { ok: false, status: 0, error: 'red' }; }
 }

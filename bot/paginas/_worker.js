@@ -340,7 +340,9 @@ const SEGURO = { 'x-content-type-options': 'nosniff' };
 // el objeto (sesiones, campana, Tienda) quedaba caído para todos hasta las 00:00 UTC. La página lo pide en tres lugares
 // (crews.js, pase.js, puesto.js), cada uno después de una acción: más de uno por segundo por ruta, sale lo guardado
 // (un segundo y no más: quien acaba de elegir un marco tiene que ver lo suyo)
-const FRESCO_RUTAS = new Set(['/api/avisos/crews', '/api/avisos/pases', '/api/avisos/tienda-uso']);
+const FRESCO_RUTAS = new Set(['/api/avisos/crews', '/api/avisos/pases', '/api/avisos/tienda-uso',
+  // 📡 lo que cambia desde el Dashboard (30/12/2026, `web/src/al_dia.js`)
+  '/api/avisos/vivo', '/api/avisos/fondos', '/api/avisos/vs-fondos', '/api/ahora', '/api/radio', '/api/redes-premio']);
 const FRESCO_ULT = new Map();
 function frescoPermitido(ruta) {
   if (!FRESCO_RUTAS.has(ruta)) return false;
@@ -1450,7 +1452,7 @@ export default {
     if (url.pathname === '/api/radio') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
-        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, false);
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, url.searchParams.has('r') && frescoPermitido(url.pathname));
     }
     // 📤 un audio del dueño, derecho a R2 (28/12/2026): el cuerpo no se lee acá
     if (url.pathname === '/api/radio/subir') {
@@ -1550,7 +1552,7 @@ export default {
       // sin cuenta es igual para todos: ésa sí va por el borde (60 s)
       if (!post && !sesion(req)) {
         return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/redes-premio', { headers: { accept: 'application/json' } }),
-          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, url.searchParams.has('r') && frescoPermitido(url.pathname));
       }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
@@ -1598,7 +1600,7 @@ export default {
     if (url.pathname === '/api/ahora') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 30, () => alBot(ORIGEN + '/ahora', { method: 'GET', headers: { accept: 'application/json' } }),
-        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, url.searchParams.has('r') && frescoPermitido(url.pathname));
     }
 
     // 🎬 LAS MEJORES RIMAS DE CADA VIDEO (27/12/2026, bot/voto_rimas.js): el video, el segundo, el perfil y la nota. Cambia

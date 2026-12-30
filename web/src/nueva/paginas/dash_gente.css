@@ -39,6 +39,10 @@
 #sfm .dx-pg{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 #sfm .dx-pg .sf-b{min-width:48px;padding-inline:0;font-size:24px}
 #sfm .dx-u{display:grid;gap:14px}
+@media(min-width:1400px){#sfm .sf-aj.dg-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px}}
+@media(min-width:1400px){#sfm .dg-tres select{width:132px}}
+/* el día entero: con el ancho de los demás campos se cortaba el año (Dlx, 30/12/2026) */
+#sfm .sf-aj input.dx-dia{width:206px;min-height:52px;padding:8px 12px;box-sizing:border-box;border:0;border-radius:0;text-align:left;text-transform:none;font:700 18px/1.2 Archivo;color-scheme:dark}
 #sfm .dx-u .sf-in2,#sfm .dx-u .sf-bs{margin:0}
 #sfm .dx-u .sf-tx{background:#e6e6ea;color:#111}
 #sfm .dx-u .sf-tx::placeholder{color:#55555f;opacity:1}
@@ -61,3 +65,6 @@
 @media(max-width:620px){#sfm .dx-o>div>.sf-b{min-width:48px}#sfm .dx-pg{margin-left:0;flex:1 1 100%;justify-content:space-between}#sfm .dx-o>div{grid-template-columns:48px minmax(0,1fr) 48px}}
 /* en el celular, quien tiene un solo botón lo lleva al lado y no en otro renglón */
 @media(max-width:620px){#sfm .sf-fs li.dg-pp>.dg-bs:has(>:only-child){flex:0 0 auto!important}}
+/* 📋 lo que opinan: las cuatro cuentas lado a lado cuando entran */
+#sfm .dg-op{display:grid;gap:18px 34px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-bottom:18px}
+#sfm .dg-op h4{margin:0 0 10px}

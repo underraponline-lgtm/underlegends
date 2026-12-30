@@ -1,6 +1,15 @@
 /* Lo nuestro del Dashboard, encima de lo generado del artifact (dash_maq.css) */
 /* en pantallas anchas todo va un 12 % más grande, como `main{zoom:1.12}` del artifact: el Dashboard no lleva <main> y no le llegaba */
 @media(min-width:1520px){#sfm{zoom:1.12}}
+/* ↔️ A TODO EL ANCHO DEL APARATO (Dlx, 30/12/2026: «que el dashboard esté extendido basado en el tamaño del dispositivo»). Las demás páginas
+   paran en 1280: ésta es de trabajo, y cada columna de más es una lista que no hay que bajar a buscar */
+#sfm :is(.sf-vi,.sf-copia)>.an,#sfm .sf-pb>.an{width:100%;padding-inline:clamp(12px,2.2vw,40px)}
+#sfm .sf-gu>div{max-width:none}
+@media(min-width:1400px){#sfm .sf-pb>.an{grid-template-columns:206px minmax(0,1fr)}}
+/* las diez partes entran arriba de la radio, que flota abajo a la izquierda y con el Dashboard ancho le quedaba encima a «Buscar» */
+@media(min-width:1181px){#sfm .sf-na button{min-height:clamp(44px,calc((100dvh/var(--dz,1) - 300px)/10),56px)}}
+/* una lista en una caja ancha se parte en las columnas que entren: en una sola, el botón queda a un metro de lo que dice */
+@media(min-width:1181px){#sfm .sf-c>:is(.sf-fs,.sf-aj){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:44px}}
 /* reglas del artifact que `genera_dash.py` dejó fuera, por no llevar `sf-` en el nombre */
 #sfm .sf-de.en:not(.dd-lar)>header{display:none}
 #sfm .t-sis header span{color:#b80d5b!important;font-weight:800}

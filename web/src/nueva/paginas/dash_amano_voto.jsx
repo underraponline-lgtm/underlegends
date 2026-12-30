@@ -2,6 +2,7 @@
 // hoy, con las mismas órdenes de `/api/voto/dueno`. La página donde se vota y las reglas (en ciego, sin votarse) no cambian.
 //
 // La votación de la gente, pegar una lista y los premios del mes están en dash_amano_voto_gente.jsx.
+import { guardeAlgo } from '../../al_dia.js';
 import { useEffect, useState } from 'react';
 import { limpio } from '../../liga.js';
 import { Bt, Caja, Cargando, cls, pl, useDosToques } from './dash_nucleo.jsx';
@@ -15,6 +16,7 @@ async function voto(cuerpo) {
     j = await r.json().catch(() => ({}));
   } catch (e) { throw new Error('No hay conexión. Prueba de nuevo.'); }
   if (j.error === 'cambiaron') return j;
+  if (r.ok && !['lista', 'resultado'].includes(cuerpo.op)) guardeAlgo();
   if (!r.ok || j.error) throw new Error(MAL[j.error] || (r.status === 401 ? 'Tu sesión se cerró. Entra de nuevo.' : r.status === 404 ? 'El servidor todavía no se actualizó.' : 'No se pudo: ' + (j.error || r.status) + '.'));
   return j;
 }

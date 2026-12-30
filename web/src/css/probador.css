@@ -37,6 +37,8 @@
 .prb-salir::after{content:"";position:absolute;inset:-9px -8px}
 .prb.chica{right:auto;padding:0}
 .prb-pas{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;background:none;color:inherit;cursor:pointer;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+/* achicada, qué hay que encontrar se lee sólo en la página nueva (nueva/tareas.css): aquí no entra */
+.prb-pas em{display:none}
 .prb-pas span{color:var(--verde);text-decoration:underline;text-underline-offset:3px}
 .prb button:focus-visible,.prb textarea:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .prb .prb-si:focus-visible{outline-color:var(--esc-tinta)}

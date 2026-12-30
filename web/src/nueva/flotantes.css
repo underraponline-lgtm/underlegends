@@ -90,7 +90,6 @@
 .nv-fl .cir{--t:60px;right:26px;bottom:calc(26px + var(--sb))}
 .nv-fl.f-lob .cir{bottom:calc(182px + var(--sb))}
 .nv-fl .cir.fila{right:104px;bottom:calc(22px + var(--sb))}
-.nv-fl.f-lob .cir.iz{left:26px;right:auto}
 .nv-fl .cir{position:fixed;z-index:53;display:grid;gap:12px;pointer-events:none;transition:opacity .16s}
 .nv-fl .cir.fila{grid-auto-flow:column;gap:20px;z-index:54}
 .nv-fl .cir[hidden]{display:none!important}
@@ -401,7 +400,7 @@
 .nv-fl.f-lob .ulr.u-su:not(:hover):not(:focus-within) .u-le{visibility:hidden}
 }
 /* mientras hay una ventana abajo a la izquierda, no se enciman */
-.nv:has(.lb .pop) .nv-fl :is(.ulr,.cir.iz){visibility:hidden}
+.nv:has(.lb .pop) .nv-fl .ulr{visibility:hidden}
 /* ULAYA va abajo a la derecha en todas (28/12/2026): los premios le dejan su lugar */
 @media(min-width:741px){.nv-fl.f-ula .flo{right:108px}.nv-fl.f-ula .cir.fila{right:186px}}
 /* Plazas: todo a la izquierda del panel blanco. `--pzr` la pone `plazas.jsx` mientras está abierta; en las demás vale lo de siempre */
@@ -412,11 +411,11 @@
 .nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 164px)}
 }
 /* EN COLUMNA, PARA ARRIBA (Dlx, 30/12/2026: «que esto esté de fila para arriba, no debajo»): ULAYA abajo, y encima el regalo, la ruleta y
-   el Drop. En la computadora, igual en todas las páginas; el Lobby reparte sus dos lados como siempre */
+   el Drop. En la computadora, igual en todas las páginas, también en el Lobby */
 @media(min-width:741px){
-.nv-fl.f-ula .flo{right:26px;bottom:calc(106px + var(--sb,0px))}
-.nv-fl .cir.fila,.nv-fl.f-ula .cir.fila{grid-auto-flow:row;gap:12px;right:26px;bottom:calc(100px + var(--sb,0px))}
-.nv-fl.f-ula .cir.fila{bottom:calc(180px + var(--sb,0px))}
+.nv-fl:is(.f-ula,.f-lob) .flo{right:26px;bottom:calc(106px + var(--sb,0px))}
+.nv-fl .cir.fila,.nv-fl:is(.f-ula,.f-lob) .cir.fila{grid-auto-flow:row;gap:12px;right:26px;bottom:calc(100px + var(--sb,0px))}
+.nv-fl:is(.f-ula,.f-lob) .cir.fila{bottom:calc(180px + var(--sb,0px))}
 .nv-fl:not(.f-lob) .flo .f-gs{right:calc(100% + 20px);bottom:-8px;transform-origin:100% 70%}
 }
 @media(min-width:1001px){

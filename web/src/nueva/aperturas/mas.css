@@ -1,0 +1,17 @@
+/* lo que la página le suma al escenario: la pregunta de «todos o uno», la espera mientras baja y el evento de hoy */
+#ap .ap-m{background:var(--a);color:#0b0a0d}
+#ap .ap-q{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:22px;padding:70px 18px 40px;text-align:center}
+#ap .ap-q3{display:flex;align-items:flex-end;justify-content:center;height:min(40vh,300px,56vw)}
+#ap .ap-q3 img{height:72%;width:auto;margin:0 -16px;animation:apq 1.9s cubic-bezier(.77,0,.175,1) infinite alternate}
+#ap .ap-q3 img:nth-child(2){height:100%;z-index:1;animation-delay:-.6s}#ap .ap-q3 img:nth-child(3){animation-delay:-1.3s}
+#ap .ap-uno{background:#332d44;color:#fff}
+#ap.elige .ap-b{display:none}
+#ap:focus{outline:0}#ap .ap-e{display:none;position:absolute;left:50%;top:38%;width:min(230px,44vw);height:auto;margin-left:calc(min(230px,44vw)/-2);z-index:1;pointer-events:none}
+#ap.baja:not(.elige) .ap-e{display:block;animation:ape .3s .18s cubic-bezier(.23,1,.32,1) both,apy2 1s .2s cubic-bezier(.77,0,.175,1) infinite alternate}#ap.baja .ap-b{bottom:20%}#ap.baja:not(.mal) .ap-b .ap-h{animation:apy 1s cubic-bezier(.77,0,.175,1) infinite alternate}
+@keyframes apq{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(2deg)}}
+@keyframes ape{from{opacity:0}to{opacity:1}}@keyframes apy2{from{transform:translateY(-50%) rotate(-3deg)}to{transform:translateY(-55%) rotate(3deg)}}
+@keyframes apy{from{opacity:1}to{opacity:.45}}
+@media(hover:hover) and (pointer:fine){#ap .ap-m:hover,#ap .ap-uno:hover{background:#f6f6f6;color:#0b0a0d}}
+@media(max-width:700px){#ap .ap-q .ap-g{display:grid;width:min(320px,86vw)}#ap .ap-q .bw{width:100%}}
+@media(prefers-reduced-motion:reduce){#ap .ap-q3 img,#ap.baja .ap-h{animation:none}}
+#ap.quieta .ap-e{animation:none!important;transform:translateY(-50%)}#ap.quieta .ap-q3 img,#ap.quieta .ap-b .ap-h{animation:none!important}

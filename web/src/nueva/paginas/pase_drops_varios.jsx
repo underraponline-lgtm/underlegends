@@ -15,8 +15,8 @@ const COL = ['#c3cad6', '#29B298', '#A976FF', '#FF5C9C', '#F5C542', '#BFF4FF'];
 const rz = (j) => Math.max(0, Math.min(5, Number(j.rareza) || 0));
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** `lote`: los que se abren ahora. `hecho(id, j)`: cada uno que se abrió. `quedan`: cuántos más hay. `mas()`: otros diez */
-export default function VariosDrops({ liga, lote, quedan, hecho, mas, alCerrar }) {
+/** `lote`: los que se abren ahora. `hecho(id, j)`: cada uno que se abrió. */
+export default function VariosDrops({ liga, lote, hecho, alCerrar }) {
   const [L, setL] = useState([]), [fin, setFin] = useState(false), [corto, setCorto] = useState(false);
   const vivo = useRef(true);
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function VariosDrops({ liga, lote, quedan, hecho, mas, alCerrar }
     <Ventana abierta alCerrar={alCerrar} k="n" className="dvs" paso={fin ? 'fin' : 'va'}
       titulo={!fin ? 'Abriendo ' + (L.length < lote.length ? L.length + 1 : lote.length) + ' de ' + lote.length : L.length === 1 ? 'Abriste uno' : 'Abriste ' + L.length}
       v={<><img key={fin ? mejor : 'c'} className={'dvs-g' + (fin ? ' ya' : '')} src={img(liga, fin && L.length ? 'dr-r' + mejor : 'dr-drop')} alt="" />{fin && mejor > 2 ? <Tiras /> : null}</>}
-      p={fin ? <>{quedan ? <Boton onClick={mas}>{quedan >= DE_A ? 'Abrir 10 más' : 'Abrir ' + quedan + ' más'}</Boton> : <Boton onClick={alCerrar}>Listo</Boton>}{quedan ? <button type="button" className="lk" onClick={alCerrar}>Ahora no</button> : null}</> : <p>Cada huevo se abre solo.</p>}>
+      p={fin ? <Boton onClick={alCerrar}>Listo</Boton> : <p>Cada huevo se abre solo.</p>}>
       <ul className="dvs-l">{lote.map((x, i) => { const j = L[i]; return (
         <li key={x.id} className={j ? 'si' : i === L.length && !fin ? 'va' : ''} style={j ? { '--r': COL[rz(j)] } : undefined}>
           <span><img src={img(liga, j ? 'dr-r' + rz(j) : 'dr-' + x.tipo)} alt="" width="300" height="300" /></span>

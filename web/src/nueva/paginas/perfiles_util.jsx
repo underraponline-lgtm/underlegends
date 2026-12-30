@@ -62,7 +62,7 @@ export function useCabe(n) {
       }
       const w = e.clientWidth, H = Array.from(e.children);
       H.forEach((s) => { s.style.width = 'max-content'; });
-      const m = Math.max(1, ...H.map((s) => s.getBoundingClientRect().width));
+      const m = Math.max(1, ...H.map((s) => s.getBoundingClientRect().width / (s.currentCSSZoom || 1)));
       H.forEach((s) => { s.style.width = ''; });
       if (m > w) e.style.fontSize = Math.floor(((parseFloat(getComputedStyle(e).fontSize) * w) / m) * 0.99) + 'px';
     };

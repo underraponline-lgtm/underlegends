@@ -1742,6 +1742,9 @@ def _lo_barato(correr):
         # vez por noche, y otra sólo si cambió algo de lo que se ve. Nunca frena el ciclo
         if not corre(['bot/ig_premios.py', '--ciclo', 'noche'], callado=True, mostrar=('📸', '⚠️')):
             print('      ⚠️ la portada de la noche falló: se reintenta en la próxima corrida')
+        # 🛟 y la copia de lo público en R2, por si Cloudflare se queda sin cupo (`bot/copia.py`, 30/12/2026): cada 2 h y media
+        if not corre(['bot/copia.py', '--aplicar'], callado=True, mostrar=('🛟', '⚠️')):
+            print('      ⚠️ la copia de emergencia falló: queda la de antes')
         # ── 2c2 · el aviso de cada evento, al día ─────────────────────────
         # 🔑 Dlx, 07/10/2026 («dale, me gusta», «añade nivel de intensidad»): el aviso sale al cargar el evento, cuando
         # el ranking todavía no se rehízo; acá, después del ranking, las insignias y Publicaciones (2c), se le suma lo

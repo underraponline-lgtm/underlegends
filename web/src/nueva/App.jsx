@@ -2,6 +2,7 @@
 // pero NUNCA las dos a la vez: qué app baja lo decide el primer script de la página (ver `rutas.js`).
 // Lee lo mismo que la de hoy —`window.D`, la sesión, los eventos `lg:*` de la cañería— y arma la misma `Liga`; lo que
 // cambia es el dibujo. Cada página recibe `{ liga, ruta, ir }` y se baja al abrirla.
+import { vigilarAlDia } from '../al_dia.js';
 import { Component, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Liga, aQuienSigo, quienMira } from '../liga.js';
 import { useAccesible } from '../accesible.js';
@@ -24,6 +25,7 @@ import { ENTRA } from './partes.jsx';
 import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
 import { Probando } from './probando.jsx';
+import PuenteAperturas from './aperturas/puente.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
 import Version from './version.jsx';
 import { Baja, Llega, sale } from './mueve.js';
@@ -185,7 +187,7 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => { anotarVisita(); }, []);
+  useEffect(() => { anotarVisita(); vigilarAlDia(); }, []);
 
   // el muro, cada 5 minutos con la pestaña a la vista
   useEffect(() => {
@@ -315,7 +317,8 @@ export default function App() {
   return (
     <LigaCtx.Provider value={liga}>
       <div className={'nv' + ax + (tema ? ' tm' : '')} data-tema={tema || undefined} style={Object.assign({}, X.datos ? null : escenasCss(liga), estiloAjx(X, (liga.d && liga.d.r2) || ''), tema ? varsTema(tema, (liga.d && liga.d.r2) || '') : null)} data-pagina={ruta.nombre || undefined}>
-        <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} ir={ir} /></Aislada>
+        {liga ? <Aislada n="aperturas" reinicio={reinicio}><PuenteAperturas liga={liga} k={yo.k} ir={ir} /></Aislada> : null}
+        <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} r2={(liga && liga.d && liga.d.r2) || ''} ruta={ruta} seccion={seccion} ir={ir} /></Aislada>
         {/* la Entrada no lleva la barra de aviso: taparía la suya */}
         {ruta.pagina === 'entrada' ? null : <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>}
         <Aislada n="cascara" reinicio={reinicio}>
