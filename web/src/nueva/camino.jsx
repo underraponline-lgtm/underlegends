@@ -13,6 +13,7 @@ import { accion } from '../piezas.jsx';
 import css from './camino.css?inline';
 import flo from './flotantes.css?inline';
 import { Cara } from './piezas.jsx';
+import { faltan as faltanToques, pedirToques } from './toques.js';
 import { cerrarLaDeHoy, unaPorDia } from './una_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -76,7 +77,7 @@ export function caminoDe(D, dc) {
     f: CLASE.nuevo[0], t: CLASE.nuevo[1], d: quedan ? 'Cada día se abre el que sigue. Te ' + (quedan === 1 ? 'queda 1 día.' : 'quedan ' + quedan + ' días.') : 'Hoy es el último día para completarlos.',
     P: p.dias.map((x) => {
       const m = x.mis.find((y) => !y.ok);
-      return { id: 'd' + x.n, n: x.t, premio: premio(x.premio), ok: x.hecho, bot: !m ? '' : m.id === 'entrar' ? 'Entrar' : 'Hacerlo ahora', ir: m ? IR[m.id] : '', red: m && m.id === 'redes', cerrado: !x.abierto,
+      return { id: 'd' + x.n, n: x.t, premio: premio(x.premio), ok: x.hecho, bot: !m ? '' : m.id === 'entrar' ? 'Entrar' : 'Hacerlo ahora', ir: m ? IR[m.id] : '', red: m && m.id === 'redes', toques: m && m.id === 'corto', cerrado: !x.abierto,
         tx: !x.abierto ? 'Se abre ' + (x.n - p.dia === 1 ? 'mañana.' : 'en ' + (x.n - p.dia) + ' días.') : m ? 'Te falta: ' + min(m.t) + '.' : '' };
     }),
   };
@@ -141,6 +142,7 @@ export function Camino({ liga, dc, C, ir, onRedes, alCerrar }) {
     cerrar();
     if (s.red && onRedes) onRedes();
     else if (!dc) accion.entrar();
+    else if (s.toques) { pedirToques(); ir(''); }
     else ir(s.ir || '');
   };
   const dib = (p) => (p.carta && carta ? <img alt="" src={carta} /> : p.carta || p.premio[1] === 'tarjeta' ? <Tarjetita /> : <img alt="" src={img(p.premio[1])} />);
@@ -180,11 +182,16 @@ export function useSeAbre(C, v, lobby, abrir) {
   const hay = !!C;
   useEffect(() => {
     if (!hay || !lobby) return undefined;
+    // 🧭 primero los tres toques (`toques.jsx`), que terminan en «Ver mi camino»: las dos cosas seguidas serían ruido
+    const pide = () => abrir();
+    W.addEventListener('lg:camino', pide);
+    const quita = () => W.removeEventListener('lg:camino', pide);
+    if (faltanToques()) return quita;
     let vio = '';
-    try { vio = localStorage.getItem('lg:camino-v') || ''; } catch (e) { return undefined; }
-    if (vio === String(v) || !unaPorDia('camino')) return undefined;
+    try { vio = localStorage.getItem('lg:camino-v') || ''; } catch (e) { return quita; }
+    if (vio === String(v) || !unaPorDia('camino')) return quita;
     const t = setTimeout(() => { try { localStorage.setItem('lg:camino-v', String(v)); } catch (e) { /* sin almacenamiento */ } cerrarLaDeHoy(); abrir(); }, 1400);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); quita(); };
   }, [hay, v, lobby]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 /** Lo de quien mira: `[camino, cuántas lleva]`, o `[null, 0]` */

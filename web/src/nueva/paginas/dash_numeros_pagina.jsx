@@ -14,9 +14,12 @@ const pares = (n, nom, f = () => true) => Object.entries(n || {}).filter(([k, v]
 const conAntes = (L) => L.map(([t, n, a]) => [t, n, <>{mil(n)}{a ? <small> antes {mil(a)}</small> : null}</>]);
 const TodoT = ({ L, et, H = ['', 'Esta semana', 'La anterior'] }) => <Tabla et={et} H={H} L={L.map(([t, n, a]) => [t, mil(n), a == null ? 'sin dato' : mil(a)])} />;
 
+// desde el lunes 4 de enero el tutorial son los tres toques del Lobby (toques.jsx); antes, los cinco pasos de siempre
+const PASOS_T = () => (Date.now() >= Date.UTC(2027, 0, 4, 5) ? ['el casete', 'el evento', 'tu tarjeta', ...PASOS_TUTO.slice(3)] : PASOS_TUTO);
+
 /** ── La página ── */
 export function Pagina({ D, S, hoy }) {
-  const { d } = D, L = pares((d.secciones || {}).n, secc, (k) => !/^[ip]-/.test(k)), U = d.uso_semanas || [], w = U[U.length - 1], v = U[U.length - 2], t = (d.tutorial || {}).n || {}, saltos = PASOS_TUTO.map((x, i) => [Mayu(x), t['salta' + i] || 0]).filter((x) => x[1]), [a, setA] = useState(null);
+  const { d } = D, L = pares((d.secciones || {}).n, secc, (k) => !/^[ip]-/.test(k)), U = d.uso_semanas || [], w = U[U.length - 1], v = U[U.length - 2], t = (d.tutorial || {}).n || {}, saltos = PASOS_T().map((x, i) => [Mayu(x), t['salta' + i] || 0]).filter((x) => x[1]), [a, setA] = useState(null);
   useEffect(() => { let on = true; if (D.owner) pide('dueno-ahora').then((x) => { if (on) setA(x); }); return () => { on = false; }; }, [D.owner]);
   const e = a && a.ok && a.enganche && a.enganche.pestanas ? a.enganche : null, vt = e ? suma(Object.values(e.vuelven || {}), (x) => x) : 0, top = L[0], baja = L.filter((x) => x[2] >= 10 && x[1] < x[2]).sort((x, y) => x[1] / x[2] - y[1] / y[2])[0];
   const min = (x) => (x == null ? '?' : x < 6e4 ? '<1' : mil(x / 6e4)), F = [['Personas distintas', 'personas'], ['Aparatos que la abrieron', 'abrieron'], ['Con su cuenta', 'web'], ['Hicieron algo', 'hacen'], ['Usaron el bot', 'bot']];

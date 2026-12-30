@@ -59,6 +59,21 @@ def secciones_menu():
     return set(re.findall(r"'#/([a-z]+)'", t))
 
 
+def toques():
+    """🧭 Los tres toques de la página nueva (29/12/2026, `web/src/nueva/toques.jsx`): cada paso señala su `data-toque` del Lobby.
+    Devuelve los que no están en ningún `.jsx` de la página nueva"""
+    t = (SRC / 'nueva' / 'toques.jsx').read_text(encoding='utf-8')
+    quiere = re.findall(r"'([a-z]+)'", re.search(r'const PASOS = \[([^\]]+)\]', t).group(1))
+    assert len(quiere) == 3, quiere
+    hay = set()
+    for p in (SRC / 'nueva' / 'paginas').glob('*.jsx'):
+        s = p.read_text(encoding='utf-8')
+        hay |= set(re.findall(r'data-toque="([a-z]+)"', s))
+        for g in re.findall(r'data-toque=\{([^}]*)\}', s):
+            hay |= set(re.findall(r"'([a-z]+)'", g))
+    return [x for x in quiere if x not in hay]
+
+
 def revisar():
     fijas, menu = marcas()
     rutas = secciones_menu()
@@ -90,4 +105,8 @@ if __name__ == '__main__':
             print(f'   · data-tuto="{s}"')
         print('   Ponle la marca a la pieza nueva, o cambia el paso en web/src/capitulos.js.')
         sys.exit(1)
-    print(f'✅ los {n} pasos del tutorial apuntan a algo que existe')
+    sin = toques()
+    if sin:
+        print('❌ los tres toques (web/src/nueva/toques.jsx) señalan algo que ya no está en el Lobby: ' + ', '.join(sin))
+        sys.exit(1)
+    print(f'✅ los {n} pasos del tutorial, y los tres toques de la página nueva, apuntan a algo que existe')

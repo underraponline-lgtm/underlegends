@@ -228,7 +228,7 @@ function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce, rapear }) {
   if (c && ev.vivo) {
     const L = llaveEnVivo(c);
     return (
-      <div className="not ma2"><i className="cin" />
+      <div className="not ma2" data-toque="evento" data-que="vivo"><i className="cin" />
         <p className="cu">{ev.mio ? 'Tu evento está en vivo' : 'En vivo ahora, en ' + nombreSv(liga, c.sv)}</p>
         <h2 className="gr">{tituloDe(liga, c, true)}</h2>
         <p>{ev.mio ? 'Estás en la lista. Mira la llave y entra cuando te llamen.' : 'Ya empezó. Entra a mirar cómo va.'}</p>
@@ -241,7 +241,7 @@ function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce, rapear }) {
     const ms = utc(ev.cuando) - liga.ahora;
     const f = formatoTxt(c.mod);
     return (
-      <div className="not pap"><i className="cin" />
+      <div className="not pap" data-toque="evento"><i className="cin" />
         <p className="cu"><Escudo sv={c.sv} t={42} alt={nombreSv(liga, c.sv)} /><span>{c.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span></p>
         <h2 className="gr">{tituloDe(liga, c, true)}</h2>
         {!c.sh && ms > 0 && ms < 24 * 3600000 ? <p className="lb-cd">Empieza en {liga.falta(ev.cuando).toLowerCase()}</p> : null}
@@ -251,7 +251,7 @@ function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce, rapear }) {
     );
   }
   return (
-    <div className="not pap"><i className="cin" />
+    <div className="not pap" data-toque="evento" data-que="no"><i className="cin" />
       <p className="cu">Hoy nadie anunció evento</p>
       <h2 className="gr">Igual hay ritmo</h2>
       <p>{hayAhora ? 'Hay gente rapeando ahora mismo. Entra y suelta una.' : rapear ? 'Las salas están abiertas todo el día. Entra y suelta una.' : 'Mira lo que se viene esta semana.'}</p>
@@ -295,7 +295,7 @@ function Abanico({ liga, k, ir, tira }) {
     <>
       <div className="fan" ref={caja} onPointerMove={mover} onPointerLeave={soltar}>
         {tengo.map((c, i) => (
-          <button key={c} type="button" className={clase(i)} tabIndex={i === frente ? 0 : -1} aria-label={i === frente ? 'Tu tarjeta de ' + NOMBRE_CARTA[c] + '. Ver tu perfil' : 'Tarjeta de ' + NOMBRE_CARTA[c]}
+          <button key={c} type="button" className={clase(i)} data-toque={i === frente ? 'tarjeta' : undefined} data-que="si" tabIndex={i === frente ? 0 : -1} aria-label={i === frente ? 'Tu tarjeta de ' + NOMBRE_CARTA[c] + '. Ver tu perfil' : 'Tarjeta de ' + NOMBRE_CARTA[c]}
             onClick={() => { soltar(); if (i === frente) ir('r/' + encodeURIComponent(k)); else setN(i); }}>
             <Foto src={liga.cartaUrl(k, c)} lazy={false} />
           </button>
@@ -316,7 +316,7 @@ function Abanico({ liga, k, ir, tira }) {
 function SinTarjeta({ titulo, texto }) {
   return (
     <>
-      <div className="fan"><div className="vac">
+      <div className="fan"><div className="vac" data-toque="tarjeta">
         <span className="gr">Tú</span>
         <svg viewBox="0 0 100 92" aria-hidden="true"><circle cx="50" cy="28" r="24" /><path d="M4 92c2-30 20-38 46-38s44 8 46 38z" /></svg>
         <b>{titulo}</b>
@@ -373,7 +373,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
       <button type="button" onClick={() => ir('llave/v:' + cruce.ll)}>Ver</button>
     </div>
   ) : e ? (
-    <div className="tir">
+    <div className="tir" data-toque="evento">
       <Escudo sv={e.sv} t={44} />
       <span><b>{tituloDe(liga, e, true)}</b>{ev.vivo ? 'En vivo ahora' : e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
       {estado && estado.on ? <button type="button" id="an2" onClick={() => abrirAnotar(e)}>{ev.mio ? 'Anotado' : 'Anotarme'}</button> : <button type="button" onClick={() => ir('eventos')}>Ver</button>}
@@ -719,10 +719,10 @@ function Casetes({ F }) {
     <div className="cas" id="vwsal" ref={caja} data-suena={va ? '' : undefined}>
       <h3>Salas 24/7</h3>
       <p>El beat nunca para. Escúchalo aquí o únete a la llamada.</p>
-      <div id="sal">{F.map((s) => {
+      <div id="sal">{F.map((s, i) => {
         const u = 'https://discord.com/channels/' + s.g + '/' + s.c;
         return (
-          <div key={s.e}>
+          <div key={s.e} data-toque={i ? undefined : 'sala'}>
             <button type="button" className={va === s.e ? 'on' : undefined} aria-pressed={va === s.e} aria-label={'Escuchar un poco de ' + ESTILO_SALA[s.e]} onClick={() => toca(s.e)}><span><b>{ESTILO_SALA[s.e]}</b><em><i /><i /></em></span></button>
             <a className="un" href={u} target="_blank" rel="noopener" aria-label={'Unirme a la sala de ' + ESTILO_SALA[s.e]}>Unirme</a>
           </div>

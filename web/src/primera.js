@@ -76,12 +76,13 @@ export const reciente = () => !!(T && T.nuevo && Date.now() - T.t < DIAS_NUEVO *
 
 // 📊 E · LO QUE VE EL DASHBOARD: cada cosa una vez por navegador (salvo volver a mirar el recorrido), y el servidor sólo
 // suma un número por día. Nada de quién: ni cuenta, ni nombre. La lista cerrada es `TUTO_EV` de bot/avisos.js
-export function contar(ev) {
+// `marca`: para contar otra vez algo que ya se contó con otro recorrido (los tres toques de la página nueva, 29/12/2026)
+export function contar(ev, marca = '') {
   if (!T) return;
   if (ev !== 'repite') {
     T.c = T.c || {};
-    if (T.c[ev]) return;
-    T.c[ev] = 1;
+    if (T.c[marca + ev]) return;
+    T.c[marca + ev] = 1;
     guardar();
   }
   try {

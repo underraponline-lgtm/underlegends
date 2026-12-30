@@ -2,7 +2,7 @@
 // pero NUNCA las dos a la vez: qué app baja lo decide el primer script de la página (ver `rutas.js`).
 // Lee lo mismo que la de hoy —`window.D`, la sesión, los eventos `lg:*` de la cañería— y arma la misma `Liga`; lo que
 // cambia es el dibujo. Cada página recibe `{ liga, ruta, ir }` y se baja al abrirla.
-import { Component, Suspense, useEffect, useMemo, useState } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { Liga, aQuienSigo, quienMira } from '../liga.js';
 import { useAccesible } from '../accesible.js';
 import { useCalma } from '../anima.js';
@@ -25,8 +25,10 @@ import { Cascara } from './cascara.jsx';
 import { Probando } from './probando.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
 import Version from './version.jsx';
+import { faltan as faltanToques, pedido as pidenToques } from './toques.js';
 import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
 
+const Toques = lazy(() => import('./toques.jsx'));
 const W = typeof window !== 'undefined' ? window : {};
 tenderPuente();
 escucharErrores();
@@ -258,6 +260,11 @@ export default function App() {
   useEffect(() => { aqui.o = estoyAqui(() => aqui.s); return () => { if (aqui.o) aqui.o.parar(); aqui.o = null; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = setTimeout(() => { if (aqui.o) aqui.o.avisar(30000); }, 3000); return () => clearTimeout(t); }, [seccion]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 🧭 los tres toques (toques.jsx): se baja sólo si falta ofrecérselo o si lo pidieron desde la Guía
+  const [toques, setToques] = useState(() => faltanToques() || pidenToques());
+  useEffect(() => { const f = () => setToques(true); W.addEventListener('lg:toques', f); return () => W.removeEventListener('lg:toques', f); }, []);
+  const sinToques = useCallback(() => setToques(false), []);
+
   // el título de la pestaña (un perfil pone el suyo)
   useEffect(() => { if (TITULOS[ruta.nombre]) document.title = TITULOS[ruta.nombre] === 'Under Legends' ? 'Under Legends' : TITULOS[ruta.nombre] + ' · Under Legends'; }, [ruta.nombre]);
 
@@ -288,6 +295,7 @@ export default function App() {
             ) : <Cargando />}
           </Cascara>
         </Aislada>
+        {toques && ruta.nombre === 'lobby' && (!X.sinflo || pidenToques()) ? <Aislada n="toques" reinicio={reinicio}><Suspense fallback={null}><Toques liga={liga} dc={yo.dc} ir={ir} alCerrar={sinToques} /></Suspense></Aislada> : null}
         <Aislada n="version" reinicio={reinicio}><Version ruta={ruta} ir={ir} /></Aislada>
       </div>
     </LigaCtx.Provider>

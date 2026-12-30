@@ -15,6 +15,7 @@ import { Busca, Organizar, Paginas, Puntos, Tags, Tarjetas } from './guia_temas.
 import { Rangos } from './guia_rangos.jsx';
 import { Semana } from './guia_semana.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
+import { pedirToques } from '../toques.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const mq = (q) => !!(W.matchMedia && W.matchMedia(q).matches);
@@ -118,7 +119,7 @@ function Empieza({ liga, dc, ir }) {
         <li key={t} className={hechas[i] ? 'ya' : i === ahora ? 'si' : undefined}><b className="gr">{i + 1}</b><h3 className="gr">{t}</h3><p>{x}</p>{i === 1 ? foto('servidor') : i === 2 ? foto('temporada') : null}
           {hechas[i] ? <span className="gu-ok">Hecho</span> : <button type="button" className={i === ahora ? 'bt n' : 'lk'} onClick={A[i]}>{b}</button>}</li>
       ))}</ol>
-      <p className="gu-ycom"><b>¿Y competir?</b> Cuando quieras: con una participación ya estás en el ranking. <button type="button" className="lk" onClick={() => ir('entrada')}>Ver el tutorial corto, 1 minuto</button></p>
+      <p className="gu-ycom"><b>¿Y competir?</b> Cuando quieras: con una participación ya estás en el ranking. <button type="button" className="lk" onClick={() => { pedirToques(); ir(''); }}>Ver el tutorial corto, 1 minuto</button></p>
     </>
   );
 }
