@@ -4,6 +4,7 @@
 .tq-m.ya{border-color:var(--v)}
 .tq-m i{position:absolute;left:-10px;top:-24px;padding:5px 14px 6px;background:var(--a);color:#0b0b0c;font:900 19px/1.1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.1em;white-space:nowrap;rotate:-3deg;clip-path:polygon(0 0,2% 24%,0 50%,2.4% 76%,0 100%,100% 100%,98% 76%,100% 50%,97.6% 24%,100% 0);animation:tqt 1.1s cubic-bezier(.23,1,.32,1) .3s 2}
 .tq{position:fixed;z-index:57;left:50%;bottom:calc(24px + var(--sb,0px));translate:-50% 0;width:min(780px,calc(100vw - 560px));min-width:600px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:18px 20px 18px 28px;color:#0b0b0c;isolation:isolate;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));animation:tqa .3s cubic-bezier(.23,1,.32,1)}
+.tq.sin{grid-template-columns:minmax(0,1fr) auto}
 .tq:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a) var(--i-papel2,none) 40% 30%/900px;background-blend-mode:multiply;clip-path:polygon(0 0,1.2% 11%,0 22%,1.4% 35%,.2% 48%,1.3% 61%,0 74%,1.2% 87%,.1% 100%,99.9% 100%,98.7% 88%,100% 76%,98.8% 63%,99.8% 50%,98.6% 37%,100% 25%,98.9% 12%,100% 0)}
 .tq h2{margin:0;font:900 31px/1.04 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.1em;text-wrap:balance}
 .tq p{margin:5px 0 0;font-size:17.5px;line-height:1.35;font-weight:600;text-wrap:pretty}
