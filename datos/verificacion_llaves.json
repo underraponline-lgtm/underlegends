@@ -194,6 +194,10 @@
    "min": 49,
    "v": 1
   },
+  "(sin titulo)|WOF|29/12": {
+   "min": 62,
+   "v": 1
+  },
   "(sin titulo)|WOF|30/11": {
    "min": 67,
    "v": 1
@@ -354,6 +358,10 @@
   },
   "BATALLA 1|WOF|11/12": {
    "min": 74,
+   "v": 1
+  },
+  "BATTLEWORD|DDF|28/12": {
+   "min": 58,
    "v": 1
   },
   "BDM TRICOLOR|LKR|14/12": {
@@ -1416,6 +1424,10 @@
    "min": 248,
    "v": 1
   },
+  "REVIVIENDO EL SERVER|URBF|29/12": {
+   "min": 91,
+   "v": 1
+  },
   "REY DEL INGENIO VOL 7|CH|24/11": {
    "min": 238,
    "v": 1
@@ -1573,7 +1585,7 @@
    "v": 1
   },
   "ULTIMO INTENTO DE DDF|DDF|22/12": {
-   "min": 290,
+   "min": 8781,
    "v": 1
   },
   "UWC NACIONAL ANDES|UFLUC|01/11": {

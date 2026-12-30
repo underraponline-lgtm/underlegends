@@ -3,7 +3,7 @@
  "servidores": {
   "DRA": {
    "codigo": "5jUM3WXDXe",
-   "usos": 24
+   "usos": 25
   },
   "FFA": {
    "codigo": "JrmE78qdMd",
@@ -27,7 +27,7 @@
   },
   "DDF": {
    "codigo": "9jxbKT9Hfv",
-   "usos": 22
+   "usos": 23
   },
   "ACAD": {
    "codigo": "tyYC4XejPA",
@@ -47,11 +47,6 @@
    "usos": null,
    "por_que": "el bot no puede ver sus invitaciones"
   },
-  "CH": {
-   "codigo": "GxKa9EBqEY",
-   "usos": null,
-   "por_que": "el bot no puede ver sus invitaciones"
-  },
   "DDS": {
    "codigo": "HTERZJAcYR",
    "usos": 1
@@ -63,7 +58,7 @@
   },
   "DW": {
    "codigo": "nAZ8VvZvyJ",
-   "usos": 2
+   "usos": 5
   },
   "WOF": {
    "codigo": "qV7MKZM6sQ",
@@ -76,6 +71,10 @@
   "SGR": {
    "codigo": "7ECfEuYumQ",
    "usos": 5
+  },
+  "KUR": {
+   "codigo": "xTjdYgXDsA",
+   "usos": 0
   }
  }
 }

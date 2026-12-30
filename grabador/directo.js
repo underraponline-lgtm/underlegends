@@ -562,7 +562,8 @@ export class Directo {
   async arrancar(e, hoy = diaET()) {
     const d = await this.ciclo(e.sv, 0);
     const extra = (d && d.extra) || null;
-    const dests = destinos(this.E, extra, this.prueba);
+    // 📺 las que Dlx apagó en el Dashboard (`no`, de `directoCiclo()`)
+    const no = (d && Array.isArray(d.no) && d.no) || [], dests = destinos(this.E, extra, this.prueba).filter((x) => !no.includes(x.pl));
     if (!dests.length) { this.decirUnaVez('sin', '📺 directo: no hay ninguna clave cargada (KICK_/YOUTUBE_/TWITCH_): no transmite'); return; }
     if (this.prueba) fs.mkdirSync(this.prueba, { recursive: true });
     e.guildNombre = e.guildNombre || (e.guild && e.guild.name) || e.sv;

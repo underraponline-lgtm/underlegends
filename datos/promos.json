@@ -17,9 +17,9 @@
 "1344154215924371508"
 ]
 },
-"canales_t": "2026-12-28T08:00:41Z",
+"canales_t": "2026-12-29T16:32:52Z",
 "ult": {
-"1498327465251045418": "1586611263528763424",
+"1498327465251045418": "1587584679236739215",
 "937392432276992010": "1586987113331822744",
 "1511963131880931338": "1582531921605300416",
 "1445948805710352514": "1530074145402912861",
@@ -122,17 +122,60 @@
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
 "de": "Inflox",
 "img": "https://i.ytimg.com/vi/LK0Ekz2ta_w/hqdefault.jpg"
-},
-{
-"id": "1576553188528750754-0",
-"t": "2026-11-29T10:59:31Z",
-"sv": "URBF",
-"quien": "efe",
-"url": "https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz",
-"plat": "sc"
 }
 ],
 "liga": [
+{
+"id": "v-xpN-gNB6OwE",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-29T03:26:29Z",
+"sv": "DRA",
+"quien": [
+"Valen",
+"Makmah"
+],
+"url": "https://www.youtube.com/watch?v=xpN-gNB6OwE",
+"plat": "yt",
+"vid": "xpN-gNB6OwE",
+"tit": "LE DIJO QUE LA VIDA QUIERE INTEGRIDAD 🤯 | Valen vs Makmah #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/xpN-gNB6OwE/hqdefault.jpg"
+},
+{
+"id": "v-t1u-CEcr-ds",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-29T01:55:38Z",
+"sv": "DRA",
+"quien": [
+"Soulb",
+"EIDP"
+],
+"url": "https://www.youtube.com/watch?v=t1u-CEcr-ds",
+"plat": "yt",
+"vid": "t1u-CEcr-ds",
+"tit": "RIMÓ UNA MORDIDA DE BRONCOS 🤯 | Soulb vs EIDP #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/t1u-CEcr-ds/hqdefault.jpg"
+},
+{
+"id": "v-LkSfFSNYJmY",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-29T00:54:06Z",
+"sv": "DRA",
+"quien": [
+"DarnBless",
+"MCO"
+],
+"url": "https://www.youtube.com/watch?v=LkSfFSNYJmY",
+"plat": "yt",
+"vid": "LkSfFSNYJmY",
+"tit": "NADIE LO ESPERABA 😮 | DarnBless vs MCO #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/LkSfFSNYJmY/hqdefault.jpg"
+},
 {
 "id": "v-l-X1iqiDddk",
 "o": "liga",
@@ -1150,7 +1193,7 @@
 "t": "2026-12-14T22:24:01Z",
 "sv": "DRA",
 "quien": [
-"NXUZ"
+"Drexx"
 ],
 "url": "https://www.youtube.com/watch?v=GhdTIOp-rhc",
 "plat": "yt",
@@ -2209,63 +2252,14 @@
 "tit": "OEP vs Gus · Octavos · VERSO STYLE EVERYONE #shorts",
 "de": "",
 "img": "https://i.ytimg.com/vi/cmdUltDn1L8/hqdefault.jpg"
-},
-{
-"id": "v-UzmUYfZGiDo",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-29T09:00:35Z",
-"sv": "FRZ",
-"quien": [
-"Ceko",
-"Dynoco"
-],
-"url": "https://www.youtube.com/watch?v=UzmUYfZGiDo",
-"plat": "yt",
-"vid": "UzmUYfZGiDo",
-"tit": "CEKO vs DYNOCO | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/UzmUYfZGiDo/hqdefault.jpg"
-},
-{
-"id": "v-BHKKJbVnXyQ",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-29T09:00:01Z",
-"sv": "FRZ",
-"quien": [
-"Olaf",
-"BM"
-],
-"url": "https://www.youtube.com/watch?v=BHKKJbVnXyQ",
-"plat": "yt",
-"vid": "BHKKJbVnXyQ",
-"tit": "OLAF vs BM | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/BHKKJbVnXyQ/hqdefault.jpg"
-},
-{
-"id": "v-43x5WAkY_0o",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-29T07:05:50Z",
-"sv": "DRA",
-"quien": [
-"EIDP"
-],
-"url": "https://www.youtube.com/watch?v=43x5WAkY_0o",
-"plat": "yt",
-"vid": "43x5WAkY_0o",
-"tit": "EIDP vs crakero · Octavos · PURISTAS DEL HIP HOP #shorts",
-"de": "",
-"img": "https://i.ytimg.com/vi/43x5WAkY_0o/hqdefault.jpg"
 }
 ],
-"extra": {},
+"extra": {
+"v-LkSfFSNYJmY": "2027-01-12T00:54:06Z"
+},
 "mano": [],
 "quitar": [],
 "oembed": {
-"https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz": {},
 "https://www.youtube.com/watch?v=LK0Ekz2ta_w": {
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
 "de": "Inflox",
@@ -2305,6 +2299,11 @@
 "tit": "Trola Trola - Geekto - Ft ( Snz, Poxyran, Sant el gede)",
 "de": "Geekto",
 "img": "https://i.ytimg.com/vi/yPM-9UIVD2E/hqdefault.jpg"
+},
+"https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
+"tit": "ACHIMEGA 21 - DJ BOOTRAX",
+"de": "DJ Bootrax",
+"img": "https://i.ytimg.com/vi/qd0qqOEr9ic/hqdefault.jpg"
 }
 }
 }

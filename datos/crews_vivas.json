@@ -203,12 +203,6 @@
      1796154820240
     ],
     [
-     "mierdaavi",
-     "miembro",
-     1796846343873,
-     1798578592213
-    ],
-    [
      "bishop",
      "miembro",
      1796942216346
@@ -340,34 +334,6 @@
    "fund": "kravitz"
   },
   {
-   "id": "Los norteños",
-   "nombre": "Los norteños",
-   "sigla": "LN",
-   "entrada": "abierta",
-   "oficial": false,
-   "creada": 1795986035994,
-   "reps": [],
-   "gente": [
-    [
-     "dominick",
-     "lider",
-     1795986035994
-    ]
-   ],
-   "vence": 0,
-   "logo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/logos-crews/758b3ab5063ae1d8fe97ae99.webp",
-   "desc": "Pura sangre hasta que el cuerpo se reviente",
-   "req": {
-    "rg": "",
-    "ev": 0
-   },
-   "mer": [
-    1,
-    0
-   ],
-   "fund": "dominick"
-  },
-  {
    "id": "FFA CREW",
    "nombre": "FFA CREW",
    "sigla": "FFA",
@@ -493,12 +459,6 @@
      1797864589673
     ],
     [
-     "mito",
-     "colider",
-     1797864245874,
-     1798563183011
-    ],
-    [
      "tøkiø",
      "miembro",
      1797901193449
@@ -515,7 +475,7 @@
     1,
     1
    ],
-   "fund": "mito"
+   "fund": ""
   },
   {
    "id": "Full Raper",
@@ -544,6 +504,49 @@
     0
    ],
    "fund": "meteorotg"
+  },
+  {
+   "id": "Galacticos del Freestyle",
+   "nombre": "Galacticos del Freestyle",
+   "sigla": "GDF",
+   "entrada": "invitacion",
+   "oficial": false,
+   "creada": 1798559831758,
+   "reps": [],
+   "gente": [
+    [
+     "adriagner",
+     "lider",
+     1798559831758
+    ],
+    [
+     "dominick",
+     "veterano",
+     1798560161121
+    ],
+    [
+     "carlosss",
+     "miembro",
+     1798573284146
+    ],
+    [
+     "keider",
+     "miembro",
+     1798577226628
+    ]
+   ],
+   "vence": 0,
+   "logo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/logos-crews/e9a9a0eaa6bdb34e544ce508.webp",
+   "desc": "Somos Legion",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "mer": [
+    0,
+    0
+   ],
+   "fund": "adriagner"
   }
  ]
 }

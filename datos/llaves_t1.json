@@ -57953,10 +57953,10 @@
     "b": [
      [
       [
-       "ALFINPAPA",
+       "Afinnpapa",
        "Tmax Turbo [PN]"
       ],
-      "ALFINPAPA",
+      "Afinnpapa",
       ""
      ],
      [
@@ -57991,7 +57991,7 @@
      [
       [
        "Majiztral",
-       "ALFINPAPA"
+       "Afinnpapa"
       ],
       "Majiztral",
       ""
@@ -58012,7 +58012,7 @@
      [
       [
        "Marcos",
-       "ALFINPAPA"
+       "Afinnpapa"
       ],
       "Marcos",
       "podio: tercer puesto sin batalla en la llave"
@@ -58052,7 +58052,7 @@
     4000
    ],
    [
-    "ALFINPAPA",
+    "Afinnpapa",
     "Cuarto",
     3000
    ],
@@ -86966,11 +86966,11 @@
      ],
      [
       [
-       "Sin límites 🇵🇪",
-       "Vice 🇨🇷"
+       "Sin Limites",
+       "Vize"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Sin límites 🇵🇪; cobra: Vice 🇨🇷; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -87034,6 +87034,16 @@
    ],
    [
     "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vize",
     "Cuartos",
     2000
    ],
@@ -87486,11 +87496,11 @@
      ],
      [
       [
-       "Monet 🇨🇳",
-       "mats 🇺🇾"
+       "Monet",
+       "mats"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Monet 🇨🇳; cobra: mats 🇺🇾; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -87571,7 +87581,17 @@
     2000
    ],
    [
+    "Monet",
+    "Cuartos",
+    2000
+   ],
+   [
     "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "mats",
     "Cuartos",
     2000
    ]
@@ -88155,7 +88175,7 @@
        "Eric"
       ],
       "Miniboy, Thaniel",
-      "triple (3 bandas, pasan 2); también pasa: Thaniel🇻🇪"
+      "triple (3 bandas, pasan 2); también pasa: Thaniel 🇻🇪"
      ],
      [
       [
@@ -88930,7 +88950,7 @@
    ]
   ],
   "ver": {
-   "min": 290,
+   "min": 8781,
    "v": 1
   }
  },
@@ -92032,6 +92052,739 @@
   ],
   "ver": {
    "min": 57,
+   "v": 1
+  }
+ },
+ "851": {
+  "dia": "2026-12-28",
+  "escala": "8-15",
+  "fecha": "28/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1587223380170506271"
+  ],
+  "n": 851,
+  "nombre": "BATTLEWORD",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "19 FLEIVA WACK",
+       "BTRX"
+      ],
+      "19 FLEIVA WACK",
+      ""
+     ],
+     [
+      [
+       "Bloody",
+       "Prosu"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "LAST"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "lil"
+      ],
+      "Miniboy",
+      "ganador: ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "19 FLEIVA WACK"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Erian"
+      ],
+      "Makmah",
+      "Walk-in 1: erian"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "Makmah"
+      ],
+      "Bloody",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "BTRX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Miniboy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Prosu",
+    "Cuartos",
+    2000
+   ],
+   [
+    "lil",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 58,
+   "v": 1
+  }
+ },
+ "852": {
+  "dia": "2026-12-01",
+  "escala": "16+",
+  "fecha": "01/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1577376016156860582"
+  ],
+  "n": 852,
+  "nombre": "VERSO STYLE everyone",
+  "participantes": 22,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "Tmax Turbo [PN]"
+      ],
+      "Majiztral",
+      "Revivido: TMAX 🇪🇸"
+     ],
+     [
+      [
+       "CrisZJ",
+       "EmiZor"
+      ],
+      "CrisZJ",
+      "Revivido: Emi🇲🇽"
+     ],
+     [
+      [
+       "OEP",
+       "Gus"
+      ],
+      "OEP",
+      "Revivido: gus 🇺🇾"
+     ],
+     [
+      [
+       "Vize",
+       "black live"
+      ],
+      "Vize",
+      ""
+     ],
+     [
+      [
+       "Sombra",
+       "DarnBless"
+      ],
+      "Sombra",
+      ""
+     ],
+     [
+      [
+       "EXALACION 🇨🇱",
+       "Shadow"
+      ],
+      "EXALACION 🇨🇱",
+      ""
+     ],
+     [
+      [
+       "Tmax Turbo [PN]",
+       "EmiZor",
+       "Gus"
+      ],
+      "Tmax Turbo [PN]",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "black live",
+       "DarnBless"
+      ],
+      "",
+      "cobra: Black live; cobra: DarnBless 🇨🇴; cobra: ALEXX; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "black live",
+       "ALEXX"
+      ],
+      "",
+      "cobra: Black live; cobra: DarnBless 🇨🇴; cobra: ALEXX; nadie siguió: ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "CrisZJ"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "EXALACION 🇨🇱",
+       "Sombra"
+      ],
+      "EXALACION 🇨🇱",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Tmax Turbo [PN]"
+      ],
+      "MCO",
+      "Walk-in 1: MCO 🇦🇷"
+     ],
+     [
+      [
+       "OEP",
+       "Vize"
+      ],
+      "",
+      "cobra: O.E.P 🇨🇴; cobra: Vice 🇳🇮; nadie siguió: ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Majiztral"
+      ],
+      "Panchok",
+      "Walk-in 2: Panchok 🇨🇱; cobra: Panchok 🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Exhalación 🇨🇱",
+       "MCO"
+      ],
+      "",
+      "cobra: Exhalación 🇨🇱; cobra: MCO 🇦🇷; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Exhalación 🇨🇱",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Majiztral",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OEP",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sombra",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vize",
+    "Cuartos",
+    2500
+   ],
+   [
+    "EmiZor",
+    "Octavos",
+    1875
+   ],
+   [
+    "Gus",
+    "Octavos",
+    1875
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    1312
+   ],
+   [
+    "ALEXX",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Shadow",
+    "Octavos",
+    1250
+   ],
+   [
+    "black live",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 23,
+   "v": 1
+  }
+ },
+ "853": {
+  "dia": "2026-12-29",
+  "escala": "8-15",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1587586364294168729"
+  ],
+  "n": 853,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Ztiven",
+       "Llave 1 k-oz 🇨🇱"
+      ],
+      "Ztiven",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Marcos"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Jaber",
+       "hvnzo"
+      ],
+      "Jaber",
+      ""
+     ],
+     [
+      [
+       "Julda, Zeta",
+       "alvarz"
+      ],
+      "Julda, Zeta",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ztiven",
+       "Adriagner"
+      ],
+      "Ztiven",
+      ""
+     ],
+     [
+      [
+       "Jaber",
+       "Julda, Zeta"
+      ],
+      "Jaber",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Jaber",
+       "Ztiven"
+      ],
+      "Jaber",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Jaber",
+    "Campeón",
+    7500
+   ],
+   [
+    "Ztiven",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Llave 1 k-oz 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Zeta",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 62,
+   "v": 1
+  }
+ },
+ "854": {
+  "dia": "2026-12-29",
+  "escala": "16+",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1587582286423924831"
+  ],
+  "n": 854,
+  "nombre": "REVIVIENDO EL SERVER",
+  "participantes": 19,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Yeyox",
+       "ONDADISKO"
+      ],
+      "Yeyox",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Erian"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Jupiter",
+       "BNA"
+      ],
+      "Jupiter",
+      ""
+     ],
+     [
+      [
+       "Leyenda",
+       "_Mateo"
+      ],
+      "Leyenda",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Player"
+      ],
+      "Campoy",
+      ""
+     ],
+     [
+      [
+       "Konan",
+       "Dios"
+      ],
+      "Konan",
+      ""
+     ],
+     [
+      [
+       "Agustín la reliquia 🇺🇾",
+       "odiceo"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "hvnzo🇨🇱",
+       "Dcet 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Yeyox"
+      ],
+      "Trot",
+      "Walk-in 1: Trot🇪🇸"
+     ],
+     [
+      [
+       "Makmah",
+       "Jupiter"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Leyenda"
+      ],
+      "Campoy",
+      ""
+     ],
+     [
+      [
+       "Motera",
+       "Konan"
+      ],
+      "Motera",
+      "Walk-in 1: Motera🇪🇸"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Trot"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Motera",
+       "Campoy"
+      ],
+      "Motera",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Motera",
+       "Makmah"
+      ],
+      "Motera",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Makmah",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Campoy",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Motera",
+    "Campeón",
+    5000
+   ],
+   [
+    "Trot",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Konan",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "BNA",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erian",
+    "Octavos",
+    1250
+   ],
+   [
+    "ONDADISKO",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "_Mateo",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 91,
    "v": 1
   }
  }

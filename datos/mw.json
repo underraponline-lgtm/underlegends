@@ -54,10 +54,22 @@
     "o": 4,
     "sv": "FFA",
     "cc": "pa",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 12000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 12000,
+    "caza": {
+     "n": 851,
+     "evento": "BATTLEWORD",
+     "sv": "DDF",
+     "t": "2026-12-28T21:39:03Z",
+     "por": [
+      {
+       "n": "Makmah",
+       "cobra": 12000
+      }
+     ]
+    }
    },
    {
     "n": "Oasis",
@@ -84,10 +96,22 @@
     "o": 17,
     "sv": "FDS",
     "cc": "mx",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7250
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Octavos",
+    "valor": 7250,
+    "caza": {
+     "n": 854,
+     "evento": "REVIVIENDO EL SERVER",
+     "sv": "URBF",
+     "t": "2026-12-29T21:25:12Z",
+     "por": [
+      {
+       "n": "Konan",
+       "cobra": 14500
+      }
+     ]
+    }
    },
    {
     "n": "MAT MC",
@@ -136,9 +160,9 @@
     "sv": "FFA",
     "cc": "co",
     "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "ev": 1,
+    "fase": "Campeón",
+    "valor": 7250
    },
    {
     "n": "alvarz",
@@ -153,10 +177,26 @@
     "cond": "abajo",
     "cond_t": "sólo lo caza alguien fuera del top 30",
     "mult": 1.5,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7500
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 7500,
+    "caza": {
+     "n": 853,
+     "evento": "(sin titulo)",
+     "sv": "WOF",
+     "t": "2026-12-29T21:41:25Z",
+     "por": [
+      {
+       "n": "Julda",
+       "cobra": 3750
+      },
+      {
+       "n": "Zeta",
+       "cobra": 3750
+      }
+     ]
+    }
    },
    {
     "n": "Sin Limites",
@@ -217,9 +257,9 @@
     "cond_t": "sólo cae en su propio servidor",
     "mult": 1.3,
     "estado": "suelto",
-    "ev": 0,
+    "ev": 1,
     "fase": "",
-    "valor": 6500
+    "valor": 7750
    },
    {
     "n": "Paup",

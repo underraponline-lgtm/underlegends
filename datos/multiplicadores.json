@@ -2905,17 +2905,30 @@
     "org": "NC",
     "clave": "nc"
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "Drexx",
+     9,
+     1
+    ]
+   ],
    "semillero": {
-    "nuevos": {},
-    "gente": {},
+    "nuevos": {
+     "URBF": 1,
+     "WOF": 2
+    },
+    "gente": {
+     "DDF": 9,
+     "WOF": 9,
+     "URBF": 14
+    },
     "gana": null
    },
    "meta_va": {
     "ACAD": 0,
     "CEU": 0,
     "CH": 0,
-    "DDF": 0,
+    "DDF": 9,
     "DDS": 0,
     "DRA": 0,
     "DW": 0,
@@ -2927,8 +2940,8 @@
     "SGR": 0,
     "SR": 0,
     "UFLUC": 0,
-    "URBF": 0,
-    "WOF": 0
+    "URBF": 14,
+    "WOF": 9
    }
   }
  ]

@@ -51,19 +51,6 @@
    "vence": "2027-01-03T00:40:19+00:00",
    "vencido": false
   },
-  "3279": {
-   "avisado": "2026-12-02",
-   "chat": "2026-12-01",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-02T02:56:28+00:00",
-   "did": "",
-   "evento": "qcyo rapeen",
-   "n": 739,
-   "sv": "FFA",
-   "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": true
-  },
   "4'C": {
    "avisado": "2026-11-13",
    "chat": "2026-11-13",
@@ -211,6 +198,17 @@
    "vence": "2026-12-12T22:37:38+00:00",
    "vencido": false
   },
+  "ALEXX": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-01T17:29:08+00:00",
+   "did": "",
+   "evento": "VERSO STYLE everyone",
+   "n": 852,
+   "sv": "WOF",
+   "vence": "2026-12-08T17:29:08+00:00",
+   "vencido": true
+  },
   "ALEXXX": {
    "avisado": "2026-12-11",
    "chat": "2026-12-11",
@@ -222,18 +220,6 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": true
-  },
-  "ALFINPAPA": {
-   "avisado": "2026-11-16",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-15T16:12:50+00:00",
-   "did": "",
-   "evento": "RED BULL BATALLA",
-   "n": 649,
-   "sv": "CEU",
-   "vence": "2026-11-22T16:12:50+00:00",
    "vencido": true
   },
   "ALUVION": {
@@ -1113,13 +1099,11 @@
    "vence": "2026-12-30T20:32:07+00:00",
    "vencido": false
   },
-  "Colo": {
-   "avisado": "2026-10-25",
-   "chat": "2026-10-25",
+  "Colo el rojito": {
    "con": null,
    "cumplido": "",
    "debut": "2026-10-25T00:48:12+00:00",
-   "did": "",
+   "did": "972537790921338960",
    "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
    "n": 512,
    "sv": "FFA",
@@ -1150,7 +1134,7 @@
    "n": 830,
    "sv": "FFA",
    "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Crizcejotas": {
    "avisado": "2026-11-09",
@@ -1758,6 +1742,17 @@
    "n": 800,
    "sv": "FRZ",
    "vence": "2026-12-23T03:11:25+00:00",
+   "vencido": true
+  },
+  "Exhalación": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-01T17:29:08+00:00",
+   "did": "",
+   "evento": "VERSO STYLE everyone",
+   "n": 852,
+   "sv": "WOF",
+   "vence": "2026-12-08T17:29:08+00:00",
    "vencido": true
   },
   "Ezze": {
@@ -3222,19 +3217,6 @@
    "vence": "2026-11-11T23:12:55+00:00",
    "vencido": true
   },
-  "Lautaro la sinceridad": {
-   "avisado": "2026-10-27",
-   "avisado_cumplido": "2026-10-28",
-   "con": 539,
-   "cumplido": "2026-10-28T02:00:00+00:00",
-   "debut": "2026-10-27T03:32:41+00:00",
-   "did": "",
-   "evento": "qcyo rapeen 4",
-   "n": 532,
-   "sv": "FFA",
-   "vence": "2026-11-03T03:32:41+00:00",
-   "vencido": false
-  },
   "Leandro Katana": {
    "avisado": "2026-11-09",
    "avisado_cumplido": "2026-11-23",
@@ -3273,7 +3255,7 @@
    "n": 830,
    "sv": "FFA",
    "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Lil supadrastro": {
    "avisado": "2026-12-19",
@@ -3311,6 +3293,19 @@
    "n": 590,
    "sv": "URBF",
    "vence": "2026-11-15T19:50:21+00:00",
+   "vencido": false
+  },
+  "Llave 1 k-oz": {
+   "avisado": "2026-12-29",
+   "chat": "2026-12-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-29T21:41:25+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 853,
+   "sv": "WOF",
+   "vence": "2027-01-05T21:41:25+00:00",
    "vencido": false
   },
   "Lobatn": {
@@ -3512,7 +3507,7 @@
    "n": 830,
    "sv": "FFA",
    "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "METRA": {
    "avisado": "2026-10-21",
@@ -5179,7 +5174,7 @@
    "n": 830,
    "sv": "FFA",
    "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Thakhedaa": {
    "avisado": "2026-12-08",
@@ -5446,15 +5441,16 @@
    "vencido": true
   },
   "Vize": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-29",
+   "con": 852,
+   "cumplido": "2026-12-01T17:29:08+00:00",
    "debut": "2026-11-28T21:06:10+00:00",
    "did": "1017990627604041780",
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
    "n": 724,
    "sv": "WOF",
    "vence": "2026-12-05T21:06:10+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Vlad": {
    "avisado": "2026-11-26",
@@ -5632,7 +5628,7 @@
    "n": 830,
    "sv": "FFA",
    "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Yukan": {
    "avisado": "2026-11-16",
@@ -5806,6 +5802,19 @@
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
    "vencido": true
+  },
+  "Ztiven": {
+   "avisado": "2026-12-29",
+   "chat": "2026-12-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-29T21:41:25+00:00",
+   "did": "1307749776887910431",
+   "evento": "(sin titulo)",
+   "n": 853,
+   "sv": "WOF",
+   "vence": "2027-01-05T21:41:25+00:00",
+   "vencido": false
   },
   "_Mateo": {
    "avisado": "2026-11-22",
@@ -6346,6 +6355,18 @@
    "vence": "2026-11-19T01:06:26+00:00",
    "vencido": false
   },
+  "lil": {
+   "avisado": "2026-12-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-28T21:39:03+00:00",
+   "did": "",
+   "evento": "BATTLEWORD",
+   "n": 851,
+   "sv": "DDF",
+   "vence": "2027-01-04T21:39:03+00:00",
+   "vencido": false
+  },
   "lil monja": {
    "avisado": "2026-12-06",
    "avisado_cumplido": "2026-12-08",
@@ -6830,19 +6851,6 @@
    "n": 647,
    "sv": "FFA",
    "vence": "2026-11-22T23:33:06+00:00",
-   "vencido": true
-  },
-  "xx": {
-   "avisado": "2026-11-11",
-   "chat": "2026-11-12",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-12T01:06:26+00:00",
-   "did": "",
-   "evento": "ALL VALLEY",
-   "n": 609,
-   "sv": "FFA",
-   "vence": "2026-11-19T01:06:26+00:00",
    "vencido": true
   },
   "y Jahno": {

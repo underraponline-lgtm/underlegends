@@ -1,0 +1,30 @@
+// La prueba de mando.js: node grabador/mando_prueba.js
+import { Mando, PARADO_MS } from './mando.js';
+
+let mal = 0;
+const ok = (c, t) => { if (!c) { mal += 1; console.log('  🔴 ' + t); } };
+let dice = { ok: true, callado: false, no_g: ['1'], ya: null }, pedidos = [];
+const m = new Mando({ url: 'x', clave: 'k', fetch: async (u, o) => { pedidos.push(JSON.parse(o.body)); if (dice === 'mal') throw new Error('red'); return new Response(JSON.stringify(dice)); } });
+ok(m.deja('1') && m.entrar() === '', 'antes de saber nada, todo como siempre');
+await m.mira([['9', 5]], 1e6);
+ok(!m.deja('1') && m.deja('2') && pedidos[0].xs[0][0] === '9', 'el servidor apagado no se graba, y se cuenta qué se graba');
+await m.mira([], 1e6 + 5000);
+ok(pedidos.length === 1, 'una vez por minuto');
+dice = { ok: true, no_g: [], ya: { g: '2', t: 7, parar: false } };
+await m.mira([], 2e6);
+ok(m.entrar() === '2' && m.deja('1'), 'grabar ahora'); m.entro();
+ok(m.entrar() === '', 'una sola vez');
+dice = { ok: true, no_g: [], ya: { g: '2', t: 8, parar: true } };
+await m.mira([], 3e6);
+ok(!m.para('3', 3e6) && m.para('2', 3e6) && !m.para('2', 3e6) && !m.deja('2', 3e6 + 1000) && m.deja('2', 3e6 + PARADO_MS + 1), 'parar, y no vuelve a entrar sola');
+dice = 'mal'; await m.mira([], 4e6);
+ok(m.d.ya.t === 8, 'si no contesta, sigue con lo último');
+let salio = 0;
+const f = m.atajar(async (u) => { salio += 1; return new Response(u.includes('@me') ? '{"id":"77"}' : '{}'); }, ['55']), P = { method: 'POST' };
+ok((await f('https://d/api/v10/channels/1/messages', P)).status === 200, 'sin callar, sale');
+m.d = { callado: true, no: [], ya: null };
+ok((await f('https://d/api/v10/channels/1/messages', P)).status === 403 && salio === 1, 'callado, no sale');
+await f('https://d/api/v10/users/@me/channels', P);
+ok((await f('https://d/api/v10/channels/77/messages', P)).ok && (await f('https://d/api/v10/channels/55/messages', P)).ok && (await f('https://d/api/v10/channels/1/messages', { method: 'PATCH' })).ok, 'los mensajes privados, Logs y editar sí salen');
+console.log(mal ? '🔴 ' + mal + ' mal' : '✅ el mando del grabador');
+process.exit(mal ? 1 : 0);

@@ -15535,257 +15535,69 @@
    "ganador": "OG 🇻🇪",
    "votos": "2–1",
    "lec": 2
+  },
+  "1587225944584757412": {
+   "id": "1587225944584757412",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798494554421,
+   "a": "BLOODY🇨🇴",
+   "b": "PROSU🇨🇴",
+   "ganador": "BLOODY🇨🇴",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587226870225702923": {
+   "id": "1587226870225702923",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798494775111,
+   "a": "MAKMAH🇻🇪",
+   "b": "LAST🇺🇾",
+   "ganador": "MAKMAH🇻🇪",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587228392388821036": {
+   "id": "1587228392388821036",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495138023,
+   "a": "ERIAN🇵🇦",
+   "b": "DIOS🇲🇽",
+   "ganador": "ERIAN🇵🇦",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587229407305666653": {
+   "id": "1587229407305666653",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495379998,
+   "a": "19🇻🇪",
+   "b": "BLOODY🇨🇴",
+   "ganador": "BLOODY🇨🇴",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587230399715868794": {
+   "id": "1587230399715868794",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495616607,
+   "a": "MAKMAH🇻🇪",
+   "b": "ERIAN🇵🇦",
+   "ganador": "MAKMAH🇻🇪",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
-  "1579640250580476017": {
-   "id": "1579640250580476017",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1500675902042931280",
-   "pub": 1796685984035,
-   "ed": 1796742304126,
-   "texto": "`[ CUARTOS ]`\n⌞Dios 🇲🇽⌝ 🆚 ⌞CrisZJ🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Leyenda.X5 🇦🇷⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Sankabel 🇨🇴⌝\n⌞Giansito 🇵🇪⌝ 🆚 ⌞Majiztral 🇨🇴⌝\n`[ SEMIFINALES ]`",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "Dios 🇲🇽",
-      "CrisZJ🇵🇪"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Artezzy 🇵🇪",
-      "Leyenda.X5 🇦🇷"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Sin límites 🇵🇪",
-      "Sankabel 🇨🇴"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Giansito 🇵🇪",
-      "Majiztral 🇨🇴"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
-  "1579676424992985130": {
-   "id": "1579676424992985130",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1500675902042931280",
-   "pub": 1796694608687,
-   "ed": 1796697043755,
-   "texto": "`[ CUARTOS ]`\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Vilca 🇵🇪⌝ 🆚 ⌞sankabel 🇨🇴⌝\n⌞Mc arepa 🇻🇪⌝ 🆚 ⌞giansito🇵🇪⌝ 🆚 ⌞Sol 🇵🇪⌝\n⌞Zoro🇦🇷⌝ 🆚 ⌞Dios 🇲🇽⌝ 🆚 ⌞Leonar-T 🇲🇽⌝\n⌞Matito 🇧🇴⌝ 🆚 ⌞CrisZJ 🇵🇪⌝ 🆚 ⌞Number 🇺🇾⌝\n`[ SEMIFINALES ]`",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "Artezzy 🇵🇪",
-      "Vilca 🇵🇪",
-      "sankabel 🇨🇴"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Mc arepa 🇻🇪",
-      "giansito🇵🇪",
-      "Sol 🇵🇪"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Zoro🇦🇷",
-      "Dios 🇲🇽",
-      "Leonar-T 🇲🇽"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Matito 🇧🇴",
-      "CrisZJ 🇵🇪",
-      "Number 🇺🇾"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
-  "1579973376292814891": {
-   "id": "1579973376292814891",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1500675902042931280",
-   "pub": 1796765407394,
-   "ed": 1796768370627,
-   "texto": "`[ CUARTOS ]`\n⌞Krish 🇪🇸⌝ 🆚 ⌞Zaamei 🇦🇷⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞ZackChess 🇵🇪⌝\n⌞MCO 🇦🇷⌝ 🆚 ⌞Alessan 🇵🇪⌝\n⌞Dios 🇲🇽⌝ 🆚 ⌞Giansito 🇵🇪⌝\n`[ SEMIFINALES ]`",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "Krish 🇪🇸",
-      "Zaamei 🇦🇷"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Artezzy 🇵🇪",
-      "ZackChess 🇵🇪"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "MCO 🇦🇷",
-      "Alessan 🇵🇪"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Dios 🇲🇽",
-      "Giansito 🇵🇪"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
-  "1579974789626466467": {
-   "id": "1579974789626466467",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1536574435761332334",
-   "pub": 1796765744359,
-   "ed": 1796771061183,
-   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZAAMEI⌝\n⌞giansito⌝ 🆚 ⌞alesan⌝\n⌞3er puesto giansito⌝ 🆚 ⌞artezzy⌝\n⌞ALESSAN⌝ 🆚 ⌞ZAAMEI⌝\n⌞JORNADA 8 --> MATO⌝ 🆚 ⌞TELMEX⌝\n⌞JORNADA 8 --> REPLICA: MATO⌝ 🆚 ⌞TELMEX⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "KRISH",
-      "ZAAMEI"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "ARTEZZY",
-      "ZACK"
-     ],
-     "ARTEZZY",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "ARTEZZY",
-      "ZAAMEI"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "giansito",
-      "alesan"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "3er puesto giansito",
-      "artezzy"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "ALESSAN",
-      "ZAAMEI"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "JORNADA 8 --> MATO",
-      "TELMEX"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "JORNADA 8 --> REPLICA: MATO",
-      "TELMEX"
-     ],
-     "TELMEX",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1580298963733708861": {
    "id": "1580298963733708861",
    "sv": "[FFA] Freestyle For All 👾",
@@ -17069,6 +16881,97 @@
      ],
      "PARK JI SUNG",
      "veredicto",
+     []
+    ]
+   ]
+  },
+  "1587224448488972389": {
+   "id": "1587224448488972389",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798494197724,
+   "ed": 1798496354196,
+   "texto": "`[ CUARTOS ]`\n⌞19🇻🇪⌝ 🆚 ⌞BOOTRAX🇵🇪⌝\n⌞BLOODY🇨🇴⌝ 🆚 ⌞PROSU🇨🇴⌝\n⌞MAKMAH🇻🇪⌝ 🆚 ⌞LAST🇺🇾⌝\n⌞MINIBOY🇨🇱⌝ 🆚 ⌞LIL🇦🇷 + CABECE🇨🇱 + DIOS🇲🇽 + ERIAN🇵🇦⌝\n⌞ERIAN🇵🇦⌝ 🆚 ⌞DIOS🇲🇽⌝\n`[ SEMIFINALES ]`\n⌞19🇻🇪⌝ 🆚 ⌞BLOODY🇨🇴⌝\n⌞MAKMAH🇻🇪⌝ 🆚 ⌞ERIAN🇵🇦⌝\n`[ FINAL ]`\n⌞BLOODY🇨🇴 + PROSU🇨🇴 + JUANPA🇨🇴 + SNOW⌝ 🆚 ⌞MAKMAH🇻🇪 + ERIAN🇵🇦 + SAMI + SOUL B🇨🇱⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "19🇻🇪",
+      "BOOTRAX🇵🇪"
+     ],
+     "19🇻🇪",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "BLOODY🇨🇴",
+      "PROSU🇨🇴"
+     ],
+     "BLOODY🇨🇴",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MAKMAH🇻🇪",
+      "LAST🇺🇾"
+     ],
+     "MAKMAH🇻🇪",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MINIBOY🇨🇱",
+      "LIL🇦🇷 + CABECE🇨🇱 + DIOS🇲🇽 + ERIAN🇵🇦"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ERIAN🇵🇦",
+      "DIOS🇲🇽"
+     ],
+     "ERIAN🇵🇦",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "19🇻🇪",
+      "BLOODY🇨🇴"
+     ],
+     "BLOODY🇨🇴",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MAKMAH🇻🇪",
+      "ERIAN🇵🇦"
+     ],
+     "MAKMAH🇻🇪",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "BLOODY🇨🇴 + PROSU🇨🇴 + JUANPA🇨🇴 + SNOW",
+      "MAKMAH🇻🇪 + ERIAN🇵🇦 + SAMI + SOUL B🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

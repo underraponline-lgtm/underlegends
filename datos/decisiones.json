@@ -1078,6 +1078,41 @@
    "cuando": "2026-12-27 1:45 AM ET",
    "por": "Dlx (chat)",
    "nota": "#773: en cuartos, Bau contra Rödas; ganó Bau y Rödas pasó por su otra batalla."
+  },
+  "VERSO STYLE everyone · WOF · 01/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "Exhalación 🇨🇱",
+      "MCO 🇦🇷"
+     ]
+    ],
+    "pasaron": [
+     "Panchok 🇨🇱"
+    ]
+   },
+   "cuando": "2026-12-29 12:08 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) · LKR · 16/12": {
+   "campeon": {
+    "ganador": "Monet 🇲🇽",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Monet 🇲🇽",
+      "Last🇺🇾🇪🇸"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-29 11:40 AM ET",
+   "por": "Dlx (✅ Decidir)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó Monet 🇲🇽. La llave no decía el campeón: Monet 🇲🇽 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3163,6 +3198,40 @@
    "cuando": "2026-12-26 10:01 PM ET",
    "por": "el organizador, con el botón (<@1345962362615894027>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "criszvsmilidel|WOF|01/12|cuartos|sinlimites|vice": {
+   "ganador": "(nadie siguió)",
+   "batalla": "Crisz vsMi lidel · WOF · 01/12 · cuartos · Sin límites 🇵🇪 🆚 Vice 🇨🇷",
+   "cuando": "2026-12-29 12:08 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "versostyleeveryone|WOF|01/12|octavos|alexx|blacklive|darnbless": {
+   "ganador": "(nadie siguió)",
+   "batalla": "VERSO STYLE everyone · WOF · 01/12 · octavos · Black live 🆚 DarnBless 🇨🇴 🆚 ALEXX",
+   "cuando": "2026-12-29 12:38 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "versostyleeveryone|WOF|01/12|cuartos|oep|vice": {
+   "ganador": "(nadie siguió)",
+   "batalla": "VERSO STYLE everyone · WOF · 01/12 · cuartos · O.E.P 🇨🇴 🆚 Vice 🇳🇮",
+   "cuando": "2026-12-29 12:38 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "battleword|DDF|28/12|cuartos|lil|miniboy": {
+   "ganador": "Miniboy 🇨🇱",
+   "batalla": "BATTLEWORD · DDF · 28/12 · cuartos · Miniboy 🇨🇱 🆚 lil🇦🇷",
+   "cuando": "2026-12-29 11:14 AM ET",
+   "por": "el organizador, con el botón (<@1150099153238630410>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "darnblessvvsefimero|WOF|16/12|cuartos|mats|monet": {
+   "ganador": "(nadie siguió)",
+   "batalla": "Darnbless vVSEfimero · WOF · 16/12 · cuartos · Monet 🇨🇳 🆚 mats 🇺🇾",
+   "cuando": "2026-12-29 11:40 AM ET",
+   "por": "Dlx (✅ Decidir)"
   }
  },
  "anuncios_fuera": {
@@ -5157,6 +5226,13 @@
    "cuando": "2026-12-27 3:15 AM ET",
    "por": "Dlx, con la prueba",
    "nota": "#810: se anotó él mismo como «Force», y en UFLUC no hay otra cuenta «Force». En FVS hay otra cuenta que se llama igual, Forza 🇻🇪: por eso vale por evento y no para todo «Force»"
+  },
+  "REVIVIENDO EL SERVER · URBF · 29/12 · Benjamin la reliquia🇦🇷": {
+   "es": "BNA",
+   "antes": "Benjamin la reliquia",
+   "cuando": "2026-12-29 6:23 PM ET",
+   "por": "el ciclo (R21)",
+   "nota": "la cuenta @benjaclink31 (en Discord: «Hinjkybesuk», «VocesDeLokendo») · en la Lista: BNA se anotó como «Benjamin la reliquia» para ese evento, no es staff de URBF y esa noche no jugó con su nombre"
   }
  },
  "sacados_quien": {

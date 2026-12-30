@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1050
+   "vistas": 1098
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1677
+   "vistas": 1725
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -73,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 908
+   "vistas": 956
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -100,34 +100,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 915
-  },
-  "1580305760888291349": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-27T18:24:31+00:00",
-   "evento": "BATALLA 1",
-   "fecha": "09/12",
-   "pares": [
-    [
-     "darnbless",
-     "player"
-    ],
-    [
-     "juanki",
-     "ojoscanabicos"
-    ],
-    [
-     "krish",
-     "xplicit"
-    ],
-    [
-     "lambroggini",
-     "ruvick"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 42
+   "vistas": 963
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -179,34 +152,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 372
-  },
-  "1582861608655261828": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-27T06:58:54+00:00",
-   "evento": "Darnbless vVSEfimero",
-   "fecha": "16/12",
-   "pares": [
-    [
-     "darnbless",
-     "efimero"
-    ],
-    [
-     "dios",
-     "rubick"
-    ],
-    [
-     "elnahuelito",
-     "last"
-    ],
-    [
-     "mats",
-     "monet"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 52
+   "vistas": 420
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -233,7 +179,50 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 476
+   "vistas": 524
+  },
+  "1587582286423924831": {
+   "canal": "1511963625793912892",
+   "desde": "2026-12-29T23:11:22+00:00",
+   "evento": "REVIVIENDO EL SERVER",
+   "fecha": "29/12",
+   "pares": [
+    [
+     "agustinlareliquia",
+     "odiceo"
+    ],
+    [
+     "benjaminlareliquia",
+     "jupiter"
+    ],
+    [
+     "campoy",
+     "player"
+    ],
+    [
+     "dcet",
+     "hvnzo"
+    ],
+    [
+     "dios",
+     "konan"
+    ],
+    [
+     "erian",
+     "makmah"
+    ],
+    [
+     "leyendax5",
+     "mateo"
+    ],
+    [
+     "ondadisko",
+     "yeyox"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "URBF",
+   "vistas": 3
   }
  }
 }
