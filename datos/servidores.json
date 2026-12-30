@@ -1130,7 +1130,12 @@
     ]
    },
    "suma_aprobada": "2026-12-30T00:15Z",
-   "suma_avisada": "2026-12-30"
+   "suma_avisada": "2026-12-30",
+   "categorias_fuera": {
+    "ids": [
+     "1580656330845200434"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [
