@@ -1113,6 +1113,44 @@
    "cuando": "2026-12-29 11:40 AM ET",
    "por": "Dlx (✅ Decidir)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó Monet 🇲🇽. La llave no decía el campeón: Monet 🇲🇽 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "19 CUP X GDF DDF VOL. 1 · DDF · 02/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "SEMI 1",
+      "Adriagner🇳🇮"
+     ],
+     [
+      "SEMI 2",
+      "MARTINEZ"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-30 12:04 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "jack(sustituyea kourier)",
+      "marcador de marcos 🇪🇸"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-30 12:04 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3253,6 +3291,20 @@
    "cuando": "2026-12-29 7:40 PM ET",
    "por": "el ciclo (R23)",
    "nota": "es el tercer puesto (Fin y Xplicit 🇨🇱 perdieron las semis) y la llave no dice quién lo ganó: los dos quedan como semifinalistas, el promedio de 3.º y 4.º"
+  },
+  "llavescompeticiondefreestyle|WOF|02/12|cuartos|chop|rubick": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · cuartos · Chop🇭🇳 🆚 rubick",
+   "cuando": "2026-12-30 12:37 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavescompeticiondefreestyle|WOF|02/12|semifinales|dominick|kourier": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · semifinales · Kourier 🇲🇽 🆚 Dominick 🇵🇪",
+   "por": "el ciclo (R33)",
+   "nota": "la final ya se jugó sin ninguno de los dos (jack vs marcador de marcos 🇪🇸): los dos cobran la semifinal, el promedio de 3.º y 4.º",
+   "cuando": "2026-12-30 12:37 AM ET"
   }
  },
  "anuncios_fuera": {
@@ -5254,6 +5306,13 @@
    "cuando": "2026-12-29 6:23 PM ET",
    "por": "el ciclo (R21)",
    "nota": "la cuenta @benjaclink31 (en Discord: «Hinjkybesuk», «VocesDeLokendo») · en la Lista: BNA se anotó como «Benjamin la reliquia» para ese evento, no es staff de URBF y esa noche no jugó con su nombre"
+  },
+  "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12 · 1Lobatn 🇦🇷": {
+   "es": "Lobatn",
+   "antes": "1Lobatn",
+   "cuando": "2026-12-30 12:37 AM ET",
+   "por": "el ciclo (R21)",
+   "nota": "la cuenta @gotoearnings_baxx10 · en la Lista: Lobatn se anotó como «1Lobatn» para ese evento, no es staff de WOF y esa noche no jugó con su nombre"
   }
  },
  "sacados_quien": {

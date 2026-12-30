@@ -4,7 +4,7 @@
    "competitivo": "25a2537cd93e:3ecd57e98763",
    "pais": "f6526d902642:8e42e041cfae",
    "servidor": "61dc1b2bc78a:3c7f4a9186a5:d74c6b",
-   "temporada": "ccf91390ae3f:8f98b039cb0e"
+   "temporada": "ccf91390ae3f:a2f271582eab"
   },
   "1200": {},
   "19": {},
@@ -12,11 +12,11 @@
   "27": {},
   "7": {},
   "7po": {
-   "servidor": "9bfd1829f167:d84ec361bf15:67201a"
+   "servidor": "9bfd1829f167:3c7f4a9186a5:67201a"
   },
   "A.M.M.O": {
-   "servidor": "2c4cfed31fe5:d84ec361bf15:055f77",
-   "temporada": "75064cef2769:8f98b039cb0e"
+   "servidor": "2c4cfed31fe5:3c7f4a9186a5:055f77",
+   "temporada": "75064cef2769:a2f271582eab"
   },
   "AF": {
    "servidor": "194a46612a8f:3c7f4a9186a5:055f77"
@@ -48,8 +48,8 @@
   "AREZ": {},
   "AbrahamH": {
    "competitivo": "9ae7305c1cfc:3ecd57e98763",
-   "pais": "c077226c09ac:95f53dd2ce69",
-   "servidor": "d7aa33ee0c07:d84ec361bf15:54835f",
+   "pais": "c077226c09ac:8e42e041cfae",
+   "servidor": "d7aa33ee0c07:3c7f4a9186a5:74cef9",
    "temporada": "65e59a6f1fb9:a2f271582eab"
   },
   "Aby": {
@@ -62,10 +62,10 @@
    "competitivo": "6d282f95ab1d:3ecd57e98763",
    "pais": "adb57e216347:8e42e041cfae",
    "servidor": "105874fd87c9:3c7f4a9186a5:324686",
-   "temporada": "995d605e3dfc:8f98b039cb0e"
+   "temporada": "995d605e3dfc:a2f271582eab"
   },
   "Ac3nto": {
-   "servidor": "03c350320fda:d84ec361bf15:ed8290"
+   "servidor": "03c350320fda:3c7f4a9186a5:948362"
   },
   "Acry": {
    "competitivo": "0db0aafd1313:3ecd57e98763",
@@ -85,7 +85,7 @@
    "temporada": "0ede025d7c58:a2f271582eab"
   },
   "Afidu": {
-   "servidor": "2ccbb01b91d5:d84ec361bf15:15af16"
+   "servidor": "2ccbb01b91d5:3c7f4a9186a5:15af16"
   },
   "Agente sombra": {},
   "Agre": {},
@@ -93,7 +93,7 @@
    "competitivo": "82bf5ece088e:3ecd57e98763",
    "pais": "9252a17d8f9f:8e42e041cfae",
    "servidor": "8b64d48628cd:3c7f4a9186a5:abdb4a",
-   "temporada": "83e0a61d22de:8f98b039cb0e"
+   "temporada": "83e0a61d22de:a2f271582eab"
   },
   "Aktybo": {
    "competitivo": "4f4cccdf5d16:3ecd57e98763",
@@ -113,8 +113,8 @@
    "temporada": "3842ff5d9e40:a2f271582eab"
   },
   "Alberion": {
-   "servidor": "31482fbfcaa4:d84ec361bf15:e4fbfa",
-   "temporada": "e2e668de836c:8f98b039cb0e"
+   "servidor": "31482fbfcaa4:3c7f4a9186a5:980594",
+   "temporada": "e2e668de836c:a2f271582eab"
   },
   "Aldre": {
    "competitivo": "fca1fdc705fc:3ecd57e98763",
@@ -126,31 +126,31 @@
    "servidor": "b2f52f8f6382:3c7f4a9186a5:055f77"
   },
   "Alessan": {
-   "servidor": "b0e747c21298:d84ec361bf15:9f942c",
-   "temporada": "ede71162f518:8f98b039cb0e"
+   "servidor": "b0e747c21298:3c7f4a9186a5:bc249c",
+   "temporada": "ede71162f518:a2f271582eab"
   },
   "Alexi": {},
   "Alonso": {},
   "Am": {
    "competitivo": "13a63e9eb02c:3ecd57e98763",
-   "pais": "8a8f2dc7a4eb:95f53dd2ce69",
-   "servidor": "ef23a13921d7:d84ec361bf15:8551cb",
+   "pais": "8a8f2dc7a4eb:8e42e041cfae",
+   "servidor": "ef23a13921d7:3c7f4a9186a5:1b5189",
    "temporada": "bf105257ce3c:a2f271582eab"
   },
   "Amaya": {
-   "servidor": "db03783dddac:d84ec361bf15:aa8232"
+   "servidor": "db03783dddac:3c7f4a9186a5:15af16"
   },
   "Amir": {
-   "servidor": "2680bb7dec03:d84ec361bf15:055f77"
+   "servidor": "2680bb7dec03:3c7f4a9186a5:055f77"
   },
   "Amirjavi": {
-   "servidor": "ca8886a26189:d84ec361bf15:055f77"
+   "servidor": "ca8886a26189:3c7f4a9186a5:055f77"
   },
   "Ampere": {
-   "servidor": "a905a68340b2:d84ec361bf15:d3b124"
+   "servidor": "a905a68340b2:3c7f4a9186a5:d3b124"
   },
   "Anbeck": {
-   "servidor": "0b2d2062e4a6:d84ec361bf15:980594"
+   "servidor": "0b2d2062e4a6:3c7f4a9186a5:980594"
   },
   "Andres": {
    "competitivo": "f9bbc26672ee:3ecd57e98763",
@@ -165,11 +165,11 @@
    "temporada": "dd0f2059dddb:a2f271582eab"
   },
   "Anniel": {
-   "servidor": "f32be6a14caa:d84ec361bf15:055f77",
-   "temporada": "d6621c80b80c:8f98b039cb0e"
+   "servidor": "f32be6a14caa:3c7f4a9186a5:055f77",
+   "temporada": "d6621c80b80c:a2f271582eab"
   },
   "Apertickz": {
-   "servidor": "006c58a5fe1a:d84ec361bf15:1742f5"
+   "servidor": "006c58a5fe1a:3c7f4a9186a5:d40c33"
   },
   "Ariaxer": {
    "competitivo": "089d559ee2b5:3ecd57e98763",
@@ -185,18 +185,18 @@
   },
   "Artezzy": {
    "competitivo": "84099ab64051:3ecd57e98763",
-   "pais": "ac5973f48ab6:95f53dd2ce69",
-   "servidor": "a21f0d99a493:d84ec361bf15:0df841",
+   "pais": "ac5973f48ab6:8e42e041cfae",
+   "servidor": "a21f0d99a493:3c7f4a9186a5:0df841",
    "temporada": "cea0f4a721ec:a2f271582eab"
   },
   "Arthur": {
-   "servidor": "a63b82c9dce4:d84ec361bf15:9b3a50"
+   "servidor": "a63b82c9dce4:3c7f4a9186a5:43d041"
   },
   "Ashen": {
-   "servidor": "4af907e5d349:d84ec361bf15:055f77"
+   "servidor": "4af907e5d349:3c7f4a9186a5:055f77"
   },
   "Asriel": {
-   "servidor": "5ce0117c5be9:d84ec361bf15:afbca9"
+   "servidor": "5ce0117c5be9:3c7f4a9186a5:972ec9"
   },
   "Astral": {
    "competitivo": "3bfac75b80fe:3ecd57e98763",
@@ -209,7 +209,7 @@
    "servidor": "78668208dd13:3c7f4a9186a5:b9a938"
   },
   "BASZ": {
-   "servidor": "ed6081d9407a:d84ec361bf15:055f77"
+   "servidor": "ed6081d9407a:3c7f4a9186a5:055f77"
   },
   "BLANKO": {},
   "BLITZ": {},
@@ -226,11 +226,11 @@
   },
   "Baltrip": {},
   "Banda ky": {
-   "servidor": "6ea6492b4b7d:d84ec361bf15:9b3a50",
-   "temporada": "9b0a123c44f0:8f98b039cb0e"
+   "servidor": "6ea6492b4b7d:3c7f4a9186a5:43d041",
+   "temporada": "9b0a123c44f0:a2f271582eab"
   },
   "Basik": {
-   "servidor": "f2a0496057bc:d84ec361bf15:74d3ce"
+   "servidor": "f2a0496057bc:3c7f4a9186a5:c914f9"
   },
   "BastyRetro": {
    "competitivo": "7be43b7f5a2f:3ecd57e98763",
@@ -240,8 +240,8 @@
   },
   "Bau": {
    "competitivo": "bff34ff47f5e:3ecd57e98763",
-   "pais": "a09117bf8f29:95f53dd2ce69",
-   "servidor": "44c1a7f6c8dc:d84ec361bf15:ca38c9",
+   "pais": "a09117bf8f29:8e42e041cfae",
+   "servidor": "44c1a7f6c8dc:3c7f4a9186a5:ca38c9",
    "temporada": "6279c2cd2b8e:a2f271582eab"
   },
   "Benjixo": {
@@ -253,13 +253,13 @@
   "Benju": {},
   "Benshi": {},
   "Big H": {
-   "servidor": "6be25878a577:d84ec361bf15:055f77"
+   "servidor": "6be25878a577:3c7f4a9186a5:055f77"
   },
   "Bishop": {
-   "competitivo": "50ace2d469e2:3ecd57e98763",
-   "pais": "4701d67f9dae:95f53dd2ce69",
-   "servidor": "02a652ebed46:d84ec361bf15:839be8",
-   "temporada": "7db3c137a477:a2f271582eab"
+   "competitivo": "e90b4ea05fdf:3ecd57e98763",
+   "pais": "4701d67f9dae:8e42e041cfae",
+   "servidor": "02a652ebed46:3c7f4a9186a5:30c7b1",
+   "temporada": "101305547017:a2f271582eab"
   },
   "Blaxx": {
    "competitivo": "5436d30284e6:3ecd57e98763",
@@ -268,7 +268,7 @@
    "temporada": "3d63b953815e:a2f271582eab"
   },
   "Blood": {
-   "servidor": "09b6aba527d2:d84ec361bf15:fce3e6"
+   "servidor": "09b6aba527d2:3c7f4a9186a5:874d2d"
   },
   "Bloody": {
    "competitivo": "f4b54e369e93:3ecd57e98763",
@@ -282,8 +282,8 @@
    "servidor": "3e80647e41cb:3c7f4a9186a5:403ba8"
   },
   "Bocamio": {
-   "servidor": "9b68c9ca721c:d84ec361bf15:74d3ce",
-   "temporada": "c01d947c8d92:8f98b039cb0e"
+   "servidor": "9b68c9ca721c:3c7f4a9186a5:c914f9",
+   "temporada": "c01d947c8d92:a2f271582eab"
   },
   "Bocto": {
    "competitivo": "79e33907aee2:3ecd57e98763",
@@ -291,7 +291,7 @@
    "servidor": "e93fe2aca607:3c7f4a9186a5:c914f9"
   },
   "Bohemico": {
-   "servidor": "c064f4587de3:d84ec361bf15:9b3a50"
+   "servidor": "c064f4587de3:3c7f4a9186a5:43d041"
   },
   "Bohemio": {
    "competitivo": "038363e85415:3ecd57e98763",
@@ -318,16 +318,16 @@
    "temporada": "0a42549b7d5f:a2f271582eab"
   },
   "Byfoxx_mc": {
-   "servidor": "4b1b4ba7c7bd:d84ec361bf15:dce4ca",
-   "temporada": "8c104dd54d14:8f98b039cb0e"
+   "servidor": "4b1b4ba7c7bd:3c7f4a9186a5:b18313",
+   "temporada": "8c104dd54d14:a2f271582eab"
   },
   "Byte": {
-   "servidor": "d479351a8233:d84ec361bf15:055f77"
+   "servidor": "d479351a8233:3c7f4a9186a5:055f77"
   },
   "CJ": {},
   "CJ EC": {
-   "servidor": "2afd347f742c:d84ec361bf15:fce3e6",
-   "temporada": "0eca5ceb4392:8f98b039cb0e"
+   "servidor": "2afd347f742c:3c7f4a9186a5:874d2d",
+   "temporada": "0eca5ceb4392:a2f271582eab"
   },
   "CULT": {
    "competitivo": "aa0e557b0177:3ecd57e98763",
@@ -342,8 +342,8 @@
   },
   "Camila": {},
   "Capp": {
-   "servidor": "8e01e9045d7c:d84ec361bf15:055f77",
-   "temporada": "92cbc35e99d6:8f98b039cb0e"
+   "servidor": "8e01e9045d7c:3c7f4a9186a5:055f77",
+   "temporada": "92cbc35e99d6:a2f271582eab"
   },
   "Carlos": {},
   "Carlosmo": {
@@ -359,7 +359,7 @@
    "temporada": "bd35bb0393e2:a2f271582eab"
   },
   "Casa8": {
-   "servidor": "56f7d8a80ee4:d84ec361bf15:055f77"
+   "servidor": "56f7d8a80ee4:3c7f4a9186a5:055f77"
   },
   "Cast": {
    "competitivo": "c8ddc0b7a6f9:3ecd57e98763",
@@ -374,29 +374,29 @@
    "temporada": "47d9bc8735ac:a2f271582eab"
   },
   "CayLon": {
-   "servidor": "513871ea3896:d84ec361bf15:c82496",
-   "temporada": "0ef30fa58296:8f98b039cb0e"
+   "servidor": "513871ea3896:3c7f4a9186a5:bcd566",
+   "temporada": "0ef30fa58296:a2f271582eab"
   },
   "Char": {},
   "Charro": {
-   "servidor": "8cfc058bf1a8:d84ec361bf15:83ca49"
+   "servidor": "8cfc058bf1a8:3c7f4a9186a5:a98d83"
   },
   "Chase": {
    "competitivo": "dadf23dec7cf:3ecd57e98763",
-   "pais": "95b9b3165de8:95f53dd2ce69",
-   "servidor": "051f84f319eb:d84ec361bf15:1e792d"
+   "pais": "95b9b3165de8:8e42e041cfae",
+   "servidor": "051f84f319eb:3c7f4a9186a5:0a428e"
   },
   "Cheo": {
-   "servidor": "2437553e6551:d84ec361bf15:e4fbfa"
+   "servidor": "2437553e6551:3c7f4a9186a5:980594"
   },
   "Chilau": {
-   "servidor": "6a096bb2c9bf:d84ec361bf15:6066c5"
+   "servidor": "6a096bb2c9bf:3c7f4a9186a5:6066c5"
   },
   "Choloma": {
-   "servidor": "d777d545be0a:d84ec361bf15:aa8232"
+   "servidor": "d777d545be0a:3c7f4a9186a5:15af16"
   },
   "Chompi": {
-   "servidor": "79605ae09ff9:d84ec361bf15:055f77"
+   "servidor": "79605ae09ff9:3c7f4a9186a5:055f77"
   },
   "Chop": {},
   "Cinexfilo": {
@@ -410,7 +410,7 @@
    "competitivo": "d0df6c985402:3ecd57e98763",
    "pais": "40a484d8e516:8e42e041cfae",
    "servidor": "a6fe3f8fde81:3c7f4a9186a5:552866",
-   "temporada": "30eeeaaebd6a:8f98b039cb0e"
+   "temporada": "30eeeaaebd6a:a2f271582eab"
   },
   "CrisZJ": {},
   "Crk": {
@@ -423,13 +423,13 @@
    "competitivo": "92d3d75a9037:3ecd57e98763",
    "pais": "c34a14dc8ff2:8e42e041cfae",
    "servidor": "204dd71e66f8:3c7f4a9186a5:980594",
-   "temporada": "4d7e4d2123b9:8f98b039cb0e"
+   "temporada": "4d7e4d2123b9:a2f271582eab"
   },
   "Cydnar": {
-   "servidor": "277b051e0f2a:d84ec361bf15:948362"
+   "servidor": "277b051e0f2a:3c7f4a9186a5:948362"
   },
   "DAHA": {
-   "servidor": "20be441ab814:d84ec361bf15:055f77"
+   "servidor": "20be441ab814:3c7f4a9186a5:055f77"
   },
   "DARK ANGEL": {
    "competitivo": "94b995589d92:3ecd57e98763",
@@ -438,18 +438,18 @@
    "temporada": "a747a8671e7b:a2f271582eab"
   },
   "DEPRIMIDO": {
-   "servidor": "7ed529330206:d84ec361bf15:055f77"
+   "servidor": "7ed529330206:3c7f4a9186a5:055f77"
   },
   "DIDYER": {},
   "DIST": {
-   "servidor": "162dd1d020cb:d84ec361bf15:9aae73"
+   "servidor": "162dd1d020cb:3c7f4a9186a5:e141ae"
   },
   "DJ CALAMBRE (Mister)": {
-   "servidor": "bbfdc9c8c20f:d84ec361bf15:de63db",
-   "temporada": "245b0775fe24:8f98b039cb0e"
+   "servidor": "bbfdc9c8c20f:3c7f4a9186a5:318ba8",
+   "temporada": "245b0775fe24:a2f271582eab"
   },
   "DKT": {
-   "servidor": "0e8f51b25221:d84ec361bf15:055f77"
+   "servidor": "0e8f51b25221:3c7f4a9186a5:055f77"
   },
   "DLX": {
    "competitivo": "428b24aef470:3ecd57e98763",
@@ -459,14 +459,14 @@
   },
   "DNK": {},
   "DYNO": {
-   "servidor": "cbeb0682025e:d84ec361bf15:980594",
-   "temporada": "2b038584e4f1:8f98b039cb0e"
+   "servidor": "cbeb0682025e:3c7f4a9186a5:980594",
+   "temporada": "2b038584e4f1:a2f271582eab"
   },
   "Danixz": {
-   "servidor": "994b927ba7b7:d84ec361bf15:9b3a50"
+   "servidor": "994b927ba7b7:3c7f4a9186a5:43d041"
   },
   "Danny": {
-   "servidor": "3091ea473e7f:d84ec361bf15:c5a930"
+   "servidor": "3091ea473e7f:3c7f4a9186a5:a672ab"
   },
   "Dantemx": {
    "competitivo": "8864c945fe89:3ecd57e98763",
@@ -475,7 +475,7 @@
    "temporada": "07fee1b29002:a2f271582eab"
   },
   "Darkness": {
-   "servidor": "a40f04dc128e:d84ec361bf15:948362"
+   "servidor": "a40f04dc128e:3c7f4a9186a5:948362"
   },
   "DarkoMC": {
    "competitivo": "ee97810657f1:3ecd57e98763",
@@ -486,12 +486,12 @@
   "DarnBless": {
    "competitivo": "4d436ea1356c:3ecd57e98763",
    "pais": "ef15fa115335:8e42e041cfae",
-   "servidor": "0074c88ef526:3c7f4a9186a5:324686",
-   "temporada": "2987687657c7:a2f271582eab"
+   "servidor": "48330e0751de:3c7f4a9186a5:324686",
+   "temporada": "37c2f10913ce:a2f271582eab"
   },
   "Dash": {
-   "servidor": "5326ca7e9e57:d84ec361bf15:2ea58b",
-   "temporada": "2a995d3cda19:8f98b039cb0e"
+   "servidor": "5326ca7e9e57:3c7f4a9186a5:ce9c52",
+   "temporada": "2a995d3cda19:a2f271582eab"
   },
   "David": {
    "competitivo": "59f33c0b6caa:3ecd57e98763",
@@ -500,7 +500,7 @@
    "temporada": "73c65a7b9343:a2f271582eab"
   },
   "Dbeze": {
-   "servidor": "35969891d4ca:d84ec361bf15:b7902b"
+   "servidor": "35969891d4ca:3c7f4a9186a5:580501"
   },
   "Dcet": {
    "competitivo": "49f5a1239a6b:3ecd57e98763",
@@ -528,10 +528,10 @@
   },
   "Denik": {},
   "Derates": {
-   "servidor": "99c31fcbe547:d84ec361bf15:43d041"
+   "servidor": "99c31fcbe547:3c7f4a9186a5:43d041"
   },
   "Descalzo": {
-   "servidor": "26b98a2001b4:d84ec361bf15:132451"
+   "servidor": "26b98a2001b4:3c7f4a9186a5:552866"
   },
   "Deuxs": {},
   "Dev": {
@@ -541,7 +541,7 @@
    "temporada": "fd2052b10259:a2f271582eab"
   },
   "Diablo": {
-   "servidor": "a9e63879d519:d84ec361bf15:055f77"
+   "servidor": "a9e63879d519:3c7f4a9186a5:055f77"
   },
   "DiegoM": {
    "competitivo": "0ffd18b1c65a:3ecd57e98763",
@@ -552,18 +552,18 @@
   "Dios": {
    "competitivo": "c43c4cd5a8b0:3ecd57e98763",
    "pais": "721dd75a667d:8e42e041cfae",
-   "servidor": "a8705ffc47a0:3c7f4a9186a5:56d2e1",
-   "temporada": "a315618b1e70:a2f271582eab"
+   "servidor": "c2877852019f:3c7f4a9186a5:56d2e1",
+   "temporada": "13de4f45e1b0:a2f271582eab"
   },
   "Dobell": {},
   "Dominick": {
-   "competitivo": "266f6d478fbd:3ecd57e98763",
-   "pais": "4be17d3f5a99:8e42e041cfae",
-   "servidor": "f6b2152020e9:3c7f4a9186a5:31690e",
-   "temporada": "5374a56657f9:a2f271582eab"
+   "competitivo": "679939869fed:3ecd57e98763",
+   "pais": "d189aa5619fa:8e42e041cfae",
+   "servidor": "45d666491707:3c7f4a9186a5:31690e",
+   "temporada": "a5abdc5a4ebb:a2f271582eab"
   },
   "Dr.Machine": {
-   "servidor": "7bd2c254f145:d84ec361bf15:c589ca"
+   "servidor": "7bd2c254f145:3c7f4a9186a5:c589ca"
   },
   "Drakm": {
    "competitivo": "2f8c049b345f:3ecd57e98763",
@@ -580,10 +580,10 @@
    "competitivo": "cc14bcb0cc2e:3ecd57e98763",
    "pais": "4d9890fc3595:8e42e041cfae",
    "servidor": "958c3fb01135:3c7f4a9186a5:30c7b1",
-   "temporada": "866869992c96:8f98b039cb0e"
+   "temporada": "866869992c96:a2f271582eab"
   },
   "Dyminuto": {
-   "servidor": "fd4581683589:d84ec361bf15:15af16"
+   "servidor": "fd4581683589:3c7f4a9186a5:15af16"
   },
   "Dynoco": {
    "competitivo": "083b039c06bd:3ecd57e98763",
@@ -606,26 +606,26 @@
   "ELPIBEOSIRIS": {},
   "ENEK": {},
   "ERRE~F": {
-   "servidor": "c8f2f69353e4:d84ec361bf15:055f77"
+   "servidor": "c8f2f69353e4:3c7f4a9186a5:055f77"
   },
   "EZCO": {
-   "servidor": "94b8ee4b73a3:d84ec361bf15:ce9c52"
+   "servidor": "94b8ee4b73a3:3c7f4a9186a5:ce9c52"
   },
   "Ecce": {
-   "servidor": "b2a4e5bc8de2:d84ec361bf15:41bf9f"
+   "servidor": "b2a4e5bc8de2:3c7f4a9186a5:41bf9f"
   },
   "Eclipsito": {},
   "Edu": {
-   "servidor": "5dd28005a5e3:d84ec361bf15:980594"
+   "servidor": "5dd28005a5e3:3c7f4a9186a5:980594"
   },
   "Efimero": {},
   "El Hombre Eyau": {},
   "El Monarca": {
-   "servidor": "23f6e6aa6aaf:d84ec361bf15:9b3a50"
+   "servidor": "23f6e6aa6aaf:3c7f4a9186a5:43d041"
   },
   "El Wachin": {},
   "El chapo_504": {
-   "servidor": "2b70acebfba7:d84ec361bf15:055f77"
+   "servidor": "2b70acebfba7:3c7f4a9186a5:055f77"
   },
   "El mejor": {
    "servidor": "635bf2680619:3c7f4a9186a5:055f77"
@@ -634,7 +634,7 @@
    "servidor": "38b1e8f94ae7:3c7f4a9186a5:055f77"
   },
   "Elchino": {
-   "servidor": "96dde5118670:d84ec361bf15:80c07f"
+   "servidor": "96dde5118670:3c7f4a9186a5:80c07f"
   },
   "Elinge_TIMP": {},
   "Elsoolar": {},
@@ -660,11 +660,11 @@
    "temporada": "f55a34a00094:a2f271582eab"
   },
   "Espectro": {
-   "servidor": "439ddb5429bc:d84ec361bf15:27d4a9"
+   "servidor": "439ddb5429bc:3c7f4a9186a5:27d4a9"
   },
   "Euca": {
-   "servidor": "12e0459e2b2f:d84ec361bf15:055f77",
-   "temporada": "b3bdcc025931:8f98b039cb0e"
+   "servidor": "12e0459e2b2f:3c7f4a9186a5:055f77",
+   "temporada": "b3bdcc025931:a2f271582eab"
   },
   "Evangeline": {
    "competitivo": "080e3ad96424:3ecd57e98763",
@@ -693,7 +693,7 @@
   },
   "Fazer": {},
   "Feliposo": {
-   "servidor": "d15afc24e913:d84ec361bf15:43d041"
+   "servidor": "d15afc24e913:3c7f4a9186a5:43d041"
   },
   "Filozico": {
    "competitivo": "e58000a48963:3ecd57e98763",
@@ -711,10 +711,10 @@
   "Flama": {},
   "Fleivacheck": {},
   "Flores": {
-   "servidor": "c659f446173a:d84ec361bf15:67201a"
+   "servidor": "c659f446173a:3c7f4a9186a5:67201a"
   },
   "Florez": {
-   "servidor": "fb69f289c010:d84ec361bf15:980594"
+   "servidor": "fb69f289c010:3c7f4a9186a5:980594"
   },
   "Focox": {
    "competitivo": "9bbdf7101de9:3ecd57e98763",
@@ -725,8 +725,8 @@
   "Fol": {},
   "ForceGP": {
    "competitivo": "d732587e0835:3ecd57e98763",
-   "pais": "d60b90581ba2:95f53dd2ce69",
-   "servidor": "76bc49ecb1a9:d84ec361bf15:3214ae",
+   "pais": "d60b90581ba2:8e42e041cfae",
+   "servidor": "76bc49ecb1a9:3c7f4a9186a5:001d6f",
    "temporada": "60301e1239b0:a2f271582eab"
   },
   "Forza": {
@@ -746,7 +746,7 @@
    "servidor": "2d6fa71160b9:3c7f4a9186a5:3214ae"
   },
   "Frozt": {
-   "servidor": "011a1312f86b:d84ec361bf15:055f77"
+   "servidor": "011a1312f86b:3c7f4a9186a5:055f77"
   },
   "G-MC": {},
   "GANFO": {
@@ -774,11 +774,11 @@
    "competitivo": "3f2cb8d09ddf:3ecd57e98763",
    "pais": "641a4f902639:8e42e041cfae",
    "servidor": "a7f0bc0375bc:3c7f4a9186a5:403ba8",
-   "temporada": "42b1527a34b0:8f98b039cb0e"
+   "temporada": "42b1527a34b0:a2f271582eab"
   },
   "Geremy": {
-   "servidor": "4dd315c53988:d84ec361bf15:980594",
-   "temporada": "31c0363fda22:8f98b039cb0e"
+   "servidor": "4dd315c53988:3c7f4a9186a5:980594",
+   "temporada": "31c0363fda22:a2f271582eab"
   },
   "Gero": {
    "competitivo": "d464fc7da44d:3ecd57e98763",
@@ -796,10 +796,10 @@
   },
   "Gian": {},
   "Giann": {
-   "servidor": "4562197878cc:d84ec361bf15:055f77"
+   "servidor": "4562197878cc:3c7f4a9186a5:055f77"
   },
   "GioviK": {
-   "servidor": "b5c0c86d6f27:d84ec361bf15:055f77"
+   "servidor": "b5c0c86d6f27:3c7f4a9186a5:055f77"
   },
   "Global Hustler": {
    "competitivo": "c785de57d61f:3ecd57e98763",
@@ -809,13 +809,13 @@
   },
   "Gocho": {},
   "Goru": {
-   "servidor": "20408aacfb30:d84ec361bf15:aa8232"
+   "servidor": "20408aacfb30:3c7f4a9186a5:15af16"
   },
   "Gosu Z": {
-   "competitivo": "394e12795cad:3ecd57e98763",
+   "competitivo": "98275cee1e6b:3ecd57e98763",
    "pais": "b246cfca7e8f:8e42e041cfae",
    "servidor": "b4785776f82a:3c7f4a9186a5:948362",
-   "temporada": "3699a39b926c:a2f271582eab"
+   "temporada": "98eada15dfac:a2f271582eab"
   },
   "Guess": {
    "competitivo": "d2cf826ee506:3ecd57e98763",
@@ -826,8 +826,8 @@
   "Gus": {
    "competitivo": "c05679af0991:3ecd57e98763",
    "pais": "6e50750cf972:8e42e041cfae",
-   "servidor": "fa82a7f994af:3c7f4a9186a5:43d041",
-   "temporada": "373dbeb08850:a2f271582eab"
+   "servidor": "2f3b63d3857c:3c7f4a9186a5:43d041",
+   "temporada": "17590e49da46:a2f271582eab"
   },
   "Guty": {
    "competitivo": "316150f67934:3ecd57e98763",
@@ -862,8 +862,8 @@
   },
   "Heat": {},
   "Hirex": {
-   "servidor": "a3c1cf20f84f:d84ec361bf15:9554fd",
-   "temporada": "1bb2058008c2:8f98b039cb0e"
+   "servidor": "a3c1cf20f84f:3c7f4a9186a5:8a6226",
+   "temporada": "1bb2058008c2:a2f271582eab"
   },
   "Howlz": {
    "competitivo": "af0aa24dffc4:3ecd57e98763",
@@ -878,8 +878,8 @@
   },
   "ICON": {
    "competitivo": "34571a46aa93:3ecd57e98763",
-   "pais": "1362e4a24b80:95f53dd2ce69",
-   "servidor": "696057be037e:d84ec361bf15:10a60f"
+   "pais": "1362e4a24b80:8e42e041cfae",
+   "servidor": "696057be037e:3c7f4a9186a5:dfc4fc"
   },
   "IFX": {
    "competitivo": "2483e2e837eb:3ecd57e98763",
@@ -894,7 +894,7 @@
    "temporada": "11f38569b845:a2f271582eab"
   },
   "Inder": {
-   "servidor": "56c5afce0632:d84ec361bf15:aa8232"
+   "servidor": "56c5afce0632:3c7f4a9186a5:15af16"
   },
   "Indígena": {},
   "Infecte": {
@@ -903,14 +903,14 @@
    "servidor": "7d98f2792b0b:3c7f4a9186a5:078799"
   },
   "Infernal": {
-   "servidor": "8379a91f8328:d84ec361bf15:e4fbfa",
-   "temporada": "fa593b85f387:8f98b039cb0e"
+   "servidor": "8379a91f8328:3c7f4a9186a5:980594",
+   "temporada": "fa593b85f387:a2f271582eab"
   },
   "Inhuman": {
-   "competitivo": "3089facab85f:3ecd57e98763",
+   "competitivo": "083242132cd8:3ecd57e98763",
    "pais": "12bad5f8fde6:8e42e041cfae",
    "servidor": "35405d113bb9:3c7f4a9186a5:15af16",
-   "temporada": "b0597094696f:a2f271582eab"
+   "temporada": "85569713cb9b:a2f271582eab"
   },
   "Inku": {
    "competitivo": "87c82e26c8cb:3ecd57e98763",
@@ -919,26 +919,26 @@
    "temporada": "75f368284055:a2f271582eab"
   },
   "Isaac": {
-   "servidor": "142ff791b14c:d84ec361bf15:055f77"
+   "servidor": "142ff791b14c:3c7f4a9186a5:055f77"
   },
   "Itachi": {
-   "servidor": "83df33eb5efc:d84ec361bf15:15af16"
+   "servidor": "83df33eb5efc:3c7f4a9186a5:15af16"
   },
   "Itohimo": {
    "competitivo": "5804b22c65f6:3ecd57e98763",
-   "pais": "6b664169772d:95f53dd2ce69",
+   "pais": "6b664169772d:8e42e041cfae",
    "servidor": "d05ae26f51ca:3c7f4a9186a5:80ce81",
    "temporada": "d1b689da920b:a2f271582eab"
   },
   "Ivaynex": {},
   "Ixed": {
-   "servidor": "eee949a2735a:d84ec361bf15:055f77"
+   "servidor": "eee949a2735a:3c7f4a9186a5:055f77"
   },
   "Izaya": {},
   "J.r": {
    "competitivo": "06eaac6f7e39:3ecd57e98763",
-   "pais": "9977a73face2:95f53dd2ce69",
-   "servidor": "0e9449c2abea:d84ec361bf15:e93725",
+   "pais": "9977a73face2:8e42e041cfae",
+   "servidor": "0e9449c2abea:3c7f4a9186a5:6a131f",
    "temporada": "d7aac1e027e2:a2f271582eab"
   },
   "J19": {
@@ -949,7 +949,7 @@
   },
   "JC Storm": {
    "servidor": "f9167e81e0dc:3c7f4a9186a5:055f77",
-   "temporada": "7e6696cba641:8f98b039cb0e"
+   "temporada": "7e6696cba641:a2f271582eab"
   },
   "JD": {
    "competitivo": "1f0cef34137f:3ecd57e98763",
@@ -966,7 +966,7 @@
    "temporada": "a933af6a808f:a2f271582eab"
   },
   "Javi": {
-   "servidor": "1b54240d32bf:d84ec361bf15:055f77"
+   "servidor": "1b54240d32bf:3c7f4a9186a5:055f77"
   },
   "Jayden": {
    "competitivo": "daf05d32c25f:3ecd57e98763",
@@ -981,7 +981,7 @@
   },
   "Jere": {},
   "Jhonyel7": {
-   "servidor": "f71852360a88:d84ec361bf15:055f77"
+   "servidor": "f71852360a88:3c7f4a9186a5:055f77"
   },
   "Joaco Zeo": {
    "competitivo": "9e560aa7a313:3ecd57e98763",
@@ -996,7 +996,7 @@
    "temporada": "ff6957b4f4c7:a2f271582eab"
   },
   "Johant": {
-   "servidor": "bd8c8a2ebeb0:d84ec361bf15:980594"
+   "servidor": "bd8c8a2ebeb0:3c7f4a9186a5:980594"
   },
   "Johao": {
    "competitivo": "3e6e08c87053:3ecd57e98763",
@@ -1011,8 +1011,8 @@
   },
   "Jotap": {},
   "Jothaze": {
-   "servidor": "727592bfe378:d84ec361bf15:67201a",
-   "temporada": "cfb9d0d16127:8f98b039cb0e"
+   "servidor": "727592bfe378:3c7f4a9186a5:67201a",
+   "temporada": "cfb9d0d16127:a2f271582eab"
   },
   "Juanpa": {
    "competitivo": "83279d4ef39f:3ecd57e98763",
@@ -1021,10 +1021,10 @@
    "temporada": "06164dbb73cd:a2f271582eab"
   },
   "Juasmio": {
-   "competitivo": "0063a42c88aa:3ecd57e98763",
+   "competitivo": "ab4ba7275306:3ecd57e98763",
    "pais": "486429905324:8e42e041cfae",
-   "servidor": "290c32dacbf5:3c7f4a9186a5:552866",
-   "temporada": "a738877ad936:a2f271582eab"
+   "servidor": "0fa231ae1bdd:3c7f4a9186a5:552866",
+   "temporada": "7d23af62892b:a2f271582eab"
   },
   "Julda": {
    "competitivo": "c9e7933818da:3ecd57e98763",
@@ -1039,7 +1039,7 @@
    "temporada": "29968267bd15:a2f271582eab"
   },
   "Jun": {
-   "servidor": "50464851ca5b:d84ec361bf15:055f77"
+   "servidor": "50464851ca5b:3c7f4a9186a5:055f77"
   },
   "Jupiter": {
    "competitivo": "beddd3659ee4:3ecd57e98763",
@@ -1048,32 +1048,32 @@
    "temporada": "bde413c72139:a2f271582eab"
   },
   "K-Oz": {
-   "servidor": "b6f609ddf8ad:3c7f4a9186a5:874d2d",
+   "servidor": "a0dff05e89b0:3c7f4a9186a5:874d2d",
    "temporada": "9cb748769036:a2f271582eab"
   },
   "KB": {
-   "servidor": "125c04ec3323:d84ec361bf15:055f77"
+   "servidor": "125c04ec3323:3c7f4a9186a5:055f77"
   },
   "KC": {},
   "KIPMC": {},
   "KIRITO": {},
   "KMS": {
-   "servidor": "cabf9440ce5b:d84ec361bf15:980594"
+   "servidor": "cabf9440ce5b:3c7f4a9186a5:980594"
   },
   "KZAONE": {
    "competitivo": "30271fb438b7:3ecd57e98763",
-   "pais": "e452ada18316:95f53dd2ce69",
+   "pais": "e452ada18316:8e42e041cfae",
    "servidor": "f346be4d76e2:3c7f4a9186a5:a9e5db",
    "temporada": "e77951d1a77d:a2f271582eab"
   },
   "Kako": {
-   "servidor": "f5a4dd6ab7bc:d84ec361bf15:055f77"
+   "servidor": "f5a4dd6ab7bc:3c7f4a9186a5:055f77"
   },
   "Kami": {
-   "servidor": "c37dbe31cf1c:d84ec361bf15:055f77"
+   "servidor": "c37dbe31cf1c:3c7f4a9186a5:055f77"
   },
   "Kamui": {
-   "servidor": "b532bc49130d:d84ec361bf15:a7b8bd"
+   "servidor": "b532bc49130d:3c7f4a9186a5:89fd7c"
   },
   "Karma": {
    "competitivo": "fdb72822208e:3ecd57e98763",
@@ -1088,11 +1088,11 @@
    "temporada": "864e8336e11b:a2f271582eab"
   },
   "Keku": {
-   "servidor": "496320fa3f90:d84ec361bf15:2dfc97"
+   "servidor": "496320fa3f90:3c7f4a9186a5:27d4a9"
   },
   "Kenny": {},
   "Kiyu": {
-   "servidor": "fe6281ee141c:d84ec361bf15:055f77"
+   "servidor": "fe6281ee141c:3c7f4a9186a5:055f77"
   },
   "Kochi": {
    "competitivo": "6cd42e80c15e:3ecd57e98763",
@@ -1123,10 +1123,10 @@
   },
   "Korey": {},
   "Kourier": {
-   "competitivo": "8d3f73d0d610:3ecd57e98763",
-   "pais": "9168296ece9c:8e42e041cfae",
-   "servidor": "17c9798d95d1:3c7f4a9186a5:078799",
-   "temporada": "05621962d58d:a2f271582eab"
+   "competitivo": "0d06b0587c10:3ecd57e98763",
+   "pais": "8bf13b4966e3:8e42e041cfae",
+   "servidor": "5ea1358fed46:3c7f4a9186a5:078799",
+   "temporada": "b771809dc88e:a2f271582eab"
   },
   "Kravitz": {
    "competitivo": "c3842e4b35d9:3ecd57e98763",
@@ -1141,19 +1141,19 @@
    "temporada": "ce0a0cc5d194:a2f271582eab"
   },
   "Krozakeo": {
-   "servidor": "2de415aac9b8:d84ec361bf15:055f77"
+   "servidor": "2de415aac9b8:3c7f4a9186a5:055f77"
   },
   "Krtman": {
-   "competitivo": "308fe36dc113:3ecd57e98763",
+   "competitivo": "436d2c573ace:3ecd57e98763",
    "pais": "9159f3b368b0:8e42e041cfae",
    "servidor": "50f2cad24ac8:3c7f4a9186a5:b8a5cf",
-   "temporada": "bc28f2001a88:8f98b039cb0e"
+   "temporada": "a8f9ea8b4090:a2f271582eab"
   },
   "Krypto": {
-   "servidor": "d308669f9a50:d84ec361bf15:e4fbfa"
+   "servidor": "d308669f9a50:3c7f4a9186a5:980594"
   },
   "Kuarzo": {
-   "servidor": "c56d4a8bc580:d84ec361bf15:055f77"
+   "servidor": "c56d4a8bc580:3c7f4a9186a5:055f77"
   },
   "Kuni": {
    "competitivo": "74875cecfb9e:3ecd57e98763",
@@ -1170,14 +1170,14 @@
   },
   "L": {},
   "L1BIAK": {
-   "servidor": "6d3ff9f4860b:d84ec361bf15:055f77",
-   "temporada": "28a4303d71af:8f98b039cb0e"
+   "servidor": "6d3ff9f4860b:3c7f4a9186a5:055f77",
+   "temporada": "28a4303d71af:a2f271582eab"
   },
   "LAST": {
    "competitivo": "0e4d34aa366e:3ecd57e98763",
    "pais": "3f95f66b2d8f:8e42e041cfae",
-   "servidor": "767dac74616d:3c7f4a9186a5:42c95f",
-   "temporada": "764f7525cdca:a2f271582eab"
+   "servidor": "89211e3dbf07:3c7f4a9186a5:42c95f",
+   "temporada": "aeb4e8c47058:a2f271582eab"
   },
   "LEITAN": {
    "competitivo": "8d3897f7af11:3ecd57e98763",
@@ -1210,10 +1210,10 @@
    "servidor": "0c5d4fcc804c:3c7f4a9186a5:055f77"
   },
   "LVS": {
-   "servidor": "6de376e25d79:d84ec361bf15:c4a5ef"
+   "servidor": "6de376e25d79:3c7f4a9186a5:c4a5ef"
   },
   "La G.C.A": {
-   "servidor": "411fec4dda48:d84ec361bf15:aa8232"
+   "servidor": "411fec4dda48:3c7f4a9186a5:15af16"
   },
   "Lalox": {
    "competitivo": "dcbe8677d1ee:3ecd57e98763",
@@ -1235,18 +1235,18 @@
    "temporada": "3b2e24269236:a2f271582eab"
   },
   "Lazy": {
-   "servidor": "81cd73c7de54:d84ec361bf15:43d041"
+   "servidor": "81cd73c7de54:3c7f4a9186a5:43d041"
   },
   "Leiter": {
    "competitivo": "18d27efceef0:3ecd57e98763",
    "pais": "a3d62b5c42d0:8e42e041cfae",
-   "servidor": "c0071447de77:3c7f4a9186a5:8f7549",
+   "servidor": "5a6923475073:3c7f4a9186a5:8f7549",
    "temporada": "0c7c7647ae6d:a2f271582eab"
   },
   "Lemolia": {
    "competitivo": "28497006961a:3ecd57e98763",
    "pais": "3a91257d3beb:8e42e041cfae",
-   "servidor": "bf4cd5d26622:3c7f4a9186a5:12faed",
+   "servidor": "36f25891d0d1:3c7f4a9186a5:12faed",
    "temporada": "bb05d52bc945:a2f271582eab"
   },
   "Leonart": {
@@ -1262,14 +1262,14 @@
    "competitivo": "f5d5f4a4fd9d:3ecd57e98763",
    "pais": "a5870c6fe837:8e42e041cfae",
    "servidor": "9f486d42e9ad:3c7f4a9186a5:c09f56",
-   "temporada": "e0864d92083d:8f98b039cb0e"
+   "temporada": "e0864d92083d:a2f271582eab"
   },
   "Lil Drako": {
-   "servidor": "122d520a50cf:d84ec361bf15:43d041",
-   "temporada": "43b8d60ddfbe:8f98b039cb0e"
+   "servidor": "122d520a50cf:3c7f4a9186a5:43d041",
+   "temporada": "43b8d60ddfbe:a2f271582eab"
   },
   "Lil Junior": {
-   "servidor": "fc642e5ead80:d84ec361bf15:980594"
+   "servidor": "fc642e5ead80:3c7f4a9186a5:980594"
   },
   "Lilñaño": {
    "competitivo": "b1da151e6b25:3ecd57e98763",
@@ -1278,22 +1278,22 @@
    "temporada": "42f05d63ae11:a2f271582eab"
   },
   "LitKunai": {
-   "competitivo": "4423c5b107d3:3ecd57e98763",
+   "competitivo": "65aba5bc7bc4:3ecd57e98763",
    "pais": "330199d5fc0e:8e42e041cfae",
    "servidor": "7d8f3cbc43fa:3c7f4a9186a5:c589ca",
-   "temporada": "39ea3ad3271f:8f98b039cb0e"
+   "temporada": "3e20b57f78c5:a2f271582eab"
   },
   "Lizeninn": {
    "competitivo": "1f04551500f0:3ecd57e98763",
    "pais": "d27b4b4935ec:8e42e041cfae",
    "servidor": "1f8eb7ef5c7e:3c7f4a9186a5:41bf9f",
-   "temporada": "e13755052ea3:8f98b039cb0e"
+   "temporada": "e13755052ea3:a2f271582eab"
   },
   "Loky gmr": {
-   "servidor": "4fc5d065f4ef:d84ec361bf15:4d4f6c"
+   "servidor": "4fc5d065f4ef:3c7f4a9186a5:b49e39"
   },
   "Longsun Zhao": {
-   "servidor": "c1078f7aec71:d84ec361bf15:ed8290"
+   "servidor": "c1078f7aec71:3c7f4a9186a5:948362"
   },
   "Lord Viruzz": {
    "competitivo": "928d6fc65f87:3ecd57e98763",
@@ -1308,8 +1308,8 @@
    "temporada": "dfe49df56b98:a2f271582eab"
   },
   "Luck": {
-   "servidor": "85be7233c78f:d84ec361bf15:43d041",
-   "temporada": "91f222f0a2fc:8f98b039cb0e"
+   "servidor": "85be7233c78f:3c7f4a9186a5:43d041",
+   "temporada": "91f222f0a2fc:a2f271582eab"
   },
   "Luffy": {
    "competitivo": "34779006f50b:3ecd57e98763",
@@ -1321,10 +1321,10 @@
    "servidor": "8d84727eae1e:3c7f4a9186a5:055f77"
   },
   "Luky": {
-   "servidor": "24892b33c509:d84ec361bf15:980594"
+   "servidor": "24892b33c509:3c7f4a9186a5:980594"
   },
   "Lunatico": {
-   "servidor": "354aca75fc36:d84ec361bf15:055f77"
+   "servidor": "354aca75fc36:3c7f4a9186a5:055f77"
   },
   "Luz": {
    "competitivo": "309e541c5607:3ecd57e98763",
@@ -1339,21 +1339,21 @@
    "temporada": "97f927152545:a2f271582eab"
   },
   "M4": {
-   "servidor": "85e43d85228a:d84ec361bf15:980594"
+   "servidor": "85e43d85228a:3c7f4a9186a5:980594"
   },
   "M4sk": {
-   "servidor": "1bbc6e034b7f:d84ec361bf15:055f77"
+   "servidor": "1bbc6e034b7f:3c7f4a9186a5:055f77"
   },
   "MAT MC": {
    "competitivo": "f7c99ac11589:3ecd57e98763",
-   "pais": "d95f8397f08f:95f53dd2ce69",
-   "servidor": "ac67d97b338a:d84ec361bf15:24719e",
+   "pais": "d95f8397f08f:8e42e041cfae",
+   "servidor": "ac67d97b338a:3c7f4a9186a5:24719e",
    "temporada": "4ebb6b3c8cc8:a2f271582eab"
   },
   "MATICERNA": {},
   "MAXIE": {
-   "servidor": "604788bcaa01:d84ec361bf15:980594",
-   "temporada": "1478fc70278f:8f98b039cb0e"
+   "servidor": "604788bcaa01:3c7f4a9186a5:980594",
+   "temporada": "1478fc70278f:a2f271582eab"
   },
   "MAXIMILIANO CALVO": {},
   "MCNadie": {
@@ -1363,26 +1363,26 @@
    "temporada": "6c8f63139640:a2f271582eab"
   },
   "MCO": {
-   "competitivo": "ab253b335edb:3ecd57e98763",
-   "pais": "404af1992f7a:8e42e041cfae",
-   "servidor": "310167cef530:3c7f4a9186a5:56d2e1",
-   "temporada": "eb37fa68780d:a2f271582eab"
+   "competitivo": "d06d1388b564:3ecd57e98763",
+   "pais": "f9144266555b:8e42e041cfae",
+   "servidor": "06b3d7ec5c36:3c7f4a9186a5:56d2e1",
+   "temporada": "e7ccc5beb64f:a2f271582eab"
   },
   "MD": {},
   "METORITO": {},
   "METRO": {},
   "MHS": {},
   "MICBOOM": {
-   "servidor": "52824a14b414:d84ec361bf15:24d71d"
+   "servidor": "52824a14b414:3c7f4a9186a5:24d71d"
   },
   "MR CACAS": {
-   "servidor": "c7201a76ecc5:d84ec361bf15:055f77"
+   "servidor": "c7201a76ecc5:3c7f4a9186a5:055f77"
   },
   "MTZ": {
    "competitivo": "192f841814c2:3ecd57e98763",
    "pais": "0133a19c416a:8e42e041cfae",
-   "servidor": "cbeab347bef8:3c7f4a9186a5:3d792e",
-   "temporada": "e0a096dfacf5:a2f271582eab"
+   "servidor": "aff82f8ad15e:3c7f4a9186a5:3d792e",
+   "temporada": "49cbe1560fd0:a2f271582eab"
   },
   "MZK": {
    "competitivo": "1dfa21c9ae64:3ecd57e98763",
@@ -1393,18 +1393,18 @@
    "competitivo": "d4d11f36bd0b:3ecd57e98763",
    "pais": "ceac5e7fe6bf:8e42e041cfae",
    "servidor": "454f61bfa256:3c7f4a9186a5:318ba8",
-   "temporada": "cab09bf3afba:8f98b039cb0e"
+   "temporada": "cab09bf3afba:a2f271582eab"
   },
   "Macd": {
-   "servidor": "a8c5dc82c8d3:d84ec361bf15:055f77"
+   "servidor": "a8c5dc82c8d3:3c7f4a9186a5:055f77"
   },
   "Magic": {},
   "Mail O": {},
   "Majiztral": {
    "competitivo": "35536ce37d1a:3ecd57e98763",
    "pais": "45313e53e14b:8e42e041cfae",
-   "servidor": "5c99760f36b3:3c7f4a9186a5:56d2e1",
-   "temporada": "9a7601935560:a2f271582eab"
+   "servidor": "20044a49e7b8:3c7f4a9186a5:56d2e1",
+   "temporada": "8dbde7f23f6b:a2f271582eab"
   },
   "Makmah": {
    "competitivo": "b25a40a056d6:3ecd57e98763",
@@ -1413,7 +1413,7 @@
    "temporada": "a9ea25853bbf:a2f271582eab"
   },
   "Malova": {
-   "servidor": "671a7c56b92d:d84ec361bf15:aa8232"
+   "servidor": "671a7c56b92d:3c7f4a9186a5:15af16"
   },
   "Malva": {},
   "Marcos": {
@@ -1426,42 +1426,42 @@
    "servidor": "163e436b1746:3c7f4a9186a5:055f77"
   },
   "Masino": {
-   "competitivo": "f4d7a68e5a49:3ecd57e98763",
+   "competitivo": "c137ac6c250b:3ecd57e98763",
    "pais": "c22fe0dd505b:8e42e041cfae",
-   "servidor": "b49cc9ed8681:3c7f4a9186a5:b62d58",
-   "temporada": "2863828ac409:a2f271582eab"
+   "servidor": "0a4a8c611e30:3c7f4a9186a5:b62d58",
+   "temporada": "d3084e0bf6c3:a2f271582eab"
   },
   "Mathhias": {
    "competitivo": "10e76bcb3e6c:3ecd57e98763",
    "pais": "f2f05fd4719d:8e42e041cfae",
    "servidor": "89d7004402e7:3c7f4a9186a5:552866",
-   "temporada": "44fcc0634818:8f98b039cb0e"
+   "temporada": "44fcc0634818:a2f271582eab"
   },
   "MathiasMC": {
-   "servidor": "d0bfb45e3b88:d84ec361bf15:edd6d7"
+   "servidor": "d0bfb45e3b88:3c7f4a9186a5:9d9b02"
   },
   "Matias": {},
   "Matiz": {
-   "servidor": "7ca7eb0f5fa4:d84ec361bf15:d3b124"
+   "servidor": "7ca7eb0f5fa4:3c7f4a9186a5:d3b124"
   },
   "Matriz": {
-   "servidor": "e2e6f3940bb0:d84ec361bf15:055f77"
+   "servidor": "e2e6f3940bb0:3c7f4a9186a5:055f77"
   },
   "MauzzitoEmeces": {},
   "Mazkra": {
-   "servidor": "459dc42f3d89:d84ec361bf15:aa8232",
-   "temporada": "a580c4d9b2b1:8f98b039cb0e"
+   "servidor": "459dc42f3d89:3c7f4a9186a5:15af16",
+   "temporada": "a580c4d9b2b1:a2f271582eab"
   },
   "Mazo": {
-   "servidor": "734a0a278f56:d84ec361bf15:980594"
+   "servidor": "734a0a278f56:3c7f4a9186a5:980594"
   },
   "Mc Arabe": {
    "servidor": "9100b1adaf31:3c7f4a9186a5:055f77"
   },
   "Mc Glock": {
    "competitivo": "beff891ad157:3ecd57e98763",
-   "pais": "bf3dabcbb6a3:95f53dd2ce69",
-   "servidor": "bb2bac476229:d84ec361bf15:27d4a9",
+   "pais": "bf3dabcbb6a3:8e42e041cfae",
+   "servidor": "bb2bac476229:3c7f4a9186a5:27d4a9",
    "temporada": "3ac7dff03c3a:a2f271582eab"
   },
   "Mc arepa": {
@@ -1471,7 +1471,7 @@
    "temporada": "477e138ff205:a2f271582eab"
   },
   "Mcarita": {
-   "servidor": "02128fc165e7:d84ec361bf15:67201a"
+   "servidor": "02128fc165e7:3c7f4a9186a5:67201a"
   },
   "Medster": {
    "competitivo": "3865eacbb7cd:3ecd57e98763",
@@ -1480,7 +1480,7 @@
    "temporada": "a1ab27ef7abe:a2f271582eab"
   },
   "Megara": {
-   "servidor": "bd7795317a0e:d84ec361bf15:afbca9"
+   "servidor": "bd7795317a0e:3c7f4a9186a5:972ec9"
   },
   "Meta": {
    "competitivo": "b910f33af468:3ecd57e98763",
@@ -1490,13 +1490,13 @@
   },
   "Meteoro": {
    "competitivo": "08c4783b4b33:3ecd57e98763",
-   "pais": "3beab6d35caf:95f53dd2ce69",
-   "servidor": "b28f1e47edfe:d84ec361bf15:9397f6",
+   "pais": "3beab6d35caf:8e42e041cfae",
+   "servidor": "b28f1e47edfe:3c7f4a9186a5:ca38c9",
    "temporada": "3d2555ecd8c3:a2f271582eab"
   },
   "MeteoroTG": {
-   "servidor": "fe03b7ddfaf0:d84ec361bf15:aa8232",
-   "temporada": "c1966f02abf1:8f98b039cb0e"
+   "servidor": "fe03b7ddfaf0:3c7f4a9186a5:15af16",
+   "temporada": "c1966f02abf1:a2f271582eab"
   },
   "MetriOdin": {
    "competitivo": "652bba9d72ea:3ecd57e98763",
@@ -1511,7 +1511,7 @@
    "temporada": "984e7fca0035:a2f271582eab"
   },
   "Minipekka505": {
-   "servidor": "c3e39b4d3573:d84ec361bf15:4ae11a"
+   "servidor": "c3e39b4d3573:3c7f4a9186a5:4ae11a"
   },
   "Minis": {
    "competitivo": "fe81c69a8ddf:3ecd57e98763",
@@ -1520,10 +1520,10 @@
    "temporada": "2787e47b43fc:a2f271582eab"
   },
   "Mknoli": {
-   "competitivo": "cef205087bc7:3ecd57e98763",
+   "competitivo": "5f1bb27788ba:3ecd57e98763",
    "pais": "a9371b71b9cd:8e42e041cfae",
    "servidor": "353a866785fd:3c7f4a9186a5:b9a938",
-   "temporada": "a301cd3b7433:a2f271582eab"
+   "temporada": "8356db705383:a2f271582eab"
   },
   "Mochi DG": {
    "competitivo": "159fa713893e:3ecd57e98763",
@@ -1545,13 +1545,13 @@
   },
   "Monet": {},
   "Monzon": {
-   "servidor": "58f7e26a085f:d84ec361bf15:055f77"
+   "servidor": "58f7e26a085f:3c7f4a9186a5:055f77"
   },
   "Mosaic": {
-   "servidor": "d4ec05823b86:d84ec361bf15:055f77"
+   "servidor": "d4ec05823b86:3c7f4a9186a5:055f77"
   },
   "MoskyTrap": {
-   "servidor": "f41ec8051572:d84ec361bf15:055f77"
+   "servidor": "f41ec8051572:3c7f4a9186a5:055f77"
   },
   "Mosquitrap 🦟": {},
   "Motera": {
@@ -1561,16 +1561,16 @@
    "temporada": "7951fe2c8a1e:a2f271582eab"
   },
   "Mspedrito": {
-   "servidor": "c97088c01554:d84ec361bf15:055f77"
+   "servidor": "c97088c01554:3c7f4a9186a5:055f77"
   },
   "Musicdum": {
-   "competitivo": "f22f1c5d14a4:3ecd57e98763",
+   "competitivo": "ed3cae91dd81:3ecd57e98763",
    "pais": "e1236cff37fd:8e42e041cfae",
    "servidor": "bdb78cabc288:3c7f4a9186a5:980594",
-   "temporada": "c8da93905ecf:a2f271582eab"
+   "temporada": "d61a3ea83c5d:a2f271582eab"
   },
   "Musttang": {
-   "servidor": "ccfd4e58392c:d84ec361bf15:055f77"
+   "servidor": "ccfd4e58392c:3c7f4a9186a5:055f77"
   },
   "MvA": {},
   "N del D": {
@@ -1583,7 +1583,7 @@
    "temporada": "5a779dfaa45f:a2f271582eab"
   },
   "NAHYX": {
-   "servidor": "cdf1dac24bba:d84ec361bf15:055f77"
+   "servidor": "cdf1dac24bba:3c7f4a9186a5:055f77"
   },
   "NAW": {},
   "NC": {
@@ -1593,14 +1593,14 @@
    "temporada": "6f89a8dcfa56:a2f271582eab"
   },
   "NFK": {
-   "servidor": "a60b74fd45eb:d84ec361bf15:93ed66"
+   "servidor": "a60b74fd45eb:3c7f4a9186a5:93ed66"
   },
   "NUNO": {
    "servidor": "62285a56b056:3c7f4a9186a5:055f77"
   },
   "NXUZ": {},
   "Nahu": {
-   "servidor": "4a1ff1fe7a60:d84ec361bf15:aa8232"
+   "servidor": "4a1ff1fe7a60:3c7f4a9186a5:15af16"
   },
   "Nain sdp": {
    "competitivo": "1231e14af91c:3ecd57e98763",
@@ -1610,13 +1610,13 @@
   },
   "Nairda": {},
   "Nanssu": {
-   "servidor": "69ee8cb056f6:d84ec361bf15:ed8290"
+   "servidor": "69ee8cb056f6:3c7f4a9186a5:948362"
   },
   "Nemi": {
-   "competitivo": "f3ec442b4624:3ecd57e98763",
+   "competitivo": "637b673cbe79:3ecd57e98763",
    "pais": "16d1cd26d01c:8e42e041cfae",
    "servidor": "9ba35a201866:3c7f4a9186a5:67201a",
-   "temporada": "3813b83cfbbf:8f98b039cb0e"
+   "temporada": "23e63d152e10:a2f271582eab"
   },
   "Neo": {},
   "Ness": {
@@ -1629,7 +1629,7 @@
    "temporada": "90eaa36be86d:a2f271582eab"
   },
   "Nevon": {
-   "servidor": "12592edff6fa:d84ec361bf15:aa8232"
+   "servidor": "12592edff6fa:3c7f4a9186a5:15af16"
   },
   "Nico": {
    "servidor": "dcd1da455594:3c7f4a9186a5:055f77"
@@ -1641,16 +1641,16 @@
    "temporada": "b5dabebfd4ec:a2f271582eab"
   },
   "Nitt": {
-   "servidor": "efaf637d8243:d84ec361bf15:a76941"
+   "servidor": "efaf637d8243:3c7f4a9186a5:ee3077"
   },
   "Noa": {},
   "Nobu": {},
   "Nobucito": {
-   "servidor": "a10195565de1:d84ec361bf15:055f77",
-   "temporada": "42290f9e135e:8f98b039cb0e"
+   "servidor": "a10195565de1:3c7f4a9186a5:055f77",
+   "temporada": "42290f9e135e:a2f271582eab"
   },
   "Nonno": {
-   "servidor": "0ba68011a29f:d84ec361bf15:e4fbfa"
+   "servidor": "0ba68011a29f:3c7f4a9186a5:980594"
   },
   "Noone": {},
   "Nova": {
@@ -1675,20 +1675,20 @@
   "OEP": {
    "competitivo": "819a9f76d393:3ecd57e98763",
    "pais": "413c5dc5e998:8e42e041cfae",
-   "servidor": "93523c893ac0:3c7f4a9186a5:0a428e",
-   "temporada": "542d979d68f8:a2f271582eab"
+   "servidor": "089fc0b5fda5:3c7f4a9186a5:0a428e",
+   "temporada": "0c29c62e033f:a2f271582eab"
   },
   "OG": {
    "competitivo": "7bbfcbc8ffab:3ecd57e98763",
    "pais": "844063ed3b94:8e42e041cfae",
    "servidor": "0f44357950c3:3c7f4a9186a5:abdb4a",
-   "temporada": "28eb218c559a:8f98b039cb0e"
+   "temporada": "28eb218c559a:a2f271582eab"
   },
   "OKAM": {
    "competitivo": "63a738c178cb:3ecd57e98763",
    "pais": "7845f89095d0:8e42e041cfae",
    "servidor": "4628204e97e3:3c7f4a9186a5:695ada",
-   "temporada": "6a52c2b26547:8f98b039cb0e"
+   "temporada": "6a52c2b26547:a2f271582eab"
   },
   "OKTA": {
    "servidor": "11a3516424b1:3c7f4a9186a5:055f77"
@@ -1703,34 +1703,34 @@
    "competitivo": "272894417f11:3ecd57e98763",
    "pais": "a6a19be8105f:8e42e041cfae",
    "servidor": "88996e02a61b:3c7f4a9186a5:baabdf",
-   "temporada": "a6942e0591d3:8f98b039cb0e"
+   "temporada": "a6942e0591d3:a2f271582eab"
   },
   "Okayra": {
-   "servidor": "f3abf60d24ba:d84ec361bf15:e141ae"
+   "servidor": "f3abf60d24ba:3c7f4a9186a5:e141ae"
   },
   "Olaf": {
    "competitivo": "34db4566f32f:3ecd57e98763",
-   "pais": "4ee091a3abbc:95f53dd2ce69",
-   "servidor": "cab903a9ba82:d84ec361bf15:d3b124",
+   "pais": "4ee091a3abbc:8e42e041cfae",
+   "servidor": "cab903a9ba82:3c7f4a9186a5:d3b124",
    "temporada": "5f2385fb2048:a2f271582eab"
   },
   "Omega": {
-   "servidor": "0328cff41b46:d84ec361bf15:980594"
+   "servidor": "0328cff41b46:3c7f4a9186a5:980594"
   },
   "Once": {
    "servidor": "e71eb376795f:3c7f4a9186a5:055f77"
   },
   "Oponente.": {
-   "servidor": "ea234510065f:d84ec361bf15:055f77"
+   "servidor": "ea234510065f:3c7f4a9186a5:055f77"
   },
   "Osiris": {
-   "servidor": "4dc0846afdea:d84ec361bf15:9b3a50"
+   "servidor": "4dc0846afdea:3c7f4a9186a5:43d041"
   },
   "Over": {
    "competitivo": "b37b572fcc2f:3ecd57e98763",
    "pais": "3c6adf6d8efa:8e42e041cfae",
    "servidor": "81a928ed59e4:3c7f4a9186a5:43d041",
-   "temporada": "68cb5915947a:8f98b039cb0e"
+   "temporada": "68cb5915947a:a2f271582eab"
   },
   "PAPA DE TOALLIN": {
    "competitivo": "52a98b73d9bb:3ecd57e98763",
@@ -1741,13 +1741,13 @@
   "PARADOJA": {},
   "PLA PLA": {},
   "POCHO": {
-   "servidor": "4994c2174e30:d84ec361bf15:fbc56e"
+   "servidor": "4994c2174e30:3c7f4a9186a5:fbc56e"
   },
   "PRAISERIZA": {
    "competitivo": "b1b03cf0db98:3ecd57e98763",
    "pais": "8b751cd583a0:8e42e041cfae",
    "servidor": "a22292f46bc6:3c7f4a9186a5:1f00d0",
-   "temporada": "b7af3d31a530:8f98b039cb0e"
+   "temporada": "b7af3d31a530:a2f271582eab"
   },
   "PSIKO": {
    "competitivo": "1e1ea8424a1a:3ecd57e98763",
@@ -1759,18 +1759,18 @@
   "PUNTOIKOMA": {
    "competitivo": "6e2c45f82f1e:3ecd57e98763",
    "pais": "13255738b204:8e42e041cfae",
-   "servidor": "78cb9284c94b:3c7f4a9186a5:d3b124",
+   "servidor": "78cb9284c94b:3c7f4a9186a5:972ec9",
    "temporada": "6f33f90c17b2:a2f271582eab"
   },
   "PYRM": {
-   "servidor": "9f691c2e4da9:d84ec361bf15:e4fbfa",
-   "temporada": "fd04bddce68f:8f98b039cb0e"
+   "servidor": "9f691c2e4da9:3c7f4a9186a5:980594",
+   "temporada": "fd04bddce68f:a2f271582eab"
   },
   "Panchok": {
    "competitivo": "4050aba4f861:3ecd57e98763",
    "pais": "f9e4362678d2:8e42e041cfae",
-   "servidor": "05dd80d6d64c:3c7f4a9186a5:fa5778",
-   "temporada": "93bbf384ae2e:a2f271582eab"
+   "servidor": "b8836cca48ea:3c7f4a9186a5:fa5778",
+   "temporada": "68b3c87b16c6:a2f271582eab"
   },
   "Paria": {},
   "Partim": {
@@ -1782,7 +1782,7 @@
   "Paup": {
    "competitivo": "657670e9bc4f:3ecd57e98763",
    "pais": "f32a91fcadb5:8e42e041cfae",
-   "servidor": "353163e9025b:3c7f4a9186a5:1f00d0",
+   "servidor": "adfbfe5b874c:3c7f4a9186a5:1f00d0",
    "temporada": "01a433598ddd:a2f271582eab"
   },
   "Perrin": {
@@ -1791,13 +1791,13 @@
    "servidor": "7d6bcc2c7ed4:3c7f4a9186a5:67201a"
   },
   "Phzin": {
-   "servidor": "f55f6a7d85ba:d84ec361bf15:055f77"
+   "servidor": "f55f6a7d85ba:3c7f4a9186a5:055f77"
   },
   "PichulaMc": {
    "competitivo": "b3af440cc820:3ecd57e98763",
    "pais": "cf9beeadebee:8e42e041cfae",
    "servidor": "e96b3e45ec50:3c7f4a9186a5:30c7b1",
-   "temporada": "41a124cf5d3a:8f98b039cb0e"
+   "temporada": "41a124cf5d3a:a2f271582eab"
   },
   "Pipe": {
    "competitivo": "a8b900f11f38:3ecd57e98763",
@@ -1806,7 +1806,7 @@
    "temporada": "d67bcaf6985c:a2f271582eab"
   },
   "Pipo": {
-   "servidor": "452c143eefde:d84ec361bf15:b8e4ed"
+   "servidor": "452c143eefde:3c7f4a9186a5:b8e4ed"
   },
   "Playazo12": {
    "competitivo": "79d950d966fe:3ecd57e98763",
@@ -1852,10 +1852,10 @@
    "competitivo": "a37141715d3d:3ecd57e98763",
    "pais": "b4b2cfab62fe:8e42e041cfae",
    "servidor": "528651f0ec9b:3c7f4a9186a5:980594",
-   "temporada": "9e584a9c7e2b:8f98b039cb0e"
+   "temporada": "9e584a9c7e2b:a2f271582eab"
   },
   "Pwpwo": {
-   "servidor": "c61e3e877a42:d84ec361bf15:a672ab"
+   "servidor": "c61e3e877a42:3c7f4a9186a5:a672ab"
   },
   "QUEEN": {
    "competitivo": "14d883e12da6:3ecd57e98763",
@@ -1867,14 +1867,14 @@
   "RICKYFORT": {},
   "RIQUEZA": {},
   "RNT": {
-   "servidor": "87de9b5ff8e7:d84ec361bf15:055f77"
+   "servidor": "87de9b5ff8e7:3c7f4a9186a5:055f77"
   },
   "ROPO MC": {
-   "servidor": "fcb5595d9e04:d84ec361bf15:055f77"
+   "servidor": "fcb5595d9e04:3c7f4a9186a5:055f77"
   },
   "RT": {},
   "RZ": {
-   "servidor": "9a6fb23857fe:d84ec361bf15:e87867"
+   "servidor": "9a6fb23857fe:3c7f4a9186a5:e87867"
   },
   "Raezer": {
    "competitivo": "b0ad823ff17e:3ecd57e98763",
@@ -1884,19 +1884,19 @@
   },
   "Raizer": {
    "competitivo": "3613ec6f0a39:3ecd57e98763",
-   "pais": "43dbb65d66e8:95f53dd2ce69",
-   "servidor": "78582604cccb:d84ec361bf15:a1aa7e",
+   "pais": "43dbb65d66e8:8e42e041cfae",
+   "servidor": "78582604cccb:3c7f4a9186a5:0f6068",
    "temporada": "042b57f843cb:a2f271582eab"
   },
   "RaphoneMC": {
-   "servidor": "067372d33058:d84ec361bf15:055f77",
-   "temporada": "ee7e11aff1e5:8f98b039cb0e"
+   "servidor": "067372d33058:3c7f4a9186a5:055f77",
+   "temporada": "ee7e11aff1e5:a2f271582eab"
   },
   "Raul": {
-   "servidor": "e4f237bd84f7:d84ec361bf15:055f77"
+   "servidor": "e4f237bd84f7:3c7f4a9186a5:055f77"
   },
   "Raven": {
-   "servidor": "fd3f1b437e73:d84ec361bf15:568a5f"
+   "servidor": "fd3f1b437e73:3c7f4a9186a5:b8e4ed"
   },
   "Rayden": {},
   "Rayo": {},
@@ -1920,7 +1920,7 @@
    "temporada": "2c44be086db7:a2f271582eab"
   },
   "Reyes Mc": {
-   "servidor": "a87de8abc9f2:d84ec361bf15:77728e"
+   "servidor": "a87de8abc9f2:3c7f4a9186a5:77728e"
   },
   "ReyexXMC": {
    "competitivo": "27a71987fa46:3ecd57e98763",
@@ -1941,7 +1941,7 @@
    "temporada": "0165d9f8b10e:a2f271582eab"
   },
   "Ritmo": {
-   "servidor": "311bafdee1f4:d84ec361bf15:20b007"
+   "servidor": "311bafdee1f4:3c7f4a9186a5:d48362"
   },
   "Rodas": {
    "competitivo": "99c66955b4fb:3ecd57e98763",
@@ -1950,12 +1950,12 @@
    "temporada": "1ba15603f5e2:a2f271582eab"
   },
   "Rodlario": {
-   "servidor": "8653848aebad:d84ec361bf15:055f77"
+   "servidor": "8653848aebad:3c7f4a9186a5:055f77"
   },
   "Rojax": {
    "competitivo": "1e870f666127:3ecd57e98763",
-   "pais": "91ce0fd4f22d:95f53dd2ce69",
-   "servidor": "67dd1080f3f6:d84ec361bf15:acc4a5",
+   "pais": "91ce0fd4f22d:8e42e041cfae",
+   "servidor": "67dd1080f3f6:3c7f4a9186a5:1f00d0",
    "temporada": "34772906ca45:a2f271582eab"
   },
   "Ronin": {
@@ -1968,10 +1968,10 @@
   },
   "Ruvi": {},
   "S1lence": {
-   "competitivo": "22c970461c45:3ecd57e98763",
-   "pais": "524ab52fc26b:95f53dd2ce69",
-   "servidor": "caf73c6770e8:d84ec361bf15:8af57e",
-   "temporada": "743f59c3d1c4:8f98b039cb0e"
+   "competitivo": "c298cd300232:3ecd57e98763",
+   "pais": "524ab52fc26b:8e42e041cfae",
+   "servidor": "caf73c6770e8:3c7f4a9186a5:42c95f",
+   "temporada": "ed3fd3ac3a44:a2f271582eab"
   },
   "SDK": {},
   "SGB": {},
@@ -2001,7 +2001,7 @@
    "temporada": "72a0e6bedf5b:a2f271582eab"
   },
   "SPD": {
-   "servidor": "6813826a3f56:d84ec361bf15:055f77"
+   "servidor": "6813826a3f56:3c7f4a9186a5:055f77"
   },
   "SSJ": {
    "servidor": "740dcc8a318f:3c7f4a9186a5:055f77"
@@ -2027,26 +2027,26 @@
    "temporada": "95c6a040ff4f:a2f271582eab"
   },
   "Samjiva": {
-   "servidor": "c292dd5607cf:d84ec361bf15:055f77"
+   "servidor": "c292dd5607cf:3c7f4a9186a5:055f77"
   },
   "Sammi": {
    "servidor": "ce419708e260:3c7f4a9186a5:055f77"
   },
   "Sando": {
-   "servidor": "cbd939dd506b:d84ec361bf15:27d4a9"
+   "servidor": "cbd939dd506b:3c7f4a9186a5:27d4a9"
   },
   "Sangria": {
-   "servidor": "fed55ab6307c:d84ec361bf15:055f77"
+   "servidor": "fed55ab6307c:3c7f4a9186a5:055f77"
   },
   "Sankabel": {
-   "competitivo": "8a922855f9bd:3ecd57e98763",
+   "competitivo": "8164d4c17bce:3ecd57e98763",
    "pais": "69e38936e074:8e42e041cfae",
    "servidor": "ae5a426d0736:3c7f4a9186a5:055f77",
-   "temporada": "0fdb0ce111c1:a2f271582eab"
+   "temporada": "63fe1306073e:a2f271582eab"
   },
   "Santi": {},
   "Saturb": {
-   "servidor": "cc28eef803db:d84ec361bf15:57cf8d"
+   "servidor": "cc28eef803db:3c7f4a9186a5:71cf5a"
   },
   "Saz": {},
   "Scot": {},
@@ -2060,7 +2060,7 @@
    "servidor": "da6bd6efafa9:3c7f4a9186a5:055f77"
   },
   "Sedelti": {
-   "servidor": "cee97259a74a:d84ec361bf15:980594"
+   "servidor": "cee97259a74a:3c7f4a9186a5:980594"
   },
   "Selek": {
    "competitivo": "aa04123645b2:3ecd57e98763",
@@ -2069,17 +2069,17 @@
    "temporada": "c8804e67b7cb:a2f271582eab"
   },
   "Serrano": {
-   "servidor": "4de0d26e3ce4:d84ec361bf15:055f77"
+   "servidor": "4de0d26e3ce4:3c7f4a9186a5:055f77"
   },
   "Sexkone": {
-   "servidor": "c1740bb84eee:d84ec361bf15:055f77"
+   "servidor": "c1740bb84eee:3c7f4a9186a5:055f77"
   },
   "Sexo": {},
   "Shadow": {
    "competitivo": "389aec1aa0ad:3ecd57e98763",
    "pais": "35e6c22e99cc:8e42e041cfae",
-   "servidor": "c642022b9553:3c7f4a9186a5:55619e",
-   "temporada": "1e26a6145b82:a2f271582eab"
+   "servidor": "bbe88ab3d4f2:3c7f4a9186a5:55619e",
+   "temporada": "cf9ac5122e74:a2f271582eab"
   },
   "Simon": {
    "competitivo": "557caff19ac6:3ecd57e98763",
@@ -2088,16 +2088,16 @@
    "temporada": "144988368acb:a2f271582eab"
   },
   "Sin Limites": {
-   "competitivo": "30aacb82b42d:3ecd57e98763",
-   "pais": "327a80af28e7:8e42e041cfae",
-   "servidor": "96d125d0e2db:3c7f4a9186a5:56d2e1",
-   "temporada": "2697ac2a6ef2:8f98b039cb0e"
+   "competitivo": "1cf5dba3ec8c:3ecd57e98763",
+   "pais": "23e30e713143:8e42e041cfae",
+   "servidor": "6b1785275492:3c7f4a9186a5:56d2e1",
+   "temporada": "fe23103690de:a2f271582eab"
   },
   "Six": {
    "competitivo": "efa476e6ab9e:3ecd57e98763",
    "pais": "405d5643effc:8e42e041cfae",
    "servidor": "489a0862a397:3c7f4a9186a5:43d041",
-   "temporada": "08de5dcc6dd7:8f98b039cb0e"
+   "temporada": "08de5dcc6dd7:a2f271582eab"
   },
   "Skala": {
    "competitivo": "b80c5e58e1f9:3ecd57e98763",
@@ -2106,10 +2106,10 @@
    "temporada": "48e2be42d09c:a2f271582eab"
   },
   "Skamilla": {
-   "servidor": "85cb92d45ca2:d84ec361bf15:94d46a"
+   "servidor": "85cb92d45ca2:3c7f4a9186a5:80c07f"
   },
   "SkayLau": {
-   "servidor": "86be739d4f5c:d84ec361bf15:055f77"
+   "servidor": "86be739d4f5c:3c7f4a9186a5:055f77"
   },
   "Skratch": {
    "competitivo": "03ce17e3b102:3ecd57e98763",
@@ -2127,13 +2127,13 @@
    "competitivo": "196295abcfa5:3ecd57e98763",
    "pais": "f6054c36bc56:8e42e041cfae",
    "servidor": "6d3696dcbcf8:3c7f4a9186a5:43d041",
-   "temporada": "27deb1c84708:8f98b039cb0e"
+   "temporada": "27deb1c84708:a2f271582eab"
   },
   "Soft": {},
   "Sombra": {
-   "competitivo": "a3d0cd34ca94:3ecd57e98763",
+   "competitivo": "af7efa805b89:3ecd57e98763",
    "pais": "647cd3438ee3:8e42e041cfae",
-   "servidor": "20a10e6e5fe1:3c7f4a9186a5:a672ab"
+   "servidor": "b21eb24a462e:3c7f4a9186a5:a672ab"
   },
   "Soneto": {
    "competitivo": "e66e4246c72b:3ecd57e98763",
@@ -2151,15 +2151,15 @@
    "competitivo": "a05201b0fc2e:3ecd57e98763",
    "pais": "3a59284e52ae:8e42e041cfae",
    "servidor": "e121662b0350:3c7f4a9186a5:0df841",
-   "temporada": "3e97db013e6b:8f98b039cb0e"
+   "temporada": "3e97db013e6b:a2f271582eab"
   },
   "Steven": {},
   "Sunazz57": {
-   "servidor": "1a01d24232fa:d84ec361bf15:9554fd",
-   "temporada": "407282f709ed:8f98b039cb0e"
+   "servidor": "1a01d24232fa:3c7f4a9186a5:8a6226",
+   "temporada": "407282f709ed:a2f271582eab"
   },
   "Surxf": {
-   "servidor": "ff8fc5c42ffc:d84ec361bf15:ee3077"
+   "servidor": "ff8fc5c42ffc:3c7f4a9186a5:ee3077"
   },
   "Surya": {
    "competitivo": "469e9cc2fb74:3ecd57e98763",
@@ -2174,8 +2174,8 @@
    "temporada": "ff810ab82c29:a2f271582eab"
   },
   "Sylver": {
-   "servidor": "dfe18ff3d2e2:d84ec361bf15:80c07f",
-   "temporada": "633d768c9694:8f98b039cb0e"
+   "servidor": "dfe18ff3d2e2:3c7f4a9186a5:80c07f",
+   "temporada": "633d768c9694:a2f271582eab"
   },
   "T.A.V": {
    "servidor": "cddcc5d3dd94:3c7f4a9186a5:055f77"
@@ -2183,11 +2183,11 @@
   "TG": {},
   "THO": {},
   "TICIARIAS": {
-   "servidor": "bd75c543ebbd:d84ec361bf15:055f77"
+   "servidor": "bd75c543ebbd:3c7f4a9186a5:055f77"
   },
   "TMS SIMUS": {
-   "servidor": "2c101423404c:d84ec361bf15:980594",
-   "temporada": "9202a38a0a6f:8f98b039cb0e"
+   "servidor": "2c101423404c:3c7f4a9186a5:980594",
+   "temporada": "9202a38a0a6f:a2f271582eab"
   },
   "TYPHLOSION": {},
   "Tam": {},
@@ -2198,11 +2198,11 @@
    "temporada": "74eb3b0442a2:a2f271582eab"
   },
   "Telmex": {
-   "servidor": "bcbf9f6bcae6:d84ec361bf15:3544cb",
-   "temporada": "dae1b34a4d34:8f98b039cb0e"
+   "servidor": "bcbf9f6bcae6:3c7f4a9186a5:c4a5ef",
+   "temporada": "dae1b34a4d34:a2f271582eab"
   },
   "Tema": {
-   "servidor": "8c84bee8607e:d84ec361bf15:9b3a50"
+   "servidor": "8c84bee8607e:3c7f4a9186a5:43d041"
   },
   "Tenor": {
    "competitivo": "e2fd81823ac0:3ecd57e98763",
@@ -2213,14 +2213,14 @@
   "ThaiXNova": {
    "competitivo": "5ab73853e0fd:3ecd57e98763",
    "pais": "4117ed0eaf2a:8e42e041cfae",
-   "servidor": "2f8ebbbfd8a5:3c7f4a9186a5:980594",
+   "servidor": "7269e9d0fea1:3c7f4a9186a5:980594",
    "temporada": "8ae98f526b0b:a2f271582eab"
   },
   "The Rando": {
-   "servidor": "19511fa1ba1e:d84ec361bf15:055f77"
+   "servidor": "19511fa1ba1e:3c7f4a9186a5:055f77"
   },
   "Thiflow": {
-   "servidor": "cd644a37ea2b:d84ec361bf15:aa8232"
+   "servidor": "cd644a37ea2b:3c7f4a9186a5:15af16"
   },
   "Tier": {
    "competitivo": "9d1cace953fc:3ecd57e98763",
@@ -2229,16 +2229,16 @@
    "temporada": "042b7caf596e:a2f271582eab"
   },
   "Tiglar": {
-   "servidor": "46f3d0a2d16c:d84ec361bf15:980594"
+   "servidor": "46f3d0a2d16c:3c7f4a9186a5:980594"
   },
   "Tmax Turbo [PN]": {
    "competitivo": "d51302b7adae:3ecd57e98763",
    "pais": "b244f9e2e8f8:8e42e041cfae",
-   "servidor": "4c650a40c657:3c7f4a9186a5:41bf9f",
-   "temporada": "bc1729932207:a2f271582eab"
+   "servidor": "58b0823409fd:3c7f4a9186a5:41bf9f",
+   "temporada": "13d40cc29778:a2f271582eab"
   },
   "Tole Lirica": {
-   "servidor": "efd66fcc7bef:d84ec361bf15:055f77"
+   "servidor": "efd66fcc7bef:3c7f4a9186a5:055f77"
   },
   "Toretto Mexicano": {
    "competitivo": "52a7dce1718b:3ecd57e98763",
@@ -2250,7 +2250,7 @@
    "competitivo": "2712bdd4237e:3ecd57e98763",
    "pais": "0939e292f7e2:8e42e041cfae",
    "servidor": "5f31741411f0:3c7f4a9186a5:3d792e",
-   "temporada": "317859f9a600:8f98b039cb0e"
+   "temporada": "317859f9a600:a2f271582eab"
   },
   "Trot": {
    "competitivo": "ecbe043acb2f:3ecd57e98763",
@@ -2260,40 +2260,40 @@
   },
   "Tuca": {},
   "Tusicario": {
-   "competitivo": "c716250b699a:3ecd57e98763",
+   "competitivo": "df1e124b1b75:3ecd57e98763",
    "pais": "bb2301f482f9:8e42e041cfae",
    "servidor": "03e4a7e947e7:3c7f4a9186a5:fbc56e",
-   "temporada": "35d3ecb38847:a2f271582eab"
+   "temporada": "7e9f67e84d81:a2f271582eab"
   },
   "Twenty": {
    "competitivo": "4e87b6f9267e:3ecd57e98763",
-   "pais": "449240fce548:95f53dd2ce69",
-   "servidor": "51b29ee9abd1:d84ec361bf15:7d9cf1"
+   "pais": "449240fce548:8e42e041cfae",
+   "servidor": "51b29ee9abd1:3c7f4a9186a5:6066c5"
   },
   "TøKīØ🦠🧠": {
    "competitivo": "8bcceac64a5e:3ecd57e98763",
-   "pais": "bf9ab8bb6810:95f53dd2ce69",
-   "servidor": "1dc5cc3299c2:d84ec361bf15:318ba8",
+   "pais": "bf9ab8bb6810:8e42e041cfae",
+   "servidor": "1dc5cc3299c2:3c7f4a9186a5:318ba8",
    "temporada": "f409bb3f97ae:a2f271582eab"
   },
   "UDDIZIM": {},
   "UL OFICIA": {
-   "servidor": "641109d8f579:d84ec361bf15:15af16"
+   "servidor": "641109d8f579:3c7f4a9186a5:15af16"
   },
   "Usagi": {
-   "servidor": "9eae66735afd:d84ec361bf15:effa76",
-   "temporada": "fdc722bcef13:8f98b039cb0e"
+   "servidor": "9eae66735afd:3c7f4a9186a5:effa76",
+   "temporada": "fdc722bcef13:a2f271582eab"
   },
   "VIXOVERSO": {
-   "servidor": "a1187f5e549b:d84ec361bf15:3a19ff"
+   "servidor": "a1187f5e549b:3c7f4a9186a5:e6613e"
   },
   "VR": {},
   "Val": {
-   "servidor": "d4465c1b5631:d84ec361bf15:26f01b"
+   "servidor": "d4465c1b5631:3c7f4a9186a5:56d2e1"
   },
   "Valcito": {
-   "servidor": "c0409abe252a:d84ec361bf15:c0bf45",
-   "temporada": "85cf96a4b2c8:8f98b039cb0e"
+   "servidor": "c0409abe252a:3c7f4a9186a5:c09f56",
+   "temporada": "85cf96a4b2c8:a2f271582eab"
   },
   "Valdoza": {},
   "Valen": {
@@ -2309,7 +2309,7 @@
    "temporada": "05746ac7f2b9:a2f271582eab"
   },
   "Vanet": {
-   "servidor": "6c8ac408bbf5:d84ec361bf15:055f77"
+   "servidor": "6c8ac408bbf5:3c7f4a9186a5:055f77"
   },
   "Veco": {
    "servidor": "253b6002459c:3c7f4a9186a5:055f77"
@@ -2327,8 +2327,8 @@
    "temporada": "ecca55052796:a2f271582eab"
   },
   "Versekiz": {
-   "servidor": "679c18f5e7e5:d84ec361bf15:26f01b",
-   "temporada": "4c569e079a2f:8f98b039cb0e"
+   "servidor": "679c18f5e7e5:3c7f4a9186a5:56d2e1",
+   "temporada": "4c569e079a2f:a2f271582eab"
   },
   "Vilca": {
    "competitivo": "0b44cc5dca22:3ecd57e98763",
@@ -2337,11 +2337,11 @@
    "temporada": "caf4c66f0033:a2f271582eab"
   },
   "Villano": {
-   "servidor": "e8779b3147f4:d84ec361bf15:055f77"
+   "servidor": "e8779b3147f4:3c7f4a9186a5:055f77"
   },
   "Vize": {
-   "servidor": "a4615f443fe0:d84ec361bf15:5fd551",
-   "temporada": "003c2f3b96f0:8f98b039cb0e"
+   "servidor": "754a3adcc7c8:3c7f4a9186a5:ba481e",
+   "temporada": "003c2f3b96f0:a2f271582eab"
   },
   "Vlade": {
    "competitivo": "634e4511e837:3ecd57e98763",
@@ -2351,18 +2351,18 @@
   },
   "Volk": {
    "competitivo": "1de7a8f6232c:3ecd57e98763",
-   "pais": "d109a2ddb58e:95f53dd2ce69",
-   "servidor": "6d02e1664d6f:d84ec361bf15:9e75da",
+   "pais": "d109a2ddb58e:8e42e041cfae",
+   "servidor": "6d02e1664d6f:3c7f4a9186a5:055f77",
    "temporada": "92cb916c1f09:a2f271582eab"
   },
   "WILLY": {},
   "Wachiwa": {
-   "servidor": "272f38d5acf6:d84ec361bf15:055f77"
+   "servidor": "272f38d5acf6:3c7f4a9186a5:055f77"
   },
   "Walker": {
    "competitivo": "c9698bcb46f1:3ecd57e98763",
-   "pais": "ae795bdfc747:95f53dd2ce69",
-   "servidor": "e33ecb5f86c0:d84ec361bf15:62e67f",
+   "pais": "ae795bdfc747:8e42e041cfae",
+   "servidor": "e33ecb5f86c0:3c7f4a9186a5:324686",
    "temporada": "bc57fad32bca:a2f271582eab"
   },
   "Warriorvid": {},
@@ -2380,13 +2380,13 @@
    "temporada": "b0ee11a025c7:a2f271582eab"
   },
   "Xhay": {
-   "servidor": "49b45c822ffe:d84ec361bf15:2e02e1"
+   "servidor": "49b45c822ffe:3c7f4a9186a5:e66eb1"
   },
   "Xplicit": {
    "competitivo": "77147b89ea18:3ecd57e98763",
    "pais": "71aa798b6e4c:8e42e041cfae",
-   "servidor": "4b0e37370f5c:3c7f4a9186a5:bcd566",
-   "temporada": "d9282bce9492:a2f271582eab"
+   "servidor": "20e5fe80fe31:3c7f4a9186a5:bcd566",
+   "temporada": "a09b842b7da0:a2f271582eab"
   },
   "Xubaru": {
    "competitivo": "1438ab3a4d5b:3ecd57e98763",
@@ -2395,7 +2395,7 @@
    "temporada": "5a9572e5886e:a2f271582eab"
   },
   "YACO": {
-   "servidor": "8dc17afd358c:d84ec361bf15:980594"
+   "servidor": "8dc17afd358c:3c7f4a9186a5:980594"
   },
   "Yeyox": {
    "competitivo": "d98e1ad40480:3ecd57e98763",
@@ -2414,10 +2414,10 @@
    "temporada": "5c63a852acae:a2f271582eab"
   },
   "Young": {
-   "servidor": "c2767db846db:d84ec361bf15:aa8232"
+   "servidor": "c2767db846db:3c7f4a9186a5:15af16"
   },
   "Yung SLSS": {
-   "servidor": "c27ef468749a:d84ec361bf15:055f77"
+   "servidor": "c27ef468749a:3c7f4a9186a5:055f77"
   },
   "ZEKROM": {
    "competitivo": "4a3766c52f8d:3ecd57e98763",
@@ -2425,7 +2425,7 @@
    "servidor": "2866852e306b:3c7f4a9186a5:e141ae"
   },
   "Zaamei": {
-   "servidor": "20baf58e11a7:d84ec361bf15:403ba8"
+   "servidor": "20baf58e11a7:3c7f4a9186a5:403ba8"
   },
   "Zafka": {
    "competitivo": "37b0b823cf39:3ecd57e98763",
@@ -2450,7 +2450,7 @@
    "servidor": "93b4bb5e5095:3c7f4a9186a5:610cd5"
   },
   "Zekki": {
-   "servidor": "d2b86c0bbfd9:d84ec361bf15:055f77"
+   "servidor": "d2b86c0bbfd9:3c7f4a9186a5:055f77"
   },
   "Zeta": {
    "competitivo": "59828f0f574a:3ecd57e98763",
@@ -2466,7 +2466,7 @@
   },
   "ZiarKI": {},
   "Ziggy": {
-   "servidor": "95727acb7156:d84ec361bf15:055f77"
+   "servidor": "95727acb7156:3c7f4a9186a5:055f77"
   },
   "Zignos": {
    "competitivo": "8e0d8bea8b9b:3ecd57e98763",
@@ -2475,26 +2475,26 @@
    "temporada": "b5cffab900b2:a2f271582eab"
   },
   "Ziur": {
-   "servidor": "d277600eb5f7:d84ec361bf15:980594",
-   "temporada": "449b2d44d271:8f98b039cb0e"
+   "servidor": "d277600eb5f7:3c7f4a9186a5:980594",
+   "temporada": "449b2d44d271:a2f271582eab"
   },
   "Zkalefa": {
-   "servidor": "f7db99f48cc8:d84ec361bf15:aa8232"
+   "servidor": "f7db99f48cc8:3c7f4a9186a5:15af16"
   },
   "Zoro": {},
   "Ztiven": {
    "servidor": "90a5cfe17077:3c7f4a9186a5:43d041"
   },
   "ajoel08": {
-   "servidor": "f5d8b897c1c2:d84ec361bf15:1d6eb0",
-   "temporada": "0ab704c07a5f:8f98b039cb0e"
+   "servidor": "f5d8b897c1c2:3c7f4a9186a5:1d6eb0",
+   "temporada": "0ab704c07a5f:a2f271582eab"
   },
   "alvarz": {
    "servidor": "ec6313266075:3c7f4a9186a5:055f77",
-   "temporada": "047837ec39c2:8f98b039cb0e"
+   "temporada": "047837ec39c2:a2f271582eab"
   },
   "androide": {
-   "servidor": "d83342c293c7:d84ec361bf15:055f77"
+   "servidor": "d83342c293c7:3c7f4a9186a5:055f77"
   },
   "araya": {
    "competitivo": "55335ea143c5:3ecd57e98763",
@@ -2509,21 +2509,21 @@
    "temporada": "817d034dc250:a2f271582eab"
   },
   "axzeye": {
-   "servidor": "62b20ddd6ea6:d84ec361bf15:9b3a50"
+   "servidor": "62b20ddd6ea6:3c7f4a9186a5:43d041"
   },
   "aya1607": {
-   "servidor": "3eaa27c5699b:d84ec361bf15:a159cb",
-   "temporada": "04091cd4ac3e:8f98b039cb0e"
+   "servidor": "3eaa27c5699b:3c7f4a9186a5:67201a",
+   "temporada": "04091cd4ac3e:a2f271582eab"
   },
   "bigbangvh": {
-   "servidor": "456db2e046c0:d84ec361bf15:15af16",
-   "temporada": "5fd33903947c:8f98b039cb0e"
+   "servidor": "456db2e046c0:3c7f4a9186a5:15af16",
+   "temporada": "5fd33903947c:a2f271582eab"
   },
   "black live": {
-   "competitivo": "c4335913769e:3ecd57e98763",
+   "competitivo": "5056375d6116:3ecd57e98763",
    "pais": "886dddfcf649:8e42e041cfae",
-   "servidor": "d1846b44e87e:3c7f4a9186a5:94f2a2",
-   "temporada": "2afea7935d39:a2f271582eab"
+   "servidor": "60bb310ecf63:3c7f4a9186a5:94f2a2",
+   "temporada": "12c3a2050531:a2f271582eab"
   },
   "blackstar27": {
    "competitivo": "87b0eeb45af9:3ecd57e98763",
@@ -2533,7 +2533,7 @@
   },
   "cardozo": {},
   "chupapene": {
-   "servidor": "03cada35e488:d84ec361bf15:43d041"
+   "servidor": "03cada35e488:3c7f4a9186a5:43d041"
   },
   "crakero": {
    "competitivo": "e72cdb101731:3ecd57e98763",
@@ -2542,13 +2542,13 @@
    "temporada": "9e5e524ef17f:a2f271582eab"
   },
   "doble h": {
-   "competitivo": "656e77169e79:3ecd57e98763",
+   "competitivo": "a0509f45a414:3ecd57e98763",
    "pais": "fd7200183c83:8e42e041cfae",
    "servidor": "11467e65e3ff:3c7f4a9186a5:980594",
-   "temporada": "1f2e7b232b73:a2f271582eab"
+   "temporada": "ca1328fd3703:a2f271582eab"
   },
   "duluxiito": {
-   "servidor": "3d32edee1a9e:d84ec361bf15:15af16"
+   "servidor": "3d32edee1a9e:3c7f4a9186a5:15af16"
   },
   "dxg": {
    "competitivo": "8b8d60e40f10:3ecd57e98763",
@@ -2560,7 +2560,7 @@
    "servidor": "1af20ed484a1:3c7f4a9186a5:055f77"
   },
   "ema_400": {
-   "servidor": "7e5cb4d63978:d84ec361bf15:055f77"
+   "servidor": "7e5cb4d63978:3c7f4a9186a5:055f77"
   },
   "fleivaman": {},
   "gary": {
@@ -2580,10 +2580,10 @@
   },
   "hz": {
    "servidor": "b71c9c0621ff:3c7f4a9186a5:055f77",
-   "temporada": "fef03bf616a9:8f98b039cb0e"
+   "temporada": "fef03bf616a9:a2f271582eab"
   },
   "j1": {
-   "servidor": "c01991329352:d84ec361bf15:055f77"
+   "servidor": "c01991329352:3c7f4a9186a5:055f77"
   },
   "jazi": {},
   "joakko": {
@@ -2608,16 +2608,16 @@
    "temporada": "aa0b4680755e:a2f271582eab"
   },
   "linkel": {
-   "competitivo": "273ad9c0bed3:3ecd57e98763",
+   "competitivo": "d0f0767a589c:3ecd57e98763",
    "pais": "cc258d129bad:8e42e041cfae",
    "servidor": "ea96911296ee:3c7f4a9186a5:15af16",
-   "temporada": "890f08d6e5e8:a2f271582eab"
+   "temporada": "be36efb6c6c5:a2f271582eab"
   },
   "luisito 🏆": {},
   "maldita enfermedad": {},
   "martimdar": {
    "servidor": "ed3bdd90cbd1:3c7f4a9186a5:055f77",
-   "temporada": "e794afb98241:8f98b039cb0e"
+   "temporada": "e794afb98241:a2f271582eab"
   },
   "mats": {
    "competitivo": "7df26022a28a:3ecd57e98763",
@@ -2626,10 +2626,10 @@
    "temporada": "c71beeee04c4:a2f271582eab"
   },
   "mc zenit": {
-   "servidor": "9528a9e47e44:d84ec361bf15:055f77"
+   "servidor": "9528a9e47e44:3c7f4a9186a5:055f77"
   },
   "mctusy": {
-   "servidor": "c940edc9f007:d84ec361bf15:055f77"
+   "servidor": "c940edc9f007:3c7f4a9186a5:055f77"
   },
   "melomaniaco": {
    "competitivo": "fa55f454f637:3ecd57e98763",
@@ -2639,7 +2639,7 @@
   },
   "melztube": {},
   "miky": {
-   "servidor": "202115996a2d:d84ec361bf15:24d71d"
+   "servidor": "202115996a2d:3c7f4a9186a5:24d71d"
   },
   "nemmii_as": {
    "competitivo": "4b8f1d033dea:3ecd57e98763",
@@ -2660,11 +2660,11 @@
    "temporada": "a56e650cd0bc:a2f271582eab"
   },
   "pan1010101": {
-   "servidor": "84d145380f64:d84ec361bf15:b49e39"
+   "servidor": "84d145380f64:3c7f4a9186a5:b49e39"
   },
   "papa": {},
   "raxer": {
-   "servidor": "01a3cd80e68c:d84ec361bf15:e4fbfa"
+   "servidor": "01a3cd80e68c:3c7f4a9186a5:980594"
   },
   "rayito": {},
   "rodrilp": {
@@ -2680,17 +2680,17 @@
    "temporada": "852cb8b254da:a2f271582eab"
   },
   "rusho": {
-   "servidor": "becbf942ec76:d84ec361bf15:055f77"
+   "servidor": "becbf942ec76:3c7f4a9186a5:055f77"
   },
   "santiago_yv": {
-   "servidor": "87fd7a3fbf0f:d84ec361bf15:aac4a1",
-   "temporada": "6b716aaca4dc:8f98b039cb0e"
+   "servidor": "87fd7a3fbf0f:3c7f4a9186a5:aac4a1",
+   "temporada": "6b716aaca4dc:a2f271582eab"
   },
   "sergare": {
    "servidor": "00611da75402:3c7f4a9186a5:055f77"
   },
   "sm0n": {
-   "servidor": "131cd3a9e63c:d84ec361bf15:aa8232"
+   "servidor": "131cd3a9e63c:3c7f4a9186a5:15af16"
   },
   "stormed": {},
   "tito calderon": {
@@ -2701,7 +2701,7 @@
   },
   "tkl": {},
   "tobias": {
-   "servidor": "6a57b552e391:d84ec361bf15:055f77"
+   "servidor": "6a57b552e391:3c7f4a9186a5:055f77"
   },
   "tormen": {
    "competitivo": "eca9b019906f:3ecd57e98763",
@@ -2709,32 +2709,32 @@
    "servidor": "6011765791f6:3c7f4a9186a5:80c07f"
   },
   "wodoz": {
-   "servidor": "7291937a1a93:d84ec361bf15:980594"
+   "servidor": "7291937a1a93:3c7f4a9186a5:980594"
   },
   "xCHONAx": {
    "servidor": "efc03111f146:3c7f4a9186a5:055f77",
-   "temporada": "5a11035ad676:8f98b039cb0e"
+   "temporada": "5a11035ad676:a2f271582eab"
   },
   "xeto": {
-   "servidor": "0ba7be1ee319:d84ec361bf15:055f77"
+   "servidor": "0ba7be1ee319:3c7f4a9186a5:055f77"
   },
   "xz": {},
   "yinn": {
    "competitivo": "b6d051ee1fb7:3ecd57e98763",
    "pais": "5a9f4e66b744:8e42e041cfae",
    "servidor": "c7e209611ea4:3c7f4a9186a5:980594",
-   "temporada": "69f2c0bae0bb:8f98b039cb0e"
+   "temporada": "69f2c0bae0bb:a2f271582eab"
   },
   "zGhostz": {
-   "servidor": "bf2e31907d20:d84ec361bf15:980594",
-   "temporada": "d4a927ffc349:8f98b039cb0e"
+   "servidor": "bf2e31907d20:3c7f4a9186a5:980594",
+   "temporada": "d4a927ffc349:a2f271582eab"
   },
   "zta": {
-   "servidor": "8a58bd5de0fc:d84ec361bf15:a006ba"
+   "servidor": "8a58bd5de0fc:3c7f4a9186a5:a006ba"
   },
   "Ññ": {
-   "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
+   "servidor": "7f8885a35a6d:3c7f4a9186a5:71cf5a"
   }
  },
- "cuando": "2026-12-30T04:11:40+00:00"
+ "cuando": "2026-12-30T06:38:14+00:00"
 }

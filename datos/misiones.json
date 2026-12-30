@@ -22211,7 +22211,7 @@
     ],
     "Chop": [
      0,
-     2,
+     3,
      0,
      0,
      0,
@@ -22355,7 +22355,7 @@
     ],
     "Dominick": [
      0,
-     6,
+     7,
      0,
      0,
      0,
@@ -22675,7 +22675,7 @@
     ],
     "Kourier": [
      0,
-     1,
+     2,
      2,
      1,
      0,
@@ -22785,6 +22785,14 @@
      1,
      0
     ],
+    "Lobatn": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Lord Viruzz": [
      0,
      1,
@@ -22827,7 +22835,7 @@
     ],
     "MCO": [
      4,
-     10,
+     11,
      0,
      0,
      1,
@@ -23265,6 +23273,14 @@
      0,
      0
     ],
+    "Ruvick": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "SONIC_DORADITO": [
      2,
      3,
@@ -23299,7 +23315,7 @@
     ],
     "Sin Limites": [
      0,
-     3,
+     4,
      0,
      0,
      0,
@@ -23545,6 +23561,14 @@
      0,
      0
     ],
+    "jack": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "kardex": [
      1,
      1,
@@ -23563,6 +23587,14 @@
     ],
     "manu🇦🇷": [
      1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     0,
      1,
      0,
      0,
@@ -23693,6 +23725,7 @@
     "Saiko": 600,
     "Sankabel": 300,
     "Shadow": 900,
+    "Sin Limites": 600,
     "Six": 300,
     "Snow": 300,
     "Tam": 300,
@@ -23891,8 +23924,8 @@
       2
      ],
      "s": [
-      "LKR",
-      "WOF"
+      "WOF",
+      "LKR"
      ]
     },
     "Corvo": {
@@ -23953,7 +23986,7 @@
      ],
      "s": [
       "ACAD",
-      "DDF"
+      "WOF"
      ]
     },
     "Drakm": {
@@ -24139,8 +24172,8 @@
       6
      ],
      "s": [
-      "DW",
-      "WOF"
+      "WOF",
+      "DW"
      ]
     },
     "Kuni": {
@@ -24227,6 +24260,13 @@
       "LKR"
      ]
     },
+    "Lobatn": {
+     "d": [],
+     "s": [
+      "CH",
+      "WOF"
+     ]
+    },
     "Luz": {
      "d": [],
      "s": [
@@ -24246,12 +24286,12 @@
     },
     "MCO": {
      "d": [
-      1,
+      2,
       5
      ],
      "s": [
       "FFA",
-      "FRZ"
+      "WOF"
      ]
     },
     "MD": {
@@ -24519,6 +24559,15 @@
      "s": [
       "SGR",
       "FFA"
+     ]
+    },
+    "Ruvick": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FFA",
+      "WOF"
      ]
     },
     "SONIC_DORADITO": {
@@ -25732,7 +25781,7 @@
      0
     ],
     "Julda": [
-     "Kourier",
+     "Gus",
      "escena",
      null,
      0
@@ -25807,7 +25856,7 @@
      0
     ],
     "Kourier": [
-     "Julda",
+     "Player",
      "escena",
      null,
      0
@@ -25956,7 +26005,7 @@
      0
     ],
     "Lobatn": [
-     "compare",
+     "Ruvick",
      "escena",
      null,
      0
@@ -26778,7 +26827,7 @@
      0
     ],
     "TEGO": [
-     "compare",
+     "Lobatn",
      "escena",
      null,
      0
@@ -27032,14 +27081,9 @@
      0
     ],
     "Zignos": [
-     "Dominick",
-     "revancha",
-     [
-      657,
-      "CH",
-      "15/11",
-      "octavos"
-     ],
+     "Abyssus",
+     "escena",
+     null,
      0
     ],
     "_Mateo": [
@@ -27170,6 +27214,12 @@
      null,
      0
     ],
+    "jack": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
     "jazi": [
      "compare",
      "escena",
@@ -27196,6 +27246,12 @@
     ],
     "manu🇦🇷": [
      "Yunque la Ataraxia",
+     "escena",
+     null,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     "Ruvick",
      "escena",
      null,
      0
@@ -28492,6 +28548,16 @@
       "CH"
      ]
     },
+    "CrisZJ": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "WOF",
+      "DDS"
+     ]
+    },
     "Cronox": {
      "d": [
       5,
@@ -28863,6 +28929,7 @@
     },
     "Ruvick": {
      "d": [
+      2,
       4
      ],
      "s": [
@@ -29013,7 +29080,7 @@
    },
    "presas": {
     "1200": [
-     "Sin Limites",
+     "CrisZJ",
      "escena",
      null,
      0
@@ -29352,7 +29419,7 @@
      0
     ],
     "Chop": [
-     "Dios",
+     "Sin Limites",
      "escena",
      null,
      0
@@ -29387,7 +29454,7 @@
      0
     ],
     "CrisZJ": [
-     "Sin Limites",
+     "Molusco",
      "escena",
      null,
      0
@@ -30042,6 +30109,12 @@
      ],
      0
     ],
+    "Lobatn": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
     "Lord Viruzz": [
      "Player",
      "escena",
@@ -30136,7 +30209,7 @@
      0
     ],
     "Majiztral": [
-     "Sin Limites",
+     "CrisZJ",
      "escena",
      null,
      0
@@ -30611,7 +30684,7 @@
      0
     ],
     "Sainos": [
-     "SONIC_DORADITO",
+     "Bau",
      "escena",
      null,
      0
@@ -30634,7 +30707,7 @@
      0
     ],
     "Saz": [
-     "Refran",
+     "Ruvick",
      "escena",
      null,
      0
@@ -31020,6 +31093,12 @@
      null,
      0
     ],
+    "jack": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
     "kardex": [
      "Julda",
      "escena",
@@ -31034,6 +31113,12 @@
     ],
     "manu🇦🇷": [
      "Yunque la Ataraxia",
+     "escena",
+     null,
+     0
+    ],
+    "marcador de marcos 🇪🇸": [
+     "Ruvick",
      "escena",
      null,
      0
@@ -32162,7 +32247,7 @@
     },
     "Dominick": {
      "d": [
-      4,
+      2,
       5
      ],
      "s": [
@@ -32178,15 +32263,6 @@
      "s": [
       "FRZ",
       "CH"
-     ]
-    },
-    "Efimero": {
-     "d": [
-      2
-     ],
-     "s": [
-      "WOF",
-      "KUR"
      ]
     },
     "Eric": {
@@ -33020,7 +33096,7 @@
      0
     ],
     "Dominick": [
-     "LAST",
+     "NC",
      "escena",
      null,
      0
@@ -33731,7 +33807,7 @@
      0
     ],
     "NC": [
-     "Sin Limites",
+     "Dominick",
      "escena",
      null,
      0
@@ -34067,7 +34143,7 @@
      0
     ],
     "Saz": [
-     "Efimero",
+     "Ruvick",
      "escena",
      null,
      0
@@ -35562,21 +35638,14 @@
     "Chop": {
      "d": [],
      "s": [
-      "CH",
-      "DDF"
+      "WOF",
+      "CH"
      ]
     },
     "ColesCo": {
      "d": [],
      "s": [
       "WOF"
-     ]
-    },
-    "Colesito": {
-     "d": [],
-     "s": [
-      "DW",
-      "FFA"
      ]
     },
     "Cronox": {
@@ -35840,7 +35909,7 @@
      ],
      "s": [
       "FFA",
-      "CH"
+      "WOF"
      ]
     },
     "MaYeuTyK": {
@@ -36325,7 +36394,7 @@
      0
     ],
     "Calíz": [
-     "DarnBless",
+     "Vilca",
      "escena",
      null,
      0
@@ -37205,7 +37274,7 @@
      0
     ],
     "Over": [
-     "DarnBless",
+     "Chop",
      "escena",
      null,
      0
@@ -37454,7 +37523,7 @@
      0
     ],
     "Soulb": [
-     "Colesito",
+     "Dominick",
      "escena",
      null,
      0
@@ -37585,7 +37654,7 @@
      0
     ],
     "Vilca": [
-     "DarnBless",
+     "Chop",
      "escena",
      null,
      0
@@ -37665,14 +37734,9 @@
      0
     ],
     "Zignos": [
-     "Dominick",
-     "revancha",
-     [
-      657,
-      "CH",
-      "15/11",
-      "octavos"
-     ],
+     "OKAM",
+     "escena",
+     null,
      0
     ],
     "adrian": [
@@ -38454,7 +38518,7 @@
   "Selek": 600,
   "Senticide": 900,
   "Shadow": 1500,
-  "Sin Limites": 4600,
+  "Sin Limites": 5200,
   "Six": 9500,
   "Skala": 300,
   "Snow": 8600,

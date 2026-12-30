@@ -3321,15 +3321,16 @@
   },
   "Lobatn": {
    "avisado": "2026-11-30",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-30",
+   "con": 862,
+   "cumplido": "2026-12-02T19:47:33+00:00",
    "debut": "2026-11-28T05:08:31+00:00",
    "did": "720049586558861475",
    "evento": "FREESTYLE ESTELAR",
    "n": 721,
    "sv": "CH",
    "vence": "2026-12-05T05:08:31+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Lover": {
    "avisado": "2026-11-17",
@@ -6327,6 +6328,17 @@
    "vence": "2026-11-21T20:22:29+00:00",
    "vencido": true
   },
+  "jack": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:47:33+00:00",
+   "did": "",
+   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
+   "n": 862,
+   "sv": "WOF",
+   "vence": "2026-12-09T19:47:33+00:00",
+   "vencido": true
+  },
   "jazi": {
    "avisado": "2026-10-30",
    "chat": "2026-10-30",
@@ -6509,6 +6521,17 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": true
+  },
+  "marcador de marcos": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:47:33+00:00",
+   "did": "",
+   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
+   "n": 862,
+   "sv": "WOF",
+   "vence": "2026-12-09T19:47:33+00:00",
    "vencido": true
   },
   "martines": {
