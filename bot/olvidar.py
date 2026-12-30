@@ -72,6 +72,11 @@ PENDIENTES = []
 ESPEJO = os.path.join(BASE, 'comun', 'fotos')
 
 
+#: hasta dónde se limpió una baja: 1 = sus frases; 2 = también las pruebas guardadas en privado (30/12/2026). Al subirlo, las de
+#: antes vuelven a pasar una vez por `bajas.correr()`
+LIMPIO = 2
+
+
 def norm(s):
     """La grafia canonica de un nombre. La misma de `subir_cartas.norm`.
 
@@ -164,7 +169,7 @@ def traer(s=None):
                     raise RuntimeError(str(r.get('errors'))[:80])
                 for k in r.get('result') or []:
                     ids.append(k['name'][len('olvido:'):])
-                    if not (k.get('metadata') or {}).get('kv'):
+                    if ((k.get('metadata') or {}).get('kv') or 0) < LIMPIO:
                         PENDIENTES.append(ids[-1])
                 cursor = ((r.get('result_info') or {}).get('cursor')) or None
                 if not cursor:
@@ -191,7 +196,7 @@ def marcar_kv(ids, s=None):
         try:
             s.put('%s/values/olvido:%s' % (kv_api(), did),
                   files={'value': (None, json.dumps({'t': int(time.time() * 1000)})),
-                         'metadata': (None, json.dumps({'kv': 1}))}, timeout=30)
+                         'metadata': (None, json.dumps({'kv': LIMPIO}))}, timeout=30)
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ no pude marcar una baja (%s)' % str(e)[:60])
 
