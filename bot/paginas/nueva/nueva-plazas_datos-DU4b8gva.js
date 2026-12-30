@@ -1,0 +1,1 @@
+let n=null,l=null;const r=()=>l;function t(){return n||(n=fetch("/api/plazas",{credentials:"same-origin",headers:{accept:"application/json"}}).then(a=>a.ok?a.json():null).then(a=>{if(!a||!Array.isArray(a.plazas))throw new Error("plazas");return l=a,a}).catch(()=>(n=null,null))),n}export{t as b,r as p};

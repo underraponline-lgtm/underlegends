@@ -1,0 +1,1 @@
+function o(e){const s=typeof window!="undefined"&&window.DC||null;if(!s||!Array.isArray(s.svs)||!s.svs.length)return null;const n=new Set;return s.svs.forEach(i=>{const r=String(i||"").toUpperCase();n.add(r);const t=e.svs[r];t&&t.sigla&&n.add(String(t.sigla).toUpperCase())}),n}export{o as m};

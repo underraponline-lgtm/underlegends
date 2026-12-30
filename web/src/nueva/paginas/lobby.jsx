@@ -23,6 +23,7 @@ import { avance, usePase } from '../../pase.js';
 import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
+import { AltoFijo } from '../alto.jsx';
 import { callaBeat, suenaBeat } from './lobby_beat.js';
 import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
@@ -521,7 +522,7 @@ function SeBusca({ liga, ir }) {
     <div {...ver('buscados')} className="bus rep">
       <b className="gr">Se busca</b>
       <Cara k={b.k} n={b.n} t={0} className="lb-bi" />
-      <p><b>{limpio(b.n)}</b>{b.m ? limpio(b.m) : ''}</p>
+      <AltoFijo justo como="p" otras={sueltos.slice(0, 5).map((x) => <span><b>{limpio(x.n)}</b>{x.m ? limpio(x.m) : ''}</span>)}><b>{limpio(b.n)}</b>{b.m ? limpio(b.m) : ''}</AltoFijo>
       {b.v ? <div className="ctl"><span className="gr">{num(b.v)}<small>puntos si le ganas</small></span></div> : null}
       {sueltos.length > 1 ? (
         <div className="otr" role="group" aria-label="Los otros buscados">

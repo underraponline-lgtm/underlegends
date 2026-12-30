@@ -8,7 +8,7 @@ import { useAplausos } from '../../aplausos.js';
 import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
 import { conCrewsVivas } from '../../crews.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
-import { Bandera, Cara, Escudo, Foto } from '../piezas.jsx';
+import { Bandera, Boton, Cara, Escudo, Foto } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
 import { cercaTx, gpsGuardado, guardarGps, km } from './plazas_util.jsx';
 import { miniatura, useCatalogo } from './videos_datos.jsx';
@@ -212,7 +212,7 @@ export function Plazas({ liga, ir, d }) {
   };
   const nota = pide === 'va' ? 'Buscando dónde estás' : pide === 'no' ? 'No pudimos ver tu ubicación. ' + (zona ? 'Vamos por tu conexión.' : 'Elige una ciudad.')
     : ciu ? '' : !yo ? (filas.length ? 'Las de tu país. Toca «Cerca de mí» y ves las de tu zona.' : 'Toca «Cerca de mí» y te mostramos las de tu zona.')
-      : !filas.length ? 'Todavía no hay plazas anotadas cerca de ti. En el mapa están todas las demás.' : gps ? '' : 'Por tu conexión, más o menos.';
+      : !filas.length ? '' : gps ? '' : 'Por tu conexión, más o menos.';
   // `hueco`: la misma fila sin el logo, escondida, para guardar el alto de la ciudad más larga
   const fila = ({ e, p, hoy, km: k }, hueco) => {
     const [a, m, dd] = (e.fecha || '2026-01-01').split('-').map(Number);
@@ -227,6 +227,15 @@ export function Plazas({ liga, ir, d }) {
       </button></li>
     );
   };
+  // nadie cerca todavía: el lugar de la lista lo dice y lleva al mapa, y elegir una ciudad no mueve lo de abajo
+  const sinNada = !filas.length && !ciu;
+  const nada = (
+    <div className="lb-pln" role="status">
+      <span><b>{yo ? 'Cerca de ti, todavía ninguna' : '¿Dónde rapeas?'}</b>
+        {pide === 'va' ? 'Buscando dónde estás.' : pide === 'no' ? 'No pudimos ver tu ubicación. Elige una ciudad o abre el mapa.' : yo ? 'Elige una ciudad o mira en el mapa dónde se rapea.' : 'Dinos tu zona y te mostramos las plazas que te quedan cerca.'}</span>
+      {yo || pide === 'no' ? <Boton tono="m" chico onClick={() => ir('plazas')}>Abrir el mapa</Boton> : <Boton tono="m" chico cargando={pide === 'va'} onClick={pedir}>Ver mi zona</Boton>}
+    </div>
+  );
   const lista = (n, L, hueco) => <>{n ? <p className="lb-plz" role={hueco ? undefined : 'status'}>{n}</p> : null}<ul>{L.map((x) => fila(x, hueco))}</ul></>;
   return (
     <section className="pla pap cla" aria-label="Rapea en la calle">
@@ -240,7 +249,7 @@ export function Plazas({ liga, ir, d }) {
           {ciudades.length ? <span className="ocu">o elige una ciudad</span> : null}
           {ciudades.map((c) => <button key={c} type="button" aria-pressed={ciu === c} onClick={() => setCiu(ciu === c ? '' : c)}>{c}</button>)}
         </div>
-        <AltoFijo justo className="lb-fij" otras={filas.length ? ciudades.map((c) => lista(pide ? nota : '', deCiudad(c), true)) : []}>{lista(nota, filas)}</AltoFijo>
+        <AltoFijo justo className="lb-fij" otras={ciudades.map((c) => lista(pide ? nota : '', deCiudad(c), true))}>{sinNada ? nada : lista(nota, filas)}</AltoFijo>
       </div>
       <i className="ras ab" style={{ bottom: -43 }} />
     </section>
