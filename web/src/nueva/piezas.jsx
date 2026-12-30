@@ -188,7 +188,7 @@ export function Escudo({ sv, t = 44, className, alt }) {
   const liga = useLiga();
   const [mal, setMal] = useState('');
   if (!sv) return null;
-  const src = liga ? liga.logo(sv) : '';
+  const src = liga ? liga.logo(sv, false, t) : '';
   const sigla = siglaDe(sv);
   if (!src || mal === src) {
     return <span className={cls('log', 'nv-escudo', 'nv-escudo-s', className)} style={{ width: t, height: t, fontSize: Math.max(11, Math.round(t * 0.3)) }} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>{sigla}</span>;

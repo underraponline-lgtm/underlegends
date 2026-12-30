@@ -166,25 +166,27 @@
       if (!x) return [0.03 + l, 0.13, 'Falta que llegue la página'];
       if (!h.classList.contains('lg-listo')) return [0.16 + l, 0.36, 'Faltan los datos'];
       if (!datosDe) datosDe = Date.now();
-      var p = x.querySelector('main') || x, alto = innerHeight;
+      var p = x.querySelector('main') || x, alto = innerHeight, ancho = innerWidth;
       if ((p.textContent || '').length < 120 && Date.now() - datosDe < 9000) return [0.3 + l, 0.5, 'Falta que llegue la página'];
-      var L = [].filter.call(x.querySelectorAll('img'), function (i) { if (!i.getAttribute('src')) return false; var c = i.getBoundingClientRect(); return c.width > 0 && c.top < alto && c.bottom > 0; });
+      // ⚠️ también de costado: los círculos de historias que siguen a la derecha no bajan hasta que alguien desliza. Contándolos,
+      // esto esperaba SIEMPRE los 5 segundos del tope: medido el 30/12/2026, 11,5 s en un celular normal con los datos a los 3
+      var L = [].filter.call(x.querySelectorAll('img'), function (i) { if (!i.getAttribute('src')) return false; var c = i.getBoundingClientRect(); return c.width > 0 && c.top < alto && c.bottom > 0 && c.left < ancho && c.right > 0; });
       var n = L.filter(function (i) { return i.complete; }).length, k = L.length - n;
       return [0.38 + l + 0.52 * (L.length ? n / L.length : 1), k ? 0.4 + l + 0.52 * Math.min(1, (n + 2) / L.length) : 0.97,
-        k ? (k === 1 ? 'Falta 1 foto' : 'Faltan ' + k + ' fotos') : 'Falta muy poco', !k || Date.now() - datosDe > 5000];
+        k ? (k === 1 ? 'Falta 1 foto' : 'Faltan ' + k + ' fotos') : 'Falta muy poco', !k || Date.now() - datosDe > 3500];
     };
     function precargar() { if (W.__lgPrecargar) W.__lgPrecargar(); }
-    // un momento sin trabas (cuatro cuadros seguidos), como mucho 0,9 s: si el corte arranca con la app armándose, sale a saltos
+    // un momento sin trabas (cuatro cuadros seguidos), como mucho 0,45 s: si el corte arranca con la app armándose, sale a saltos
     function suelto(f) {
       var hecho = false, prev = 0, van = 0, ir = function () { if (!hecho) { hecho = true; f(); } };
-      setTimeout(ir, 900);
+      setTimeout(ir, 450);
       requestAnimationFrame(function paso(ts) { if (hecho) return; van = prev && ts - prev < 50 ? van + 1 : 0; prev = ts; if (van >= 4) ir(); else requestAnimationFrame(paso); });
     }
     function acaba() {
       if (fin) return;
       fin = true;
       el.onclick = null; el.classList.remove('lg-toca');
-      var du = Math.max(quieto ? 150 : 400, MIN - (Date.now() - t0)), y = donde(), d0 = Math.min(99, Math.floor(y * 100)), k = [], lleno = false;
+      var du = Math.max(quieto ? 150 : 280, MIN - (Date.now() - t0)), y = donde(), d0 = Math.min(99, Math.floor(y * 100)), k = [], lleno = false;
       an.forEach(function (x) { x.cancel(); });
       for (var q = d0; q <= 100; q++) k.push(Object.assign(fila(q), { offset: (q - d0) / (100 - d0) }));
       BA.forEach(function (x) { x[0].animate([{ transform: x[1](y) }, { transform: x[1](1) }], { duration: du, fill: 'forwards' }); });
@@ -205,7 +207,7 @@
             precargar();
           }, quieto ? 300 : 1700);
         };
-        if (pide()) alSi = sale; else setTimeout(sale, quieto ? 80 : 300);
+        if (pide()) alSi = sale; else setTimeout(sale, quieto ? 60 : 120);
       };
       cifras.animate(k, { duration: du, fill: 'forwards' }).finished.then(alFin, alFin);
       setTimeout(alFin, du + 900);
@@ -221,7 +223,8 @@
       if (m > 8000) dice(no ? 'No cargó. Toca para probar otra vez' : puede ? x[2] + '. Toca para entrar ya' : 'Tu internet va lento. ' + x[2]);
       el.classList.toggle('lg-toca', puede || no);
       el.onclick = no ? function () { location.reload(); } : puede ? acaba : null;
-      setTimeout(mira, 120);
+      // se mira justo después de un cuadro ya pintado: preguntar en el medio obligaba a acomodar la página otra vez
+      setTimeout(function () { var y = false, z = function () { if (!y) { y = true; setTimeout(mira, 0); } }; requestAnimationFrame(z); setTimeout(z, 400); }, 120);
     })();
   } catch (e) { h.classList.add('lg-fuera'); entro(); }
 })();

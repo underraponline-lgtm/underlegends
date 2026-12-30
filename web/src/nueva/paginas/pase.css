@@ -137,3 +137,6 @@
 /* Misiones en tableta: «puntos» va bajo el número por la izquierda y el botón entra en un renglón (30/12/2026) */
 @media(min-width:741px) and (max-width:1080px){.pz .ps-b1 b small{text-align:left}.pz .ps-b .bt{font-size:17px;white-space:nowrap;padding-inline:14px;gap:8px}}
 @media(min-width:741px) and (max-width:1080px){.pz .ps-sc button{gap:8px 7px}.pz .ps-sc .gr{font-size:32px;padding:7px 8px 3px}.pz .ps-sc b{font-size:17px;font-stretch:88%}}
+/* «Ir a mi nivel» quedaba debajo de la columna de flotantes (30/12/2026): los mandos terminan antes de ella */
+@media(max-width:740px){.pz .m3:not(.sin) .m3-mv{grid-template-columns:50px 104px 50px minmax(0,1fr);width:calc(100% - 88px)}.pz .m3-mv>span{font-size:25px}}
+@media(max-width:360px){.pz .m3:not(.sin) .m3-mv{grid-template-columns:46px 90px 46px minmax(0,1fr)}.pz .m3-mv>span{font-size:22px}}

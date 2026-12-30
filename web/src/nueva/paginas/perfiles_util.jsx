@@ -59,11 +59,14 @@ export function useCabe(n) {
         if (f < 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * f * 0.995) + 'px';
         return;
       }
-      const w = e.clientWidth, m = Math.max(1, ...Array.from(e.children).map((s) => { s.style.width = 'max-content'; const x = s.getBoundingClientRect().width; s.style.width = ''; return x; }));
+      const w = e.clientWidth, H = Array.from(e.children);
+      H.forEach((s) => { s.style.width = 'max-content'; });
+      const m = Math.max(1, ...H.map((s) => s.getBoundingClientRect().width));
+      H.forEach((s) => { s.style.width = ''; });
       if (m > w) e.style.fontSize = Math.floor(((parseFloat(getComputedStyle(e).fontSize) * w) / m) * 0.99) + 'px';
     };
     medir();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(medir);
     window.addEventListener('resize', medir);
     return () => window.removeEventListener('resize', medir);
   }, [n]);

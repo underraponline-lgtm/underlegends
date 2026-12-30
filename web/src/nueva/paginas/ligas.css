@@ -60,7 +60,7 @@
 .lg-cb{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 30px}
 .lg-cb p{margin-top:12px;max-width:52ch}
 .lg-jo .lg-cb>div:first-child{flex:1 1 0;min-width:0}
-.lg-ro{--pa:max(clamp(18px,3vw,40px),calc((100vw - 1360px)/2 + clamp(18px,3vw,40px)));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px var(--pa);scroll-padding-inline:var(--pa);position:relative}
+.lg-ro{--pa:max(clamp(18px,3vw,40px),calc((var(--vp,100vw) - 1360px)/2 + clamp(18px,3vw,40px)));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px var(--pa);scroll-padding-inline:var(--pa);position:relative}
 .lg-ro>li{flex:none;scroll-snap-align:start}
 :where(#lgm) .nota{font-size:16px;margin-top:14px;max-width:60ch}
 #lgv mark{background:var(--m);color:#fff;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:24px;line-height:1;padding:7px 11px 6px}

@@ -449,10 +449,11 @@ function Eventos({ liga, k, D, esYo, ir }) {
             <button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)} aria-label="Los de antes">Más viejos</button></div>
         </div>
         {!movil ? (
-          <aside className="pf-zcm" aria-live="polite" aria-label="El camino en la llave">
+          <AltoFijo como="aside" className={'pf-zcm' + (evs.length > PP ? '' : ' pf-zcmp')} aria-live="polite" aria-label="El camino en la llave"
+            otras={evs.length > PP ? [] : evs.map((e) => <Camino key={e.n} liga={liga} e={e} x={D.porEv[e.n]} esYo={esYo} ir={ir} />)}>
             {elegido ? <Camino liga={liga} e={elegido} x={D.porEv[elegido.n]} esYo={esYo} ir={ir} />
               : <div className="pf-zc0"><h3>Aquí sale el camino en la llave</h3><p>En cuanto elijas un evento.</p></div>}
-          </aside>
+          </AltoFijo>
         ) : null}
       </div>
       <Hoja lado="abajo" abierta={!!hoja} alCerrar={() => setHoja(null)} etiqueta="El camino en la llave">

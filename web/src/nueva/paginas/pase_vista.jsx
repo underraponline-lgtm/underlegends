@@ -4,11 +4,12 @@
 //
 // ⚠️ LOS PREMIOS DEL PASE SE COBRAN SOLOS AL SUBIR; lo único que se cobra a mano es el Cielo (`/api/avisos/pase-cielo`).
 // Por eso «Reclamar» sale sólo cuando hay niveles del Cielo por cobrar.
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { aQuienSigo, limpio, num } from '../../liga.js';
 import { multAhora, pasePost, pedirPase } from '../../pase.js';
 import { pedirDrops } from '../../drops.jsx';
 import { Boton, Cara, Tarjeta } from '../piezas.jsx';
+import { trasAcomodar } from '../medida.js';
 import { tres } from '../tres.js';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { quieto, useAngosta } from './videos_datos.jsx';
@@ -224,7 +225,7 @@ export function Gira({ liga, M, ir, bajar, nw, setNw, seccion }) {
   const va = (n) => { const z = Math.max(1, Math.min(TOPE, n)); setNw(z); setLado('g'); if (W3.current) W3.current.ir(z); };
   useEffect(() => { if (W3.current && Math.round(W3.current.u) !== nw) W3.current.ir(nw); }, [nw]);
   // en el celular los dos premios no cambian de alto: se queda con el mayor que tuvo
-  useLayoutEffect(() => { const d = det.current; if (!d || window.innerWidth > 1000) return; d.style.minHeight = Math.max(parseFloat(d.style.minHeight) || 0, d.offsetHeight) + 'px'; }, [nw]);
+  useEffect(() => { const d = det.current; if (!d || window.innerWidth > 1000) return undefined; return trasAcomodar(d, () => { d.style.minHeight = Math.max(parseFloat(d.style.minHeight) || 0, d.offsetHeight) + 'px'; }); }, [nw]);
 
   const a = fe * 10 + 1, z = fe * 10 + 10;
   const fin = prDe(premioDe(M, z, 'g'), M)[0], finF = /^(Un|Tres|Tu|Título|Caja|El) /.test(fin) ? baja(fin) : fin;

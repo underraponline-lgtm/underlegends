@@ -10,6 +10,7 @@ import { conCrewsVivas } from '../../crews.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Bandera, Boton, Cara, Escudo, Foto } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
+import { trasAcomodar } from '../medida.js';
 import { cercaTx, gpsGuardado, guardarGps, km } from './plazas_util.jsx';
 import { miniatura, useCatalogo } from './videos_datos.jsx';
 import { pedirLista } from './eventos_util.jsx';
@@ -389,7 +390,7 @@ export function Publicaciones({ liga, ir, sinVid, sinGente }) {
   }, [grab, llaves.length]);
   // la fila empieza por el principio: al llegar los videos entran carteles en el medio y el navegador la corría sola
   const fila = useRef(null), tocada = useRef(false);
-  useEffect(() => { if (fila.current && !tocada.current) fila.current.scrollLeft = 0; });
+  useEffect(() => { if (tocada.current) return undefined; return trasAcomodar(fila.current, () => { if (fila.current && !tocada.current && fila.current.scrollLeft) fila.current.scrollLeft = 0; }); });
   const [mas, setMas] = useState([false, true]);
   const mide = () => {
     const u = fila.current;
@@ -397,7 +398,7 @@ export function Publicaciones({ liga, ir, sinVid, sinGente }) {
     const a = u.scrollLeft > 8, b = u.scrollLeft + u.clientWidth < u.scrollWidth - 8;
     setMas((m) => (m[0] === a && m[1] === b ? m : [a, b]));
   };
-  useEffect(mide, [muro, videos, f]);
+  useEffect(() => trasAcomodar(fila.current, mide), [muro, videos, f]);
   const corre = (d) => { tocada.current = true; if (fila.current) fila.current.scrollBy({ left: d * 500, behavior: 'smooth' }); };
   const { cam, gente, flyers } = muro;
   if (!cam && !gente.length && !flyers.length && !videos.largos.length && !llaves.length) return null;

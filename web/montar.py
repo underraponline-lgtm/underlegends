@@ -259,7 +259,8 @@ def listas_nueva():
     # las que siguen siendo de la página de hoy: las que la nueva no lleva (el kit de los socios, las imágenes para
     # compartir) y cualquiera de la tabla cuya página no esté. Una que no existe va al Lobby de la nueva
     hoy = t['de_hoy'] + sorted(p for p in t['paginas'] if p not in d.get('listas', []))
-    return {'todos': int(NUEVA_PARA_TODOS), 'hoy': hoy, 'quietas': t['quietas'], 'cuenta': t['cuenta_con_todo'], 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
+    pz = os.path.join(PAG, 'nueva', 'pedazos.json')
+    return {'pz': json.load(io.open(pz, encoding='utf-8')) if os.path.isfile(pz) else None, 'todos': int(NUEVA_PARA_TODOS), 'hoy': hoy, 'quietas': t['quietas'], 'cuenta': t['cuenta_con_todo'], 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
 
 
 #: 🚪 QUÉ APP BAJA ESTA VISITA: la de hoy (`inicio`) o la nueva (`nueva`). Síncrono y sin red, lo primero de la página.
@@ -324,6 +325,12 @@ SELECTOR = """(function () {
     var l = document.createElement('link');
     l.rel = 'modulepreload'; l.href = C === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
     document.head.appendChild(l);
+    // 🚀 y las piezas de la página que se está abriendo, junto con él (`pedazos.json`, web/vite.nueva.config.js)
+    if (C === 'nueva' && N.pz) (N.pz.p[N.pz.s[tramo()] || 'lobby'] || []).forEach(function (i) {
+      var x = document.createElement('link');
+      x.rel = 'modulepreload'; x.href = '/nueva/nueva-' + N.pz.n[i] + '.js';
+      document.head.appendChild(x);
+    });
   } catch (e) {}
   // 🔀 una página que la otra app tiene: se recarga y abre la correcta. La dirección ya cambió cuando sale `lg:dir`, así
   // que «atrás» también funciona. Registrado antes que nucleo.js y que la app: corta el aviso para que nadie enrute

@@ -34,15 +34,24 @@ tenderPuente();
 escucharErrores();
 
 // 📦 las páginas se precargan sin correrlas, cuando la pantalla de carga ya entró (`__lgPrecargar`, web/montar.py): la
-// lista sale del build (`nueva/trozos.json`). Con datos medidos o conexión lenta, no
+// lista sale del build (`nueva/trozos.json`: `c`, las que más se abren; `r`, las demás). Con datos medidos o conexión lenta, no.
+// ⚠️ DE A UNA Y CUANDO EL NAVEGADOR NO TIENE NADA QUE HACER (30/12/2026): iban todas juntas y en un celular eso era lo que
+// trababa el primer deslizar. En el celular, sólo `c`: el resto baja al abrirlo
 if (typeof window !== 'undefined') {
   W.__lgPrecargar = () => {
     try { const cx = navigator.connection; if (cx && (cx.saveData || /2g/.test(cx.effectiveType || ''))) return; } catch (e) { /* sigue */ }
-    fetch('/nueva/trozos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).then((ps) => {
-      (Array.isArray(ps) ? ps : []).forEach((f) => {
-        if (!/^nueva-[\w.-]+\.js$/.test(f) || document.head.querySelector('link[href="/nueva/' + f + '"]')) return;
-        const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/nueva/' + f; document.head.appendChild(l);
-      });
+    fetch('/nueva/trozos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((p) => {
+      const cola = (p.c || []).concat(W.innerWidth > 740 ? p.r || [] : []);
+      const luego = (f) => (W.requestIdleCallback ? W.requestIdleCallback(f, { timeout: 5000 }) : setTimeout(f, 300));
+      const otra = () => {
+        const f = cola.shift();
+        if (!f) return;
+        if (!/^nueva-[\w.-]+\.js$/.test(f) || document.head.querySelector('link[href="/nueva/' + f + '"]')) { otra(); return; }
+        const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/nueva/' + f;
+        l.onload = l.onerror = () => luego(otra);
+        document.head.appendChild(l);
+      };
+      luego(otra);
     }).catch(() => { /* sin la lista, cada página baja al abrirla */ });
   };
 }

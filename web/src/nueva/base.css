@@ -352,6 +352,8 @@ footer svg polygon{fill:#f6f6f6}
 .aba{display:none}
 @media(min-width:1520px){
 :where(.nv) main:not(.en){zoom:1.12}
+/* el ancho de la pantalla visto desde adentro del zoom: `var(--vp,100vw)` en los carruseles que arrancan en el margen */
+:where(.nv) main:not(.en),:where(.nv) #nv-pagina>:is(.pfx,.pf-cta,.px-hay){--vp:calc(100vw/1.12)}
 /* los perfiles, los servidores y las competencias famosas no llevan <main>: salían 12 % más chicos (29/12/2026) */
 :where(.nv) #nv-pagina>:is(.pfx,.pf-cta,.px-hay){zoom:1.12}
 /* las ventanas van al tamaño de siempre, estén en la página que estén (en el dibujo cuelgan de afuera) */

@@ -161,7 +161,7 @@
 .ev-fl{display:flex;gap:8px}
 .ev-fl button{background:var(--b);color:#111}
 .ev-fl button:disabled{background:#2a2a2e;color:#8a8a90}
-.ev-ro{--pa:max(clamp(18px,3vw,40px),calc((100vw - 1360px)/2 + clamp(18px,3vw,40px)));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px var(--pa);scroll-padding-inline:var(--pa)}
+.ev-ro{--pa:max(clamp(18px,3vw,40px),calc((var(--vp,100vw) - 1360px)/2 + clamp(18px,3vw,40px)));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px var(--pa);scroll-padding-inline:var(--pa)}
 .ev-ro li{flex:none;width:316px;scroll-snap-align:start}
 .ev-cp{position:relative;display:block;width:100%;height:432px;overflow:hidden;background:#111;text-align:left;color:#fff;isolation:isolate}
 .ev-cp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 50%;z-index:-1;transition:scale .6s var(--sale)}
@@ -647,7 +647,7 @@
 .ev-qv li.su{opacity:.72}
 .ev-qv-t{margin:18px 0 0;font-weight:800}
 /* ajustes de la pasada visual (27/12) */
-.ev-ro{--pa:max(clamp(18px,3vw,40px),calc((100vw - 1360px)/2 + clamp(18px,3vw,40px)))}
+.ev-ro{--pa:max(clamp(18px,3vw,40px),calc((var(--vp,100vw) - 1360px)/2 + clamp(18px,3vw,40px)))}
 .lv-mas{text-align:left}
 #evv:focus{outline:0;box-shadow:none}
 .ev-li .ev-pq.uno{flex:0 0 auto;min-height:230px}

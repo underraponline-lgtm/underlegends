@@ -12,6 +12,8 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 // 🚦 qué rutas ya abre la página nueva (`nueva/listas.json`): las de `src/nueva/rutas.json` cuya página existe, y los
 // alias de los links viejos. La lee `web/montar.py` para el primer script de la página, que decide qué app baja.
 // Y la lista de pedazos (`trozos.json`), como la de hoy.
+const PRIMERO = ['lobby', 'ranking', 'eventos', 'perfiles', 'videos'];
+const DESPUES = ['cuenta', 'tienda', 'comunidad', 'pase', 'llave', 'crews', 'ligas', 'servidores', 'plazas', 'guia'];
 function listas() {
   return {
     name: 'listas-nueva',
@@ -20,8 +22,22 @@ function listas() {
       const hay = (n) => fs.existsSync(path.join(AQUI, 'src/nueva/paginas', n + '.jsx'));
       const lista = Object.keys(T.paginas).filter((seg) => hay(T.paginas[seg]));
       this.emitFile({ type: 'asset', fileName: 'listas.json', source: JSON.stringify({ listas: lista, alias: T.alias }) });
-      const p = Object.values(bundle).filter((c) => c.type === 'chunk' && !c.isEntry).map((c) => c.fileName).sort();
-      this.emitFile({ type: 'asset', fileName: 'trozos.json', source: JSON.stringify(p) });
+      // 📦 lo que se precarga, EN ORDEN (30/12/2026): lo que hace falta para abrir cada página de `PRIMERO`, y después las demás.
+      // Iban los 161 pedazos de golpe —el Dashboard, los paneles, el mapa de Plazas—, 1,5 MB que en un celular caían justo
+      // cuando la persona empezaba a deslizar
+      const C = Object.values(bundle).filter((c) => c.type === 'chunk');
+      const con = (f, v) => { if (!v.has(f) && bundle[f]) { v.add(f); (bundle[f].imports || []).forEach((x) => con(x, v)); } return v; };
+      const pagina = (n) => { const c = C.find((x) => (x.moduleIds || []).some((m) => m.replace(/\\/g, '/').endsWith('/nueva/paginas/' + n + '.jsx'))); if (!c) this.error('precarga: no hay página «' + n + '»'); return [...con(c.fileName, new Set())]; };
+      const junta = (ns, ya) => [...new Set(ns.flatMap(pagina))].filter((f) => !bundle[f].isEntry && !ya.includes(f));
+      const c = junta(PRIMERO, []);
+      // 🚀 qué piezas pide cada página, para que el primer script las baje JUNTO con el código principal (web/montar.py). Antes
+      // las pedía el código ya corriendo: en un celular, un segundo y medio de espera con la red quieta
+      const nombre = (f) => f.replace(/^nueva-|\.js$/g, ''), ns = [], p = {};
+      [...new Set(lista.map((seg) => T.paginas[seg]))].forEach((n) => {
+        p[n] = junta([n], []).map(nombre).map((x) => { if (!ns.includes(x)) ns.push(x); return ns.indexOf(x); });
+      });
+      this.emitFile({ type: 'asset', fileName: 'pedazos.json', source: JSON.stringify({ n: ns, p, s: Object.fromEntries(lista.map((seg) => [seg, T.paginas[seg]])) }) });
+      this.emitFile({ type: 'asset', fileName: 'trozos.json', source: JSON.stringify({ c, r: junta(DESPUES, c) }) });
     },
   };
 }

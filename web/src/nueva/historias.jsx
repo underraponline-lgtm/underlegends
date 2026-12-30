@@ -9,13 +9,16 @@ import { createPortal } from 'react-dom';
 import { usarCss } from '../css.js';
 import css from './historias.css?inline';
 import { limpio, mult, quienMira, siglaDe } from '../liga.js';
-import { CaraH, CrewCirculo, apagadoH, gruposHistorias, ordenHistorias } from '../arriba.jsx';
+import { CaraH, CrewCirculo, apagadoH, escenaDe, gruposHistorias, ordenHistorias } from '../arriba.jsx';
+import { hayPista } from '../beats.js';
 import { Visor } from '../abajo.jsx';
 import { accion } from '../piezas.jsx';
 import { VentanaVideo } from '../video.jsx';
 import { Cara, Escudo } from './piezas.jsx';
 import { HistoriaPago, usePagadas } from './historia_pago.jsx';
-import { VerHistoria, borrarHistoria, useHistorias } from './mi_historia.jsx';
+import { VerHistoria, borrarHistoria, fondoH, useHistorias } from './mi_historia.jsx';
+import { Adelanto } from './adelanto.jsx';
+import { cargando } from './partes.jsx';
 
 const Subir = lazy(() => import('./historia_nueva.jsx').catch(() => ({ default: () => null })));
 
@@ -29,6 +32,7 @@ const guardar = (n) => {
 };
 
 /** Lo visto, historia por historia: en este aparato y, con cuenta, en los demás (la misma ruta que la página de hoy). */
+let vioHoy = 0, sumado = '';   // cuántas viste en esta visita, y de qué cuenta ya se sumó lo de los otros aparatos
 function useVistos() {
   const [vistos, setVistos] = useState(leer);
   const cola = useRef(new Set()), reloj = useRef(0);
@@ -44,6 +48,7 @@ function useVistos() {
     if (!id) return;
     setVistos((v) => {
       if (v[id]) return v;
+      if (!cola.current.has(id)) vioHoy += 1;
       cola.current.add(id);
       return guardar({ ...v, [id]: Date.now() });
     });
@@ -55,6 +60,25 @@ function useVistos() {
     document.addEventListener('visibilitychange', f);
     return () => { document.removeEventListener('visibilitychange', f); clearTimeout(reloj.current); mandar(true); };
   }, [mandar]);
+  // al abrir con tu cuenta se suma lo que viste en los otros aparatos; la primera vez en éste sube también lo de acá (lo mismo que hace
+  // la página de hoy, `web/src/App.jsx`). Una vez por visita
+  const cuenta = String((quienMira().dc || {}).id || '');
+  useEffect(() => {
+    if (!cuenta || sumado === cuenta) return;
+    sumado = cuenta;
+    let ids = [];
+    try { if (localStorage.getItem('lg:hv-subido') !== cuenta) ids = Object.entries(leer()).filter((x) => x[0].length <= 200).sort((a, b) => b[1] - a[1]).slice(0, 30).map((x) => x[0]); } catch (e) { /* sin guardar */ }
+    fetch('/api/avisos/historias', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }) })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => {
+        if (!j || !Array.isArray(j.vistas)) return;
+        try { localStorage.setItem('lg:hv-subido', cuenta); } catch (e) { /* la próxima vez sube de nuevo: no pasa nada */ }
+        setVistos((v) => {
+          const n = { ...v };
+          j.vistas.forEach((x) => { if (Array.isArray(x) && typeof x[0] === 'string' && !n[x[0]]) n[x[0]] = Number(x[1]) || Date.now(); });
+          return Object.keys(n).length > Object.keys(v).length ? guardar(n) : v;
+        });
+      }).catch(() => { sumado = ''; });
+  }, [cuenta]);
   return [vistos, visto];
 }
 
@@ -63,9 +87,12 @@ export default function Historias({ liga, ir }) {
   const [vistos, visto] = useVistos();
   const [abierta, setAbierta] = useState(null);
   const base = useMemo(() => { try { return gruposHistorias(liga); } catch (e) { console.error('[lobby] las historias:', e); return []; } }, [liga]);
-  // lo visto pasa al final recién al cerrar: los círculos no se corren mientras se mira
+  const [paga, setPaga] = useState(null), [suya, setSuya] = useState(''), hayAbierta = abierta !== null || !!paga || !!suya;
+  // lo visto pasa a la derecha recién al cerrar: los círculos no se corren mientras se mira. Y lo que llega de tus otros aparatos los
+  // acomoda sólo con la pantalla de carga puesta; después se apagan en su lugar, para que no se muevan debajo del dedo
   const [fila, setFila] = useState(vistos);
-  useEffect(() => { if (abierta === null) setFila(vistos); }, [abierta, vistos]);
+  useEffect(() => { if (!hayAbierta) setFila(vistos); }, [hayAbierta]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!hayAbierta && cargando()) setFila(vistos); }, [vistos]); // eslint-disable-line react-hooks/exhaustive-deps
   const grupos = useMemo(() => {
     const L = ordenHistorias(base, fila);
     // lo tuyo primero, como en la maqueta: tu semana, tu crew y tu gente; después La Liga, Promos y los servidores
@@ -93,27 +120,42 @@ export default function Historias({ liga, ir }) {
     return <CaraH liga={liga} k={g.k} nombre={g.nom || (liga.yo ? liga.yo.n : '')} cc={g.cc} />;
   };
   const nombre = (g) => ({ yo: 'Tu semana', crew: 'Tu crew', liga: 'La Liga', promos: 'Promos', pais: 'Tu país' }[g.tipo] || (g.sv && (g.tipo === 'sv' || g.tipo === 'vivo') ? siglaDe(g.sv) : g.nom));
-  const pagas = usePagadas().filter((x) => liga.quienK(x.k)), [paga, setPaga] = useState(null);
+  const pagas = usePagadas().filter((x) => liga.quienK(x.k)), idP = (x) => 'p:' + x.k + x.t;
   // 📷 las de quien sigues, un círculo por persona
-  const todas = useHistorias(), [suya, setSuya] = useState(''), gente = [...new Set(todas.filter((h) => liga.sigo(h.k) && liga.quienK(h.k)).map((h) => h.k))].slice(0, 12);
+  const todas = useHistorias(), gente = [...new Set(todas.filter((h) => liga.sigo(h.k) && liga.quienK(h.k)).map((h) => h.k))].slice(0, 12);
   // ➕ la tuya, a la izquierda de todo: el «+» sube una (Dlx, 29/12/2026); con una puesta, se ve
   const yoK = String((quienMira().dc || {}).clave || ''), mias = yoK ? todas.filter((h) => h.k === yoK) : [], [sube, setSube] = useState(false);
   if (!grupos.length && !pagas.length && !gente.length && !yoK) return null;
+  // ⬛ la fila: las promocionadas, la gente que sigues y los grupos. Primero lo que no viste, en ese orden; a la derecha lo ya visto, de los tres
+  // (Dlx, 30/12/2026: «debería marcar las historias vistas y ponerlos a la derecha»). Lo en vivo nunca se apaga
+  const deQuien = (id, k, vis, abre) => { const n = limpio(liga.nombreDe(k)); return { vis: !!fila[id], li: <li key={id.slice(0, 2) + k}><button type="button" className={vis} aria-label={'Historia de ' + n} onClick={() => { visto(id); abre(); }}><span className="aro"><Cara k={k} n={n} t={64} /></span><b>{n}</b></button></li> }; };
+  const idG = (k) => 'h:' + todas.find((h) => h.k === k).id;
+  const circulos = pagas.map((x) => deQuien(idP(x), x.k, vistos[idP(x)] ? 'vis' : undefined, () => setPaga(x)))
+    .concat(gente.map((k) => deQuien(idG(k), k, vistos[idG(k)] ? 'vis' : undefined, () => setSuya(k))), grupos.map((g) => {
+      const m = g.sv && g.tipo === 'sv' ? x(g.sv) : 1;
+      return { vis: g.tipo !== 'vivo' && apagadoH(g, fila), li: (
+        <li key={g.id}><button type="button" className={(apagadoH(g, vistos) ? 'vis' : '') + (g.tipo === 'vivo' ? ' viv' : '') || undefined} onClick={() => setAbierta(g.id)}
+          aria-label={'Historias de ' + nombre(g) + (m > 1 ? ', ' + mult(m) + ' esta semana' : '') + (g.tipo === 'vivo' ? ', en vivo' : '')}>
+          <span className={'aro' + (g.tipo === 'crew' ? ' cu' : '')}>{cara(g)}</span>
+          {g.tipo === 'vivo' ? <i>En vivo</i> : m > 1 ? <i>{mult(m)}</i> : null}
+          <b>{nombre(g)}</b>
+        </button></li>
+      ) };
+    }));
+  // ⏩ las que siguen, en el orden en que se van a ver: con una abierta, desde esa; si no, como están en la fila (adelanto.jsx)
+  const desdeG = abierta === null ? 0 : Math.max(0, grupos.findIndex((g) => g.id === abierta));
+  const siguen = (abierta === null ? pagas.filter((q) => !vistos[idP(q)]).map((q) => ({ id: idP(q), fotos: [liga.d.r2 + '/web/h-' + q.q + '.webp'] }))
+    .concat(gente.filter((k) => !vistos[idG(k)]).map((k) => ({ id: idG(k), fotos: todas.filter((h) => h.k === k).map((h) => fondoH(liga, h)) }))) : [])
+    .concat(grupos.slice(desdeG).flatMap((g) => g.slides.filter((q) => !vistos[q.id]).map((q) => ({
+      id: q.id, circulo: g.id, cuerpo: q.cuerpo, beat: (q.sonido && hayPista(q.sonido) ? 'p:' + q.sonido : '') || q.beat || '',
+      fotos: [...new Set((Array.isArray(q.esc) ? q.esc : [q.esc || g.sv || 'dra']).map(escenaDe).filter(Boolean))],
+    })))).slice(0, 10);
   const host = document.getElementById('inicio-nuevo');
   const raiz = (host && host.shadowRoot) || null;
   return (
     <>
-      <ul ref={portal}>{yoK ? <li key="mia"><button type="button" className="lb-mia" aria-label={mias.length ? 'Tu historia' : 'Subir tu historia'} onClick={() => (mias.length ? setSuya(yoK) : setSube(true))}><span className={'aro' + (mias.length ? '' : ' sin')}><Cara k={yoK} n={liga.nombreDe(yoK)} t={64} /></span><em aria-hidden="true">+</em><b>Tu historia</b></button></li> : null}{pagas.map((x) => { const n = limpio(liga.nombreDe(x.k)); return <li key={'p' + x.k}><button type="button" className={vistos['p:' + x.k + x.t] ? 'vis' : undefined} aria-label={'Historia de ' + n} onClick={() => { visto('p:' + x.k + x.t); setPaga(x); }}><span className="aro"><Cara k={x.k} n={n} t={64} /></span><b>{n}</b></button></li>; })}{gente.map((k) => { const n = limpio(liga.nombreDe(k)), u = 'h:' + todas.find((h) => h.k === k).id; return <li key={'h' + k}><button type="button" className={vistos[u] ? 'vis' : undefined} aria-label={'Historia de ' + n} onClick={() => { visto(u); setSuya(k); }}><span className="aro"><Cara k={k} n={n} t={64} /></span><b>{n}</b></button></li>; })}{grupos.map((g, i) => {
-        const m = g.sv && g.tipo === 'sv' ? x(g.sv) : 1;
-        return (
-          <li key={g.id}><button type="button" className={(apagadoH(g, vistos) ? 'vis' : '') + (g.tipo === 'vivo' ? ' viv' : '') || undefined} onClick={() => setAbierta(g.id)}
-            aria-label={'Historias de ' + nombre(g) + (m > 1 ? ', ' + mult(m) + ' esta semana' : '') + (g.tipo === 'vivo' ? ', en vivo' : '')}>
-            <span className={'aro' + (g.tipo === 'crew' ? ' cu' : '')}>{cara(g)}</span>
-            {g.tipo === 'vivo' ? <i>En vivo</i> : m > 1 ? <i>{mult(m)}</i> : null}
-            <b>{nombre(g)}</b>
-          </button></li>
-        );
-      })}</ul>
+      <ul ref={portal}>{yoK ? <li key="mia"><button type="button" className="lb-mia" aria-label={mias.length ? 'Tu historia' : 'Subir tu historia'} onClick={() => (mias.length ? setSuya(yoK) : setSube(true))}><span className={'aro' + (mias.length ? '' : ' sin')}><Cara k={yoK} n={liga.nombreDe(yoK)} t={64} /></span><em aria-hidden="true">+</em><b>Tu historia</b></button></li> : null}{circulos.filter((c) => !c.vis).concat(circulos.filter((c) => c.vis)).map((c) => c.li)}</ul>
+      <Adelanto L={siguen} vio={vioHoy} />
       {suya ? <VerHistoria liga={liga} k={suya} L={todas.filter((h) => h.k === suya)} ir={ir} cerrar={() => setSuya('')} otra={suya === yoK ? () => { setSuya(''); setSube(true); } : null} borrar={suya === yoK ? borrarHistoria : null} /> : null}
       {sube ? <Suspense fallback={null}><Subir liga={liga} k={yoK} alCerrar={() => setSube(false)} alSubir={() => {}} /></Suspense> : null}
       {paga ? <HistoriaPago liga={liga} x={paga} ir={ir} cerrar={() => setPaga(null)} /> : null}

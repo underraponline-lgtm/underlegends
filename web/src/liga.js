@@ -49,8 +49,18 @@ export const esExplicito = (s) => EXPLICITO.test(String(s || ''));
 // círculo de su inicial mostraba medio carácter (la primera «letra» son dos unidades de UTF-16). Sólo ese bloque
 // (U+1D400–U+1D7FF: negritas, itálicas, góticas, de doble trazo…): los adornos como ♣ o la Ÿ se quedan como se escribieron
 const MATEMATICAS = /[\u{1D400}-\u{1D7FF}]/gu;
+// los mismos nombres se limpian miles de veces por página: se guarda cada uno (30/12/2026)
+const LIMPIOS = new Map();
 export function limpio(s) {
-  return String(s || '').replace(MATEMATICAS, (c) => c.normalize('NFKC')).replace(FUERA, '')
+  const k = String(s || ''), ya = LIMPIOS.get(k);
+  if (ya !== undefined) return ya;
+  const r = limpia(k);
+  if (LIMPIOS.size > 8000) LIMPIOS.clear();
+  LIMPIOS.set(k, r);
+  return r;
+}
+function limpia(s) {
+  return s.replace(MATEMATICAS, (c) => c.normalize('NFKC')).replace(FUERA, '')
     .replace(/\s+\d{17,20}(?=\s|$)/g, '').replace(/\s+/g, ' ').replace(/^[ ·•-]+|[ ·•-]+$/g, '');
 }
 // 🔤 EL NOMBRE CON LA INICIAL EN MAYÚSCULA (Dlx, 03/10/2026, con la llave de LA REDENCION: «que todo esté en
@@ -459,12 +469,16 @@ export class Liga {
     const s = Object.values(this.svs).find((o) => String(o.sigla || '').toUpperCase() === X);
     return s ? s.sv : X;
   }
-  logo(sv, grande = false) {
+  // `lado`: a cuántos px se dibuja. Uno chico no necesita el de 512 (hasta 288 KB para un círculo de 46): se pide el que alcanza
+  // para la pantalla de quien mira, contando sus píxeles, así que se ve igual de nítido (30/12/2026)
+  logo(sv, grande = false, lado = 0) {
     if (!sv) return '';
     const s = (this.svs && this.svs[sv]) || (this.tambien && this.tambien[sv]);
     if (s && s.logo) {
       if (!/^https?:/.test(s.logo)) return '/' + String(s.logo).replace(/^\//, '');
-      return /cdn\.discordapp\.com/.test(s.logo) ? s.logo.replace(/([?&]size=)\d+/, '$1' + (grande ? 1024 : 512)) : s.logo;
+      const px = lado * Math.min(3, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+      const q = grande ? 1024 : px && px <= 128 ? 128 : px && px <= 256 ? 256 : 512;
+      return /cdn\.discordapp\.com/.test(s.logo) ? (q < 512 ? s.logo.replace(/\.png\?/, '.webp?') : s.logo).replace(/([?&]size=)\d+/, '$1' + q) : s.logo;
     }
     return '/logos/' + String(sv).toLowerCase() + '.webp';
   }

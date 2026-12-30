@@ -24,6 +24,8 @@ import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
+import { trasAcomodar } from '../medida.js';
+import { PorPartes } from '../partes.jsx';
 import { callaBeat, suenaBeat } from './lobby_beat.js';
 import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { Portada } from './lobby_portada.jsx';
@@ -118,9 +120,9 @@ function Comunidades({ liga, ir }) {
     const mira = () => { const u = c.querySelector('ul'); if (!u) return; const a = u.scrollLeft > 6, b = u.scrollLeft + u.clientWidth < u.scrollWidth - 6; setMas((x) => (x[0] === a && x[1] === b ? x : [a, b])); };
     // la fila cambia cuando llegan las historias: `scroll` no burbujea, por eso va en captura
     c.addEventListener('scroll', mira, true); W.addEventListener('resize', mira);
-    const o = new MutationObserver(mira); o.observe(c, { childList: true, subtree: true });
-    mira();
-    return () => { c.removeEventListener('scroll', mira, true); W.removeEventListener('resize', mira); o.disconnect(); };
+    let no = trasAcomodar(c, mira);
+    const o = new MutationObserver(() => { no(); no = trasAcomodar(c, mira); }); o.observe(c, { childList: true, subtree: true });
+    return () => { c.removeEventListener('scroll', mira, true); W.removeEventListener('resize', mira); o.disconnect(); no(); };
   }, []);
   const mover = (d) => { const u = caja.current && caja.current.querySelector('ul'); if (u) u.scrollBy({ left: d * u.clientWidth * 0.7, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); };
   const [listo, setListo] = useState(false);
@@ -166,9 +168,10 @@ function Nombre({ texto, alMedir, letra, tope }) {
   useLayoutEffect(() => {
     const nom = ref.current;
     if (!nom) return undefined;
-    const cabe = () => {
+    let vive = true, no = () => {};
+    const mira = () => {
+      if (!vive) return;
       const S = [...nom.children];
-      nom.style.fontSize = '100px';
       const w = Math.max(1, ...S.map((s) => s.offsetWidth)), Wd = nom.clientWidth;
       // 📱 en el celular el nombre no pasa de ahí (Dlx, 29/12: «DLX ocupa bastante espacio y no se aprecia lo demás»)
       const t = tope ? tope : W.innerWidth <= 740 ? (letra ? 76 : 88) : Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34) * (letra ? 0.86 : 1), 400));
@@ -176,14 +179,16 @@ function Nombre({ texto, alMedir, letra, tope }) {
       nom.style.fontSize = z + 'px';
       if (alMedir) alMedir(z, !!letra);
     };
+    // se mide a 100 px, y recién con la página acomodada (`medida.js`): antes de pintar, así que no se ve el cambio
+    const cabe = () => { nom.style.fontSize = '100px'; no(); no = trasAcomodar(nom, mira); };
+    const faltaba = !letra && document.fonts && document.fonts.status !== 'loaded';
     cabe();
-    let vive = true;
     if (letra) cargarLetra(letra).then(() => { if (vive) cabe(); });
     let an = W.innerWidth;
     const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; cabe(); } };
     W.addEventListener('resize', f);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
-    return () => { vive = false; W.removeEventListener('resize', f); };
+    if (faltaba) document.fonts.ready.then(() => { if (vive) cabe(); }).catch(() => {});
+    return () => { vive = false; no(); W.removeEventListener('resize', f); };
   }, [lineas, alMedir, letra, tope]);
   const tilde = /[ÁÉÍÓÚÑáéíóúñ]/.test(lineas[0] || '');
   return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (letra ? ' pro' : tilde ? ' lb-tilde' : '')} style={letra ? { fontFamily: "'" + letra + "',Anton,sans-serif" } : undefined} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
@@ -666,12 +671,12 @@ function SuenaAhora({ liga, salas, fijas: F, dc }) {
       const h = Math.max(...cinco.split('|').map((t) => { g.textContent = t; return c.offsetHeight; }));
       c.remove(); m.style.minHeight = h + 'px';
     };
-    mide();
+    let no = trasAcomodar(m, mide);
     let an = W.innerWidth;
     const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; mide(); } };
     W.addEventListener('resize', f);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (m.isConnected) mide(); }).catch(() => {});
-    return () => W.removeEventListener('resize', f);
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (m.isConnected) { no(); no = trasAcomodar(m, mide); } }).catch(() => {});
+    return () => { no(); W.removeEventListener('resize', f); };
   }, [cinco]);
   if (!salas.length && !F.length) return null;
   if (!salas.length) {
@@ -850,11 +855,13 @@ export default function Lobby({ liga, ruta, ir }) {
       <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} rapear={rapear} />
       <UltimaHora liga={liga} ir={ir} />
       <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} rapear={rapear} />
-      {X.sinplz ? null : <Plazas liga={liga} ir={ir} d={plazas} />}
-      <GanaHoy liga={liga} ir={ir} dc={dc} R={R} sinBus={X.sinbus} />
-      {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={fijas} dc={dc} />}
-      {X.sinpub && X.sinvid ? null : <Publicaciones liga={liga} ir={ir} sinVid={X.sinvid} sinGente={X.sinpub} />}
-      <LosQueMandan liga={liga} ir={ir} />
+      <PorPartes primero={0}>
+        {X.sinplz ? null : <Plazas liga={liga} ir={ir} d={plazas} />}
+        <GanaHoy liga={liga} ir={ir} dc={dc} R={R} sinBus={X.sinbus} />
+        {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={fijas} dc={dc} />}
+        {X.sinpub && X.sinvid ? null : <Publicaciones liga={liga} ir={ir} sinVid={X.sinvid} sinGente={X.sinpub} />}
+        <LosQueMandan liga={liga} ir={ir} />
+      </PorPartes>
       <LoQuePaso liga={liga} ir={ir} dc={dc} P={P} alSaber={setPaso} />
       <Sola ir={ir} dc={dc} P={P} espera={paso !== false} />
       {dc && dc.clave && paso === false ? <Suspense fallback={null}><AlInicio liga={liga} ir={ir} /></Suspense> : null}

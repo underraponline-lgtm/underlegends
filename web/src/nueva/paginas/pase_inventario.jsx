@@ -104,15 +104,16 @@ export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
       if (!h) return;
       const t = esc.current;
       if (t) setZ(+W.getComputedStyle(t).getPropertyValue('--z') || 1);
-      h.querySelectorAll('.mz').forEach((m) => { if (m.clientWidth) m.style.setProperty('--e', (m.clientWidth / 320).toFixed(4)); });
-      h.querySelectorAll('.itc').forEach((x) => { const b = x.firstElementChild, w = x.parentElement.clientWidth; if (b && w) x.style.setProperty('--ic', Math.min(1.75, (w - 18) / (b.offsetWidth || 90)).toFixed(3)); });
-      h.querySelectorAll('.vn').forEach((v) => {
-        const n = v.querySelector('.ta-nom');
-        if (!n) return;
-        n.style.fontSize = '';
-        const w = v.clientWidth - 4;
-        if (w > 0 && n.scrollWidth > w) n.style.fontSize = Math.max(9, (parseFloat(W.getComputedStyle(n).fontSize) * w) / n.scrollWidth).toFixed(1) + 'px';
-      });
+      // ⚠️ primero se lee todo y después se escribe todo: mezclado, cada pieza obligaba a acomodar la página entera (30/12/2026)
+      const pon = (x, k, v) => { if (x.style.getPropertyValue(k) !== v) x.style.setProperty(k, v); };
+      const E = [...h.querySelectorAll('.mz')].map((m) => [m, m.clientWidth]);
+      const C = [...h.querySelectorAll('.itc')].map((x) => [x, x.parentElement.clientWidth, x.firstElementChild ? x.firstElementChild.offsetWidth || 90 : 0]);
+      const V = [...h.querySelectorAll('.vn')].map((v) => [v.querySelector('.ta-nom'), v.clientWidth - 4]).filter((x) => x[0]);
+      E.forEach(([m, w]) => { if (w) pon(m, '--e', (w / 320).toFixed(4)); });
+      C.forEach(([x, w, b]) => { if (b && w) pon(x, '--ic', Math.min(1.75, (w - 18) / b).toFixed(3)); });
+      V.forEach(([n]) => { if (n.style.fontSize) n.style.fontSize = ''; });
+      V.map(([n, w]) => { const s = n.scrollWidth; return [n, w > 0 && s > w ? Math.max(9, (parseFloat(W.getComputedStyle(n).fontSize) * w) / s).toFixed(1) + 'px' : '']; })
+        .forEach(([n, z]) => { if (z) n.style.fontSize = z; });
     };
     mide();
     W.addEventListener('resize', mide);

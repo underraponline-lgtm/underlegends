@@ -906,3 +906,5 @@
 .cm-te>div{display:grid;gap:16px;justify-items:start}
 @media(max-width:740px){.cm-te>div{gap:12px}}
 #cmm .cm-te .lar :is(h1.gr,.cm-h1){font-size:clamp(46px,5.4vw,88px)}
+/* los ocho filtros y el buscador en un renglón (30/12/2026): «Servidores» caía solo al de abajo */
+@media(min-width:1081px){.cm-mf{gap:16px}.cm-mf .cm-ch{gap:6px;flex-wrap:nowrap}.cm-mf .cm-ch button{padding:0 11px;font-stretch:90%}.cm-mf input{width:auto;flex:0 1 270px;min-width:190px}}

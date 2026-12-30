@@ -61,19 +61,16 @@ export const conFondo = (X, id) => (X && (X.p[id] || {}).fondo ? arteFondo(X, id
 /** Lo que se ajusta a su casilla: las escenas de 320 × 200, los nombres largos y los títulos */
 export function mide(h) {
   if (!h) return;
-  h.querySelectorAll('.mz').forEach((m) => { if (m.clientWidth) m.style.setProperty('--e', (m.clientWidth / 320).toFixed(4)); });
-  h.querySelectorAll('.vn').forEach((v) => {
-    const t = v.querySelector('.ta-nom');
-    if (!t || !v.clientWidth) return;
-    t.style.fontSize = '';
-    const w = t.scrollWidth, m = Math.floor(v.clientWidth * 0.88);
-    if (w > m) t.style.fontSize = ((parseFloat(W.getComputedStyle(t).fontSize) * m) / w).toFixed(1) + 'px';
-  });
-  h.querySelectorAll('.yt h3').forEach((t) => {
-    t.style.fontSize = '';
-    const w = t.scrollWidth, m = t.clientWidth;
-    if (m && w > m) t.style.fontSize = ((parseFloat(W.getComputedStyle(t).fontSize) * m) / w - 0.5).toFixed(1) + 'px';
-  });
+  // ⚠️ PRIMERO SE LEE TODO Y DESPUÉS SE ESCRIBE TODO. Leer un tamaño después de escribir otro obliga a acomodar la página entera, y acá
+  // pasaba una vez por pieza: 2,7 segundos al abrir la Tienda en un celular normal (30/12/2026)
+  const letra = (t, m, w, q) => (m && w > m ? ((parseFloat(W.getComputedStyle(t).fontSize) * m) / w - q).toFixed(1) + 'px' : '');
+  const E = [...h.querySelectorAll('.mz')].map((m) => [m, m.clientWidth]);
+  const V = [...h.querySelectorAll('.vn')].map((v) => [v.querySelector('.ta-nom'), Math.floor(v.clientWidth * 0.88)]).filter((x) => x[0] && x[1]);
+  const Y = [...h.querySelectorAll('.yt h3')];
+  E.forEach(([m, w]) => { const e = (w / 320).toFixed(4); if (w && m.style.getPropertyValue('--e') !== e) m.style.setProperty('--e', e); });
+  V.map((x) => x[0]).concat(Y).forEach((t) => { if (t.style.fontSize) t.style.fontSize = ''; });
+  const L = V.map(([t, m]) => [t, letra(t, m, t.scrollWidth, 0)]).concat(Y.map((t) => [t, letra(t, t.clientWidth, t.scrollWidth, 0.5)]));
+  L.forEach(([t, z]) => { if (z) t.style.fontSize = z; });
 }
 
 // 🧊 LO QUE NO MIRAS NO SE MUEVE: en las grillas sólo se anima la pieza elegida o la que señalas; las demás quedan en un cuadro

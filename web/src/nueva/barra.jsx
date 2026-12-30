@@ -36,15 +36,17 @@ export function useBarra(caja, mega, setMega, marcada) {
     const cab = caja.current, an = cab && cab.querySelector('.an');
     if (!an) return;
     for (let i = 1; i < 9; i++) cab.classList.remove('cbq' + i);
+    // en el celular el menú no está en la barra: no hay nada que medir
+    if (W.innerWidth <= CEL) { const ln = cab.querySelector('.cbl'); cab.style.removeProperty('--cbx'); if (ln) ln.style.opacity = 0; return; }
     const cabe = () => {
       const f = an.getBoundingClientRect().right - parseFloat(getComputedStyle(an).paddingRight) + 1;
       return [...an.children].every((e) => !e.offsetWidth || getComputedStyle(e).position === 'fixed' || e.getBoundingClientRect().right <= f);
     };
-    if (W.innerWidth > CEL) for (let i = 1; i < 9 && !cabe(); i++) cab.classList.add('cbq' + i);
+    for (let i = 1; i < 9 && !cabe(); i++) cab.classList.add('cbq' + i);
     // el menú, en el medio de la pantalla: se corre lo que haga falta sin pisar el logo ni a Premium
     const nav = cab.querySelector('#nav');
     cab.style.removeProperty('--cbx');
-    if (nav && nav.offsetWidth && W.innerWidth > CEL) {
+    if (nav && nav.offsetWidth) {
       const z = nav.getBoundingClientRect().width / nav.offsetWidth || 1, n = nav.getBoundingClientRect(), a = an.getBoundingClientRect();
       const vecino = (lado) => { let e = nav[lado]; while (e && (!e.offsetWidth || getComputedStyle(e).position === 'fixed')) e = e[lado]; return e; };
       const iz = vecino('previousElementSibling'), de = vecino('nextElementSibling'), aire = 12 * z;

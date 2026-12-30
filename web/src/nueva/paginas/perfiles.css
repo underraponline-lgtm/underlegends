@@ -1296,3 +1296,6 @@ button.pf-zga{width:100%;height:100%}
 /* al lado de otra mide lo mismo; sola en su fila, la ocupa entera */
 .pf-mio .pf-zlg .pf-zl5{height:104px}.pf-mio .pf-zlg>div:last-child:nth-child(odd){grid-column:1/-1}.pf-mio .pf-zlg>div:last-child:nth-child(odd) .pf-zl5{height:72px;gap:14px}}
 @media(min-width:741px) and (max-width:1240px){.pf-mio .pf-zlg>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* con pocos eventos el camino mide lo que mide el más largo de los suyos, no los 764 de una lista entera (30/12/2026) */
+.pf-zbl .pf-zcm.pf-zcmp{height:auto;align-self:start}
+.pf-zcm .pf-zc9 .pf-lk{white-space:nowrap}

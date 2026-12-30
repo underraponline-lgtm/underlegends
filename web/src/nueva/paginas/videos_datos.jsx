@@ -61,7 +61,12 @@ function fila(a, J, liga, fuera, n) {
     nuestro: !fuera && CANAL_UL.test(canal || ''),
     mz: /minutazo/i.test(tit),
     ks: gente.map((g) => g.k),
-    b: llano([tit, canal, svN, sv ? siglaDe(sv) : '', RONDAS[Number(r) || 0], gente.map((g) => g.n).join(' ')].join(' ')),
+    // por lo que se busca, armado recién cuando alguien busca: son 1.290 videos y el Lobby muestra uno (30/12/2026)
+    get b() {
+      const x = llano([tit, canal, svN, sv ? siglaDe(sv) : '', RONDAS[Number(r) || 0], gente.map((g) => g.n).join(' ')].join(' '));
+      Object.defineProperty(this, 'b', { value: x });
+      return x;
+    },
   };
 }
 

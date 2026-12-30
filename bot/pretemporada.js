@@ -6,11 +6,17 @@
 // se apaga sola cuando `fase` pasa a ser la de la temporada que sigue.
 
 /** El día (`AAAA-MM-DD`) de `ahora` en hora del este. */
+// ⚠️ el formateador se arma UNA vez: armarlo en cada pregunta costaba 268 ms al abrir la página en un celular (30/12/2026)
+let FMT = null, ult = [0, ''];
 const diaET = (ahora) => {
+  // y dentro del mismo minuto es el mismo día: la página lo pregunta por cada persona de cada tabla
+  const min = Math.floor(Number(new Date(ahora)) / 6e4);
+  if (ult[0] === min && ult[1]) return ult[1];
   const p = {};
-  new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
-    .formatToParts(new Date(ahora)).forEach((x) => { p[x.type] = x.value; });
-  return p.year + '-' + p.month + '-' + p.day;
+  FMT = FMT || new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  FMT.formatToParts(new Date(ahora)).forEach((x) => { p[x.type] = x.value; });
+  ult = [min, p.year + '-' + p.month + '-' + p.day];
+  return ult[1];
 };
 const esDia = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 

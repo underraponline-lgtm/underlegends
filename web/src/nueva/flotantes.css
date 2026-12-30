@@ -410,17 +410,27 @@
 .nv-fl.f-ula .flo{right:calc(var(--pzr,22px) + 86px)}
 .nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 164px)}
 }
-/* el celular: los cuatro sueltos y en fila, encima de la barra de abajo y a la altura de la radio, igual en todas (30/12/2026). En
-   columna eran 290 px y ULAYA le tapaba el «Anotarme» al Lobby en un iPhone 15 con las barras de Safari (660 px de alto) */
+/* EN COLUMNA, PARA ARRIBA (Dlx, 30/12/2026: «que esto esté de fila para arriba, no debajo»): ULAYA abajo, y encima el regalo, la ruleta y
+   el Drop. En la computadora, igual en todas las páginas; el Lobby reparte sus dos lados como siempre */
+@media(min-width:741px){
+.nv-fl.f-ula .flo{right:26px;bottom:calc(106px + var(--sb,0px))}
+.nv-fl .cir.fila,.nv-fl.f-ula .cir.fila{grid-auto-flow:row;gap:12px;right:26px;bottom:calc(100px + var(--sb,0px))}
+.nv-fl.f-ula .cir.fila{bottom:calc(180px + var(--sb,0px))}
+.nv-fl:not(.f-lob) .flo .f-gs{right:calc(100% + 20px);bottom:-8px;transform-origin:100% 70%}
+}
+@media(min-width:1001px){
+.nv-fl:not(.f-lob):not(.f-ula) .cir.fila{right:var(--pzr,26px)}
+.nv-fl.f-ula .flo,.nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 4px)}
+}
 @media(max-width:740px){
-.nv-fl .cir.cir{grid-auto-flow:column;gap:9px;align-items:end;--t:52px;right:75px;bottom:calc(80px + var(--sb,0px))}
-.nv-fl .flo.flo{right:14px;bottom:calc(84px + var(--sb,0px))}
-.nv-fl:is(.f-ula,.f-lob) .cir.cir{right:140px}
-.nv-fl:is(.f-ula,.f-lob) .flo.flo{right:79px}
-.nv-fl .cir .cr-d{height:52px}
-.nv-fl .cir .cr-d>svg{height:52px}
-.nv-fl .cir b{margin-top:-13px;padding:0 5px;font-size:16px;line-height:20px}
-.nv-fl:is(.f-ula,.f-lob) .flo .f-gs{right:-65px}
+.nv-fl .cir.cir{grid-auto-flow:row;gap:9px;--t:50px;right:15px;bottom:calc(142px + var(--sb,0px))}
+.nv-fl .flo.flo{--t:50px;width:50px;right:15px;bottom:calc(84px + var(--sb,0px))}
+.nv-fl .flo.flo .f-g{width:50px;height:50px}
+.nv-fl:is(.f-ula,.f-lob) .cir.cir{bottom:calc(206px + var(--sb,0px))}
+.nv-fl:is(.f-ula,.f-lob) .flo.flo{bottom:calc(148px + var(--sb,0px))}
+.nv-fl .cir .cr-d{height:46px}
+.nv-fl .cir .cr-d>svg{height:46px}
+.nv-fl .cir b{margin-top:-12px;padding:0 5px;font-size:16px;line-height:19px}
 .nv:has(.nv-fl.f-lob) .cab .ula.ula-lob{bottom:calc(84px + var(--sb,0px))}
 }
 /* la votación que abre Dlx: decir por qué, después de votar */
