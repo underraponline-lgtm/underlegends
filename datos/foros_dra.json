@@ -21,7 +21,7 @@
    "img_h": "bd8d6823ff",
    "mas": [],
    "msg": "1587645671513661512",
-   "t": "2026-12-30T01:37:05Z",
+   "t": "2026-12-30T04:37:44Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -86,7 +86,7 @@
    "img_h": "9c8b4d4493",
    "mas": [],
    "msg": "1587510343297663016",
-   "t": "2026-12-29T23:39:13Z",
+   "t": "2026-12-30T04:37:39Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "bca605d0b854ea78",
+ "info_h": "4f85518b95d79801",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -407,6 +407,20 @@
     "1576364134868721729"
    ],
    "titulo": "[FRZ] FZ League"
+  },
+  "kur-fms-espana": {
+   "firma": "80b55cc6577284b6",
+   "hilo": "1587675427365720097",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/kurfmsespana-8371acbdb2.png",
+   "img_h": "8371acbdb2",
+   "mas": [],
+   "msg": "1587675427365720097",
+   "t": "2026-12-30T03:35:19Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729"
+   ],
+   "titulo": "[KUR] FMS España"
   },
   "lkr-champions-league": {
    "firma": "49b0e6f96b99c9ff",
@@ -749,15 +763,16 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "KUR": {
-   "firma": "a085d12ae8c0654a",
+   "firma": "c9e72a921c39dc2e",
    "hilo": "1587585627896156212",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/kur-3819652d63.png",
    "img_h": "3819652d63",
    "mas": [],
    "msg": "1587585627896156212",
-   "t": "2026-12-30T02:34:29Z",
+   "t": "2026-12-30T03:35:33Z",
    "tags": [
-    "1501024646202523679"
+    "1501024646202523679",
+    "1576364121161732117"
    ],
    "titulo": "[KUR] Kuraza freestyle"
   },
@@ -817,13 +832,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "4349dcec590623b1",
+   "firma": "1c1d611ca4cdf6ce",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-30T01:37:07Z",
+   "t": "2026-12-30T03:35:31Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -856,5 +871,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-30T02:34:30Z"
+ "t": "2026-12-30T04:37:45Z"
 }

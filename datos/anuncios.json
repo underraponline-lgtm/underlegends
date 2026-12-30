@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T02:56:54+00:00",
+ "cuando": "2026-12-30T04:27:20+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8949,34 +8949,27 @@
    "autor": "Bau",
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886"
-  },
-  {
-   "nombre": "JD MASTER",
-   "servidor": "KUR",
-   "canal": "「📢」-ANUNCIOS",
-   "msg_id": "1587221453445660682",
-   "cuando": "2026-12-28T21:31:23",
-   "canal_id": "1580656440505405574",
-   "guild_id": "1570132805663596675",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "6203481d8d5b4e07",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "28 DE DICIEMBRE",
-   "premios": "",
-   "staff": {},
-   "autor": "Krish el adivino (la revolucion)",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1580656330845200434"
   }
  ],
  "oficiales": [
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "4 días después",
+   "tx": "\"Hola chicos, volví de cortarme, romperme la vena y mi mamá me encontrara por 4 vez en el mes intentando quitarme la vida 🐒\"",
+   "cuando": "2026-12-30T03:22:50",
+   "msg_id": "1587672286473748633",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587672286473748633"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_PCYKA sacó un tema!!! Vayan a escucharlo y darle mucho amorrrr ❤️‍🔥🇦🇷_",
+   "tx": "",
+   "cuando": "2026-12-30T03:07:57",
+   "msg_id": "1587668541363060828",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1587668541363060828"
+  },
   {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
@@ -8994,15 +8987,6 @@
    "cuando": "2026-12-29T23:46:05",
    "msg_id": "1587617737226588277",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587617737226588277"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "『🔔』Anuncios",
-   "tit": "YA TENEMOS TABLA Y EL TITULO ES CADA VEZ MÁS GRANDE 🏆",
-   "tx": "5 Competidores Luchan por la gloria eterna quien crees que lo lograrás? Tenemos a lordviruzz 🇨🇴, Lil ñaño 🇪🇨🇺🇸, Makmah 🇻🇪, Mco 🇦🇷, Carlos 🇪🇨, Los resultados pueden o no ayudar a otros así que a partir de la jornada 5 ver",
-   "cuando": "2026-12-29T15:07:16",
-   "msg_id": "1587487175426052147",
-   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1587487175426052147"
   },
   {
    "servidor": "KUR",
@@ -9120,15 +9104,6 @@
    "cuando": "2026-12-24T03:10:47",
    "msg_id": "1585494926500696185",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585494926500696185"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
-   "tx": "🇦🇷 𝐌𝐂𝐎 & 🇦🇷 𝐋𝐎𝐆𝐀𝐍 𝐯𝐬 🇵🇷 𝐉𝐄𝐑𝐄 & 🇵🇷 𝐒𝐎𝐌𝐁𝐑𝐀_",
-   "cuando": "2026-12-24T03:05:30",
-   "msg_id": "1585493596822569023",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585493596822569023"
   },
   {
    "servidor": "FRZ",

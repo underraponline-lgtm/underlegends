@@ -956,6 +956,14 @@
 "rg": "E",
 "c": []
 },
+"jaber": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "andy": {
 "rg": "",
 "c": [
@@ -1002,14 +1010,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"jaber": {
-"rg": "",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -8892,7 +8892,7 @@
 "n": "Jaber",
 "k": "jaber",
 "de": 172,
-"a": 102
+"a": 97
 },
 {
 "n": "Dcet",
