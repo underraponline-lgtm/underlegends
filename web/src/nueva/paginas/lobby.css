@@ -287,7 +287,8 @@
 .lb .dia .hj{min-height:290px}
 .lb .dia figure{margin-left:30%}
 .lb .dia .gr{font-size:10.5vw}
-.lb .esn{--k:clamp(238px,calc(100svh - 420px),440px);padding-bottom:26px}
+/* la tarjeta deja libre la fila de botones de abajo: el evento se ve entero, con su botón, sin deslizar */
+.lb .esn{--k:clamp(190px,calc(100svh - 482px),440px);padding-bottom:26px}
 .lb .tri{grid-template-columns:minmax(0,1fr);gap:26px;}
 .lb .med{order:-1}
 .lb .lad{padding-top:0;max-width:none}

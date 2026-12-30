@@ -218,7 +218,7 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
   const acomoda = useCallback(() => {
     const e = n.current;
     if (!e) return;
-    const h = e.offsetHeight, y = chico() ? (conBarra ? 158 : 84) : 22, nv = e.closest('.nv');
+    const h = e.offsetHeight, y = chico() ? 84 : 22, nv = e.closest('.nv');
     setY({ y, su: true });
     if (nv) nv.style.setProperty('--ra', y + h + 'px');
     if (alMover) alMover({ izq: true, y, h });

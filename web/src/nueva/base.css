@@ -492,7 +492,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 @media(max-width:350px){.mam{display:none}}
 /* el pie deja lugar a la radio y a lo que flota, y en la Entrada crece con la página */
 @media(min-width:741px){:where(.nv) footer.pie-fl{padding-bottom:108px}}
-@media(max-width:740px){:where(.nv) footer.pie-fl{padding-bottom:calc(104px + var(--sb,0px))}}
+@media(max-width:740px){:where(.nv) footer.pie-fl{padding-bottom:calc(156px + var(--sb,0px))}}
 @media(min-width:1420px){footer.pie-en{zoom:1.08}}
 @media(min-width:1520px){footer.pie-en{zoom:1.16}}
 @media(min-width:1620px){footer.pie-en{zoom:1.25}}

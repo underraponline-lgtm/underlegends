@@ -410,14 +410,18 @@
 .nv-fl.f-ula .flo{right:calc(var(--pzr,22px) + 86px)}
 .nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 164px)}
 }
-/* el celular: ULAYA en la esquina, los premios encima y lo que tienes ahora más arriba, igual en todas (28/12/2026) */
+/* el celular: los cuatro sueltos y en fila, encima de la barra de abajo y a la altura de la radio, igual en todas (30/12/2026). En
+   columna eran 290 px y ULAYA le tapaba el «Anotarme» al Lobby en un iPhone 15 con las barras de Safari (660 px de alto) */
 @media(max-width:740px){
-.nv-fl.f-ula .flo{bottom:calc(158px + var(--sb,0px))}
-.nv-fl.f-ula .cir{bottom:calc(224px + var(--sb,0px))}
-/* el Lobby en el celular: la columna entera sube, para que ULAYA no tape el botón de lo próximo (29/12/2026) */
-.nv:has(.nv-fl.f-lob) .cab .ula.ula-lob{bottom:calc(158px + var(--sb,0px))}
-.nv-fl.f-lob .flo{bottom:calc(230px + var(--sb,0px))}
-.nv-fl.f-lob .cir{bottom:calc(296px + var(--sb,0px))}
+.nv-fl .cir.cir{grid-auto-flow:column;gap:9px;align-items:end;--t:52px;right:75px;bottom:calc(80px + var(--sb,0px))}
+.nv-fl .flo.flo{right:14px;bottom:calc(84px + var(--sb,0px))}
+.nv-fl:is(.f-ula,.f-lob) .cir.cir{right:140px}
+.nv-fl:is(.f-ula,.f-lob) .flo.flo{right:79px}
+.nv-fl .cir .cr-d{height:52px}
+.nv-fl .cir .cr-d>svg{height:52px}
+.nv-fl .cir b{margin-top:-13px;padding:0 5px;font-size:16px;line-height:20px}
+.nv-fl:is(.f-ula,.f-lob) .flo .f-gs{right:-65px}
+.nv:has(.nv-fl.f-lob) .cab .ula.ula-lob{bottom:calc(84px + var(--sb,0px))}
 }
 /* la votación que abre Dlx: decir por qué, después de votar */
 .nv-fl .ge-t{display:grid;gap:10px;margin-top:14px}
