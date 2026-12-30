@@ -67,6 +67,8 @@ export default function Dash({ liga, ruta, ir }) {
   const pendiente = (x) => setPen((xs) => xs.filter((y) => y.k !== x.k).concat(x.a === x.de ? [] : x));
   const guardaTodo = async () => { const xs = pen; setPen([]); for (const x of xs) await x.guarda(); }; // eslint-disable-line no-await-in-loop
   const T = D ? Object.assign({}, D, { cambiarD, otraVez, guarda: G.guarda, hecho: G.hecho, di: G.di, ocup: G.ocup, va, ir, pen, pendiente, t: st.t }) : null;
+  // una dirección que existe pero no es de su rol: se dice, en vez de abrir «Hoy» sin explicar
+  const ajena = D && quiere && !D.hay[quiere] ? PARTES.find((x) => x[0] === quiere) : null;
   const vis = D ? PARTES.filter((x) => D.hay[x[0]]) : [], pr = vis.slice(0, 3), ot = vis.slice(3);
   const bo = ([k, t]) => <button key={k} type="button" aria-current={!m && k === en ? 'page' : undefined} onClick={() => va(k)}>{t}{k === 'decisiones' && D.n.total ? <b>{D.n.total}</b> : null}</button>;
   const lupa = <button type="button" className="sf-lp" onClick={() => { setMas(false); setBus(true); }}>Buscar <kbd>Ctrl K</kbd></button>;
@@ -83,6 +85,7 @@ export default function Dash({ liga, ruta, ir }) {
               <nav className={cls('sf-na', mas && 'mas', ot.some((x) => x[0] === en) && 'ot')} aria-label="Partes del Dashboard">{pr.map(bo)}
                 {ot.length ? <><button type="button" className="sf-ms" aria-expanded={mas} aria-current={ot.some((x) => x[0] === en) ? 'page' : undefined} onClick={() => setMas(!mas)}>{mas ? 'Cerrar' : 'Más'}<u /></button><div>{ot.map(bo)}{lupa}</div></>
                   : <>{lupa}<p>Ajustes, Números y Sistema son de los admins. A mano, sólo de Dlx.</p></>}</nav>
+              {ajena ? <p className="sf-c dh-aj" role="status"><b>{ajena[1]} no es de tu rol.</b> Esto es lo de hoy.</p> : null}
               <div className={cls('sf-pc', P[2])}><Suspense fallback={<Cargando />}><Parte D={T} area={en} partes={ruta.partes.slice(1)} q={ruta.q} /></Suspense></div>
               {ot.length ? null : <p className="sf-pn">Ajustes, Números y Sistema son de los admins. A mano, sólo de Dlx.</p>}</div>
               {pen.length ? <div className="sf-gu" role="alert"><div><p><b>{pen[pen.length - 1].t}: antes {String(pen[pen.length - 1].de)}, ahora {String(pen[pen.length - 1].a)}</b><span>{pen.length > 1 ? 'Y ' + (pen.length - 1) + ' más sin guardar.' : pen[0].d || 'Cambia para todos. Todavía no se guarda.'}</span></p><Bt k="f" onClick={() => setPen([])}>No</Bt><Bt k="a" onClick={guardaTodo}>Guardar</Bt></div></div> : null}</div>

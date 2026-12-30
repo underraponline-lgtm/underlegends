@@ -6,7 +6,7 @@
 // con el de esta página. Lo que no exportan y hacía falta está copiado aquí, anotado con «(de perfil.jsx)».
 // ⚠️ Las clases son las de la maqueta con `pf-` delante (`zhe` → `pf-zhe`); un id de la maqueta es una clase (`#zli` → `pf-zli`).
 // (Momentos, Retar, reportar, felicitar y comentar ya están.)
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './perfiles.css?inline';
 import { Bandera, Boton, Cara, Escudo, Foto, Hoja, Vacio, escena } from '../piezas.jsx';
@@ -31,10 +31,12 @@ import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
 import Abajo from './perfiles_abajo.jsx';
 import Momentos from './perfiles_momentos.jsx';
 import { VentanaReporte } from '../reportar.jsx';
+import { VentanaEmblemas } from '../ventanas_cuenta.jsx';
 import { AltoFijo, Medida } from '../alto.jsx';
 import { Ventana } from '../ventana.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 
+const Vitrina = lazy(() => import('./perfiles_vitrina.jsx'));
 // las banderas de fondo que la maqueta trae dibujadas (R2, `web/bx-<cc>.webp`); las demás, la bandera de siempre
 const BX = ['ar', 'cl', 'co', 'cr', 'mx', 'pa', 'uy', 've'];
 const urlDe = (fondoCss) => { const m = /url\("?([^")]+)"?\)/.exec(String(fondoCss || '')); return m ? m[1] : ''; };
@@ -189,7 +191,7 @@ function Abanico({ liga, k, f, p, cs, esYo, mio, ir }) {
       ) : null}
       <p className="pf-zde" aria-live="polite">{dice}</p>
       {mio ? <button type="button" className="pf-lk pf-zir" onClick={() => ir('cuenta/tuyo')}>Cambiar mi tarjeta</button> : null}
-      <Hoja abierta={!!verla} alCerrar={() => setVerla('')} etiqueta={'Tarjeta de ' + (NOMBRE[verla] || '')}>
+      <Hoja lado="abajo" abierta={!!verla} alCerrar={() => setVerla('')} etiqueta={'Tarjeta de ' + (NOMBRE[verla] || '')}>
         {verla ? <div className="pf-zvt"><div className="pf-ztj"><figure><Tj liga={liga} k={k} carta={verla} chica={false} lazy={false} /><figcaption>{NOMBRE[verla]}</figcaption></figure></div></div> : null}
       </Hoja>
     </div>
@@ -441,12 +443,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
         <Abanico liga={liga} k={k} f={f} p={p} cs={cs} esYo={esYo} mio={mio} ir={ir} />
         {mio ? (f.solo ? null : <ComoVa dentro liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />) : esYo ? null : <TuYEl liga={liga} k={k} f={f} D={D} dc={dc} />}
       </div>
-      <Hoja abierta={verEm} alCerrar={() => setVerEm(false)} etiqueta="Emblemas">
-        {verEm ? (
-          <div className="pf-zvt pf-zem9"><h3 className="pf-gr">{tuSu(esYo, 'Tus emblemas', 'Sus emblemas')}</h3>
-            <ul>{ems.map((x) => <li key={x.id}><Arte g={x.g} t={x.t} px={48} unico={x.unico} rol={x.rol} /><p><b>{x.n}</b>{x.que}</p></li>)}</ul></div>
-        ) : null}
-      </Hoja>
+      {ems.length ? <VentanaEmblemas abierta={verEm} alCerrar={() => setVerEm(false)} xs={ems} nombre={f.n} mio={esYo} ir={ir} /> : null}
       {!poco && (ce || evp || (!mio && !f.solo)) ? (
         <div className="pf-an"><div className="pf-zmt2">
           {ce ? (
@@ -568,16 +565,6 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
   if (f.caz || f.czd) N.push([(f.caz || 0) + ' a ' + (f.czd || 0), tuSu(esYo, 'cazaste, te cazaron', 'cazó, lo cazaron')]);
   const T = D.evs.filter((x) => x.pu === 'Campeón').sort((a, b) => b.gente - a.gente);
   const S = D.evs.filter((x) => x.pu === 'Subcampeón').sort((a, b) => b.gente - a.gente);
-  const copa = (x, m) => {
-    const es = escenaDe(x.sv);
-    return (
-      <button key={x.n} type="button" onClick={() => ir('llave/' + x.n)}
-        style={{ backgroundImage: 'linear-gradient(rgba(3,3,4,.2),rgba(3,3,4,.9) 74%)' + (es ? ',url("' + es + '")' : '') }}>
-        <span><Copa m={m} t={grande(x.gente)} /></span><b>{nomEvento(liga, x)}</b>
-        <small>{[fechaL(x.t), x.gente ? x.gente + ' raperos' : ''].filter(Boolean).join(', ')}</small>
-      </button>
-    );
-  };
   if (!N.length && n0 == null && !cs.length && !T.length && !S.length) return null;
   return (
     <section className={cl('pf-zst', poco && 'pf-zs1')} aria-label="En números"><div className="pf-an">
@@ -605,19 +592,14 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
           </button>
         ) : null}
       </div>}
-      <Hoja abierta={hoja === 't'} alCerrar={() => setHoja('')} etiqueta="Tarjetas">
+      <Hoja lado="abajo" abierta={hoja === 't'} alCerrar={() => setHoja('')} etiqueta="Tarjetas">
         {hoja === 't' ? (
           <div className="pf-zvt"><h3 className="pf-gr">{tuSu(esYo, 'Tus tarjetas', 'Sus tarjetas')}</h3>
             <div className="pf-ztj">{cs.map((c) => <figure key={c}><Tj liga={liga} k={k} carta={c} chica={false} /><figcaption>{NOMBRE[c]}</figcaption></figure>)}</div></div>
         ) : null}
       </Hoja>
-      <Hoja abierta={hoja === 'v'} alCerrar={() => setHoja('')} etiqueta="Vitrina">
-        {hoja === 'v' ? (
-          <div className="pf-zvt"><h3 className="pf-gr">{tuSu(esYo, 'Tu vitrina', 'Su vitrina')}</h3>
-            <p>{plural(T.length, 'título', 'títulos')} y {plural(S.length, 'final', 'finales')}. Cuanta más gente había, más grande la copa. Toca una y mira la llave.</p>
-            {T.length ? <div className="pf-zvo">{T.map((x) => copa(x, 'o'))}</div> : null}
-            {S.length ? <><h4>Finales</h4><div className="pf-zvo pf-zvq">{S.map((x) => copa(x, 'p'))}</div></> : null}</div>
-        ) : null}
+      <Hoja lado="abajo" abierta={hoja === 'v'} alCerrar={() => setHoja('')} etiqueta="Vitrina">
+        {hoja === 'v' ? <Suspense fallback={<div className="pf-vt0" />}><Vitrina liga={liga} D={D} nombre={f.n} esYo={esYo} ir={ir} /></Suspense> : null}
       </Hoja>
     </div></section>
   );

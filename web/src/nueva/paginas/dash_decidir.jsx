@@ -4,20 +4,21 @@
 // · La lista es la de siempre (`itemsBandeja()`), y cada cosa se contesta por su ruta de siempre: el servidor no cambió.
 // · Lo que no se puede deshacer pide dos toques; lo que sí, deja «Deshacer» arriba, donde se ve lo último que hiciste.
 // · Un asistente ve sólo lo que su rol contesta: el Worker ya no le manda lo demás.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import { contiene, itemsBandeja, firmaDe, kViendo, sinMarcas, BANDERA_RE, planoB, CAUSAS } from '../../dashboard.jsx';
 import { ARREGLOS } from '../../dash_crewcarta.jsx';
 import { useCrews } from '../../crews.js';
 import { limpio, siglaDe } from '../../liga.js';
-import { Barras, Bt, Caja, Ini, Lo, Tab, cls, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
-import { ORDEN, SUB, TP, causaT, conLotes, cuando, deReporte, dice, guardaPosp, leePosp, may, paisDe, punto, sinIc, vista } from './dash_decidir_util.js';
+import { Barras, Bt, Caja, Ini, Lo, Tab, cls, mil, pide, pideTanda, pl, porque, useDosToques } from './dash_nucleo.jsx';
+import { ORDEN, SUB, TP, causaT, comunesDe, conLotes, cuando, deReporte, dice, diceIgual, guardaPosp, leePosp, may, paisDe, punto, sinIc, suya, vista } from './dash_decidir_util.js';
 import { Evid, abrir, srcDe } from './dash_decidir_evid.jsx';
 import { CorregirLiga, CorregirLlave } from './dash_decidir_corregir.jsx';
 import { Ficha } from './dash_decidir_ficha.jsx';
 import css from './dash_decidir.css?inline';
 
 export { Ficha };
+const Extra = lazy(() => import('./dash_extra.jsx'));
 const MOTIVOS = ['No es apropiada para la Liga', 'Es de otra persona', 'Tiene datos personales', 'No se ve bien'], DIA = 864e5;
 const TITH = { otras: 'Otras respuestas', causas: '¿Qué pasó?', motivos: '¿Por qué no va?', corregir: '¿Qué estaba mal?', lista: '¿Quién es?', nota: 'Una nota para el equipo' };
 const abierto = (r) => r.estado === '' || r.estado === 'no_pude';
@@ -28,12 +29,12 @@ function Prueba({ v, liga, nota }) {
   if (v.t === 'quien') return <>{v.lados.length === 2 ? <div className="sf-ll"><span><i>{v.lados[0]}</i></span><span><i>{v.lados[1]}</i></span><b role="img" aria-label="Sin ganador">?</b>{v.final || !v.sig ? <span className="s o"><i>{v.final ? 'Campeón' : 'Sigue en la llave'}</i></span> : <span className="s"><i>{v.sig}</i></span>}</div> : v.lados.length ? <ul className="sf-pa">{v.lados.map((x) => <li key={x}><span>Compitió</span><b>{x}</b></li>)}</ul> : <ul className="sf-li"><li>{v.l[0]}</li></ul>}<p className="sf-pq0">{nota ? 'Tu aclaración: ' + nota : v.pq}</p></>;
   if (v.t === 'persona' || (v.t === 'pedido' && v.x && v.y)) {
     const ped = v.t === 'pedido', y = v.y;
-    return <div className="sf-pe"><div><small>{ped ? 'Ahora' : 'En la llave dice'}</small><b className={cls('gr', v.x.length > 14 && 'l')}>{v.x}</b></div><i className="sf-fl" aria-hidden="true" /><div><small>{ped ? 'Pide' : 'Puede ser'}</small><b className={cls('gr', y.length > 14 && 'l')}>{y || 'Nadie'}</b></div><p>{nota ? 'Tu aclaración: ' + nota : ped ? v.ojo || (v.texto ? '«' + v.texto + '»' : '') : v.resto[0] || v.pq}</p></div>;
+    return <div className="sf-pe"><div><small>{ped ? 'Ahora' : v.et[0]}</small><b className={cls('gr', v.x.length > 14 && 'l')}>{v.x}</b></div><i className="sf-fl" aria-hidden="true" /><div><small>{ped ? 'Pide' : v.et[1]}</small><b className={cls('gr', y.length > 14 && 'l')}>{y || 'Nadie parecido'}</b></div><p>{nota ? 'Tu aclaración: ' + nota : ped ? v.ojo || (v.texto ? '«' + v.texto + '»' : '') : v.pq || v.resto[0]}</p></div>;
   }
   if (v.t === 'reporte' || v.t === 'pedido') return <div className="sf-re"><Ini k={v.t === 'pedido' ? v.cara : v.dek} n={v.de} z={52} /><div><p className="sf-gl"><b>{v.de}:</b> {v.t === 'pedido' ? v.texto || 'No escribió nada más.' : v.c}</p><p>{v.t === 'pedido' ? v.ojo || punto(v.sub) : v.bot}</p></div></div>;
   if (v.t === 'imagen') return <div className={cls('sf-im', v.cual !== 'fondo' && 'con')}>{v.src ? <img src={srcDe(v.cual, v.src)} alt={'La imagen que mandó ' + v.de} /> : <p>La tarjeta entera está en la evidencia, con su gente.</p>}</div>;
   if (v.t === 'video') return <div className="sf-im v">{v.mini ? <img src={v.mini} alt="" /> : null}<button type="button" aria-label="Ver el video" onClick={() => abrir(v.link)}><i /></button><div><b className="gr">{v.vi}</b><span>{v.vd}</span></div></div>;
-  if (v.t === 'lote') return <ul className="sf-pa">{v.x0.ps.slice(0, 4).map((p) => { const [a, b] = String(p.sec || '').split(' · '), l = String(p.que).split('\n').find((x) => x.includes('🆚')); return <li key={p.id}><span>{sinMarcas(a)}{b ? ', ' + siglaDe(b) : ''}</span><b>{l ? l.split('🆚').map((x) => limpio(x)).join(' o ') : limpio(p.que)}</b></li>; })}</ul>;
+  if (v.t === 'lote') return <ul className="sf-pa">{v.cada.slice(0, 4).map((p) => <li key={p.id}><span>{p.ev}{p.sv ? ', ' + siglaDe(p.sv) : ''}</span><b>{p.nom}</b></li>)}</ul>;
   return <ul className="sf-li">{v.l.slice(0, 3).map((x) => <li key={x}>{x}</li>)}{nota ? <li>Tu aclaración: {nota}</li> : null}</ul>;
 }
 
@@ -69,18 +70,20 @@ function Hoja({ v, D, T }) {
   return <div className="sf-ho"><h3 className="gr">{TITH[h]}</h3><div>{c}</div></div>;
 }
 
-/** La tarjeta (`carta(x)`); en la lista va con `en` (`carta(x, 1)`) */
-function Carta({ v, D, T, en, ev }) {
-  const mio = T.mio(v.id), mira = T.mira(v.id), acl = (T.acl[v.id] || '').trim();
+/** Todas las respuestas, en el orden en que se numeran. «Dejar para después» no va: para eso está «Después» */
+const todasDe = (v) => v.r.concat(v.extras).filter((r) => r.op !== 'Dejar para después');
+/** La tarjeta (`carta(x)`); en la lista va con `en` (`carta(x, 1)`), y contestando seguidas, con `todas` las respuestas a la vista */
+function Carta({ v, D, T, en, ev, todas }) {
+  const R = todas ? todasDe(v) : v.r, mio = T.mio(v.id), mira = T.mira(v.id), acl = (T.acl[v.id] || '').trim();
   return (
-    <article className={cls('sf-de t-' + v.t, en && 'en', T.hoja === 'corregir' && 'dd-lar')} aria-label={v.q}>
+    <article className={cls('sf-de t-' + v.t, en && 'en', T.hoja === 'corregir' && 'dd-lar')} aria-label={v.q} tabIndex={todas ? -1 : undefined}>
       <header>{v.sv ? <Lo sv={v.sv} z={40} /> : v.cara ? <Ini k={v.cara} n={v.de} z={40} /> : v.logo && v.cual === 'carta' ? <img className="sf-lo" style={{ '--z': '40px' }} src={v.logo} alt="" /> : <Lo z={40} />}
         <p><b>{v.ev}</b><span>{v.f ? v.f + '. ' : ''}{v.d ? <span className={v.v ? 'v' : undefined}>{v.d}</span> : null}{mio ? '. La tienes tú' : T.toma(v.id) ? '. La tomó ' + T.toma(v.id) : mira ? '. ' + mira + ' la mira ahora' : ''}</span></p>
         <Bt k="vl" onClick={() => ev.current && ev.current.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Evidencia</Bt></header>
       <h2 className="gr">{v.q}</h2><div className="sf-pr"><Prueba v={v} liga={D.liga} nota={acl} /></div>
       <Hoja key={T.hoja} v={v} D={D} T={T} />
-      <div className={cls('sf-ch', v.t === 'quien' && v.r.length === 2 && 'dos', v.r.length === 3 && 'tres', v.r.length === 1 && 'uno')}>{v.r.length ? v.r.map((r) => { const s = T.seg === v.id + ':' + r.t, t = s ? '¿Seguro?' : r.t; return <button key={r.t} type="button" disabled={T.ocup} className={cls(r.s && 's', s && 'm')} onClick={() => T.toca(v, r)}><b className={cls('gr', t.length > 26 ? 'l xl' : t.length > 16 ? 'l' : t.length > 11 && 'm')}>{t}</b><small>{s ? 'Toca otra vez' : r.d}</small></button>; }) : <p>Ésta no trae respuestas para elegir. Déjala para después o deja una nota.</p>}</div>
-      <div className="sf-pi">{T.hoja ? <span /> : <Bt k="tx" onClick={() => T.despues(v)}>Después</Bt>}<Bt k="tx" aria-expanded={!!T.hoja} onClick={() => T.ponHoja(T.hoja === 'nota' || T.hoja === 'lista' ? 'otras' : T.hoja ? '' : 'otras')}>{T.hoja ? 'Volver' : v.extras.length ? 'Otras respuestas' : 'Más'}</Bt></div>
+      <div className={cls('sf-ch', v.t === 'quien' && R.length === 2 && 'dos', R.length === 3 && !todas && 'tres', R.length === 1 && 'uno', (R.length > 3 || (todas && R.length > 2)) && 'dd-muc')}>{R.length ? R.map((r, i) => { const s = T.seg === v.id + ':' + r.t, t = s ? '¿Seguro?' : r.t; return <button key={r.t} type="button" disabled={T.ocup} className={cls(r.s && 's', s && 'm')} onClick={() => T.toca(v, r)}>{todas && i < 9 ? <kbd aria-hidden="true">{i + 1}</kbd> : null}<b className={cls('gr', t.length > 26 ? 'l xl' : t.length > 16 ? 'l' : t.length > 11 && 'm')}>{t}</b><small>{s ? 'Toca otra vez' : r.d}</small></button>; }) : <p>Ésta no trae respuestas para elegir. Déjala para después o deja una nota.</p>}</div>
+      <div className="sf-pi">{T.hoja ? <span /> : <Bt k="tx" onClick={() => T.despues(v)}>Después</Bt>}<Bt k="tx" aria-expanded={!!T.hoja} onClick={() => T.ponHoja(T.hoja === 'nota' || T.hoja === 'lista' ? 'otras' : T.hoja ? '' : 'otras')}>{T.hoja ? 'Volver' : todas ? 'Más' : v.extras.length ? 'Otras respuestas' : 'Más'}</Bt></div>
     </article>
   );
 }
@@ -112,15 +115,17 @@ function SirveEscribir({ F: f, des, ocup }) {
 
 export default function Decidir({ D, area, partes = [], despues: abajo = null }) {
   usarCss('n-dash-decidir', css);
-  const { d, liga, ve, di, cambiarD } = D, rep = area === 'reportes', enHoy = area === 'hoy', yo = d.yo, p0 = partes[0] ? decodeURIComponent(partes[0]) : '';
+  const { d, liga, ve, di, cambiarD } = D, rep = area === 'reportes', enHoy = area === 'hoy', yo = d.yo, p1 = partes[0] ? decodeURIComponent(partes[0]) : '', segu = area === 'decisiones' && p1 === 'seguidas', p0 = segu ? '' : p1;
   const [fil, setFil] = useState(SUB[p0] || ''), [q, setQ] = useState(''), [ab, setAb] = useState(!SUB[p0] && p0 ? p0 : null), [hoja, setHoja] = useState(''), [sel, setSel] = useState(null), [vis, setVis] = useState(20);
   const [ul, setUl] = useState(null), [mias, setMias] = useState([]), [posp, setPosp] = useState(leePosp), [sueltas, setSueltas] = useState(() => new Set()), [sueltos, setSueltos] = useState(() => new Set()), [fuera, setFuera] = useState(() => new Set());
-  const [notas, setNotas] = useState({}), [acl, setAcl] = useState({}), [ocup, setOcup] = useState(false), [seg, dos] = useDosToques(), [fic, setFic] = useState(''), [nLote, setNLote] = useState(''), [solasN, setSolasN] = useState(3), [cer, setCer] = useState(p0 === 'cerrados');
+  const [notas, setNotas] = useState({}), [acl, setAcl] = useState({}), [ocup, setOcup] = useState(false), [seg, dos] = useDosToques(), [fic, setFic] = useState(''), [nLote, setNLote] = useState(''), [solasN, setSolasN] = useState(3), [cer, setCer] = useState(p0 === 'cerrados'), [van, setVan] = useState(0);
   const lat = useRef(null), evH = useRef(null), cabH = useRef(null), bus = useRef(null), dec = d.decidir || {}, resp = dec.respuestas || {}, edita = ve('reportes'), dA = useRef(d); dA.current = d;
   useEffect(() => { setAb(rep ? undefined : !SUB[p0] && p0 ? p0 : null); setHoja(''); setSel(null); }, [rep]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ver = { quien: ve('decidir'), llave: ve('reportes') || ve('reportes_cerrar'), imagen: ve('fondos'), video: ve('videos') || ve('fondos'), pedido: ve('reportes_cerrar'), freno: edita && !!d.frenado, grab: edita && !!d.sin_grabar };
-  const todo = useMemo(() => conLotes(itemsBandeja(d, ver, sueltas, liga), sueltos).map((x) => vista(x, liga, ve)), [d.decidir, d.reportes, d.fondos, d.fotos_carta, d.crews_logos, d.crews_cartas, d.videos, d.pedidos, d.frenado, d.sin_grabar, sueltas, sueltos, liga]); // eslint-disable-line react-hooks/exhaustive-deps
+  const todo = useMemo(() => conLotes(itemsBandeja(d, ver, sueltas, liga), sueltos, segu).map((x) => vista(x, liga, ve)), [d.decidir, d.reportes, d.fondos, d.fotos_carta, d.crews_logos, d.crews_cartas, d.videos, d.pedidos, d.frenado, d.sin_grabar, sueltas, sueltos, liga, segu]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 🔎 la que se busca con Ctrl K o llega en un enlace puede estar dentro de un montón: ese montón se abre de a una
+  useEffect(() => { const m = /^q/.test(p1) && !todo.some((v) => v.id === p1) && todo.find((v) => v.t === 'lote' && v.x0.ps.some((p) => 'q' + p.id === p1)); if (m) setSueltos((s) => new Set(s).add(m.x0.tp)); if (/^q/.test(p1)) setAb(p1); }, [p1]); // eslint-disable-line react-hooks/exhaustive-deps
   const dormida = (v) => { const y = posp[v.id]; return !!y && y.hasta > Date.now() && y.f === firmaDe(v.x0); };
   const Q = todo.filter((v) => !dormida(v)), pd = todo.filter(dormida), cs = d.casos || {}, kv = kViendo;
   const toma = (k) => { const t = (cs[kv(k)] || {}).tomo; return t && t.por !== yo ? t.por : ''; }, mio = (k) => { const t = (cs[kv(k)] || {}).tomo; return !!t && !!yo && t.por === yo; };
@@ -128,17 +133,18 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
   const cu = (v) => (v.t === 'lote' || v.x0.mal ? v.x0.ps.length : 1), suma = (L) => L.reduce((a, v) => a + cu(v), 0);
   const QR = Q.filter((v) => v.t === 'reporte'), L0 = rep ? QR : fil === 'viejo' ? Q.filter((v) => v.v) : fil === 'mio' ? Q.filter((v) => mio(v.id)) : TP[fil] ? Q.filter((v) => v.t === fil) : Q;
   const L = q.trim() ? L0.filter((v) => contiene([v.nom, v.sub, v.ev, v.q, v.sv, siglaDe(v.sv), ((liga.svs || {})[v.sv] || {}).nombre].concat(v.busca).filter(Boolean), q)) : L0;
-  const abK = ab === undefined && rep ? (L[0] || {}).id : enHoy && !L.some((v) => v.id === ab) ? (L[0] || {}).id : ab;
+  const abK = ab === undefined && rep ? (L[0] || {}).id : (enHoy || segu) && !L.some((v) => v.id === ab) ? (L[0] || {}).id : ab;
   // en «Hoy» la que se ve queda fija: si entra otra mientras la lees, no te la cambia
-  useEffect(() => { if (enHoy && abK && abK !== ab) setAb(abK); }, [enHoy, abK]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if ((enHoy || segu) && abK && abK !== ab) setAb(abK); }, [enHoy, segu, abK]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 👀 quién lo está mirando: se avisa al abrirlo y cada 30 segundos mientras se ve
+  // 👀 quién lo está mirando: se avisa si te quedas en él un segundo y medio, y cada 30 segundos mientras se ve. Pasar de largo (la J, o
+  // contestar rápido) no avisa: era un pedido por caso, y el servidor deja 180 por minuto a cada quien
   useEffect(() => {
     if (!abK || sel || (enHoy && !hoja)) return undefined;
     let vivo = true;
     const f = () => { if (document.visibilityState === 'visible') pide('dueno/viendo', { k: kv(abK) }).then((j) => { if (vivo && j.ok && j.viendo) cambiarD({ viendo: j.viendo }); }); };
-    f(); const id = setInterval(f, 30000);
-    return () => { vivo = false; clearInterval(id); };
+    const t0 = setTimeout(f, 1500), id = setInterval(f, 30000);
+    return () => { vivo = false; clearTimeout(t0); clearInterval(id); };
   }, [abK, !!sel, enHoy && !!hoja]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const abre = (k) => { setAb(k); setHoja(''); };
@@ -146,28 +152,31 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
   const sigue = (id) => { const i = L.findIndex((v) => v.id === id), n = L[i + 1] || L[i - 1]; if (abK === id) { setHoja(''); setAb(n && n.id !== id ? n.id : null); } };
   const listo = (v, t, des, extra) => {
     const u = { id: v ? v.id : 'g' + Date.now(), t, des, sv: v ? v.sv : '', nom: v && v.t !== 'quien' ? '' : v ? v.nom : '', ev: v ? v.ev : '', c: Date.now() };
-    setUl(u); setMias((xs) => (extra === 'srv' ? xs : [u].concat(xs.filter((x) => x.id !== u.id)).slice(0, 40)));
+    setUl(u); setVan((n) => n + 1); setMias((xs) => (extra === 'srv' ? xs : [u].concat(xs.filter((x) => x.id !== u.id)).slice(0, 40)));
     if (v) sigue(v.id);
   };
   // el pedido: una vez a la vez, y si falla lo escrito queda donde estaba
   const corre = async (f) => { if (ocup) return; setOcup(true); try { await f(); } finally { setOcup(false); } };
   const mal = (j, e) => di({ mal: true, t: (e && e[j.error]) || porque(j) });
-  const deshecho = (t = 'Listo, volvió a la lista.') => { setUl(null); di({ t }); };
+  const deshecho = (t = 'Listo, volvió a la lista.') => { setUl(null); setVan((n) => Math.max(0, n - 1)); di({ t }); };
 
-  const desR = (id) => corre(async () => { const j = await pide('dueno/decidir', { id, borrar: true }); if (!j.ok) { mal(j); return; } cambiarD({ decidir: j.decidir }); deshecho(); });
+  const desR = (id) => corre(async () => { const j = await pide('dueno/decidir', { id, borrar: true }); if (!j.ok) { mal(j); return; } cambiarD({ decidir: j.decidir }); deshecho(); if (segu) { setHoja(''); setAb('q' + id); } });
   const decide = (v, r) => corre(async () => {
     const j = await pide('dueno/decidir', { id: v.x0.p.id, r, nota: (acl[v.id] || '').trim() });
+    // la que el bot cerró solo mientras la leías: sale de la lista y entra la que sigue
+    if (/ya no está/.test(j.error)) { cambiarD({ decidir: Object.assign({}, dA.current.decidir, { preguntas: ((dA.current.decidir || {}).preguntas || []).filter((p) => p.id !== v.x0.p.id) }) }); sigue(v.id); di({ t: 'Esa ya se resolvió sola. Va la que sigue.' }); return; }
     if (!j.ok) { mal(j); return; }
     cambiarD({ decidir: j.decidir }); listo(v, dice(r), () => desR(v.x0.p.id), 'srv');
   });
+  const lento = (si) => { if (si) di({ t: 'Van muchas seguidas: el servidor pide esperar unos segundos. No cierres.' }); };
   // de a una, como si se tocaran a mano: el objeto y el ciclo no saben que fueron juntas
   const lote = async (ps, r, nota) => {
     let u = null, bien = [], no = 0;
-    for (const p of ps) { const j = await pide('dueno/decidir', { id: p.id, r: r || p.sug, nota }); if (j.ok) { u = j.decidir; bien.push(p.id); } else no += 1; } // eslint-disable-line no-await-in-loop
+    for (const p of ps) { const j = await pideTanda('dueno/decidir', { id: p.id, r: typeof r === 'function' ? r(p) : r || p.sug, nota }, lento); if (j.ok) { u = j.decidir; bien.push(p.id); } else no += 1; } // eslint-disable-line no-await-in-loop
     if (u) cambiarD({ decidir: u });
     return { bien, no };
   };
-  const desLote = (ids) => corre(async () => { let u = null, no = 0; for (const id of ids) { const j = await pide('dueno/decidir', { id, borrar: true }); if (j.ok) u = j.decidir; else no += 1; } if (u) cambiarD({ decidir: u }); if (no) di({ mal: true, t: pl(no, 'no se pudo deshacer', 'no se pudieron deshacer') + '.' }); else deshecho('Listo, volvieron a la lista.'); }); // eslint-disable-line no-await-in-loop
+  const desLote = (ids) => corre(async () => { let u = null, no = 0; for (const id of ids) { const j = await pideTanda('dueno/decidir', { id, borrar: true }, lento); if (j.ok) u = j.decidir; else no += 1; } if (u) cambiarD({ decidir: u }); if (no) di({ mal: true, t: pl(no, 'no se pudo deshacer', 'no se pudieron deshacer') + '.' }); else deshecho('Listo, volvieron a la lista.'); }); // eslint-disable-line no-await-in-loop
   const reportes = (j) => cambiarD(Object.assign({ reportes: j.reportes || [] }, j.reportes_causas ? { reportes_causas: j.reportes_causas } : {}));
   const corrige = (v, cuerpos, t) => corre(async () => {
     let u = null, no = null;
@@ -231,30 +240,36 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
     const de = (e.composedPath && e.composedPath()[0]) || e.target;
     if (e.ctrlKey || e.metaKey || e.altKey || sel || /^(INPUT|TEXTAREA|SELECT)$/.test((de && de.tagName) || '')) return;
     const k = e.key.toLowerCase(), i = L.findIndex((v) => v.id === abK), v = L[i], va = (n) => { if (L[n]) { e.preventDefault(); abre(L[n].id); } };
+    if (segu && !ocup && k === 'z' && ul && ul.des) { e.preventDefault(); ul.des(); return; }
+    if (segu && !ocup && v && !hoja && /^[1-9]$/.test(k)) { const r = todasDe(v)[Number(k) - 1]; if (r) { e.preventDefault(); toca(v, r); } return; }
+    if (segu && k === 'escape') { e.preventDefault(); if (hoja) setHoja(''); else D.va('decisiones'); return; }
     if (k === 'j') va(i + 1); else if (k === 'k') va(i < 0 ? 0 : i - 1); else if (k === '/' && bus.current) { e.preventDefault(); bus.current.focus(); }
     else if (v && !hoja && k === 'h') { e.preventDefault(); despues(v); } else if (v && !hoja && (v.t === 'imagen' || v.t === 'video') && (k === 'a' || k === 'r')) { e.preventDefault(); toca(v, v.r[k === 'a' ? 0 : 1]); }
   };
   useEffect(() => { const f = (e) => tec.current(e); window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, []);
   useEffect(() => { if (!abK) return; const h = document.getElementById('inicio-nuevo'), r = (h && h.shadowRoot) || document, e = r.querySelector('.sf-rs li.ab'); if (e) { const t = e.getBoundingClientRect(); if (t.top < 70 || t.top > innerHeight * 0.7) e.scrollIntoView({ block: 'start' }); } }, [abK]);
 
+  // contestando seguidas: al pasar a la que sigue, la tarjeta queda arriba y el lector de pantalla cae en ella
+  useEffect(() => { const c = cabH.current; if (!segu || !c || !abK) return; const a = c.querySelector('article'); if (a) a.focus({ preventScroll: true }); if (c.getBoundingClientRect().top < 60) c.scrollIntoView({ block: 'start' }); }, [segu, abK]);
+
   // ── juntas: lo sugerido, y las elegidas ──
   const conSug = L.filter((v) => puedeSug(v) && v.t !== 'lote'), elegidas = sel ? L.filter((v) => sel.has(v.id)) : [], aplicables = sel ? elegidas.filter(puedeSug) : conSug;
-  const aplicaTodo = (vs, r) => corre(async () => {
+  const aplicaTodo = (vs, r, dicha) => corre(async () => {
     const pq = vs.filter((v) => v.x0.p), rr = vs.filter((v) => v.x0.r), { bien, no } = await lote(pq.map((v) => v.x0.p), r, sel ? nLote.trim() : ''); let u = null, n = 0, m = no;
-    for (const v of rr) { const j = await pide('dueno/reporte', aplicaSug(v.x0.r)); if (j.ok) { u = j; n += 1; } else m += 1; } // eslint-disable-line no-await-in-loop
+    for (const v of rr) { const j = await pideTanda('dueno/reporte', aplicaSug(v.x0.r), lento); if (j.ok) { u = j; n += 1; } else m += 1; } // eslint-disable-line no-await-in-loop
     if (u) reportes(u);
     if (m) di({ mal: true, t: pl(m, 'no se pudo contestar', 'no se pudieron contestar') + '. Siguen en la lista.' });
-    if (bien.length + n) listo(null, pl(bien.length + n, 'contestada', 'contestadas') + (r ? ' con «' + dice(r) + '»' : ' con lo sugerido'), bien.length ? () => desLote(bien) : null, n ? '' : 'srv');
+    if (bien.length + n) listo(null, pl(bien.length + n, 'contestada', 'contestadas') + (r ? ' con «' + (dicha || dice(r)) + '»' : ' con lo sugerido'), bien.length ? () => desLote(bien) : null, n ? '' : 'srv');
     setSel(null); setNLote(''); setAb(null); setHoja('');
   });
-  const ePreg = elegidas.filter((v) => v.x0.p), comunes = elegidas.length && ePreg.length === elegidas.length ? ePreg[0].x0.p.opciones.filter((o) => ePreg.every((v) => v.x0.p.opciones.includes(o))) : [];
+  const ePreg = elegidas.filter((v) => v.x0.p), comunes = elegidas.length && ePreg.length === elegidas.length ? comunesDe(ePreg.map((v) => v.x0.p)) : [];
   const puedeJunta = (v) => v.t !== 'lote' && !v.x0.mal && (v.x0.p || (v.x0.r && puedeSug(v)));
   const juntables = L.filter(puedeJunta), tapa = seg === 'todo';
   const varias = L.length > 1 && (juntables.length > 1 || sel) ? (
     <div className="sf-va"><Bt k="f" aria-pressed={!!sel} onClick={() => { setSel(sel ? null : new Set()); setAb(null); setHoja(''); }}>{sel ? 'Terminar' : 'Elegir varias'}</Bt>
       {sel && juntables.length > sel.size ? <Bt k="f" onClick={() => setSel(new Set(juntables.slice(0, vis).map((v) => v.id)))}>{'Elegir las ' + Math.min(vis, juntables.length) + ' que se ven'}</Bt> : null}
       {sel || (conSug.length && !q.trim() && !fil) ? <Bt k={cls('f', tapa && 'm')} disabled={!aplicables.length || ocup} onClick={() => dos('todo', () => aplicaTodo(aplicables))}>{tapa ? '¿Seguro?' : sel ? 'Aplicar lo sugerido en ' + aplicables.length : 'Aplicar todo lo sugerido, ' + aplicables.length}</Bt> : null}
-      {sel && elegidas.length ? <div className="dd-jun">{comunes.length ? <div className="sf-op" role="group" aria-label="La misma respuesta para las elegidas">{comunes.map((o) => <button key={o} type="button" className={seg === 'c' + o ? 'dd-m' : undefined} disabled={ocup} onClick={() => dos('c' + o, () => aplicaTodo(ePreg, o))}>{seg === 'c' + o ? '¿Seguro?' : dice(o) + ', en ' + elegidas.length}</button>)}</div> : <p>Las elegidas no tienen una respuesta en común.</p>}
+      {sel && elegidas.length ? <div className="dd-jun">{comunes.length ? <div className="sf-op" role="group" aria-label="La misma respuesta para las elegidas">{comunes.map((o) => <button key={o} type="button" className={seg === 'c' + o ? 'dd-m' : undefined} disabled={ocup} onClick={() => dos('c' + o, () => aplicaTodo(ePreg, (p) => suya(p, o), diceIgual(o)))}>{seg === 'c' + o ? '¿Seguro?' : diceIgual(o) + ', en ' + elegidas.length}</button>)}</div> : <p>Las elegidas no tienen una respuesta en común.</p>}
         {ePreg.length ? <input value={nLote} maxLength={300} placeholder="Una aclaración para todas, si hace falta" aria-label="Una aclaración para todas" onChange={(e) => setNLote(e.target.value)} /> : null}</div> : null}</div>
   ) : null;
 
@@ -287,9 +302,9 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
       <><div className="sf-ma wi">{tira(QR.length, QR.length === 1 ? 'reporte por contestar' : 'reportes por contestar', 'También están en Decisiones')}
         <Tab et="Qué reportes ver" on={cer ? 'cer' : 'por'} va={(k) => { setCer(k === 'cer'); setAb(null); setHoja(''); }} L={[['por', 'Por contestar', QR.length], ['cer', 'Cerrados']]} />
         {cer ? (cr.length ? <ul className="sf-rp">{cr.map(({ r, v }) => <li key={r.id}><Ini k={r.de} n={v.de} z={46} /><div><p className="sf-gl"><b>{v.de}:</b> {v.c}</p><span>{v.ev}. {may(r.resultado || ESTR[r.estado] || 'Cerrado')}{r.por ? ', por ' + r.por : ''}. {v.d}</span>
-          {r.estado === 'corregir' && edita && /^(\d+$|liga:)/.test(r.llave) ? (abK === 'r' + r.id && hoja === 'corregir' ? <div className="sf-c w dd-cam"><h3 className="gr">Cambiar la corrección</h3>{String(r.llave).startsWith('liga:') ? <CorregirLiga r={r} D={D} de={v.de} ocup={ocup} manda={(c, t) => corrige(Object.assign({ id: 'r' + r.id, x0: { r } }, v), c, t)} cerrar={() => cierra({ id: 'r' + r.id, x0: { r } }, 'no_corresponde')} /> : <CorregirLlave r={r} D={D} de={v.de} hermanos={[]} ocup={ocup} manda={(c, t) => corrige(Object.assign({ id: 'r' + r.id, x0: { r } }, v), c, t)} cerrar={() => cierra({ id: 'r' + r.id, x0: { r } }, 'no_corresponde')} />}<Bt k="tx" onClick={() => { setAb(null); setHoja(''); }}>Dejarla como está</Bt></div> : <Bt k="f" onClick={() => { setAb('r' + r.id); setHoja('corregir'); }}>Cambiar la corrección</Bt>) : null}</div></li>)}</ul> : <ul className="sf-rs"><li className="na"><b className="gr">Ninguno</b><span>No se cerró ninguno en los últimos tres días.</span></li></ul>)
+          {['corregir', 'listo', 'prueba'].includes(r.estado) && edita && /^(\d+$|liga:)/.test(r.llave) ? (abK === 'r' + r.id && hoja === 'corregir' ? <div className="sf-c w dd-cam"><h3 className="gr">{r.estado === 'corregir' ? 'Cambiar la corrección' : '¿Qué estaba mal?'}</h3>{String(r.llave).startsWith('liga:') ? <CorregirLiga r={r} D={D} de={v.de} ocup={ocup} manda={(c, t) => corrige(Object.assign({ id: 'r' + r.id, x0: { r } }, v), c, t)} cerrar={() => cierra({ id: 'r' + r.id, x0: { r } }, 'no_corresponde')} /> : <CorregirLlave r={r} D={D} de={v.de} hermanos={[]} ocup={ocup} manda={(c, t) => corrige(Object.assign({ id: 'r' + r.id, x0: { r } }, v), c, t)} cerrar={() => cierra({ id: 'r' + r.id, x0: { r } }, 'no_corresponde')} />}<Bt k="tx" onClick={() => { setAb(null); setHoja(''); }}>{r.estado === 'corregir' ? 'Dejarla como está' : 'Dejarlo cerrado'}</Bt></div> : <Bt k="f" onClick={() => { setAb('r' + r.id); setHoja('corregir'); }}>{r.estado === 'corregir' ? 'Cambiar la corrección' : 'Corregirlo'}</Bt>) : null}</div></li>)}</ul> : <ul className="sf-rs"><li className="na"><b className="gr">Ninguno</b><span>No se cerró ninguno en los últimos tres días.</span></li></ul>)
           : <>{ss.length > 1 ? <Bt k={cls('f g', tapa && 'm')} disabled={ocup} onClick={() => dos('todo', () => aplicaTodo(ss))}>{tapa ? '¿Seguro?' : 'Aplicar lo sugerido en los ' + ss.length}</Bt> : null}{lista(['Ninguno', 'Nadie ha reportado nada más.'])}{mas}</>}</div>
-        <div className="sf-la" ref={lat}>{causas.length ? <Caja t="Qué falló en 30 días">{causas[0].causa === 'nombre_bot' ? <p>Casi siempre es un nombre mal leído.</p> : null}<Barras L={causas.map((c) => [causaT(c.causa), c.n30])} /></Caja> : null}{ficha}</div></>
+        <div className="sf-la" ref={lat}>{causas.length ? <Caja t="Qué falló en 30 días">{causas[0].causa === 'nombre_bot' ? <p>Casi siempre es un nombre mal leído.</p> : null}<Barras L={causas.map((c) => [causaT(c.causa), c.n30])} /></Caja> : null}{edita && !D.hay.ajustes ? <Suspense fallback={null}><Extra D={D} que="llaves" /></Suspense> : null}{ficha}</div></>
     );
   }
 
@@ -298,16 +313,32 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
     .concat(((d.frenado || {}).esc || []).map((x) => ({ id: 'o' + x.i, t: 'Ya le escribieron', sv: x.sv, nom: x.n ? limpio(x.n) : siglaDe(x.sv), ev: siglaDe(x.sv), por: x.por, c: 0, des: () => desF(x.i) })), mias).sort((a, b) => b.c - a.c);
   const hay = ORDEN.map((t) => [t, suma(Q.filter((v) => v.t === t))]).filter((x) => x[1]), nV = suma(Q.filter((v) => v.v)), nM = Q.filter((v) => mio(v.id)).length, n = suma(Q), so = dec.solas || [], vig = (dec.vigila || []).filter((x) => x.estado === 'pregunta' || x.estado === 'mira');
   const deshSolas = (s) => corre(async () => { const j = await pide('dueno/decidir', Object.assign({ id: s.id, deshacer: true }, s.k ? { k: s.k } : {})); if (!j.ok) { mal(j); return; } cambiarD({ decidir: j.decidir }); di({ t: 'Listo. La pregunta vuelve en la próxima vuelta.' }); });
+  const ops = [['', 'Todo', n], ...hay.map(([t, c]) => [t, TP[t], c]), nV || fil === 'viejo' ? ['viejo', 'De ayer o antes', nV] : null, nM || fil === 'mio' ? ['mio', 'Las tuyas', nM] : null].filter(Boolean);
+  // ── Seguidas (29/12/2026, Dlx: «son como cientos… tiene que ser cómodo»): una pregunta con todas sus respuestas y su prueba al lado;
+  // al contestar entra la que sigue. Con el teclado, el número de la respuesta
+  if (segu) {
+    const v = L.find((x) => x.id === abK), sig = L[L.indexOf(v) + 1], f = fil === 'hecho' ? '' : fil;
+    return (
+      <div className="sf-pc hoy dd-segu"><div className="sf-ma" ref={cabH}>
+        <div className="sf-ti" aria-live="polite"><strong className="gr">{mil(suma(L))}</strong><p><b>{L.length ? 'por contestar' : 'Terminaste'}</b><span>{ocup ? 'Guardando' : ul ? <><em>Guardado.</em> {ul.t}</> : van ? 'Llevas ' + mil(van) : 'Al contestar entra la que sigue'}</span></p>{ul && ul.des ? <Bt k="a" disabled={ocup} onClick={ul.des}>Deshacer</Bt> : null}</div>
+        <div className="dd-av" role="progressbar" aria-label="Las que llevas" aria-valuemin={0} aria-valuemax={van + L.length} aria-valuenow={van}><i style={{ '--p': van / Math.max(1, van + L.length) }} /></div>
+        <div className="dd-gru"><select aria-label="Cuáles quieres contestar" value={f} onChange={(e) => { setFil(e.target.value); setAb(null); setHoja(''); setQ(''); }}>{ops.map(([k, t, c]) => <option key={k} value={k}>{t}, {mil(c)}</option>)}</select><Bt k="f" onClick={() => D.va('decisiones')}>Ver la lista</Bt></div>
+        {v ? <Carta key={v.id} v={v} D={D} T={T} ev={evH} todas /> : alDia}</div>
+        {v ? <Evid key={v.id} v={v} D={D} T={T} refe={evH} /> : null}
+        <p className="dd-tec">{sig ? <>Después viene <b>{sig.nom}</b>. </> : null}<span>Con el teclado: el <kbd>número</kbd> contesta, <kbd>Z</kbd> deshace, <kbd>H</kbd> la deja para mañana, <kbd>J</kbd> y <kbd>K</kbd> pasan sin contestar.</span></p>
+        {fic ? <div className="sf-ab"><div className="sf-la" ref={lat}>{ficha}</div></div> : null}</div>
+    );
+  }
   return (
-    <><div className="sf-ma wi">{tira(n, 'por contestar', 'Primero la que más espera')}
+    <><div className="sf-ma wi">{tira(n, 'por contestar', 'Primero la que más espera', L.length > 1 && fil !== 'hecho' ? <Bt k="m" onClick={() => { setAb(null); setHoja(''); setSel(null); setQ(''); setVan(0); setUl(null); D.va('decisiones/seguidas'); }}>Contestar seguidas</Bt> : null)}
       <div className="sf-fi"><input type="search" ref={bus} value={q} placeholder="Busca un nombre o un evento" aria-label="Busca un nombre o un evento" onChange={(e) => { setQ(e.target.value); setVis(20); }} />
-        <Tab et="Qué ver" on={fil} va={(k) => { setFil(k); setAb(null); setHoja(''); setSel(null); setVis(20); }} L={[['', 'Todo', n], ...hay.map(([t, c]) => [t, TP[t], c]), nV || fil === 'viejo' ? ['viejo', 'De ayer o antes', nV] : null, nM || fil === 'mio' ? ['mio', 'Las tuyas', nM] : null, ['hecho', 'Contestadas', hechas.length]]} /></div>
+        <Tab et="Qué ver" on={fil} va={(k) => { setFil(k); setAb(null); setHoja(''); setSel(null); setVis(20); }} L={[...ops, ['hecho', 'Contestadas', hechas.length]]} /></div>
       {fil === 'hecho' ? <div className="sf-c">{hechas.length ? <ul className="sf-fs">{hechas.slice(0, vis + 10).map((y) => <li key={y.id}><Lo sv={y.sv} z={38} /><div><b>{y.t}</b><span>{[y.nom, y.ev && y.ev !== y.nom ? y.ev : '', y.por && y.por !== yo ? y.por : '', y.c ? cuando(y.c) : ''].filter(Boolean).join('. ')}</span></div>{y.des ? <Bt k="f" disabled={ocup} onClick={y.des}>Deshacer</Bt> : null}</li>)}</ul> : <p>Todavía no contestas ninguna.</p>}{hechas.length > vis + 10 ? <Bt k="f" onClick={() => setVis(vis + 40)}>Ver más</Bt> : null}</div>
         : <>{varias}{L.length || Q.length ? lista(['Nada por aquí', fil === 'mio' ? 'Las que tomes con «La tomo yo» quedan en esta lista.' : 'Prueba con otro grupo.']) : alDia}{mas}</>}
       {L.length > 1 && fil !== 'hecho' ? <p className="dd-tec">Con el teclado: <kbd>J</kbd> y <kbd>K</kbd> pasan de una a otra, <kbd>H</kbd> la deja para después y <kbd>/</kbd> busca.</p> : null}</div>
       <div className="sf-la" ref={lat}><Caja t="Para después">{pd.length ? <ul className="sf-fs">{pd.map((v) => <li key={v.id}><div><b>{v.t === 'quien' || v.t === 'persona' ? v.nom : v.q}</b><span>Vuelve mañana. {v.ev}</span></div><Bt k="f" onClick={() => { vuelve(v.id); setFil(''); setQ(''); abre(v.id); }}>Contestarla</Bt></li>)}</ul> : <p>Lo que dejes para después vuelve solo a las 24 horas, o antes si algo cambia.</p>}</Caja>
         {fil === 'freno' && d.frenado ? <SirveEscribir F={d.frenado} des={desF} ocup={ocup} /> : null}
-        {ve('fondos') && (fil === 'imagen' || !ve('decidir')) ? <YaSeVe D={D} quita={quita} seg={seg} ocup={ocup} /> : null}
+        {ve('fondos') && (fil === 'imagen' || !ve('decidir')) ? <><YaSeVe D={D} quita={quita} seg={seg} ocup={ocup} />{D.hay.ajustes ? null : <Suspense fallback={null}><Extra D={D} que="fondos" /></Suspense>}</> : null}
         {ve('decidir') && so.length ? <Caja t={'ULAYA resolvió ' + mil(so.length)}><p>Las que tenían una sola respuesta posible.</p><ul className="sf-fs">{so.slice(0, solasN).map((s) => { const no = (dec.deshacer || []).some((y) => (y.id || y) === s.id); return <li key={s.id + (s.k || '')}><div><b>{sinMarcas(limpio(sinIc(String(s.que).split('\n')[0]))).slice(0, 110)}</b><span>{dice(s.r)}. {may(s.porque || s.regla || '')}</span>{s.sec ? <span>{String(s.sec).split(' · ').slice(0, 2).map((y, i) => (i ? siglaDe(y) : sinMarcas(y))).join(', ')}</span> : null}</div>{no ? <span>Vuelve en la próxima vuelta</span> : <Bt k="f" disabled={ocup} onClick={() => deshSolas(s)}>Deshacer</Bt>}</li>; })}</ul>{so.length > solasN ? <Bt k="f" onClick={() => setSolasN(solasN + 20)}>{'Ver las otras ' + mil(so.length - solasN)}</Bt> : null}</Caja> : null}
         {ve('decidir') ? <Caja t="Nombres que vigila ULAYA">{vig.length ? <ul className="sf-fs">{vig.slice(0, 12).map((x) => { const p = Q.find((v) => v.x0.p && v.x0.p.id === x.id); return <li key={x.id}><div><b>«{sinMarcas(limpio(x.nombre)) || x.nombre}»</b><span>{x.veces > 1 ? 'Salió ' + x.veces + ' veces. ' : ''}{x.falta ? 'Falta ' + punto(x.falta) : ''}{(x.visto || []).length ? ' Lo último: ' + punto(String(x.visto[x.visto.length - 1])) : ''}</span></div>{p ? <Bt k="f" onClick={() => { setFil(''); setQ(''); abre(p.id); }}>Decidir ya</Bt> : null}</li>; })}</ul> : <p>Ninguno por ahora.</p>}</Caja> : null}
         {ve('fondos') && ve('decidir') && fil !== 'imagen' && !(Q.some((v) => v.t === 'imagen')) && ((d.filtro || {}).vivos || []).length ? <Caja t="Imágenes que ya se ven"><p>Hay {pl(d.filtro.vivos.length, 'nueva', 'nuevas')} a la vista.</p><Bt k="f" onClick={() => setFil('imagen')}>Revisarlas</Bt></Caja> : null}

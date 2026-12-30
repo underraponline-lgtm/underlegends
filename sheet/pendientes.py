@@ -1272,12 +1272,24 @@ def _resuelto_ya(fila, resolver):
         # - LIGA INMORTAL -, FRZ 12/11) se cerraba en la barrida siguiente, porque la original ya tiene campeón: es
         # justo la que la verificación de llaves quiere preguntar. Ver `la_llave_cargada()`: acá no hay batallas, así
         # que es su mensaje, o el nombre, el servidor y la fecha de un evento sin link
+        # ⏸️ LA QUE ESPERABA A DLX Y YA SE CONTESTÓ (29/12/2026): ocho seguían abiertas con el evento ya corregido. Ver
+        # `decidir_pruebas.espera_contestada()`
+        import decidir as _D
+        import decidir_pruebas as DP
+        ya = DP.espera_contestada(fila.get('Origen'), detalle, _D.decision_evento)
+        if ya:
+            return ya
         if 'llaves' in (fila.get('Origen') or '').lower():
             nombre = detalle.split(' · ')[0].strip()
             ya = (la_llave_cargada(detalle, fila.get('Posible match', ''))
                   if nombre and nombre != '(sin titulo)' else None)
             return ('el evento ya se cargó: es el #%s (%s)' % ya) if ya else ''
         return _escala_ya_paga(fila)
+    if tipo == 'Liga terminada':
+        # 🏆 SU SERVIDOR YA DIJO QUIÉN GANÓ, QUEDÓ A MEDIAS O SIGUIÓ (29/12/2026): nada cerraba las ya escritas, y de 15
+        # abiertas 10 eran así. Ver `decidir_pruebas.liga_contestada()`
+        import decidir_pruebas as DP
+        return DP.liga_contestada(detalle, *_ligas_hoy())
     if tipo == 'Tabla de liga':
         # 📋 la liga publicó otra que sí se leyó bien, o la dudosa ya no está (`bot/ligas_oficial.py`)
         _segunda()
@@ -1327,6 +1339,25 @@ def _resuelto_ya(fila, resolver):
 _ESCALA = re.compile(r'^ESCALA: la ronda «([^»]+)» no tiene valor en la escala (\S+)')
 #: `{'tablas': …, 'llaves': …}`, una lectura por corrida (y lo que pone el self-check)
 _ESC = {}
+
+
+_LIGAS_HOY = []
+
+
+def _ligas_hoy():
+    """`(ligas.para_web(), ¿ya se dijo cómo terminó?)`, una vez por corrida. Sin poder leerlas, ninguna se cierra."""
+    if not _LIGAS_HOY:
+        try:
+            if os.path.join(BASE, 'bot') not in sys.path:
+                sys.path.append(os.path.join(BASE, 'bot'))
+            import ligas as LG
+            import decidir as _D
+            ds = _D._decisiones()
+            _LIGAS_HOY.append((LG.para_web(), lambda lid, ult: bool(LG.fin_de(ds, lid, ult) or LG.sigue_de(ds, lid, ult))))
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude mirar las ligas para cerrar preguntas (%s)' % str(e)[:60])
+            _LIGAS_HOY.append(({}, None))
+    return _LIGAS_HOY[0]
 
 
 def _escala_ya_paga(fila):

@@ -72,8 +72,8 @@ export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', et
     if (abierta && !d.open) {
       antes.current = conFoco();
       // las de la derecha y las de arriba salen de debajo de la cabecera: hasta dónde llega ahora
-      const cab = lado && d.getRootNode().querySelector('.cab');
-      if (lado) d.style.setProperty('--top', Math.max(0, cab ? cab.getBoundingClientRect().bottom : 0) + 'px');
+      const cab = lado && lado !== 'abajo' && d.getRootNode().querySelector('.cab');
+      if (lado && lado !== 'abajo') d.style.setProperty('--top', Math.max(0, cab ? cab.getBoundingClientRect().bottom : 0) + 'px');
       try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
     } else if (!abierta && d.open) {
       try { d.close(); } catch (e) { d.removeAttribute('open'); }
@@ -105,11 +105,12 @@ export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', et
       onCancel={(e) => { e.preventDefault(); pide(); }}>
       {abierta ? (
         <>
-          <button type="button" className="nv-cer" aria-label="Cerrar" onClick={pide}><Equis /></button>
-          <div className="nv-hoja-c">
+          {lado === 'abajo' ? null : <button type="button" className="nv-cer" aria-label="Cerrar" onClick={pide}><Equis /></button>}
+          <div className={lado === 'abajo' ? 'nv-hoja-c pf-zhc' : 'nv-hoja-c'}>
             {titulo ? <h2 className="gr nv-hoja-t">{titulo}</h2> : null}
             {children}
           </div>
+          {lado === 'abajo' ? <button type="button" className="nv-zcl" onClick={pide}>Cerrar</button> : null}
         </>
       ) : null}
     </dialog>

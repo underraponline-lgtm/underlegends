@@ -6051,7 +6051,7 @@ def _resultados_filas():
     return _DATOS['res_filas']
 
 
-def _anotados_sin_jugar(num, tope=6):
+def _anotados_sin_jugar(num, tope=6, nombre=''):
     """📝 `[(lo que escribió, de quién es la cuenta o '')]`: los que se anotaron para el evento `num` y NO aparecen en su
     llave, de `datos/gente_eventos.json` (`bot/gente_evento.py`, que los guarda antes de que vacíen el canal).
 
@@ -6059,13 +6059,17 @@ def _anotados_sin_jugar(num, tope=6):
     luego saber quién fue quién, a pesar de que se pongan nombres tontos»*. Un nombre que nadie conoce en la llave suele
     ser uno de éstos: alguien que se anotó con un nombre y jugó con otro (Oasis como «Park-Ji Sung»). ⚠️ ES UNA PISTA Y
     NADA MÁS: con dos o más candidatos no se elige, y una cuenta puede haber anotado a un amigo que no vino."""
+    import decidir_pruebas as DP
     g = (_datos('gente_eventos') or {}).get(str(num)) or {}
     por_id = _lista_por_id()
     out = []
     for x in g.get('ins') or []:
         if x.get('es'):
             continue
-        out.append((str(x.get('t') or '').strip(), por_id.get(str(x.get('cuenta') or '')) or _dueno_de_cuenta(x.get('cuenta') or '') or ''))
+        # 🔑 el texto ya no se guarda en el repo (19/12/2026): el nombre que escribió sale de `inscritos_hist.json`
+        out.append((str(x.get('t') or '').strip() or DP.nombre_de_inscripcion(x.get('id')), por_id.get(str(x.get('cuenta') or '')) or _dueno_de_cuenta(x.get('cuenta') or '') or ''))
+    # los que se escriben parecido, primero (29/12/2026)
+    out = DP.parecidos_primero(out, nombre, norm) if nombre else [x for x in out if x[0]]
     return out[:tope], max(0, len(out) - tope)
 
 
@@ -6089,6 +6093,7 @@ def _historial_de_nombre(k):
 
 def _pistas(p):
     """La columna «Pistas»: lo que ayuda a contestar."""
+    import decidir_pruebas as DP
     t, out = p['tipo'], []
     if t == 'Nombre desconocido':
         # ✍️ R17: quién se anotó así para ese evento, firmado por su cuenta (`_cuentas_insc()`)
@@ -6206,7 +6211,7 @@ def _pistas(p):
                 'la cuenta de %s (%d vez/veces, en %s)' % (_por_id.get(did) or _dueno_de_cuenta(did) or 'alguien fuera de la Lista',
                                                            n, ', '.join(sorted(svs))) for did, n, svs in _hs[:3]))
         # 📝 los que se anotaron a ese evento y no aparecen en la llave: el nombre desconocido suele ser uno de ellos
-        _sj, _mas = _anotados_sin_jugar(_num_evento(p))
+        _sj, _mas = _anotados_sin_jugar(_num_evento(p), nombre=p['detalle'])
         if _sj:
             out.append('📝 Se anotaron y no aparecen en la llave: %s%s' % (
                 ', '.join('«%s»%s' % (txt, ' (cuenta de %s)' % q if q else '') for txt, q in _sj),
@@ -6221,6 +6226,7 @@ def _pistas(p):
     elif t == 'Batalla sin ganador':
         mot = (p['match'] or '').strip()
         out.append(_MOTIVO.get(mot, mot) if mot else '')
+        out += DP.de_la_llave(p.get('link'))
         # 🕵️ y lo que no cuadró en vivo en esa batalla: quién rapeó de verdad (01/12/2026)
         _pb = partes_batalla(p.get('detalle'))
         if _pb:
@@ -6232,6 +6238,7 @@ def _pistas(p):
         m_ = str(p.get('match') or '')
         sv_ = m_[3:].split(' · ')[0].strip() if m_.startswith('sv ') and not _por_otro(m_) else ''
         out.append(('Su cuenta: ' + _cuenta(did, [sv_])) if _cuenta(did, [sv_]) else '')
+        out += DP.de_cuentas([('Su cuenta', did)])
     elif t == 'Alias posible':
         m = re.search(r"ya tiene ID (\d+), el log trae (\d+)", p['detalle'])
         m2 = re.search(r"^ID (\d+) ya pertenece", p['detalle'])
@@ -6241,27 +6248,37 @@ def _pistas(p):
             out += ['La de «%s»: ' % m4.group(1) + _cuenta(m4.group(3)), 'La de %s: ' % m4.group(2) + _cuenta(m4.group(4))]
             # 🪪 y si es de `se_anota_como_otra()`, la prueba contada hoy (⚠️ no le frena una pista rota a la pregunta)
             try:
-                out += _pistas_juntar(p['detalle'])
+                _pj4 = _pistas_juntar(p['detalle'])
+                out += _pj4
+                # 🗓️ con qué nombre se anota cada una, y si las dos se anotaron la misma noche (29/12/2026)
+                out += [x for x in DP.de_cuentas([('La de «%s»' % m4.group(1), m4.group(3)), ('La de %s' % m4.group(2), m4.group(4))])
+                        if not _pj4 or x.startswith('👥')]
             except Exception as e:                       # noqa: BLE001
                 print('   ⚠️ no pude armar las pistas de «%s» (%s)' % (p['detalle'][:40], str(e)[:60]))
         elif m:
             out += ['La que tiene: ' + _cuenta(m.group(1)), 'La otra: ' + _cuenta(m.group(2))]
+            out += DP.de_cuentas([('La que tiene', m.group(1)), ('La otra', m.group(2))])
         elif m2:
             out.append('Esa cuenta: ' + _cuenta(m2.group(1)))
         elif m3:
             out.append('Esa cuenta: ' + _cuenta(m3.group(3)))
+            out += DP.de_cuentas([('Esa cuenta', m3.group(3))])
     elif t == 'conflicto':
         # 🪪 las dos cuentas, con lo que se sabe de cada una (12/11/2026): la bandeja muestra la pregunta en una línea
         nuevo = p['detalle'].split(' = ', 1)[1].strip() if ' = ' in p['detalle'] else ''
         mv = re.search(r'(\d{6,})', p.get('match') or '')
-        for et, did in (('La que usó /card', nuevo), ('La de la Lista', mv.group(1) if mv else '')):
+        _dos = (('La que usó /card', nuevo), ('La de la Lista', mv.group(1) if mv else ''))
+        for et, did in _dos:
             if did.isdigit():
                 out.append('%s: https://discord.com/users/%s%s' % (et, did, (' · ' + _cuenta(did)) if _cuenta(did) else ''))
+        out += DP.de_cuentas(_dos)
     elif t == 'Vidas cargado':
         # cómo quedó: las batallas, el campeón y el orden en que cayeron
         out += [x.strip() for x in (p['match'] or '').split(' | ') if x.strip()]
     elif t == 'Bracket incompleto':
-        # lo que la llave sí dice: sus batallas, para decidir sin abrirla
+        # 🏆 lo que dice hoy el mensaje y si se le preguntó a quien organizó (29/12/2026), y después lo que la llave sí
+        # dice: sus batallas, para decidir sin abrirla
+        out += DP.de_la_llave(p.get('link'), opciones=p.get('opciones'))
         for x in (p['match'] or '').split(' | ')[1:5]:
             x = x.strip()
             out.append(x[:1].upper() + x[1:])
@@ -6507,7 +6524,7 @@ def _pregunta(p):
         dice = ('a «%s» lo buscó otra persona con /card%s (no lo usó él)' % (quien, ' en %s' % sv if sv and sv != '?' else '')
                 if _por_otro(match) else '«%s» usó /card%s' % (quien, ' en %s' % sv if sv and sv != '?' else ''))
         return ('%s y no está en la Lista de Raperos. Si ya '
-                'está con otro nombre, elígelo o escribilo: le pongo su '
+                'está con otro nombre, elígelo o escríbelo: le pongo su '
                 'Discord.%s' % (dice[0].upper() + dice[1:],
                                 '\nSu cuenta: https://discord.com/users/%s' % did
                                 if did.isdigit() else ''),
@@ -6576,13 +6593,17 @@ def _pregunta(p):
         # 🏆 Dlx, 13/10/2026: *«¿cómo digo quién ganó ahí si no me deja seleccionar al ganador?»*. «Ganó X» por cada
         # lado de la ÚLTIMA ronda que trae la llave; lo aplica `llaves_a_entrada.con_campeon()`
         ult, _b = ultima_ronda(match)
-        gan = _candidatos_campeon(match)
+        # ⚠️ «Ganó SEMI 1» no es una respuesta: saldría campeón un lugar vacío (WOF #819, 29/12/2026)
+        if os.path.join(BASE, 'bot') not in sys.path:
+            sys.path.append(os.path.join(BASE, 'bot'))
+        import nombres as _NB
+        gan = [x for x in _candidatos_campeon(match) if not _NB.es_casillero(x)]
         if not gan:
             return ('Esta llave no dice quién ganó y lleva más de 12 h sin '
                     'cambios, así que no sumó nada. ¿Cuenta?',
                     '—', ['No cuenta', 'La completo en Discord'])
         return ('Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién '
-                'salió campeón, elegilo: %s. Si no, ¿cuenta?%s' % (
+                'salió campeón, elígelo: %s. Si no, ¿cuenta?%s' % (
                     como_cobra(ult), ' A los %d días sin campeón, el ciclo la carga solo: los dos finalistas cobran el '
                     'promedio de 1.º y 2.º.' % SIN_CAMPEON_DIAS if ult == 'final' else ' A los %d días sin final, el ciclo '
                     'la carga sola: los de las semis cobran la semifinal.' % SIN_CAMPEON_DIAS if ult == 'semifinal' else ''),
@@ -6616,7 +6637,8 @@ def _pregunta(p):
     if t == 'Evento dudoso' and str(p.get('origen') or '').strip().lower() == 'lector: espera a dlx':
         # ⚠️ «No cuenta» sólo si la pregunta es de sacarlo (#831, la plantilla vacía): en las demás borraría el evento entero
         return ((match or det).strip(), '—',
-                ['No cuenta' if '«No cuenta» =' in match else 'Sí cuenta', 'Dejar para después'])
+                # …y el «no» (29/12/2026): sin él, a la que no había que corregir sólo se le podía decir «después»
+                ['No cuenta' if '«No cuenta» =' in match else 'Sí cuenta', 'Está bien así', 'Dejar para después'])
     if t == 'Evento dudoso':
         return ('Algo raro al puntuar: %s' % det, '—',
                 ['Está bien así', 'Hay que revisarlo'])
@@ -7544,7 +7566,7 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
             x = _persona(dato, padron, akas)
             if x is None:
                 estados[p['id']] = ('⚠️ no encontré «%s» en la Lista de '
-                                    'Raperos: escribilo como figura ahí' % dato)
+                                    'Raperos: escríbelo como figura ahí' % dato)
                 continue
             real = x.get('raw') or x.get('full')
             if p['tipo'] == 'alta':
@@ -8092,6 +8114,8 @@ def para_web(preguntas, staff=()):
     except (OSError, ValueError):
         fin = {}
     ll = _llaves_t1()
+    import decidir_pruebas as DP
+    por_id = _lista_por_id()
     for tit, ps in secciones([p for p in preguntas if p['tipo'] != 'Reporte']):
         for p in ps:
             link = str(p.get('link') or '')
@@ -8101,8 +8125,14 @@ def para_web(preguntas, staff=()):
             # 🧠 …o lo que parece por las pruebas (`bot/decidir_ia.py`): va primera y con su porqué
             if not sug and _pista_ia(p):
                 sug = _propuestas()['sugiere'][p['id']]['r']
-            out.append({'id': p['id'], 'tipo': p['tipo'], 'sec': str(tit)[:120], 'que': str(p.get('que') or '')[:400],
-                        'pistas': '\n'.join(x for x in ('💡 ' + porque[:280] if porque else '', _pista_vigila(p), _pi(p)) if x)[:900],
+            lg_ = LIGA_FIN_RE.match(str(p.get('detalle') or '')) or TABLA_LIGA_RE.match(str(p.get('detalle') or ''))
+            out.append({'id': p['id'], 'tipo': p['tipo'], 'sec': str(tit)[:120],
+                        # 🏆 de qué liga es (29/12/2026): hay dos «FMS España», y por el nombre se mostraba la tabla de la otra
+                        'liga': lg_.group(1) if lg_ else '',
+                        # ✂️ 900 y 1.600 (29/12/2026): con 400, 20 de 114 llegaban cortadas justo donde dice qué hace cada respuesta.
+                        # Y las pistas en el orden en que ayudan, sin números de cuenta (`decidir_pruebas.para_leer()`)
+                        'que': DP.sin_ids(p.get('que'), por_id)[:900],
+                        'pistas': DP.para_leer('\n'.join(x for x in ('💡 ' + porque[:280] if porque else '', _pi(p), _pista_vigila(p)) if x), por_id)[:1600],
                         'opciones': [str(x)[:80] for x in p.get('opciones') or []][:14],
                         'link': link if link.startswith('https://discord.com/') else '',
                         'libre': p['tipo'] == 'Nombre desconocido',
@@ -9058,9 +9088,10 @@ def _self_check():
        '«¿es la misma persona?» se contesta con «es la misma» u «otra», y cierra')
     _DATOS.update({'servidores_de': {'146': ['DRA', 'FFA']}, 'dra': {'146'},
                    'padron': [{'raw': 'Shadow', 'discord_id': '146'}], 'temporada_pool': []})
-    ok(_pistas(_alias) == 'La que tiene: en DRA y FFA · Miembro de DRA · en la Lista como Shadow'
-       '\nLa otra: no está en ningún servidor de la Liga',
-       'las pistas dicen qué es cada cuenta')
+    ok(_pistas(_alias).startswith('La que tiene: en DRA y FFA · Miembro de DRA · en la Lista como Shadow'
+                                  '\nLa otra: no está en ningún servidor de la Liga')
+       and '🗓️ La otra nunca se anotó en un evento' in _pistas(_alias),
+       'las pistas dicen qué es cada cuenta, y con qué nombre se anota')
     # 🔑 el nombre desconocido que es el apodo de alguien de la Lista
     _DATOS.clear()
     _DATOS.update({'apodos': {'kulrw': {'500'}, 'sol': {'7', '8'}},
@@ -9138,7 +9169,7 @@ def _self_check():
     ok(interpretar(dud, 'Sí cuenta') == ('evento', 'cuenta'),
        '«Sí cuenta» destraba un evento retenido')
     _esp = dict(dud, origen='lector: espera a Dlx', match='¿MARTINES es MARTINEZ? «Sí cuenta» = así. Queda como está')
-    ok(_pregunta(_esp)[2] == ['Sí cuenta', 'Dejar para después'] and 'MARTINES' in _pregunta(_esp)[0]
+    ok(_pregunta(_esp)[2] == ['Sí cuenta', 'Está bien así', 'Dejar para después'] and 'MARTINES' in _pregunta(_esp)[0]
        and interpretar(_esp, 'Sí cuenta') == ('evento', 'cuenta'),
        '⏸️ la que espera a Dlx dice su pregunta y trae «Sí cuenta»')
     # 🔬 la prueba de la IA: su sección es la del evento, y ninguna respuesta toca nada
@@ -9150,7 +9181,7 @@ def _self_check():
     ok([interpretar(_sl, x)[0] for x in _sl['opciones']] == ['segunda'] * 3 and interpretar(_sl, 'Dejar para después')[0] == 'esperar'
        and all(interpretar(_sl, x)[0] == 'error' for x in ('No cuenta', 'Sí cuenta', 'Ganó Ana', 'Es Ana', 'Es alguien nuevo', 'Es un troll')),
        '🔬 …y sólo acepta sus tres respuestas: ninguna mueve un evento, una batalla ni un nombre')
-    ok(_pregunta(dict(_esp, match='es una plantilla. «No cuenta» = sacarla'))[2] == ['No cuenta', 'Dejar para después']
+    ok(_pregunta(dict(_esp, match='es una plantilla. «No cuenta» = sacarla'))[2] == ['No cuenta', 'Está bien así', 'Dejar para después']
        and interpretar(_esp, 'No cuenta') == ('evento', 'no cuenta'), '⏸️ y si lo que hay que hacer es sacarlo, trae «No cuenta» y no «Sí cuenta»')
     ok(interpretar(dud, 'Dejar para después')[0] == 'esperar',
        '«Dejar para después» la deja abierta')

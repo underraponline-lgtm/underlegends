@@ -39,3 +39,10 @@
 #sfm .pp-f li>div:first-child{flex:1 1 100%}
 }
 #sfm .pp-b{grid-column:2/-1}
+/* las mismas cajas en la columna angosta de Decisiones y Reportes: el botón va debajo del nombre, y el buscador ocupa su renglón */
+#sfm .dx-la .sf-fo.tres { grid-template-columns: 1fr 1fr; }
+#sfm .dx-la .sf-fo.tres > :first-child { grid-column: 1 / -1; }
+#sfm .dx-la .sf-fo.tres > * { min-width: 0; width: 100%; }
+#sfm .dx-la .sf-fs li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+#sfm .dx-la .sf-fs li > .sf-b { grid-column: 2; justify-self: start; }
+#sfm .dx-la .sf-aj li { display: grid; gap: 8px; }

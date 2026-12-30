@@ -19791,9 +19791,11 @@ export class Avisos {
   decidirEstados(d) {
     const ps = (Array.isArray(d && d.preguntas) ? d.preguntas : []).slice(0, 150).filter((p) => p && typeof p.id === 'string'
       && p.id.length <= 60).map((p) => ({ id: p.id, tipo: String(p.tipo || '').slice(0, 40), sec: String(p.sec || '').slice(0, 120),
-      que: String(p.que || '').slice(0, 400), pistas: String(p.pistas || '').slice(0, 900),
+      que: String(p.que || '').slice(0, 900), pistas: String(p.pistas || '').slice(0, 1600),
       opciones: (Array.isArray(p.opciones) ? p.opciones : []).slice(0, 14).map((x) => String(x).slice(0, 80)),
       link: /^https:\/\/discord\.com\//.test(String(p.link || '')) ? String(p.link) : '', libre: p.libre === true,
+      // 🏆 de qué liga es: dos comunidades pueden tener una con el mismo nombre
+      liga: /^[\w-]{1,60}$/.test(String(p.liga || '')) ? String(p.liga) : '',
       // 🔎 para los filtros (13/10/2026): el grupo y la importancia (`decidir.GRUPO`, `decidir.IMPORTANCIA`). ⚠️ Esto se
       // los comía, así que el filtro de importancia nunca tenía con qué
        grupo: String(p.grupo || '').slice(0, 40), imp: ['alta', 'media', 'baja'].includes(p.imp) ? p.imp : '',

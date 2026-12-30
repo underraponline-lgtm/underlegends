@@ -27,7 +27,7 @@ const ROLES_UNO = 3; // los de un solo nivel (los roles, Fundador, Líder de cre
 // 🛡️ LOS DE UN SOLO NIVEL, CADA UNO CON SU COLOR Y EN ESCUDO (Dlx, 25/10/2026: «desde aquí lejos no puedo entender los
 // emblemas que tengo… simplemente que son dorados»). Todos salían en el Oro de los niveles, y cinco círculos dorados
 // iguales no dicen nada. El escudo no es ninguna forma de nivel: se lee como «rol», no como «llegó a Oro»
-const ROL_COLOR = {
+export const ROL_COLOR = {
   admin: '#FF5A5F', moderador: '#3B82F6', asistente: '#29B298', socio: '#A78BFA', staff: '#F59E0B', organizador: '#22C55E',
   jurado: '#CBD5E1', host: '#EC4899', fundador: '#A3E635', lider: '#E41373',
 };

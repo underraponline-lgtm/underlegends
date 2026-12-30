@@ -4367,7 +4367,7 @@ export const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
 // 🧮 LO QUE PAGA CADA RESPUESTA (Dlx, 11/11/2026, la maqueta de ✅ Decidir: «Dale, arma A»). Lo calcula el ciclo
 // (`decidir.efectos()`): qué cobra DE ESA RONDA cada uno de los que no siguen. Acá se muestra sólo a quien le cambia algo
 // según la respuesta: el resto cobra lo mismo pase lo que pase
-const NO_JUGO = 'No se disputó';
+const NO_JUGO = 'No se jugó'; // ⚠️ es la clave que manda el ciclo (sheet/decidir.py), no el texto que se ve
 export function varian(p) {
   const por = {};
   for (const [k, xs] of Object.entries((p && p.efectos) || {})) {

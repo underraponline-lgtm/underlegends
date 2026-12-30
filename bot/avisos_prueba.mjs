@@ -2102,6 +2102,10 @@ const ok = (cond, que, det) => {
     const pef = (o.leer('decidir_preguntas') || {}).preguntas[0];
     ok(def.ok && pef.efectos['Ganó A'][0][1] === 2000 && pef.efectos['Ganó A'][1][1] === 0 && !('mal' in pef.efectos) && pef.igual
       && pef.vence === 123 && pef.sug === 'Ganó A', 'las preguntas guardan qué paga cada respuesta, cuándo vencen y la sugerencia', JSON.stringify(pef));
+    // 🏆 de qué liga es (hay dos «FMS España») y la pregunta entera, sin cortar donde dice qué hace cada respuesta (29/12/2026)
+    o.decidirEstados({ preguntas: [Object.assign({}, PS[0], { liga: 'lkr-fms-espana', que: 'a'.repeat(700) }), Object.assign({}, PS[1], { liga: '<b>' })] });
+    const pl2 = (o.leer('decidir_preguntas') || {}).preguntas;
+    ok(pl2[0].liga === 'lkr-fms-espana' && pl2[0].que.length === 700 && pl2[1].liga === '', 'cada pregunta dice de qué liga es, y no llega cortada');
     o.decidirEstados({ preguntas: PS });
     o.decidirEstados({ preguntas: PS.slice(0, 1) });     // la b1 se aplicó: ya no está
     const ciclo2 = o.decidirCiclo();

@@ -9,6 +9,7 @@ import { aQuienSigo, limpio, num } from '../../liga.js';
 import { multAhora, pasePost, pedirPase } from '../../pase.js';
 import { pedirDrops } from '../../drops.jsx';
 import { Boton, Cara, Tarjeta } from '../piezas.jsx';
+import { tres } from '../tres.js';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { quieto, useAngosta } from './videos_datos.jsx';
 import { entrar } from './tienda_util.jsx';
@@ -136,14 +137,6 @@ export function Portada({ liga, M, ir, bajar, alNivel, alCielo }) {
 }
 
 // ── la gira en 3D ──
-const THREE_U = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-const THREE_S = 'sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';
-let tresP = null;
-const tres = () => {
-  if (window.THREE) return Promise.resolve();
-  if (!tresP) tresP = new Promise((si, no) => { const s = document.createElement('script'); s.src = THREE_U; s.integrity = THREE_S; s.crossOrigin = 'anonymous'; s.onload = si; s.onerror = () => { tresP = null; no(new Error('sin 3D')); }; document.head.append(s); });
-  return tresP;
-};
 const POR = 20, VAL = { s: 4, c: 3, b: 2 }, VINC = { s: 'Sigues', c: 'Tu crew', b: 'Ya batallaron' };
 /** Quién se ve: hasta 20 por parada. Primero los tuyos, después los de tu nivel, repartidos para que ningún nivel quede solo */
 function elige(L, yo, tuyos) {

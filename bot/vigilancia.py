@@ -245,7 +245,8 @@ ICONO = {'firma': '✍️', 'anotó': '✍️', 'bandera': '🚩', 'a la vez': '
 
 def contado(o):
     """Una observación en una línea: «✍️ 29/10 · FFA: …»."""
-    return '%s %s · %s%s: %s' % (ICONO.get(o['que'], '•'), _dia(o['t']), o['sv'], ' #' + o['n'] if o['n'] else '',
+    # ⚠️ la que no tiene hora guardada no dice día: salía «31/12», que es el cero (29/12/2026, 21 casos)
+    return '%s %s%s%s: %s' % (ICONO.get(o['que'], '•'), _dia(o['t']) + ' · ' if o['t'] else '', o['sv'], ' #' + o['n'] if o['n'] else '',
                                  o['txt'] if o['q'] in o['txt'] else '%s, %s' % (o['q'], o['txt']))
 
 

@@ -173,3 +173,11 @@
 }
 .ztu .aj-ap span{gap:8px}.ztu .aj-ap label{vertical-align:top}
 @media(max-width:740px){.ztu{font-size:17px}}
+/* el buscador de Ajustes, como el dibujo: ejemplos, ULAYA y la fila que buscabas en amarillo */
+.ztu #zrs .bul{justify-content:flex-start;background:#111;color:#fff}.ztu #zrs .bul small{color:#d8d8d4}.ztu #zrs .bul img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.ztu .bej{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 16px}.ztu #zrs .bej button{width:auto;min-height:46px;padding:0 14px;background:#111;color:#fff;font-weight:800;font-size:16px}
+@media(hover:hover){.ztu #zrs .bul:hover,.ztu .bej button:hover{filter:brightness(1.15)}}
+.ztu .bus1{background:var(--a)!important;color:#111!important;box-shadow:0 0 0 10px var(--a);position:relative;z-index:1}
+.ztu .bus1 b,.ztu .bus1 small,.ztu .bus1 legend,.ztu .bus1 label{color:#111!important}
+.ztu .bus1 .zsw input,.ztu .bus1 input[role=switch]:not(:checked){background:#111}
+.ztu .zra2.bus1 span{color:#fff}.ztu .zra2.bus1 input:checked+span{color:#111}

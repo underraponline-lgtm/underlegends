@@ -21,10 +21,12 @@ import { Bandera, Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { FONDOS, ponAjx, tono, useAjx } from '../ajustes_nueva.js';
 import { PRUEBA_DIAS, abrirPremium, estadoPrueba } from '../premium.jsx';
 import { Ventana } from '../ventana.jsx';
+import { VentanaInstalar, VentanaPais, VentanaRecuperar } from '../ventanas_cuenta.jsx';
 import { abrirTemas, temaPuesto, useExtras } from '../extras.js';
 import { Muestra, mios, nomTema } from '../temas_piezas.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { armarCal, hacerEstado, tituloDe } from './eventos_util.jsx';
+import { EJEMPLOS, buscador } from './cuenta_buscar.js';
 import { gpsGuardado, guardarGps, hoyET, sin } from './plazas_util.jsx';
 import { AvisosPorTipo, BajarDatos, Bloqueados, Dispositivos, QuienComenta, RetosYDuplas, cuantos, resReta, useAnotado, useGustos } from './cuenta_gustos.jsx';
 import cssHoy from './cuenta_hoy.css?inline';
@@ -131,7 +133,7 @@ const VID_ERR = { sin_verificar: 'Sólo los verificados pueden sumar videos.', l
 function TusVideos({ abrir }) {
   const manda = (url) => (!url ? 'Pega un enlace de YouTube.' : fetch('/api/avisos/mis-videos', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: 'pedir', url }) })
     .then((r) => r.json().catch(() => ({})).then((j) => (r.ok ? 'Recibido. Se revisa en la próxima media hora.' : VID_ERR[j.error] || 'No se pudo. Prueba de nuevo.'))));
-  return <><Ca t="Agrega una batalla tuya" ph="Enlace de YouTube" b="Mandar el video" alMandar={manda} /><Ir t="Los que ya mandaste" d="Mira cómo quedó cada uno" onClick={() => abrir('perfil')} /><Ir t="Un video no es mío" d="Dínoslo y lo quitamos" onClick={() => abrir('algo-mal')} /></>;
+  return <><Ca t="Agrega una batalla tuya" ph="Enlace de YouTube" b="Mandar el video" alMandar={manda} /><Ir t="Los que ya mandaste" d="Mira cómo quedó cada uno" onClick={() => abrir('perfil')} /><Ir t="Un video no es mío" d="Dínoslo y lo quitamos" href="#/soporte" /></>;
 }
 
 /** Tu ciudad: se busca entre las que tienen plazas y queda en este dispositivo. Prender el aviso (Premium) sí manda el punto, redondeado */
@@ -328,7 +330,7 @@ function Privacidad({ dc, est, abrir, gu }) {
   const dice = (p) => p.then(setMsg);
   return (
     <>{B && !B.error ? <Sw t="No publicar mis batallas" d="Algunas salen en YouTube, Instagram y otras redes. Si lo enciendes, las tuyas no, y en la página sólo las oyen tú y tus rivales" v={B.no} quieto={b.va} alCambiar={(x) => { if (W.cuentaMisBatallas) W.cuentaMisBatallas(x); }} /> : null}
-      <p className="zbat">Basta con que lo pida uno de los que rapearon, y vale desde que lo enciendes. Tus puntos cuentan igual. ¿Ya hay un video tuyo? <button type="button" className="lk" onClick={() => abrir('algo-mal')}>Escríbenos y lo sacamos</button></p>
+      <p className="zbat">Basta con que lo pida uno de los que rapearon, y vale desde que lo enciendes. Tus puntos cuentan igual. ¿Ya hay un video tuyo? <a className="lk" href="#/soporte">Escríbenos y lo sacamos</a></p>
       {F && !F.error ? <Sw t="Ocultar mi foto" d={F.mods ? 'La quitó el equipo de la Liga. Si fue un error, escríbenos' : 'Tus tarjetas salen con una silueta. Tarda unos minutos en verse'} v={F.oculta} quieto={!!F.mods || e.va} alCambiar={(x) => { if (W.cuentaMiFoto) W.cuentaMiFoto(x); }} /> : null}
       {F && F.video ? <Sw t="Usar una foto mía en los videos" d="Si lo apagas, los videos no usan la foto que te haya puesto la Liga" v={!F.video.no} quieto={e.va} alCambiar={(x) => { if (W.cuentaMiFoto) W.cuentaMiFoto(undefined, x); }} /> : null}
       {cara != null ? <Sw t="Dejar que la Liga comente con mi foto" d="Sales con la etiqueta «simulado». Si lo apagas, no apareces en ninguno" v={cara} alCambiar={(x) => dice(ponCara({ quiero: x }))} /> : null}
@@ -349,12 +351,12 @@ function Seguridad({ gu }) {
   );
 }
 const EST_P = { '': 'En revisión', si: 'Aprobado', hecho: 'Resuelto', no: 'No se aprobó', no_pude: 'Falta un paso' };
-function Soporte({ dc, abrir }) {
-  const [ped] = useRemoto(dc, '/api/avisos/mis-pedidos', (s) => s.pedidos || []);
+function Soporte({ ped, abrir, ir }) {
   const p = (ped || []).find((x) => !x.estado) || (ped || [])[0];
   return (
     <>{p ? <div className="ajs"><p><b>{EST_P[p.estado || ''] || 'En revisión'}</b>Lo último que pediste</p></div> : null}
-      <Ir t="Pedir ayuda" d="Un resultado, un premio, tu país o un video" onClick={() => abrir('algo-mal')} />
+      <Ir t="Pedir ayuda" d="Un resultado, un premio, tu país o un video" onClick={() => ir('soporte')} />
+      <Ir t="Cambiar de país" d="Lo revisa el equipo" onClick={() => abrir('pais')} /><Ir t="Recuperar una cuenta de antes" d="Tu historial pasa a esta" onClick={() => abrir('recuperar')} />
       <Ir t="Cómo funciona la Liga" d="La guía completa" href="#/guia" /><Ir t="Volver a ver la introducción" d="Desde el principio" href="#/entrada" />
       <Ir t="Novedades" d="Lo que cambió en la página" href="#/cambios" /><Ir t="Términos" d="Las reglas de la página" href="/terminos" /></>
   );
@@ -362,7 +364,7 @@ function Soporte({ dc, abrir }) {
 
 // un link de la cuenta de hoy (`#/cuenta/<parte>`), en su cuadro de ahora
 const ALIAS = { fondos: 'fondo', gente: 'crew', app: 'instalar', ayuda: 'algo-mal', temas: 'pagina', apariencia: 'pagina', introduccion: 'algo-mal', novedades: 'algo-mal', legal: 'algo-mal', guia: 'algo-mal', resumen: '', cuenta: '' };
-const TIT = { fondo: 'Tu imagen', perfil: 'Tus fotos, redes y videos', servidor: 'Tu servidor', crew: 'Tu crew', siguiendo: 'Tu gente', instalar: 'Instalar la app', 'algo-mal': 'Soporte' };
+const TIT = { fondo: 'Tu imagen', perfil: 'Tus fotos, redes y videos', servidor: 'Tu servidor', crew: 'Tu crew', siguiendo: 'Tu gente' };
 const mayus = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -386,6 +388,10 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   const acc = nAx ? (nAx === 1 ? '1 prendido' : nAx + ' prendidos') : aj.letra ? 'Letra ' + LETRAS[aj.letra][1].toLowerCase() : 'Normal';
   const tema = temaPuesto() ? nomTema(liga, temaPuesto()) : X.m != null || X.v != null || X.f ? 'La tuya' : 'La Liga';
   const abrir = setVen;
+  // lo que ya pidió: sale en «Soporte» y dice si su cambio de país sigue en revisión
+  const [peds, setPeds] = useState(null);
+  const verPeds = () => { if (dc && W.conCuenta) Promise.resolve(W.conCuenta('/api/avisos/mis-pedidos', {})).then((j) => { if (j && Array.isArray(j.pedidos)) setPeds(j.pedidos); }).catch(() => {}); };
+  useEffect(verPeds, [dcId]); // eslint-disable-line react-hooks/exhaustive-deps
   const gu = useGustos(dc), an = useAnotado(dc), gG = gu[0] && gu[0].g, nAv = cuantos(gu[0], avisos, an[0]), nSes = ((gu[0] && gu[0].ses) || []).length, nBl = ((gu[0] && gu[0].bloq) || []).length;
   const fondos = useFondos(), fPer = { auto: 'El de la Liga', bandera: 'Tu bandera', servidor: 'Tu servidor', crew: 'Tu crew', mia: 'Tu imagen' }[eleccion(fondos && fondos[k], 'perfil')] || 'El de la Liga';
   const crL = liga.crewDe ? liga.crewDe(liga.T[k] || yo) : null;
@@ -422,7 +428,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
         : <><p><b>Todavía no tienes Premium.</b> Con él personalizas la página, subes tu propio fondo, ves todas las plazas y ganas otro premio en cada nivel del Pase.</p><button type="button" className="bt k" onClick={abrirPremium}>{conPrueba(dc)}</button></>)] : null,
       dc ? ['privacidad', 'Privacidad y datos', 'ocultar foto comentarios datos batallas publicar grabar videos borrar', est.MIBATS && est.MIBATS.no ? 'Tus batallas no se publican' : gG ? 'Comentan: ' + { t: 'todos', s: 'quien yo sigo', n: 'nadie' }[gG.comentan] : 'Tu foto y tus batallas', () => <Privacidad dc={dc} est={est} abrir={abrir} gu={gu} />] : null,
       dc ? ['seguridad', 'Seguridad', 'dispositivos sesión cerrar celular borrar cuenta', nSes > 1 ? nSes + ' dispositivos' : 'Este dispositivo', () => <Seguridad gu={gu} />] : null,
-      ['algo-mal', 'Soporte', 'ayuda país error guía novedades términos cuenta perdida introducción premio hackearon', 'Pide ayuda', () => <Soporte dc={dc} abrir={abrir} />],
+      ['algo-mal', 'Soporte', 'ayuda país error guía novedades términos cuenta perdida introducción premio hackearon', 'Pide ayuda', () => <Soporte ped={peds} abrir={abrir} ir={ir} />],
     ]],
   ].map((g) => [g[0], g[1], g[2], g[3].filter(Boolean)]).filter((g) => g[3].length);
   const todos = G.reduce((xs, g, i) => xs.concat(g[3].map((c) => ({ id: c[0], t: c[1], pal: c[2], d: c[3], g: i, gt: g[0] }))), []);
@@ -450,13 +456,26 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   // el buscador: las palabras con que la gente lo diría; aguanta tildes y mayúsculas
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
-  const res = useMemo(() => {
-    const n = llano(q).trim();
-    if (n.length < 2) return null;
-    const ws = n.split(/\s+/);
-    return todos.filter((c) => { const p = llano(c.t + ' ' + c.pal); return ws.every((w) => p.indexOf(w) >= 0); }).slice(0, 6);
-  }, [q, todos.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const elegir = (c) => { setQ(''); setSel(0); llevar(c.id); };
+  const [foco, setFoco] = useState(false);
+  const caja = useRef(null);
+  const halla = useMemo(() => buscador(todos), [todos.map((c) => c.id).join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const res = useMemo(() => (q.trim().length < 2 ? null : halla(q)), [q, halla]);
+  // lleva a la fila que buscaba: su cuadro abierto y ella en amarillo un momento
+  const elegir = (c) => {
+    setQ(''); setSel(0); setFoco(false); if (caja.current) caja.current.blur();
+    if (c.ir === '!salir') { const b = lista.current && lista.current.closest('.an').querySelector('.zsl button'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); } return; }
+    if (c.ir) { ir(c.ir); return; }
+    llevar(c.c);
+    setTimeout(() => {
+      const cu = lista.current && lista.current.querySelector('[data-a="' + c.c + '"]');
+      const f = cu && [...cu.querySelectorAll('.zsw,.zra2,.zro,.zfr2')].find((r) => { const l = r.querySelector('legend,b,label'); return l && l.firstChild && String(l.firstChild.textContent).trim().indexOf(c.t) === 0; });
+      if (!f) return;
+      setMarca(''); f.classList.add('bus1');
+      const y = f.getBoundingClientRect(); if (y.top < 140 || y.bottom > window.innerHeight - 150) f.scrollIntoView({ block: 'center' });
+      const x = f.matches('button,a') ? f : f.querySelector('input:checked,input'); if (x) x.focus({ preventScroll: true });
+      setTimeout(() => f.classList.remove('bus1'), 3200);
+    }, 180);
+  };
 
   // verificarse va solo, a todo el ancho: es un trámite, no un ajuste más
   if (abre === 'verificar') {
@@ -469,14 +488,22 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   return (
     <div className="ztu"><div id="aju"><section className="zaj" id="zaj" aria-labelledby="t12"><div className="an">
       <div className="ajx-h"><h2 id="t12">Ajustes</h2>
-        <form id="zab" role="search" onSubmit={(e) => { e.preventDefault(); if (res && res[sel]) elegir(res[sel]); }}><label className="ocu" htmlFor="zbu">Buscar en tus ajustes</label>
-          <input id="zbu" type="text" inputMode="search" placeholder="Dime qué quieres cambiar" autoComplete="off" enterKeyHint="search" role="combobox" aria-expanded={!!res} aria-controls="zrs" aria-autocomplete="list" value={q}
-            onChange={(e) => { setQ(e.target.value); setSel(0); }}
+        <form id="zab" role="search" onSubmit={(e) => { e.preventDefault(); if (res && res[sel]) elegir(res[sel]); }} onMouseDown={(e) => { if (e.target.closest('button')) e.preventDefault(); }}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFoco(false); }}><label className="ocu" htmlFor="zbu">Buscar en tus ajustes</label>
+          <input id="zbu" ref={caja} type="text" inputMode="search" placeholder="Dime qué quieres cambiar" autoComplete="off" enterKeyHint="search" role="combobox" aria-expanded={foco} aria-controls="zrs" aria-autocomplete="list" value={q}
+            onFocus={() => setFoco(true)} onClick={() => setFoco(true)} onChange={(e) => { setQ(e.target.value); setSel(0); setFoco(true); }}
             onKeyDown={(e) => {
-              if (e.key === 'Escape') setQ('');
+              if (e.key === 'Escape') { setFoco(false); setQ(''); }
               else if (res && res.length && e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => (s + 1) % res.length); } else if (res && res.length && e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => (s + res.length - 1) % res.length); }
             }} />
-          {res ? <div id="zrs" role="listbox" aria-label="Lo que encontré">{res.length ? res.map((c, i) => <button type="button" key={c.id} role="option" aria-selected={i === sel} onClick={() => elegir(c)}><span><b>{c.t}</b><small>{c.d}</small></span><em>{c.gt}</em></button>) : <p>No encontré nada con eso. Prueba con otra palabra.</p>}</div> : null}
+          {foco && !ven ? (
+            <div id="zrs">
+              {!res ? <><p>Dilo como quieras. Por ejemplo:</p><div className="bej">{EJEMPLOS.map((x) => <button type="button" key={x} onClick={() => { setQ(x); setSel(0); if (caja.current) caja.current.focus(); }}>{x}</button>)}</div></>
+                : <>{res.length ? <div role="listbox" aria-label="Ajustes que encontramos">{res.map((c, i) => <button type="button" key={c.t} id={'zr' + i} role="option" aria-selected={i === sel} tabIndex={-1} onClick={() => elegir(c)}><span><b>{c.t}</b><small>{c.d}</small></span></button>)}</div>
+                  : <p>No encontré un ajuste para «{q.trim()}».</p>}
+                <button type="button" className="bul" onClick={() => { const t = q.trim(); setFoco(false); setTimeout(() => W.dispatchEvent(new CustomEvent('lg:ulaya', { detail: t })), 0); }}><img src="/pj/ulaya.webp" alt="" /><span><b>{res.length ? '¿No es eso?' : 'Que te ayude ULAYA'}</b><small>Pregúntale a ULAYA con esas palabras</small></span></button></>}
+            </div>
+          ) : null}
         </form></div>
       <div id="zix" role="group" aria-label="Qué quieres ajustar">{G.map((x, i) => <button type="button" key={x[0]} className={'ajb ajb' + ['Tú', 'Tu gente', 'La página', 'Tu cuenta'].indexOf(x[0])} aria-pressed={i === grupo} onClick={() => { setGrupo(i); setMarca(''); }}><span className="ajd">{x[1]}</span><strong className="gr">{x[0]}</strong><small>{x[2]}</small></button>)}</div>
       <div id="zpl"><div className="ajcs aj1" ref={lista} aria-live="polite" key={grupo}>
@@ -492,7 +519,10 @@ export default function Ajustes({ liga, dc, abre, ir }) {
       </div></div>
       {dc ? <div className="zsl"><button type="button" className="lk" onClick={salir}>Salir de mi cuenta</button></div> : null}
     </div></section></div>
-      <Ventana abierta={!!ven} alCerrar={() => setVen('')} k="a" titulo={TIT[ven] || ''}>{ven ? <Hoy css={CSS_HOY}><Parte id={ven} liga={liga} dc={dc} sinServidor /></Hoy> : null}</Ventana>
+      <VentanaInstalar abierta={ven === 'instalar'} alCerrar={() => setVen('')} />
+      <VentanaPais abierta={ven === 'pais'} alCerrar={() => setVen('')} dc={dc} cc={yo && yo.cc} nombre={nom} pedido={(peds || []).find((x) => x.tipo === 'pais' && !x.estado)} alMandar={verPeds} />
+      <VentanaRecuperar abierta={ven === 'recuperar'} alCerrar={() => setVen('')} dc={dc} liga={liga} alMandar={verPeds} />
+      <Ventana abierta={!!TIT[ven]} alCerrar={() => setVen('')} k="a" titulo={TIT[ven] || ''}>{ven && TIT[ven] ? <Hoy css={CSS_HOY}><Parte id={ven} liga={liga} dc={dc} sinServidor /></Hoy> : null}</Ventana>
     </div>
   );
 }

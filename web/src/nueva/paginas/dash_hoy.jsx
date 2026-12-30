@@ -9,8 +9,11 @@ import { atencion, desdeVisita, leerVisita, useControlLigas } from '../../dashbo
 import { hora as horaDe, limpio, siglaDe, utc } from '../../liga.js';
 import { armarCal, escena, hacerEstado, tituloDe } from './eventos_util.jsx';
 import Decidir from './dash_decidir.jsx';
+import { PARTES } from './dash_partes.js';
+import css from './dash_hoy.css?inline';
+import { usarCss } from '../../css.js';
 import { Bt, Caja, Colum, Lo, cls, mil, nomSv, pide, pl } from './dash_nucleo.jsx';
-import { cuentas, diaET, dsem, iso, ms, useSemanas } from './dash_consola.jsx';
+import { Ventana, cuentas, diaET, dsem, iso, ms, useSemanas } from './dash_consola.jsx';
 
 const D2 = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'], DL = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], T4 = 4;
 // a qué parte de ahora va cada área del Dashboard de antes, para lo que «pide atención»
@@ -80,14 +83,26 @@ function Resumen({ D, S, ag, logs, prev }) {
   );
 }
 
+/** El detalle entero de un aviso, renglón por renglón; si habla de una liga, su nombre la abre */
+function Detalle({ D, x, cerrar }) {
+  const ls = ((D.liga.d.ligas || {}).ligas) || [], P = PARTES.find((p) => p[0] === x.a.split('/')[0]);
+  const de = (s) => { const m = ls.filter((l) => s.startsWith(l.n + ' ') || s.startsWith(l.n + ':')); return m.length === 1 ? m[0] : null; };
+  return (
+    <div className="dhc" style={{ display: 'contents' }}><Ventana t={x.t} cerrar={cerrar}><ul className="dh-ls">{x.s.split(' · ').map((s) => { const l = de(s); return <li key={s}>{l ? <><button type="button" onClick={() => D.ir('ligas/' + encodeURIComponent(l.id))}>{l.n}</button>{s.slice(l.n.length)}</> : s}</li>; })}</ul>
+      {P && x.a !== 'hoy' && D.hay[P[0]] ? <Bt k="w" onClick={() => { cerrar(); D.va(x.a); }}>{'Ir a ' + P[1]}</Bt> : null}</Ventana></div>
+  );
+}
+
 /** «Para que lo sepas»: lo que falla, lo que está en pausa y lo que hay que revisar; si no hay nada, lo de mañana */
 function Sepas({ D, ag, logs }) {
-  const puede = D.ve('ajustes'), ctl = useControlLigas(puede), man = ag.prox.filter((x) => diaET(x.t) === iso(ms(diaET()) + 864e5)).length, [pag, setPag] = useState(0);
+  usarCss('n-dash-sepas', css);
+  // cada quien ve lo suyo: al moderador y al asistente también les sirve la liga que no cuadra o la llave que no se pudo corregir
+  const puede = D.ve('ajustes'), ctl = useControlLigas(D.hay.reportes || puede), man = ag.prox.filter((x) => diaET(x.t) === iso(ms(diaET()) + 864e5)).length, [pag, setPag] = useState(0), [ve, setVe] = useState(null);
   let xs = [];
-  if (puede) { try { xs = atencion(D.d, D.liga, null, logs, ctl); } catch (e) { xs = []; } }
-  const van = Math.max(1, Math.ceil(xs.length / 3)), i = pag % van, L = xs.slice(i * 3, i * 3 + 3).map(([ic, t, s, a]) => { const [et, k] = ET[ic] || ['Ojo', 'p']; return [et, k, t, s, a ? ['Ver', () => D.va(AREA[a] || 'hoy')] : null]; });
+  if (puede || D.hay.reportes) { try { xs = atencion(D.d, D.liga, null, logs, ctl); } catch (e) { xs = []; } }
+  const van = Math.max(1, Math.ceil(xs.length / 3)), i = pag % van, L = xs.slice(i * 3, i * 3 + 3).map(([ic, t, s, a]) => { const [et, k] = ET[ic] || ['Ojo', 'p']; return [et, k, t, s, a && (puede || D.hay[(AREA[a] || 'hoy').split('/')[0]]) ? ['Ver', () => (s && s.length > 60 ? setVe({ t, s, a: AREA[a] || 'hoy' }) : D.va(AREA[a] || 'hoy'))] : null]; });
   if (xs.length < 3) L.push(['Mañana', 'r', man ? verbo(man, 'Sale 1 evento', 'Salen ' + man + ' eventos') : 'Todavía no hay eventos anunciados', '', ['Ver eventos', () => D.ir('eventos')]]);
-  return <Caja t="Para que lo sepas" k="w"><ul className="sf-at">{L.map(([et, k, t, s, b]) => <li key={t} className={k} title={s || undefined}><b>{et}</b><span>{t}</span>{b ? <Bt k="f" onClick={b[1]}>{b[0]}</Bt> : null}</li>)}</ul>{van > 1 ? <Bt k="f dh-ot" onClick={() => setPag(i + 1)}>{'Ver otras, ' + (i + 1) + ' de ' + van}</Bt> : null}</Caja>;
+  return <Caja t="Para que lo sepas" k="w"><ul className="sf-at">{L.map(([et, k, t, s, b]) => <li key={t} className={k} title={s || undefined}><b>{et}</b><span>{t}{s ? <small className="dh-det">{s}</small> : null}</span>{b ? <Bt k="f" onClick={b[1]}>{b[0]}</Bt> : null}</li>)}</ul>{van > 1 ? <Bt k="f dh-ot" onClick={() => setPag(i + 1)}>{'Ver otras, ' + (i + 1) + ' de ' + van}</Bt> : null}{ve ? <Detalle D={D} x={ve} cerrar={() => setVe(null)} /> : null}</Caja>;
 }
 
 /** Lo que está en vivo o, si no hay nada, lo próximo */

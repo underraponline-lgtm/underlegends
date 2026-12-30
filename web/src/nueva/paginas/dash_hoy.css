@@ -1,0 +1,6 @@
+/* «Para que lo sepas»: el detalle iba sólo en el globito del mouse, que en el celular no existe */
+#sfm .dh-det{display:none;font:500 16px/1.4 Archivo;margin-top:3px}
+@media(hover:none),(max-width:900px){#sfm .dh-det{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+#sfm .dh-ls{display:grid;gap:10px;font-size:17px;line-height:1.45;margin-bottom:16px}
+#sfm .dh-ls button{font-weight:800;text-decoration:underline;text-decoration-color:var(--m);text-underline-offset:4px;min-height:30px}
+#sfm .dh-aj{grid-column:1/-1;font-size:17px;line-height:1.4}

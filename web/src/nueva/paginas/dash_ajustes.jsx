@@ -1,6 +1,6 @@
 // 🎛️ AJUSTES del Dashboard nuevo (28/12/2026): `aju()` del artifact con los ajustes de verdad. El buscador encuentra un ajuste o un servidor;
 // las partes van en la dirección (`dashboard/ajustes/avisos`) y lo que se abre debajo también (`ajustes/llaves/vs`).
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './dash_ajustes.css?inline';
 import { Comentarios, QueEvento } from './dash_ajustes_ev.jsx';
@@ -14,9 +14,11 @@ import Servidores from './dash_ajustes_sv.jsx';
 import { siglaDe } from '../../liga.js';
 import { Bt, Caja, Tab } from './dash_nucleo.jsx';
 
+// el sorteo vive en «A mano», que es de Dlx; el servidor también se lo deja a los admins, y aquí lo encuentran
+const Sorteo = lazy(() => import('./dash_amano_sorteo.jsx'));
 const SECS = [['servidores', 'Servidores'], ['bot', 'El bot'], ['avisos', 'Avisos'], ['llaves', 'Llaves'], ['liga', 'La Liga'], ['eventos', 'Eventos'], ['permisos', 'Permisos']];
 const ALIAS = { pagina: 'avisos', vivo: 'bot', crews: 'liga', roles: 'permisos', fondos: 'llaves' };
-const donde = { montos: 'bot', precios: 'liga', premios: 'liga', cuales: 'eventos', comentarios: 'eventos', vs: 'llaves', fondos: 'llaves' };
+const donde = { montos: 'bot', precios: 'liga', premios: 'liga', sorteo: 'liga', cuales: 'eventos', comentarios: 'eventos', vs: 'llaves', fondos: 'llaves' };
 
 export default function Parte({ D, partes = [] }) {
   usarCss('n-dash-ajustes', css);
@@ -36,7 +38,7 @@ export default function Parte({ D, partes = [] }) {
       {on === 'avisos' ? (D.owner ? <div className="sf-g2"><Cartel D={D} /><UlayaIA D={D} /></div> : <Cartel D={D} />) : null}
       {on === 'bot' ? <>{caja('montos', 'Los montos para apostar', <Montos D={D} listo={cierra} />)}<Jurado D={D} /></> : null}
       {on === 'llaves' ? <>{caja('vs', 'El fondo del VS', <FondosVs D={D} />)}{D.ve('fondos') ? caja('fondos', 'Los fondos de la gente', <FondosGente D={D} />) : null}<LlavesCuentan D={D} /><Entraron D={D} /></> : null}
-      {on === 'liga' ? <>{caja('precios', 'Otro precio u otro número', <Precios D={D} />)}{caja('premios', 'Los premios del mes', <PremiosMes D={D} />)}<div className="sf-g2"><TiersCrews D={D} /><Promos D={D} /></div></> : null}
+      {on === 'liga' ? <>{caja('precios', 'Otro precio u otro número', <Precios D={D} />)}{caja('premios', 'Los premios del mes', <PremiosMes D={D} />)}{D.owner ? null : caja('sorteo', 'El sorteo del Premium', <Suspense fallback={null}><Sorteo D={D} /></Suspense>)}<div className="sf-g2"><TiersCrews D={D} /><Promos D={D} /></div></> : null}
       {on === 'eventos' ? <>{caja('comentarios', 'Quién sale en los comentarios', <Comentarios D={D} />)}<div ref={(e) => { window.__ajCuales = e; }}><QueEvento D={D} /></div></> : null}</>;
   }
   return <div className="sf-an"><div className="sf-bu"><input type="search" value={q} placeholder="Busca un ajuste o un servidor" aria-label="Busca un ajuste o un servidor" onChange={(e) => setQ(e.target.value)} /><Tab L={secs} on={b ? '' : on} va={(k) => { setQ(''); D.va('ajustes/' + k); }} et="Partes de los ajustes" /></div>{el}</div>;

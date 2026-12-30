@@ -130,7 +130,7 @@ export default function Poco({ liga, k, f, p, P, D, esYo, ir, dc }) {
           <>
             <div className="pf-zcb pf-zlh"><h2>{tuSu(esYo, 'Tus videos', 'Sus videos')}</h2>{vs.length > 4 ? <button type="button" className="pf-lk" onClick={() => setTodos(true)}>Ver los {vs.length}</button> : null}</div>
             <div className="pf-zvq9">{vs.slice(0, 4).map((v) => <Video key={v[0]} v={v} />)}</div>
-            <Hoja abierta={todos} alCerrar={() => setTodos(false)} etiqueta="Videos">{todos ? <div className="pf-zvt"><h3 className="pf-gr">{tuSu(esYo, 'Tus videos', 'Sus videos')}</h3><div className="pf-zvq9 pf-zvq8">{vs.map((v) => <Video key={v[0]} v={v} />)}</div></div> : null}</Hoja>
+            <Hoja lado="abajo" abierta={todos} alCerrar={() => setTodos(false)} etiqueta="Videos">{todos ? <div className="pf-zvt"><h3 className="pf-gr">{tuSu(esYo, 'Tus videos', 'Sus videos')}</h3><div className="pf-zvq9 pf-zvq8">{vs.map((v) => <Video key={v[0]} v={v} />)}</div></div> : null}</Hoja>
           </>
         ) : null}
         <div className="pf-zas pf-zc9">

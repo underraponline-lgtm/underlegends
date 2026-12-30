@@ -74,7 +74,8 @@ const est = (x) => (x >= 0.6 ? ['#29b298', 'Suena bien'] : x >= 0.3 ? ['#ffd84d'
 const HE = ['#1d1d24', '#123f38', '#17695b', '#1f8f7b', '#29b298', '#8be6d3'], he = (g) => HE[g ? Math.min(5, 1 + Math.floor(g / 20)) : 0];
 
 /** La ventana de «Ver los números» y la de un servidor */
-function Ventana({ t, sv, cerrar, children }) {
+export function Ventana({ t, sv, cerrar, children }) {
+  usarCss('n-dash-hoy-maq', maq); usarCss('n-dash-hoy', css);
   const r = useRef(null);
   useEffect(() => { const d = r.current, a = document.activeElement; if (d && !d.open) d.showModal(); return () => { if (a && a.focus) a.focus({ preventScroll: true }); }; }, []);
   return (

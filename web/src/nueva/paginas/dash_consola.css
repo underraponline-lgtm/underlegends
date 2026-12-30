@@ -24,3 +24,6 @@
 @media(min-width:641px){#sfm .dhc .co.ap button:nth-last-child(even) em{display:none}}
 @media(max-width:640px){#sfm .dhc .co.ap button em{display:none}#sfm .dhc .co.ap button:nth-last-child(4n+1) em{display:block}}
 @media(min-width:1081px){#sfm .dhc .can{grid-template-columns:repeat(var(--sv,14),1fr)}}
+#sfm .dhc .dc h2{min-width:0;overflow-wrap:anywhere}
+#sfm .dhc .dc button{flex:none}
+@media(max-width:620px){#sfm .dhc .dc h2{font-size:30px}}

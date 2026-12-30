@@ -67,7 +67,7 @@ export function filasDe(D, parte, ab) {
     const r = aj.crews_ranking || { modo: 'todos', n: 5 }, cla = (x) => (x.modo === 'todos' ? 'todos' : x.modo + ':' + (x.n || 5)), tx = (k) => { const [m, n] = k.split(':'); return m === 'todos' ? 'Todos' : m === 'mejores' ? (n === '1' ? 'El mejor' : 'Los ' + n + ' mejores') : pl(n, 'elegido', 'elegidos'); };
     const de = cla(r), L = ['todos', ...[3, 5, 8, 10].map((n) => 'mejores:' + n), ...[3, 5, 8].map((n) => 'reps:' + n)], ms = aj.mes_sacar || {};
     return [
-      D.owner && D.hay.amano ? fila('sorteo', 'Sorteo del Premium', 'Abrirlo, cerrarlo y ver quién entró', <Bt k="f" onClick={() => D.va('amano/sorteos')}>Ir</Bt>) : null,
+      fila('sorteo', 'Sorteo del Premium', 'Abrirlo, cerrarlo y ver quién entró', <Bt k="f" onClick={() => (D.hay.amano ? D.va('amano/sorteos') : ab('sorteo'))}>{D.hay.amano ? 'Ir' : 'Abrirlo'}</Bt>),
       pr('crew_precio', 'Crear una crew', 2500, [0, 500, 1000, 2500, 5000, 10000], 'En Puntos de Tienda'),
       pr('crew_precio_nombre', 'Cambiarle el nombre', 1000, [0, 500, 1000, 2500, 5000], 'O la sigla, en Puntos de Tienda'),
       pr('crew_precio_logo', 'Cambiarle el logo', 1000, [0, 500, 1000, 2500, 5000], 'En Puntos de Tienda. Si no se aprueba, se devuelven'),

@@ -328,7 +328,7 @@ const PP = 6;
 const FI = [['', 'Todos'], ['g', 'Ganados'], ['p', 'Podios']];
 const lunesDe = (t) => { const d = new Date(t); const dw = (d.getUTCDay() + 6) % 7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dw); };
 
-function Camino({ liga, e, x, esYo, ir }) {
+export function Camino({ liga, e, x, esYo, ir }) {
   const pasos = (x ? x.gano.map((n) => [n, 1]) : []).concat(x && x.cayo ? [[x.cayo, 0]] : []);
   return (
     <>
@@ -453,8 +453,8 @@ function Eventos({ liga, k, D, esYo, ir }) {
           </aside>
         ) : null}
       </div>
-      <Hoja abierta={!!hoja} alCerrar={() => setHoja(null)} etiqueta="El camino en la llave">
-        {hoja ? <div className="pf-zhc"><Camino liga={liga} e={hoja} x={D.porEv[hoja.n]} esYo={esYo} ir={ir} /></div> : null}
+      <Hoja lado="abajo" abierta={!!hoja} alCerrar={() => setHoja(null)} etiqueta="El camino en la llave">
+        {hoja ? <Camino liga={liga} e={hoja} x={D.porEv[hoja.n]} esYo={esYo} ir={ir} /> : null}
       </Hoja>
     </div>
   );

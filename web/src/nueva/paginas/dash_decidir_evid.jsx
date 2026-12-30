@@ -6,7 +6,8 @@ import { Muestra } from '../../dash_crewcarta.jsx';
 import { limpio, siglaDe } from '../../liga.js';
 import { urlFondo } from '../../fondos.js';
 import { Bt, cls, pl } from './dash_nucleo.jsx';
-import { cortoDe, cuando, dice, elDia, may, punto } from './dash_decidir_util.js';
+import { cortoDe, cuando, dice, elDia, may, pistas, punto } from './dash_decidir_util.js';
+import { Lado, LadoLiga, ladosDe2 } from './dash_decidir_lado.jsx';
 
 const abrir = (u) => window.open(u, '_blank', 'noopener');
 /** La dirección de una imagen sin el `url("…")` del CSS */
@@ -85,11 +86,14 @@ export function Evid({ v, D, T, refe }) {
   const marca = p ? nombresDe(p) : x.r ? [x.r.batalla, x.r.evid && x.r.evid.sugerencia && x.r.evid.sugerencia.nombre].filter(Boolean).flatMap((s) => String(s).split(/\s+(?:vs|🆚)\s+/i)).map(sinB).filter(Boolean) : [];
   const lados = new Map(ps.map((h) => [ladosDe(h).join('|'), h])), abreK = p ? (b) => { const h = lados.get(b.map(sinB).filter(Boolean).sort().join('|')); return h && (x.mal || h.id !== p.id) ? () => T.abreP(h, x.mal ? p.sec : '') : null; } : null;
   const links = (L && L.links) || [], orig = links.length ? links[links.length - 1] : v.link, s = T.sug(v);
+  // las batallas ya están en el cuadro: en la lista de al lado se repetían
+  const sinRep = (l) => !rondas.length || !/^\s*[^:]{3,30}:\s*.+\svs\s.+$/i.test(l);
+  const Ld = ladosDe2(v, D.liga), pis = p && !Ld ? pistas(String(p.pistas || '').split('\n').filter(sinRep).join('\n')) : Ld ? pistas(String(p.pistas || '').split('\n').filter((l) => !Ld.usadas.has(l.trim()) && !/^¿Será /.test(l.trim())).join('\n')) : v.pis;
   const her = x.r ? T.hermanos(x.r) : [], notas = ((D.d.casos || {})[T.kv(v.id)] || {}).notas || [];
   const tit = x.r && x.r.evid && x.r.evid.sugerencia ? ['El bot encontró algo', 'Mira si es así antes de aplicarlo.'] : s ? ['El bot sugiere: ' + s.t, v.pis.some((y) => y.si) ? 'Abajo está por qué.' : 'Mira la llave antes de aplicarlo.'] : [{ quien: 'Falta el ganador', persona: 'Falta saber quién es', evento: 'Falta tu respuesta', reporte: 'Lo dice una persona', imagen: 'Así la mandó', video: 'Lo reclama una persona', pedido: 'Lo pide una persona', freno: 'Su silencio, contado', grab: 'No hay grabación', lote: 'Son viejas' }[v.t], v.guia || { reporte: 'El bot todavía no encontró más datos.', imagen: 'Nadie la ve hasta que la apruebes.', video: 'Ábrelo y compáralo con su nombre.', pedido: 'Revisa los datos antes de contestar.', freno: 'Se sabe que subía las llaves, no que organizara.', lote: 'Las que elijas se contestan igual.' }[v.t] || ''];
   return (
     <section className="sf-ev" aria-label="La evidencia" ref={refe}><header><h3 className="gr">La evidencia</h3><p><b>{punto(tit[0])}</b> {tit[1]}</p></header>
-      <Pbs L={x.ped ? cuentas(x.ped) : v.pis} />
+      {Ld ? <Lado L={Ld} v={v} D={D} T={T} /> : null}{v.liga ? <LadoLiga L={v.liga} D={D} /> : <Pbs L={x.ped ? cuentas(x.ped) : pis} />}
       {n && L === undefined ? <p role="status">Trayendo la llave</p> : rondas.length ? <Cuadro rondas={rondas} marca={marca} de={L ? 'La llave como la leyó el bot' : 'Lo que dice la llave'} abreK={abreK} /> : n && !v.pis.length ? <p>Esa llave no está en la página todavía.</p> : null}
       {v.t === 'evento' && x.mal ? <Hl L={x.ps.slice(0, 12).map((h, i) => ['Batalla ' + (i + 1), ladosDe(h).length ? String(h.que).split('\n').find((l) => l.includes('🆚')).split('🆚').map((y) => limpio(y)).join(' o ') : limpio(h.que)])} /> : null}
       {v.t === 'imagen' ? (v.cual === 'carta' ? <div className="dd-muestra"><Muestra liga={D.liga} id={x.img.x.id} carta={x.img.x.carta} />{x.img.x.desc ? <p>{x.img.x.desc}</p> : null}</div>
@@ -98,14 +102,14 @@ export function Evid({ v, D, T, refe }) {
         (x.x.otros || []).length ? ['También en', x.x.otros.map(siglaDe).join(', ')] : null, (x.x.paro || []).length ? ['Desde ahí', 'Tampoco entran llaves en ' + x.x.paro.map(siglaDe).join(', ')] : null, x.x.t === 's' && x.x.n ? ['Quién subía', limpio(x.x.n) + ', ' + x.x.en_sv + ' de ' + x.x.de_sv] : null, x.x.u ? ['Su cuenta', '@' + x.x.u] : null]} />
       <p className="sf-gl dd-msg">{x.x.msg}</p><p>El bot no le manda nada: le escribes tú. Sólo vuelve a salir si publica de nuevo y se frena otra vez.</p></> : null}
       {v.t === 'grab' ? <Hl L={[['Cuándo', cuando(x.x.h) + ' ET'], ['Dónde', siglaDe(x.x.sv)], ['Por qué', may(x.x.por)]]} /> : null}
-      {v.t === 'lote' ? <ul className="sf-rs dd-pares">{x.ps.map((q) => { const on = !T.fuera.has(q.id), ps1 = String(q.sec || '').split(' · '); return <li key={q.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} onClick={() => T.saca(q.id)}><i className="mk" aria-hidden="true" /><span><b>{String(q.que || '').includes('🆚') ? String(q.que).split('\n').find((l) => l.includes('🆚')).split('🆚').map((y) => limpio(y)).join(' o ') : limpio(q.que)}</b>{limpio(ps1[0])}</span><small>{on ? 'Va' : 'Queda'}</small></button></li>; })}</ul> : null}
+      {v.t === 'lote' ? <ul className="sf-rs dd-pares">{v.cada.map((q) => { const on = !T.fuera.has(q.id); return <li key={q.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} onClick={() => T.saca(q.id)}><i className="mk" aria-hidden="true" /><span><b>{q.nom}</b>{q.ev}{q.sv ? ', ' + siglaDe(q.sv) : ''}</span><small>{on ? 'Va' : 'Queda'}</small></button></li>; })}</ul> : null}
       {p && !x.mal && v.t !== 'lote' && (p.opciones || []).length ? <Hace p={p} /> : null}
       {her.length ? <><h4>Otros reportes de lo mismo</h4><ul className="sf-fs">{her.map((h) => <li key={h.id}><div><b>{limpio(h.evid && h.evid.quien) || h.de || 'Alguien'}</b><span>{h.texto || 'No escribió nada'}</span></div><Bt k="f" onClick={() => T.abre('r' + h.id)}>Verlo</Bt></li>)}</ul></> : null}
       {notas.length ? <><h4>Notas del equipo</h4><ul className="sf-fs">{notas.map((y, i) => <li key={i}><div><b>{y.txt}</b><span>{y.por}, {hace(y.t)}</span></div></li>)}</ul></> : null}
       <div className="sf-pf">{s && v.t !== 'lote' ? <Bt k={cls('v', T.seg === v.id + ':sug' && 'm')} disabled={T.ocup} onClick={() => T.aplica(v, s)}>{'Aplicar lo sugerido: ' + s.t}</Bt> : null}
         {x.ped && x.ped.vid ? <Lk u={'https://youtu.be/' + x.ped.vid}>Ver el video</Lk> : null}{x.ped && /^https:/.test((x.ped.prueba || {}).url || '') ? <Lk u={x.ped.prueba.url}>Escucharla</Lk> : null}
         {v.t === 'imagen' && v.src ? <Lk u={srcDe(v.cual, v.src)}>Verla en grande</Lk> : null}{orig ? <Lk u={orig}>{v.t === 'video' ? 'Ver el video' : v.t === 'grab' ? 'Abrir el mensaje' : 'Abrir el original'}</Lk> : null}
-        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : 'Ver su perfil'}</Bt> : null}
+        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
         {T.fichaDe(v) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
     </section>
   );

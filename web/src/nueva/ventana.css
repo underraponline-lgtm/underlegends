@@ -16,7 +16,7 @@
 .fdw.kn .fd-v{--fv:#1d1d25;color:#fff}
 .fdw.kn .fd-v:before{background-image:radial-gradient(circle,rgba(255,255,255,.1) 0 3.4px,transparent 4px)}
 .fdw .fd-c{padding:34px 34px 26px;overflow:auto;overscroll-behavior:contain;min-width:0;scrollbar-width:thin;scrollbar-color:#4a4a58 transparent}
-.fdw h2.gr{font-size:56px;line-height:.92;padding-right:44px;outline:0;overflow-wrap:break-word;text-wrap:balance;margin:0}
+.fdw h2.gr{font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em;font-size:56px;line-height:.92;padding-right:44px;outline:0;overflow-wrap:break-word;text-wrap:balance;margin:0}
 .fdw .fd-c>p{margin-top:12px;max-width:52ch;font-weight:500}
 .fdw h3{font-weight:900;font-size:19px;color:var(--a);margin:24px 0 10px;line-height:1.2}
 .fdw .fd-p{padding:16px 34px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:#101014;border-top:2px solid #2b2b35}

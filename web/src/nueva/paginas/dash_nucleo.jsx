@@ -17,12 +17,25 @@ export async function pide(ruta, cuerpo) {
   try {
     const r = await fetch('/api/avisos/' + ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo || {}) });
     const j = await r.json().catch(() => ({}));
-    return Object.assign({}, j, { ok: r.ok && j.ok !== false, status: r.status, error: r.ok && j.ok !== false ? '' : j.error || String(r.status) });
+    // ⚠️ el objeto contesta sus «no» con un 200 y `error` («esa pregunta ya no está», «sin_cuenta»): sin mirarlo, la página decía «Guardado»
+    // y vaciaba la lista (29/12/2026, probando rol por rol)
+    const bien = r.ok && j.ok !== false && !j.error;
+    return Object.assign({}, j, { ok: bien, status: r.status, error: bien ? '' : String(j.error || r.status) });
   } catch (e) { return { ok: false, status: 0, error: 'red' }; }
 }
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/** Lo mismo, para una tanda: el servidor deja 180 pedidos por minuto a cada quien, y en vez de fallar espera su turno. `avisa(true)` mientras espera */
+export async function pideTanda(ruta, cuerpo, avisa) {
+  let j = await pide(ruta, cuerpo);
+  for (let i = 0; i < 6 && j.status === 429; i++) { if (avisa) avisa(true); await espera(15000); j = await pide(ruta, cuerpo); } // eslint-disable-line no-await-in-loop
+  if (avisa) avisa(false);
+  return j;
+}
+/** Lo que contesta el servidor escrito para una persona («ya está aplicado»): se dice tal cual */
+const frase = (e) => (/^[a-záéíóúñ¿«][^{}<>_]* [^{}<>_]*$/i.test(e) && e.length < 120 ? e.charAt(0).toUpperCase() + e.slice(1) + (/[.!?]$/.test(e) ? '' : '.') : '');
 /** Por qué no se pudo, dicho para una persona */
-export const porque = (j) => ({ red: 'No hay conexión. Prueba de nuevo.', 401: 'Tu sesión venció. Entra de nuevo.', 403: 'Tu rol no puede hacer esto.', sesion: 'Tu sesión venció. Entra de nuevo.' }[(j && (j.error || j.status)) || '']
-  || (j && j.status === 401 ? 'Tu sesión venció. Entra de nuevo.' : j && j.status === 403 ? 'Tu rol no puede hacer esto.' : 'No se pudo guardar. Prueba de nuevo.'));
+export const porque = (j) => ({ red: 'No hay conexión. Prueba de nuevo.', no: 'Tu rol no puede hacer esto.', sin_cuenta: 'No vinculó su cuenta, así que no le llega.', 429: 'Vas muy rápido. Espera un minuto y sigue.', 401: 'Tu sesión venció. Entra de nuevo.', 403: 'Tu rol no puede hacer esto.', sesion: 'Tu sesión venció. Entra de nuevo.' }[(j && (j.error || j.status)) || '']
+  || (j && j.status === 401 ? 'Tu sesión venció. Entra de nuevo.' : j && j.status === 403 ? 'Tu rol no puede hacer esto.' : j && j.status === 429 ? 'Vas muy rápido. Espera un minuto y sigue.' : (j && frase(String(j.error || ''))) || 'No se pudo guardar. Prueba de nuevo.'));
 
 // 💾 EL DASHBOARD ABRE SIEMPRE (28/12/2026, Dlx: «me debería abrirlo siempre»). Lo último que se leyó bien queda en este aparato, y si el
 // servidor no contesta se abre eso, con su hora. Es de una sola cuenta y se borra al salir (`cerrarSesion()` de cuenta.js) o si pierde el permiso

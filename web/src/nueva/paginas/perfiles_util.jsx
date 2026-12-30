@@ -97,6 +97,7 @@ export function Copa({ m = 'o', t = 1 }) {
       <path d="M20 10h60c0 40-8 62-30 66C28 72 20 50 20 10z" fill={u} />
       <path d="M30 16c0 28 4 42 12 51" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="4" strokeLinecap="round" />
       <path d="M45 74h10l3 24H42z" fill={u} />
+      <path d="M50 26l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L50 50.1l-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z" fill="#1a1204" fillOpacity=".55" />
       <path d="M30 98h40v9H30z" fill={u} />
       <path d="M20 107h60v20H20z" fill="#141418" />
       <path d="M20 107h60v3H20z" fill={u} />
