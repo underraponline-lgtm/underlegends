@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T22:27:17+00:00",
+ "cuando": "2026-12-30T22:42:09+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9304,6 +9304,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1233850822459392023",
+   "msg_id": "1587963732754038908",
+   "cuando": "2026-12-30T22:40:56"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -37296,13 +37303,6 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1571259711368470619",
    "cuando": "2026-11-14T20:25:07"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1571259693702324342",
-   "cuando": "2026-11-14T20:25:03"
   }
  ]
 }
