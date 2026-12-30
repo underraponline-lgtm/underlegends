@@ -1866,7 +1866,7 @@
    "n": 833,
    "sv": "WOF",
    "vence": "2026-12-30T20:32:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Fix 17": {
    "avisado": "2026-10-26",
@@ -2190,7 +2190,7 @@
    "n": 833,
    "sv": "WOF",
    "vence": "2026-12-30T20:32:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Hammer": {
    "con": null,
