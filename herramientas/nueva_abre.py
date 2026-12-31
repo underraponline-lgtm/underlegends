@@ -21,6 +21,9 @@ salir traducido (si el diccionario no baja, la página abre igual pero en españ
 import os
 import sys
 
+# con la salida en un archivo, Windows escribe en cp1252 y se caía justo al contar una falla (31/12/2026)
+sys.stdout.reconfigure(encoding='utf-8')
+
 WEB = os.environ.get('LG_WEB_RAIZ') or 'https://underlegends.pages.dev'
 POCO = 400
 L = '/freestyle-rap/'

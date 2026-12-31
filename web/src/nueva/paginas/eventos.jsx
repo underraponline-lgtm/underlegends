@@ -299,7 +299,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     const ll = llaveDe(liga, c), camp = conPuesto(liga, ll, 'Campeón');
     const conTj = camp.filter((x) => x.k && liga.cartaUrl(x.k, 'temporada')).slice(0, 3);
     return (
-      <div className={'ev-pq' + (uno ? ' uno' : ' ln')} key={idEv(c)} style={conEscena(c.sv)}>
+      <div className={'ev-pq' + (uno ? ' uno' : ' ln') + (grabN(c) ? ' gr1' : '')} key={idEv(c)} style={conEscena(c.sv)}>
         <button type="button" className={est(c) === 'cancelado' ? 'xno' : ''} onClick={() => tocar(c)}>
           <span><time>{horaDe(c)}</time><b className="ev-tg">{tituloDe(liga, c, true)}</b><small>{detalle(c)}</small></span>
           {conTj.length ? <span className="ev-tq">{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span>
