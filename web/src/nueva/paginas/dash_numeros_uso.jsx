@@ -6,7 +6,7 @@ import { Barras, Bt, Cargando, Sel, Tab, mil, pide, pl, porque } from './dash_nu
 import { Vista, usePasos } from './dash_numeros_gente.jsx';
 import { BarrasD, Grandes, Haz, Mas, Mayu, Nada, Tabla, corto, elDia, limpiaT, suma } from './dash_numeros_piezas.jsx';
 
-const ZONA = { radio: 'La radio', grabaciones: 'Las batallas grabadas', ulaya: 'ULAYA', historias: 'Las historias', discord: 'El bot en Discord', push: 'Las notificaciones', inicio: 'Lobby', bienvenida: 'La Entrada', reels: 'Videos' };
+const ZONA = { radio: 'La radio', grabaciones: 'Las batallas grabadas', ulaya: 'ULAYA', historias: 'Las historias', discord: 'El bot en Discord', push: 'Las notificaciones', inicio: 'Lobby', bienvenida: 'La Entrada', reels: 'Videos', buzon: 'El buzón' };
 const zona = (k) => ZONA[k] || Mayu(limpiaT(NOMBRE_SECC_C[k] || nombreSecc(k)));
 const dice = (e) => { const t = limpiaT(e.replace(/^→ /, 'ir a ')); return Mayu(t.startsWith('.') ? 'un botón sin nombre (' + t.slice(1) + ')' : t) || e; };
 //: con menos navegadores que esto, no se puede decir que nadie la usa: casi nadie la vio

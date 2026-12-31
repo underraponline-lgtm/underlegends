@@ -52,9 +52,12 @@ function minutos(o, zona, dia, ahora) {
 }
 
 /** Lo que dibuja «Botón por botón» y «Lo que se escucha»: 30 días. `dia` es `diaET` */
+// Hasta el 31/12/2026 también se contaban nuestras pruebas: la del tutorial corrió 244 veces en diciembre, en dos tamaños, y dejó unos 920
+// «Siguiente» en cada página. Los robots ya no cuentan (toques.js); los «Siguiente» de esos días no se muestran
+const SIN_PRUEBAS = " AND NOT (dia <= '2026-12-31' AND k LIKE '%:siguiente')";
 export function panel(o, dia, ahora = Date.now()) {
   const d30 = dia(ahora - 30 * DIA_MS), d7 = dia(ahora - 7 * DIA_MS);
-  const clics = o.sql.exec('SELECT k, SUM(n) AS n, SUM(CASE WHEN dia > ? THEN n ELSE 0 END) AS s FROM clics WHERE dia > ? GROUP BY k ORDER BY n DESC LIMIT ' + MAX_CLICS, d7, d30)
+  const clics = o.sql.exec('SELECT k, SUM(n) AS n, SUM(CASE WHEN dia > ? THEN n ELSE 0 END) AS s FROM clics WHERE dia > ?' + SIN_PRUEBAS + ' GROUP BY k ORDER BY n DESC LIMIT ' + MAX_CLICS, d7, d30)
     .toArray().filter((f) => !/^links:/.test(f.k)).map((f) => [f.k, Number(f.n) || 0, Number(f.s) || 0]);
   return { t: ahora, desde: d30, clics, opciones: o.leer('opciones') || {}, radio: minutos(o, 'radio', dia, ahora), grabado: minutos(o, 'grabaciones', dia, ahora) };
 }
