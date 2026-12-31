@@ -322,7 +322,8 @@ export function Tareas({ liga, M, ir }) {
   const ord = T.temporada.slice().sort((a, b) => (!!a.hecha - !!b.hecha) || (b.lleva || 0) / (b.meta || 1) - (a.lleva || 0) / (a.meta || 1));
   const cab = cel ? 3 : 6, ves = abre ? ord : ord.slice(0, cab);
   const d = dobleDe(M);
-  const finT = liga.d.fase && liga.d.fase.termina;
+  // 🌙 en pretemporada la fecha es la de la temporada que ya cerró: decía «Hasta el domingo 3 de enero» el lunes 4
+  const finT = !liga.pre && liga.d.fase && liga.d.fase.termina;
   const primera = T.hoy[0] && xpDe(M, T.hoy[0]) >= (M.cfg.umbrales || [300])[0];
   return (
     <section className="ps-ta pk" id="psta" aria-labelledby="pst1"><div className="an">
