@@ -49,6 +49,10 @@ function Plazo({ liga, m }) {
     </div>
   );
 }
+const W = typeof window !== 'undefined' ? window : {};
+/** Por qué no se guardó el voto, con lo que contestó el servidor. «Prueba de nuevo» sólo cuando probar de nuevo sirve */
+const porQue = (liga, e) => (e.error === 'no_jugo' ? 'En ' + nombreSv(liga, e.sv) + ' vota quien compitió ahí ese mes o lo tiene como su servidor. Se elige en Tu cuenta.'
+  : String(W.errorEnc ? W.errorEnc(e) : 'No pude guardar tu voto. Prueba de nuevo.').replace(/<[^>]+>/g, ''));
 /** Las categorías de una boleta: con `encId` se vota tocando; sin él, se miran */
 function Categorias({ liga, enc, cats, x, encId, temporada }) {
   return cats.map(([c, n, de]) => {
@@ -61,7 +65,8 @@ function Categorias({ liga, enc, cats, x, encId, temporada }) {
     return (
       <fieldset key={c}>
         <legend className="gr">{nombre}</legend>
-        {de ? <p className="nota">Por {temporada ? deTemporada(de).replace('puntos de Temporada de la temporada', 'puntos de la temporada') : de}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}{est.error ? ' No pude guardar tu voto. Prueba de nuevo.' : ''}</p> : null}
+        {de ? <p className="nota">Por {temporada ? deTemporada(de).replace('puntos de Temporada de la temporada', 'puntos de la temporada') : de}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}</p> : null}
+        {est.error ? <p className="nota lg-er" role="status">{porQue(liga, est)}</p> : null}
         <div>
           {L.slice(0, 8).map((y) => {
             const t = nomTexto(liga, c, y);
