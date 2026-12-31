@@ -9204,7 +9204,7 @@
     {
      "c": "octavos-erian-vs-makmah",
      "g": 1,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Erian",
       "Makmah"
@@ -9223,7 +9223,7 @@
     {
      "c": "cuartos-makmah-vs-jupiter",
      "g": 0,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Makmah",
       "Jupiter"
@@ -9242,7 +9242,7 @@
     {
      "c": "semifinales-trot-vs-makmah",
      "g": 1,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Trot",
       "Makmah"
@@ -9261,7 +9261,7 @@
     {
      "c": "final-motera-vs-makmah",
      "g": 0,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Motera",
       "Makmah"
@@ -9280,7 +9280,7 @@
     {
      "c": "octavos-konan-vs-dios",
      "g": 0,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Konan",
       "Dios"
@@ -9299,7 +9299,7 @@
     {
      "c": "octavos-jupiter-vs-benjamin-la-reliquia",
      "g": 0,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Jupiter",
       "benjamín la reliquia"
@@ -9321,7 +9321,7 @@
     {
      "c": "octavos-mateo-vs-leyenda",
      "g": 1,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "_Mateo",
       "Leyenda"
@@ -9340,7 +9340,7 @@
     {
      "c": "cuartos-yeyox-vs-trot",
      "g": 1,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "Yeyox",
       "Trot"
@@ -9359,7 +9359,7 @@
     {
      "c": "octavos-ondadisko-vs-yeyox",
      "g": 1,
-     "k": "52645256912",
+     "k": "52856917581",
      "l": [
       "ONDADISKO",
       "Yeyox"
@@ -9785,6 +9785,7 @@
   "52645256912",
   "52658236184",
   "52670541404",
-  "52837862567"
+  "52837862567",
+  "52856917581"
  ]
 }

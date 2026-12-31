@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "4f85518b95d79801",
+ "info_h": "709d2f3e51c0a8df",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -530,13 +530,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "5355dedac0f19cdf",
+   "firma": "a8b83d88249c84c1",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-773ea42a0a.png",
-   "img_h": "773ea42a0a",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-a9c49a4b64.png",
+   "img_h": "a9c49a4b64",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-28T18:37:46Z",
+   "t": "2026-12-31T00:07:31Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -668,16 +668,15 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "FDS": {
-   "firma": "f00c1a94bb7f29a3",
+   "firma": "f4743f83a2b64689",
    "hilo": "1576365530833485934",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fds-7252be7cc0.png",
    "img_h": "7252be7cc0",
    "mas": [],
    "msg": "1576365530833485934",
-   "t": "2026-12-29T16:39:23Z",
+   "t": "2026-12-31T00:07:34Z",
    "tags": [
-    "1501024646202523679",
-    "1576364121161732117"
+    "1501024646202523679"
    ],
    "titulo": "[FDS] Freestyle Discord Series"
   },
@@ -871,5 +870,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-30T23:05:50Z"
+ "t": "2026-12-31T00:07:35Z"
 }
