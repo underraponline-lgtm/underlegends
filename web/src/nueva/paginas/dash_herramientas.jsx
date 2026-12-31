@@ -37,7 +37,7 @@ const SITIOS = [
 //: archivo -> [grupo, nombre, qué hace, cuándo]
 const CORREN = {
   'ciclo.yml': ['liga', 'La revisión de llaves', 'Lee las llaves, suma puntos y rehace tarjetas', 'Cada media hora, menos de 3 a 11 de la mañana'],
-  'reloj.yml': ['liga', 'El reloj', 'Cuida que la revisión no se salte una vuelta', 'Solo'],
+  'reloj.yml': ['liga', 'Las pruebas del mes que viene', 'Corre todo con la fecha adelantada, para arreglar a tiempo lo que se rompería', 'El día 27'],
   'global.yml': ['liga', 'El Ranking Global', 'Lee los eventos de las plazas del mundo', 'Todos los días'],
   'recalcular.yml': ['liga', 'Contar un evento de nuevo', 'Vuelve a leer y a pagar los que le digas', 'A mano'],
   'carta.yml': ['liga', 'Rehacer unas tarjetas', 'Las de unas pocas personas, al momento', 'Cuando alguien cambia la suya'],
@@ -55,11 +55,11 @@ const CORREN = {
   'procesar.yml': ['vid', 'Procesar un evento', 'Separa y escucha las batallas grabadas', 'Al terminar cada evento'],
   'oir.yml': ['vid', 'Oír la llamada', 'Quién ganó y quién no fue, por lo que se dijo', 'Al terminar cada evento'],
   'youtube_evento.yml': ['vid', 'El evento completo', 'Lo sube a YouTube', 'A mano'],
-  'salida.yml': ['vid', 'Un video en todas las redes', 'A la misma hora en todas', 'Tres horas por día'],
+  'salida.yml': ['vid', 'Un video en todas las redes', 'A la misma hora en todas', 'A la hora que se programó'],
   'lanzar.yml': ['vid', 'Lanzar a mano', 'Lo que lanzas desde Redes', 'Cuando lo pides'],
   'instagram.yml': ['vid', 'Instagram', 'Sube los reels', 'Todos los días'],
   'tiktok.yml': ['vid', 'TikTok', 'Sube uno por Buffer', 'A mano'],
-  'tematico.yml': ['vid', 'El video largo', 'Minutazos, respuestas y réplicas', 'Cada semana'],
+  'tematico.yml': ['vid', 'El video largo', 'Minutazos, respuestas y réplicas', 'Por ahora, a mano'],
   'mensual.yml': ['vid', 'Lo mejor del mes', 'Las mejores barras del mes', 'El día 1'],
   'beats.yml': ['vid', 'Los beats', 'Reconoce qué beat sonó en cada batalla', 'Tres veces por día'],
   'ligas_banco.yml': ['vid', 'Las batallas de liga', 'Las escucha y guarda las mejores', 'Todos los días'],

@@ -10,7 +10,9 @@
 @media(max-width:1180px){#sfm .dh-aj,#sfm .dh-aj+.sf-pc{grid-column:1}#sfm .sf-na:has(+.dh-aj){grid-row:auto}}
 /* cuatro números juntos: en una fila, no tres y uno solo abajo (31/12/2026) */
 #sfm .sf-vz.c4{grid-template-columns:repeat(4,1fr)}
+#sfm .sf-vz.c2{grid-template-columns:repeat(2,1fr)}
 @media(max-width:900px){#sfm .sf-vz.c4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#sfm .sf-vz:is(.c2,.c4) strong{font-size:34px}}
 /* 🧰 Herramientas: la tercera caja, a lo ancho y en dos columnas; lo que corre solo, alineado por el título */
 #sfm .her>:nth-child(3){grid-column:1/-1}
 @media(min-width:901px){#sfm .her>:nth-child(3) .sf-fs{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
