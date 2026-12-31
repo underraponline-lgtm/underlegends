@@ -570,6 +570,323 @@
    "pais": "co",
    "tipo": "plaza",
    "pais_sin_bandera": true
+  },
+  {
+   "id": "UCPrhdbPqZHQVDsr7HTQcg4Q",
+   "slug": "rimalia",
+   "ig": ["rimaliapr"],
+   "nombre": "RIMALIA",
+   "pais": "pr",
+   "tipo": "plaza"
+  },
+  {
+   "id": "UCEwnFtdTtVs7pAsn4ereleg",
+   "slug": "ferral",
+   "ig": ["ferral_battles"],
+   "nombre": "Ferral Battles Tampico",
+   "pais": "mx",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCQOncFTjHcr0pLDqPtWpQ3w",
+   "slug": "rapsody-house",
+   "ig": ["rapsodyhouseoficial"],
+   "nombre": "Rapsody House Oficial",
+   "pais": "mx",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCox36NCTZVnjPdIIAjJ5HBQ",
+   "slug": "versos-ocultos",
+   "ig": ["versosocultosbattle"],
+   "nombre": "Versos Ocultos Battle",
+   "pais": "ve",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"-Gran Final": "| Gran Final |", "-Cuartos": "| Cuartos |", "-Semifinal": "| Semifinal |", "-Octavos": "| Octavos |", "-Semis": "| Semis |", "-4tos": "| 4tos |", "-8vos": "| 8vos |", "La última del año, Maracaibo": "última del año, Maracaibo", "#versosocultos": " Versos Ocultos ", "#12": " 12", "1Maracaibo": "1 Maracaibo"}
+  },
+  {
+   "id": "UC4yk4FdsQdnKmOw1POoh1DQ",
+   "slug": "freestyle-genesis",
+   "ig": ["freestyle.genesis1"],
+   "nombre": "Freestyle Genesis",
+   "pais": "mx",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCeaSWxqVs_-sQYuFvXOkQPw",
+   "slug": "rap-sin-groserias",
+   "ig": ["rapsingroserias"],
+   "nombre": "Rap Sin Groserias",
+   "pais": "ve",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC_hzWElh0QgtBkT_nTnJ1tA",
+   "slug": "palabras-pavimento",
+   "ig": ["palabrasdelpavimento"],
+   "nombre": "Palabras del Pavimento",
+   "pais": "ec",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCasLB_RV_-jaQUBFKyC2rrw",
+   "slug": "campo-de-marte",
+   "ig": ["campo_de_marte"],
+   "nombre": "Campo de Marte",
+   "pais": "pe",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCsWcBglCAtQTYYNtlmUnkgA",
+   "slug": "encendio",
+   "ig": ["encendiobattles"],
+   "nombre": "Encendío Battles",
+   "pais": "pe",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCx2eudKNVcf0haIy39LBAgg",
+   "slug": "plaza-de-reyes",
+   "ig": ["plazadereyes"],
+   "nombre": "Plaza de Reyes",
+   "pais": "pe",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"PDR FECHA": "| PLAZA DE REYES FECHA"}
+  },
+  {
+   "id": "UCJc_n_Hij57wZk7n4Z6ddgw",
+   "slug": "rapbuca",
+   "ig": ["rapbuca"],
+   "nombre": "RapBuca Oficial",
+   "pais": "pe",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {" ll ": " | ", "1 vs1": "1vs1"}
+  },
+  {
+   "id": "UCyMoRBlv0IroHS0mNTrSYOA",
+   "slug": "white-city",
+   "ig": ["white_citybattles"],
+   "nombre": "White City Battles",
+   "pais": "pe",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {" octavos jawolin": " octavos | White City Battles Jawolin", " cuartos jawolin": " cuartos | White City Battles Jawolin", " semis jawolin": " semis | White City Battles Jawolin", " final jawolin": " final | White City Battles Jawolin"}
+  },
+  {
+   "id": "UCybk1XtPv8T-9ezE3UsdBuw",
+   "slug": "knd",
+   "ig": ["knd_battles"],
+   "nombre": "KND Battles",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"BATALLÓN IQUIQUE ": "BATALLÓN "},
+   "equipos": ["fecha halloween"]
+  },
+  {
+   "id": "UCdPsWPLoGWZnNl1iahvS9Dw",
+   "slug": "palpa-free",
+   "ig": ["palpa_free"],
+   "nombre": "Palpa Free",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCEZ4YzoIiUg7cjM22LqCwzQ",
+   "slug": "acote-de-barrio",
+   "ig": ["acotedebarrio_"],
+   "nombre": "ACOTE DE BARRIO",
+   "pais": "py",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCSGc9Z9B9RIgEPfJ48_84iw",
+   "slug": "clandesliga",
+   "ig": ["clandesliga"],
+   "nombre": "Clandesliga",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCZGPQmXHHkgkbxAeGQ14Jbw",
+   "slug": "don-rimador",
+   "ig": ["don_rimador"],
+   "nombre": "DON RIMADOR",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC1fr_D3rzPM87j8i-KpXsAg",
+   "slug": "street-battles",
+   "ig": ["street_battles.sb"],
+   "nombre": "Street Battles",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCyKFtEa63vU7bwUngfc15KA",
+   "slug": "chilean-lig",
+   "ig": ["chilean_lig"],
+   "nombre": "Chilean Lig",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC1nuNNH7q_QbyAV2wXqxMTQ",
+   "slug": "skaycut",
+   "ig": ["skaycutbattles"],
+   "nombre": "Skaycut Battles",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "equipos": ["halloween"]
+  },
+  {
+   "id": "UCarD3sjOizO2Pi8nJEo1rUg",
+   "slug": "elite-free",
+   "ig": ["elite.free"],
+   "nombre": "Elite Free",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCKSywCONQO2LW9WJw0h49mA",
+   "slug": "smq",
+   "ig": ["smq_battles"],
+   "nombre": "SMQ Battles",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCldwYsW4j1-0q9MAcz4Ifcw",
+   "slug": "maestria-7",
+   "ig": ["maestria_7"],
+   "nombre": "Maestría 7",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC-om58PEMoJ3FFuuRZjTW7Q",
+   "slug": "inficofreestyle",
+   "ig": ["inficofreestyle"],
+   "nombre": "Inficofreestyle",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCBOlzLZj-aWwFCpAYsxL8LA",
+   "slug": "cuna-de-oro",
+   "ig": ["cunadeorofree"],
+   "nombre": "Cuna de oro",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"NACIOANAL": "NACIONAL"}
+  },
+  {
+   "id": "UCB6U3skDT8HSnkibHqDtpgA",
+   "slug": "el-potrero",
+   "ig": ["elpotreroargentina"],
+   "nombre": "El Potrero",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCYF_35cnPFXpt4wnU9o446g",
+   "slug": "galpon-free",
+   "ig": ["galpon.free"],
+   "nombre": "Galpón Free",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCSGf0ZUnttE9jiBDhCaaPTQ",
+   "slug": "anticops",
+   "ig": ["anticops.hh"],
+   "nombre": "ANTICOPS",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"Última del 2026": "Última del Año", "Último del Año": "Última del Año"}
+  },
+  {
+   "id": "UC-BULQbHNVIMwkYFibta36w",
+   "slug": "batallas-under",
+   "ig": ["batallas.under"],
+   "nombre": "Batallas Under",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCqYIYexVdMhvUNeZDjpX_cA",
+   "slug": "titanes-biobio",
+   "ig": ["titanes_del_biobio"],
+   "nombre": "Titanes del Biobio",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC6mur9muo5vt8ImDLuAGqzA",
+   "slug": "dark-jail",
+   "ig": ["darkjail"],
+   "nombre": "Dark Jail",
+   "pais": "uy",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"-FINAL-": "| FINAL |", "-SEMIFINAL-": "| SEMIFINAL |", "-Cuartos-": "| CUARTOS |", "-Repechaje-": "| REPECHAJE |"}
+  },
+  {
+   "id": "UCMMAqX16lk9XnE2u96VzgBQ",
+   "slug": "esurbano",
+   "ig": ["esurbano.free"],
+   "nombre": "Esurbano Free",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCMp-U_MzKI8UduLIAjmkfMA",
+   "slug": "south-tree",
+   "ig": ["south_tree_"],
+   "nombre": "South Tree Valdivia",
+   "pais": "cl",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"OPORTUNIDAD CUPO FINAL NACIONAL": "OPORTUNIDAD", "OPORTUNIDAD - FINAL NACIONAL": "OPORTUNIDAD", "OPORTUNIDAD FINAL NACIONAL": "OPORTUNIDAD", "OPORTUNIDAD - CUPO NACIONAL": "OPORTUNIDAD", "OPORTUNIDAD CUPO NACIONAL": "OPORTUNIDAD", "3ER & 4TO LUGAR": "3ER LUGAR"},
+   "equipos": ["multiverse", "multiversee", "multivers"]
+  },
+  {
+   "id": "UCuwoFqdiMc_zWMkJyU9BfHg",
+   "slug": "330-under",
+   "ig": ["330under"],
+   "nombre": "330 UNDER",
+   "pais": "ar",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
   }
  ]
 }
