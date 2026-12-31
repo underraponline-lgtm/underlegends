@@ -16,6 +16,12 @@ on:
         required: false
         type: boolean
         default: false
+      # 🎧 corregir el audio de un evento ya publicado (solo_audio.py del motor): no arma ni sube shorts
+      solo_audio:
+        description: rehacer sólo el audio de las batallas, sin shorts
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: procesar
@@ -65,7 +71,8 @@ jobs:
       - name: procesar
         env:
           DESDE: ${{ inputs.desde }}
-          SEGUIR: ${{ inputs.de_cero && '0' || '1' }}
+          SEGUIR: ${{ (inputs.de_cero || inputs.solo_audio) && '0' || '1' }}
+          SOLO_AUDIO: ${{ inputs.solo_audio && '1' || '0' }}
           # 📺 el permiso para subir el evento completo al canal (privado): se escribe en un archivo de la máquina y nunca se imprime
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
