@@ -693,12 +693,20 @@ def _d(dia):
 
 
 def _dia_et(iso):
-    """El día en hora del este de un instante de Discord (UTC)."""
+    """El día en hora del este de un instante de Discord (UTC).
+
+    🔴 ERA `t - 4 h` FIJO, y desde el 01/11/2026 el este es UTC−5: lo publicado entre las 11 PM y la medianoche quedaba con
+    el día siguiente (31/12/2026). Como `cuotas._et()`: el −4 queda sólo si falta la base de zonas."""
     try:
         t = dt.datetime.fromisoformat(str(iso).replace('Z', '+00:00')[:25])
         if t.tzinfo is None:
             t = t.replace(tzinfo=dt.timezone.utc)
-        return (t - dt.timedelta(hours=4)).strftime('%Y-%m-%d')
+        try:
+            from zoneinfo import ZoneInfo
+            t = t.astimezone(ZoneInfo('America/New_York'))
+        except Exception:                                # noqa: BLE001
+            t = t - dt.timedelta(hours=4)
+        return t.strftime('%Y-%m-%d')
     except ValueError:
         return str(iso)[:10]
 
@@ -743,6 +751,8 @@ def _self_check():
         nonlocal mal
         mal += not c
         print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + str(extra)) if extra and not c else ''))
+    ok([_dia_et(x) for x in ('2026-12-31T04:30:00+00:00', '2026-10-15T04:30:00+00:00', '2026-12-31T05:30:00Z')]
+       == ['2026-12-30', '2026-10-15', '2026-12-31'], 'el día es el del este también en invierno: las 11:30 PM son del mismo día')
 
     sr = leer_sr('# 📈 TABLA DE ASCENSO A LA SNAKE LEAGUE 📈 <:snkLIGA:1126248508266123436>\n## 🏅 JUASMIO 🇨🇴 7500\n'
                  '---------------------------\n\n- ABYSSUS 🇵🇦 7100\n\n- COLESITO🇨🇴 6000\n- 7 🇨🇴 1350\n'

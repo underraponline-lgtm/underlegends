@@ -135,7 +135,7 @@ def _arranque():
 # ── a quién se le puede poner precio, y de quién es cada Discord ─────────
 def cabezas(pool):
     """Los raperos de la temporada que no son fuera de concurso, en orden."""
-    return sorted({p['raw'] for p in pool if p.get('raw') and not p.get('fc')})
+    return sorted({p['raw'] for p in pool if p.get('raw') and not p.get('fc') and not p.get('solo_lista')})
 
 
 def discords(pool):
@@ -164,9 +164,9 @@ def config(ahora=None, pool=None):
             'min': MINIMO, 'paso': PASO, 'tope': TOPE_CABEZA}
 
 
-def _pool():
+def _pool(archivo='temporada_pool.json'):
     try:
-        with io.open(os.path.join(BASE, 'datos', 'temporada_pool.json'), encoding='utf-8') as f:
+        with io.open(os.path.join(BASE, 'datos', archivo), encoding='utf-8') as f:
             return json.load(f) or []
     except (OSError, ValueError):
         return []
@@ -498,7 +498,7 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
     if precios is None:
         print('   ⚠️ no pude leer los precios: queda lo de la corrida anterior')
         return None
-    pool, evs, _R = datos or MW.cargar_todo()
+    pool, evs, _R = datos or MW.cargar_todo(todos=True, ahora=ahora)
     # los que cumplieron los 30 días siguen contando en la Temporada; al objeto van sólo los que él mandó
     viejos = de_antes(leer().get('precios'), precios, ahora)
     res = resolver(viejos + precios, evs, ahora)
@@ -526,6 +526,9 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         import debutantes as DB
         import writing as WR
         dids = discords(pool)
+        # 📚 los libros de premios (Competencias, divisiones, MES AWARDS) viajan ENTEROS y el objeto los reemplaza: con sólo
+        # la gente de la tabla, el día que arranca una temporada el libro iba vacío y borraba lo ya pagado. Van con la Lista
+        libros = dict(discords(_pool('padron.json')), **dids)
         import multiplicadores as MU
         o = RA.origen(ahora)
         # ✍️ el Writing Challenge: sin su archivo, `None` y no viaja (el objeto deja lo que tenía)
@@ -537,14 +540,14 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         # 🏆 los MES AWARDS: sin su archivo, `None` y no viaja
         try:
             import mes_awards as MA
-            mes = MA.tienda(None, dids) if MA.leer() else None
+            mes = MA.tienda(None, libros) if MA.leer() else None
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ los MES AWARDS no viajan esta vez: %s' % str(e)[:80])
             mes = None
         # 💰 los premios de Competencias (`bot/competencias.py`, Dlx 27/10/2026): el libro entero, sin su archivo no viaja
         try:
             import competencias as CO
-            comp = CO.tienda(CO.leer(), dids) if CO.leer().get('montos') else None
+            comp = CO.tienda(CO.leer(), libros) if CO.leer().get('montos') else None
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ los premios de Competencias no viajan esta vez: %s' % str(e)[:80])
             comp = None
@@ -554,7 +557,7 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ quién jugó cada evento no viaja esta vez: %s' % str(e)[:80])
             evg = None
-        jugo = RA.jugo(evs, dids, o)
+        jugo = RA.jugo(evs, dids, RA.desde_envio(ahora))
         # 🎯 quién cumplió una misión, para saber quién las mira y las hace (bot/pasos.js)
         try:
             import misiones as MI
@@ -564,7 +567,7 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
             mis = None
         idos = {x['id'] for x in viejos}
         _subir(para_objeto([x for x in res if x['id'] not in idos], dids, MW.leer(), jugo, RA.config(o, MU.temporada_actual(ahora)),
-                           DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis),
+                           DV.tienda(DV.leer(), libros), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis),
                CLAVE_RES, 'lo cazado, lo devuelto, el MW, los días jugados, las divisiones, los debuts y el Writing')
     return out
 

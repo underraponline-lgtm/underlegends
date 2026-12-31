@@ -68,6 +68,16 @@ def origen(ahora=None):
     return a if a and a <= ahora else None
 
 
+def desde_envio(ahora=None):
+    """Desde cuándo son los eventos que viajan al objeto: los de la temporada en curso, con cuyo nombre se guardan.
+
+    🔴 EL OBJETO SUMA LO DE TODAS LAS TEMPORADAS (31/12/2026). La T1 es la fase de prueba y viaja entera (`origen()` da
+    `None`); en la T2 viajaría otra vez entera, con el nombre `t2`, al lado de lo de la T1: a cada uno se le duplicaría la
+    experiencia la primera vez que compitiera."""
+    import multiplicadores as MU
+    return origen(ahora) if MU.temporada_actual(ahora) in ('prueba', 't1') else MU._arranque()
+
+
 def config(desde=None, temp='prueba'):
     """Lo que lee el objeto: los números, desde cuándo cuentan (ms, 0 en la prueba) y de qué temporada son los
     eventos que viajan (`temp`: el objeto los guarda por temporada y el nivel los suma todos)."""
@@ -178,6 +188,18 @@ def _self_check():
        and config()['temp'] == 'prueba', 'la configuración que viaja')
     # ✅ LA T1 NO CORTA (Dlx, 08/10/2026, `comun/temporada.SIN_CORTE`): la racha y el nivel cuentan desde el 22/09, y
     # tampoco vuelven a cero en la T2
+    # 🔴 con la T2 en curso sólo viajan los eventos de la T2: lo de la T1 ya está en el objeto, y el nivel los suma
+    import multiplicadores as MU
+    era, a2 = (MU.temporada_actual, MU._arranque), dt.datetime(2027, 2, 1, 5, tzinfo=utc)
+    try:
+        t1 = desde_envio(dt.datetime(2027, 1, 8, tzinfo=utc))
+        MU.temporada_actual, MU._arranque = (lambda ahora=None: 't2'), (lambda: a2)
+        dos = [dict(e, t=a2 - dt.timedelta(days=9)) for e in [dict(n=1, fase={'Ana': 'Campeón'}, rondas=[])]]
+        dos.append(dict(n=2, t=a2 + dt.timedelta(days=1), fase={'Ana': 'Campeón'}, rondas=[]))
+        t2 = jugo(dos, {'Ana': '7'}, desde_envio(a2 + dt.timedelta(days=2)))
+    finally:
+        MU.temporada_actual, MU._arranque = era
+    ok(t1 is None and t2['7'][1] == 1, 'en la T2 no se manda otra vez lo de la T1: la experiencia no se duplica')
     ok(origen(dt.datetime(2026, 10, 1, tzinfo=utc)) is None and origen(dt.datetime(2027, 2, 1, tzinfo=utc)) is None,
        'la T1 no corta: el nivel cuenta desde el 22/09, también en la T2')
     print('\n  %s' % ('todo ok' if not fallas else '%d fallaron' % len(fallas)))
@@ -194,7 +216,7 @@ def main():
         return 0 if _self_check() else 1
     import most_wanted as MW
     import precios as PR
-    pool, evs, _R = MW.cargar_todo()
+    pool, evs, _R = MW.cargar_todo(todos=True)
     j = jugo(evs, PR.discords(pool), PR._arranque())
     print('%d personas con días jugados · %d días en total' % (len(j), sum(len(v[2]) for v in j.values())))
     for did, (k, n, dias) in sorted(j.items(), key=lambda x: -len(x[1][2]))[:15]:

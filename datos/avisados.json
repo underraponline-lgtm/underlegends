@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "8473226704766781",
+  "firma": "a7f56b4942822b70",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -12549,7 +12549,7 @@
    "Vargas": 1
   },
   "fecha": "14/10",
-  "firma": "685969f2a921e3c3",
+  "firma": "a01c1b9228987ff0",
   "msg": "1560070688113688601",
   "nombre": "FF Freestyle Clasico",
   "num": 473,
@@ -23766,7 +23766,7 @@
    "Vilca": 1
   },
   "fecha": "04/10",
-  "firma": "8baa89e26a9d5e70",
+  "firma": "cbb5c5acd442eaea",
   "msg": "1564147692089770025",
   "nombre": "- RED BULL NACIONAL PERÚ 2026 -",
   "num": 520,
@@ -24601,7 +24601,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "44de9bc37c87db73",
+  "firma": "fdea64a75df0d11b",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -45861,7 +45861,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "f9a9d06fc7ae8857",
+  "firma": "1e826bd35b690462",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -47474,7 +47474,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "7de3a6454b38b706",
+  "firma": "bbdd5df4b698ce84",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -48334,7 +48334,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "98eaf0ec1d26f2ea",
+  "firma": "9a7247f76d0889e6",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -50067,7 +50067,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "931e2612c29f37c2",
+  "firma": "40b612f50d66551b",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -56861,7 +56861,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "980063e56c58409b",
+  "firma": "1711da660bac7959",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -90166,6 +90166,187 @@
    ],
    [
     "Assuan",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "871": {
+  "antes": {
+   "CJ": [
+    334,
+    74,
+    true
+   ],
+   "Drakm": [
+    160,
+    242,
+    false
+   ],
+   "Erian": [
+    3,
+    3,
+    false
+   ],
+   "Lilñaño": [
+    74,
+    93,
+    false
+   ],
+   "Masino": [
+    62,
+    72,
+    false
+   ],
+   "ONZASS": [
+    70,
+    84,
+    false
+   ],
+   "Prosu": [
+    54,
+    61,
+    false
+   ],
+   "Walker": [
+    32,
+    35,
+    false
+   ],
+   "_Mateo": [
+    587,
+    508,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Prosu",
+    "Lilñaño",
+    "Prosu"
+   ],
+   [
+    "Masino",
+    "ONZASS",
+    "Masino"
+   ],
+   [
+    "Masino",
+    "Walker",
+    "Masino"
+   ],
+   [
+    "CJ",
+    "black d 🇺🇸",
+    "CJ"
+   ],
+   [
+    "CJ",
+    "Craxero 🇲🇽",
+    "CJ"
+   ],
+   [
+    "Erian",
+    "_Mateo",
+    "Erian"
+   ],
+   [
+    "Erian",
+    "Drakm",
+    "Erian"
+   ],
+   [
+    "Masino",
+    "Prosu",
+    "Masino"
+   ],
+   [
+    "CJ",
+    "Erian",
+    "CJ"
+   ],
+   [
+    "CJ",
+    "Masino",
+    "CJ"
+   ]
+  ],
+  "ev_antes": {
+   "CJ": 10,
+   "Drakm": 9,
+   "Erian": 99,
+   "Lilñaño": 17,
+   "Masino": 21,
+   "ONZASS": 32,
+   "Prosu": 22,
+   "Walker": 17,
+   "_Mateo": 3
+  },
+  "fecha": "31/12",
+  "noche": true,
+  "nombre": "PROSU TE ODIO VOL.1",
+  "num": 871,
+  "participantes": 11,
+  "sello": {
+   "CJ": ""
+  },
+  "sv": "DW",
+  "t": "2026-12-31T22:24:48Z",
+  "tabla": [
+   [
+    "CJ",
+    "Campeón",
+    7500
+   ],
+   [
+    "Masino",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Walker",
+    "Cuartos",
+    2000
+   ],
+   [
+    "black d 🇺🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Craxero 🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "_Mateo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
     "Cuartos",
     2000
    ]

@@ -835,8 +835,26 @@ def cumple(b, ev, d, cazadores, pool_o=None, pool_cc=None):
     return cazadores
 
 
-def cargar_todo():
-    """El pool, las llaves con su instante y los alias. Sin red."""
+def con_la_lista(pool, lista, ahora=None):
+    """🌙 En la pretemporada, el pool y detrás los de la Lista que no están en él; el resto del año, el pool tal cual.
+
+    El pool sale de la tabla de la temporada, que al cerrar queda congelada: quien debuta en enero no entraría hasta
+    competir en la T2, y se quedaría sin racha, sin XP, sin el reto del debut y sin lo que le toca a quien lo invitó, que
+    en enero siguen (Dlx, 25/12/2026). Van con `solo_lista` y sin números de temporada: `precios.cabezas()` los salta.
+    ⚠️ Quien ya está en el pool con otro nombre (el mismo Discord) no entra dos veces."""
+    if not _descanso(ahora):
+        return pool
+    from padron_t1 import PAIS_ISO
+    estan = {p.get('raw') for p in pool}
+    dids = {str(p.get('discord_id') or '') for p in pool} - {''}
+    fuera = [x for x in lista or [] if x.get('raw') and x['raw'] not in estan and str(x.get('discord_id') or '') not in dids]
+    return list(pool) + [{'raw': x['raw'], 'full': x.get('full') or x['raw'], 'cc': PAIS_ISO.get(x.get('pais') or '', ''),
+                          'sv': x.get('sv') or '', 'discord_id': x.get('discord_id') or '', 'solo_lista': True} for x in fuera]
+
+
+def cargar_todo(todos=False, ahora=None):
+    """El pool, las llaves con su instante y los alias. Sin red. `todos`: en la pretemporada, también los de la Lista que
+    no están en la tabla (`con_la_lista()`); el Most Wanted no lo pide, porque sale de la tabla."""
     import llaves_web as LW
 
     def _j(*p):
@@ -846,6 +864,8 @@ def cargar_todo():
         except (OSError, ValueError):
             return None
     pool = _j('datos', 'temporada_pool.json') or []
+    if todos:
+        pool = con_la_lista(pool, _j('datos', 'padron.json'), ahora)
     alias = (_j('datos', 'akas.json') or {}).get('alias') or {}
     regs = LW.leer()
     R = Resolver(pool, alias)
@@ -1041,6 +1061,18 @@ def _real():
 
 
 # ── self-check ───────────────────────────────────────────────────────────
+def _self_check_lista(ok):
+    """🌙 `con_la_lista()`: en la pretemporada entra la gente de la Lista; el resto del año, el pool tal cual."""
+    u = dt.timezone.utc
+    pool = [{'raw': 'Ana', 'cc': 'ar', 'discord_id': '1', 'pts': 9}]
+    lista = [{'raw': 'Ana', 'discord_id': '1'}, {'raw': 'Anita', 'discord_id': '1'},
+             {'raw': 'Nuevo', 'discord_id': '2', 'pais': 'México'}, {'raw': 'Sin cuenta', 'pais': 'Marte'}, {'raw': ''}]
+    en = con_la_lista(pool, lista, dt.datetime(2027, 1, 8, 20, tzinfo=u))
+    ok(con_la_lista(pool, lista, dt.datetime(2026, 12, 31, tzinfo=u)) is pool and [p['raw'] for p in en] == ['Ana', 'Nuevo', 'Sin cuenta']
+       and en[1]['cc'] == 'mx' and en[1]['solo_lista'] and en[2]['cc'] == '' and len(pool) == 1,
+       'en la pretemporada el que debuta entra por la Lista; el mismo Discord con otro nombre no entra dos veces')
+
+
 def _self_check_cierre(ok):
     """🏁🌙 La última semana y la pretemporada, con el reloj puesto (Dlx, 25/12/2026). Corre `correr()` de verdad sobre un
     archivo aparte. Las cuentas las lleva `ok`: devuelve 0."""
@@ -1331,6 +1363,7 @@ def _self_check():
     # ⚠️ sin `mal +=`: Python lee `mal` ANTES de llamar, y lo que `ok()` contaba adentro se perdía (31/12/2026: una en rojo
     # y al final «todo bien»)
     _self_check_cierre(ok)
+    _self_check_lista(ok)
     # 🎯 las condiciones (06/12/2026)
     evc = {'sv': 'FFA', 'rondas': [[([['A'], ['B']], {'A'}, ''), ([['C'], ['D']], {'C'}, '')],
                                    [([['A'], ['C']], {'C'}, '')]]}

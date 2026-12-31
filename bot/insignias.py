@@ -385,11 +385,14 @@ def juntar(registro, real):
 
 
 def visibles(registro, temporada_actual):
-    """`{raw: [[id, cuándo], …]}` para la página: las de la prueba, sólo durante la prueba."""
+    """`{raw: [[id, cuándo], …]}` para la página: todas, sean de la temporada que sean.
+
+    🔴 HASTA EL 31/12/2026 ESCONDÍA LAS DE `'prueba'` DESPUÉS DE LA PRUEBA, y desde el 08/10 la prueba ES la T1 (Dlx: «A», sin
+    corte): el día que arrancara la T2 se iban de la página las de 1.164 personas, y quien repitiera no la recibía de nuevo
+    porque ya la tenía anotada. `temporada_actual` queda en la firma para quien ya la pasa."""
     out = {}
     for raw, tiene in (registro or {}).items():
-        xs = [[i, v[0]] for i, v in tiene.items()
-              if i in IDS and (temporada_actual == 'prueba' or v[1] != 'prueba')]
+        xs = [[i, v[0]] for i, v in tiene.items() if i in IDS]
         if xs:
             out[raw] = sorted(xs, key=lambda x: IDS.index(x[0]))
     return out
@@ -404,6 +407,34 @@ def leer(ruta=None):
         return {}
 
 
+def con_lo_de_despues(pool, evs, cierre):
+    """🌙 El pool con los eventos de después del cierre sumados: `ev`, `oro`, `seg` y `ter`, y los servidores nuevos.
+
+    La tabla de la temporada queda congelada al cerrar y las insignias siguen en la pretemporada (Dlx, 25/12/2026): sin
+    esto, en enero nadie ganaba la del debut, la de 10 o 25 eventos, el podio ni la de campeón. Copia las filas que toca.
+    La racha no: es la de la tabla."""
+    puesto = {'campeon': 'oro', 'subcampeon': 'seg', 'tercero': 'ter'}
+    mas, antes, ahora_ = {}, {}, {}
+    for e in evs:
+        nuevo = e['t'] >= cierre
+        for raw, f in (e.get('fase') or {}).items():
+            (ahora_ if nuevo else antes).setdefault(raw, set()).add(e.get('sv'))
+            if nuevo:
+                m = mas.setdefault(raw, {'ev': 0, 'oro': 0, 'seg': 0, 'ter': 0})
+                m['ev'] += 1
+                k = puesto.get(str(f or '').strip().lower().replace('ó', 'o'))
+                if k:
+                    m[k] += 1
+    out = []
+    for p in pool:
+        m = mas.get(p.get('raw'))
+        if m:
+            p = dict(p, **{k: _n(p.get(k)) + v for k, v in m.items()})
+            p['srv'] = _n(p.get('srv')) + len(ahora_[p['raw']] - antes.get(p['raw'], set()))
+        out.append(p)
+    return out
+
+
 def _datos():
     """Lo que las reglas necesitan, desde `datos/`: `(pool, mw, reyes, duelos_g, clasicos_g,
     figuras, revelaciones)`."""
@@ -412,6 +443,10 @@ def _datos():
     import multiplicadores as MU
     with io.open(os.path.join(BASE, 'datos', 'temporada_pool.json'), encoding='utf-8') as f:
         pool = json.load(f) or []
+    from comun import temporada as T
+    if T.descanso():
+        pool, evs, _R = MW.cargar_todo(todos=True)
+        pool = con_lo_de_despues(pool, evs, dt.datetime.fromisoformat(T.fin()))
     idx = {MU._clave_persona(p.get('raw'), p.get('cc')): p.get('raw') for p in pool if p.get('raw')}
     raw_de = lambda nombre: idx.get(MU._clave_persona(nombre))
     mw = MW.suma(todo=True)[0]                           # 🏁 las insignias no son de la temporada: siguen después del cierre
@@ -593,9 +628,19 @@ def _self_check():
     ok('tricampeon' in reg['Ana'], 'quedan para siempre: en la T1 Ana tiene 2 eventos y sigue siendo Tricampeona')
     anotar(reg, {'Dan': {'debut'}}, t0, 't1')
     v_prueba, v_t1 = visibles(reg, 'prueba'), visibles(reg, 't1')
-    ok(len(v_prueba['Ana']) == 9 and 'Ana' not in v_t1 and v_t1.get('Dan') == [['debut', '2026-09-27T18:00:00Z']],
-       'las de la prueba se ven durante la prueba; desde la T1, sólo las de la T1')
+    ok(len(v_prueba['Ana']) == 9 and v_t1 == v_prueba and v_t1.get('Dan') == [['debut', '2026-09-27T18:00:00Z']],
+       'una insignia ganada se ve siempre: la temporada que sigue no esconde las de ésta')
     ok(len(IDS) == len(set(IDS)) and all(len(x) == 4 for x in CATALOGO), 'el catálogo: ids únicos, cuatro campos')
+    # 🌙 la pretemporada: la tabla congelada más lo de después del cierre
+    ci = dt.datetime(2027, 1, 4, 5, tzinfo=dt.timezone.utc)
+    ee = [{'t': ci - dt.timedelta(days=1), 'sv': 'DRA', 'fase': {'Ana': 'Campeón'}},
+          {'t': ci + dt.timedelta(days=4), 'sv': 'DRA', 'fase': {'Ana': 'Campeón', 'Nuevo': 'Tercero'}},
+          {'t': ci + dt.timedelta(days=5), 'sv': 'FFA', 'fase': {'Ana': 'Cuartos', 'Nuevo': 'Subcampeón'}}]
+    pq = [{'raw': 'Ana', 'ev': '9', 'oro': 2, 'srv': 1}, {'raw': 'Nuevo', 'solo_lista': True}, {'raw': 'Quieto', 'ev': 4}]
+    cd = {p['raw']: p for p in con_lo_de_despues(pq, ee, ci)}
+    ok(cd['Ana']['ev'] == 11 and cd['Ana']['oro'] == 3 and cd['Ana']['srv'] == 2 and cd['Quieto'] is pq[2]
+       and pq[0]['ev'] == '9' and {'debut', 'podio'} <= cumple(list(cd.values()))['Nuevo'],
+       'en la pretemporada lo de después del cierre suma para las insignias: el debut, los 10 eventos y el podio')
     # 🪪 un nombre viejo (o un alias) se junta con la persona: lo suyo manda, el alias sólo completa
     rj = juntar({'Over': {'debut': ['2026-10-16T00:00:00Z', 't1']},
                  'Mr Viejo': {'debut': ['2026-10-08T00:00:00Z', 't1'], 'campeon': ['2026-10-09T00:00:00Z', 't1']},

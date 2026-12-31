@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-31T20:42:39Z",
+ "cuando": "2026-12-31T22:21:47Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 394.0,
+ "dur_s": 531.1,
  "pasos": [
   {
    "n": "2f",
@@ -21,73 +21,73 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 24.9
+   "s": 24.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 25.7
+   "s": 26.5
   },
   {
    "n": "5",
    "que": "tanda 1 de 1 · 6 persona(s)",
    "ok": true,
-   "s": 183.2
+   "s": 242.5
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 89.2
+   "s": 164.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 67.8
+   "s": 69.7
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "869",
-  "nombre": "(sin titulo)",
-  "sv": "WOF",
-  "dia": "2026-12-30"
+  "n": "870",
+  "nombre": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+  "sv": "FFA",
+  "dia": "2026-12-31"
  },
  "cuotas": {
   "kv": {
-   "write": 445,
-   "read": 44737
+   "write": 552,
+   "read": 52084
   },
   "objeto": {
-   "leidas": 2740667,
-   "escritas": 54828,
-   "pedidos": 34041
+   "leidas": 3214090,
+   "escritas": 61363,
+   "pedidos": 38877
   },
   "worker": {
-   "pedidos": 33192,
+   "pedidos": 33502,
    "errores": 0,
-   "sub": 42946,
+   "sub": 42513,
    "cortados": 0,
-   "p50_ms": 1.24,
-   "p99_ms": 21.29,
+   "p50_ms": 1.22,
+   "p99_ms": 21.03,
    "cpu": {
-    "total": 75899,
-    "objeto_10": 2833,
-    "worker_10": 2432
+    "total": 75711,
+    "objeto_10": 2812,
+    "worker_10": 2401
    }
   },
   "r2": {
-   "objetos": 28156,
-   "gb": 8.655,
-   "ts": 1798712497
+   "objetos": 29189,
+   "gb": 8.931,
+   "ts": 1798755730
   }
  }
 }

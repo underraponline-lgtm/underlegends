@@ -577,7 +577,7 @@ def armar(ahora=None):
     ids, _cuando = VE.cargar()
     if not ids:
         return None
-    pool, evs, _R = MW.cargar_todo()
+    pool, evs, _R = MW.cargar_todo(todos=True, ahora=ahora)
     sems = semanas(ahora)
     miembros = sorted(ids)
     # 🏆 los Tier 1 de hoy, para la semanal de jugar en uno (`datos/niveles.json`, lo que escribe bot/tiers.py)

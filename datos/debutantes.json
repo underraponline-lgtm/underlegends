@@ -1137,6 +1137,18 @@
    "vence": "2026-12-29T05:17:07+00:00",
    "vencido": true
   },
+  "Craxero": {
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T20:49:14+00:00",
+   "did": "",
+   "evento": "PROSU TE ODIO VOL.1",
+   "n": 871,
+   "sv": "DW",
+   "vence": "2027-01-07T20:49:14+00:00",
+   "vencido": false
+  },
   "Crizcejotas": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -6077,6 +6089,18 @@
    "n": 657,
    "sv": "CH",
    "vence": "2026-11-22T19:01:05+00:00",
+   "vencido": false
+  },
+  "black d": {
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T20:49:14+00:00",
+   "did": "",
+   "evento": "PROSU TE ODIO VOL.1",
+   "n": 871,
+   "sv": "DW",
+   "vence": "2027-01-07T20:49:14+00:00",
    "vencido": false
   },
   "black live": {

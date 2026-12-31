@@ -1717,7 +1717,8 @@
   "Thaniel": 850,
   "Lizeninn": 1700,
   "Trot": 1700,
-  "erian keloke": 340
+  "erian keloke": 340,
+  "Masino": 2400
  },
  "rachas": {
   "activas": [
@@ -1753,12 +1754,6 @@
    },
    {
     "cabeza": "Presagio",
-    "racha": 4,
-    "maxima": 4,
-    "monto": 2400
-   },
-   {
-    "cabeza": "Walker",
     "racha": 4,
     "maxima": 4,
     "monto": 2400
@@ -2087,6 +2082,24 @@
      "nombre": "mesi",
      "sv": "FFA",
      "t": "2026-12-31T03:52:22Z"
+    }
+   },
+   {
+    "cabeza": "Walker",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400,
+    "por": [
+     [
+      "Masino",
+      2400
+     ]
+    ],
+    "ev": {
+     "n": 871,
+     "nombre": "PROSU TE ODIO VOL.1",
+     "sv": "DW",
+     "t": "2026-12-31T20:49:14Z"
     }
    }
   ]
