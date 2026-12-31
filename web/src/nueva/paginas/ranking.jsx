@@ -326,26 +326,34 @@ const R = {
     s2: () => ['Un título pesa más que todos tus segundos puestos', 'Los eventos chicos también dan podio'],
     nu: () => ['1 podio', 'Tu primer podio te mete en la tabla'],
   },
+  // 🔥 DOS VISTAS (Dlx, 16/11/2026: «el ranking de rachas debería ser máxima, no? y quizás actual también»). `rq`: 0, la más larga; 1, la
+  // que lleva ahora. Son los dos lugares de `rch` ([ahora, la más larga]), así que la otra es siempre `1 - i`
   rac: {
-    t: 'Rachas', c: 'a', q: '¿Quién aguanta más arriba?', carta: 'temporada',
-    L: (c) => gente((c.liga.d.tabla || []).filter((f) => rch(f, 1) > 0), (a, b) => (rch(b, 1) - rch(a, 1)) || (rch(b, 0) - rch(a, 0)) || ((b.ev || 0) - (a.ev || 0))),
-    v: (f) => num(rch(f, 1)), u: 'Seguidos', d: (f) => rch(f, 1) + ' seguidos', m: (f) => (rch(f, 0) ? 'Ahora lleva ' + rch(f, 0) : 'Ya se le cortó'),
-    e: (L) => 'Eventos seguidos llegando a semis o más. ' + L[0].nn + ' encadenó ' + rch(L[0], 1) + '.',
-    h: ['En eventos chicos hay que llegar a la final; en los más grandes alcanza con cuartos', 'Caer antes la corta y empieza otra'],
-    w: [['Ahora', (f) => celda(rch(f, 0) || 'Cortada')], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')], ['Eventos', (f) => celda(num(f.ev || 0))]],
-    g: (a, b) => (rch(b, 1) > rch(a, 1) ? 'Te faltan ' + pl(rch(b, 1) - rch(a, 1), 'seguido') : 'Van empatados'),
+    t: 'Rachas', c: 'a', q: (c) => (c.e.rq ? '¿Quién viene en racha?' : '¿Quién aguanta más arriba?'), carta: 'temporada',
+    L: (c) => { const i = c.e.rq ? 0 : 1; return gente((c.liga.d.tabla || []).filter((f) => rch(f, i) > 0), (a, b) => (rch(b, i) - rch(a, i)) || (rch(b, 1 - i) - rch(a, 1 - i)) || ((b.ev || 0) - (a.ev || 0))); },
+    v: (f, c) => num(rch(f, c.e.rq ? 0 : 1)), u: 'Seguidos', d: (f, c) => rch(f, c.e.rq ? 0 : 1) + ' seguidos',
+    m: (f, c) => (c.e.rq ? 'Su mejor fue de ' + rch(f, 1) : rch(f, 0) ? 'Ahora lleva ' + rch(f, 0) : 'Ya se le cortó'),
+    e: (L, c) => (c.e.rq ? 'Eventos seguidos llegando a semis o más, sin caer todavía. ' + L[0].nn + ' lleva ' + rch(L[0], 0) + '.' : 'Eventos seguidos llegando a semis o más. ' + L[0].nn + ' encadenó ' + rch(L[0], 1) + '.'),
+    h: (c) => ['En eventos chicos hay que llegar a la final; en los más grandes alcanza con cuartos', c.e.rq ? 'Caer antes la vuelve a cero' : 'Caer antes la corta y empieza otra'],
+    w: (c) => [c.e.rq ? ['La más larga', (f) => celda(rch(f, 1))] : ['Ahora', (f) => celda(rch(f, 0) || 'Cortada')], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')], ['Eventos', (f) => celda(num(f.ev || 0))]],
+    g: (a, b, c) => { const i = c.e.rq ? 0 : 1; return rch(b, i) > rch(a, i) ? 'Te faltan ' + pl(rch(b, i) - rch(a, i), 'seguido') : 'Van empatados'; },
     s2: (a) => [rch(a, 0) ? 'Ahora llevas ' + rch(a, 0) + '. Tu mejor fue de ' + rch(a, 1) : 'Ahora empiezas de cero. Tu mejor fue de ' + rch(a, 1), 'No hace falta ganar: basta con llegar arriba'],
     nu: () => ['2 eventos', 'Con dos buenos seguidos empieza tu racha'],
+    vacio: (c) => (c.e.rq ? 'Ahora nadie lleva una racha.' : ''),
   },
+  // ⚡ DOS VISTAS (Dlx, 13/11/2026: «eventos renombrados actividad… se calcula los más activos de eventos, se calcula los más activos en
+  // general en la liga global»). `aq`: 0, en general; 1, sólo eventos
   act: {
-    t: 'Actividad', c: 'v', q: '¿Quién compite más?', carta: 'temporada',
-    L: (c) => gente((c.liga.d.tabla || []).filter((f) => actDe(f) > 0), (a, b) => (actDe(b) - actDe(a)) || ((b.ev || 0) - (a.ev || 0)) || ((b.pts || 0) - (a.pts || 0))),
-    v: (f) => num(actDe(f)), u: 'En total', d: (f) => actDe(f) + ' en total', m: (f) => pl(f.ev || 0, 'evento') + ' y ' + pl(duDe(f)[1] || 0, 'duelo'),
-    e: () => 'Aquí sí gana el que más aparece: eventos, batallas de liga y duelos.',
-    h: ['Cada evento, cada batalla de liga y cada duelo suman uno'],
-    w: [['Eventos', (f) => celda(num(f.ev || 0))], ['De liga', (f) => celda(num(f.lg || 0))], ['Duelos', (f) => celda(num(duDe(f)[1] || 0))]],
-    g: (a, b) => (actDe(b) > actDe(a) ? 'Te faltan ' + (actDe(b) - actDe(a)) + ' para alcanzarlo' : 'Van empatados'),
-    s2: () => ['Un evento con dos duelos ya suma tres', 'Las ligas de la semana también cuentan'],
+    t: 'Actividad', c: 'v', q: (c) => (c.e.aq ? '¿Quién va a más eventos?' : '¿Quién compite más?'), carta: 'temporada',
+    L: (c) => { const n = c.e.aq ? (f) => f.ev || 0 : actDe; return gente((c.liga.d.tabla || []).filter((f) => n(f) > 0), (a, b) => (n(b) - n(a)) || ((b.ev || 0) - (a.ev || 0)) || ((b.pts || 0) - (a.pts || 0))); },
+    v: (f, c) => num(c.e.aq ? f.ev || 0 : actDe(f)), u: (c) => (c.e.aq ? 'Eventos' : 'En total'), d: (f, c) => (c.e.aq ? pl(f.ev || 0, 'evento') : actDe(f) + ' en total'),
+    m: (f, c) => (c.e.aq ? num(f.pts || 0) + ' puntos' : pl(f.ev || 0, 'evento') + ' y ' + pl(duDe(f)[1] || 0, 'duelo')),
+    e: (L, c) => (c.e.aq ? 'Los eventos de la temporada, en todos los servidores.' : 'Aquí sí gana el que más aparece: eventos, batallas de liga y duelos.'),
+    h: (c) => (c.e.aq ? ['Cada evento en el que compites suma uno', 'A igual cantidad, va primero quien tiene más puntos'] : ['Cada evento, cada batalla de liga y cada duelo suman uno']),
+    w: (c) => (c.e.aq ? [['Puntos', (f) => celda(num(f.pts || 0))], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')]]
+      : [['Eventos', (f) => celda(num(f.ev || 0))], ['De liga', (f) => celda(num(f.lg || 0))], ['Duelos', (f) => celda(num(duDe(f)[1] || 0))]]),
+    g: (a, b, c) => { const n = c.e.aq ? (b.ev || 0) - (a.ev || 0) : actDe(b) - actDe(a); return n > 0 ? 'Te faltan ' + n + ' para alcanzarlo' : 'Van empatados'; },
+    s2: (a, b, c) => (c.e.aq ? ['Cada evento suma uno, ganes o pierdas', 'Vale igual en cualquier servidor'] : ['Un evento con dos duelos ya suma tres', 'Las ligas de la semana también cuentan']),
     nu: () => ['1 evento', 'Con aparecer una vez ya estás'],
   },
   lig: {
@@ -453,6 +461,10 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
       <label className="kse ksc"><span className="ocu">Qué servidor</span>
         <select value={e.svr} onChange={(ev) => pon({ svr: ev.target.value })}>{listas.svs.map((s) => <option key={s} value={s}>En {(c.liga.svs[s] || {}).nombre || siglaDe(s)}</option>)}</select></label>
     );
+  } else if (rk === 'rac') {
+    k = <div className="kpk"><Botes cls="ksg" L={[[0, 'La más larga'], [1, 'Ahora']]} v={e.rq} al={(v) => pon({ rq: v })} lab="Qué racha" /></div>;
+  } else if (rk === 'act') {
+    k = <div className="kpk"><Botes cls="ksg" L={[[0, 'En general'], [1, 'En eventos']]} v={e.aq} al={(v) => pon({ aq: v })} lab="Qué se cuenta" /></div>;
   } else if (rk === 'lig' && c.TL) {
     k = (
       <label className="kse ksc"><span className="ocu">Qué liga</span>
@@ -498,6 +510,8 @@ const Medida = memo(({ c, hay, listas, al }) => {
   const nada = () => {};
   const V = [];
   CUATRO.concat(MAS).filter((id) => id !== 'pai' && hay(id)).forEach((id) => V.push([id, id, c]));
+  // las otras vistas de Rachas y Actividad: tienen que entrar en el mismo alto
+  [['rac', 'rq'], ['act', 'aq']].forEach(([id, q]) => { if (hay(id)) V.push([id + 1, id, Object.assign({}, c, { e: Object.assign({}, c.e, { [q]: 1 - c.e[q] }) })]); });
   if (hay('pai')) PCAT.filter(([id]) => hay(id)).forEach(([id]) => [0, 1].forEach((pm) => V.push(['pai' + id + pm, 'pai', Object.assign({}, c, { e: Object.assign({}, c.e, { pm, pcat: id }) })])));
   return (
     <div className="kmd" ref={ref} aria-hidden="true" inert="">
@@ -781,10 +795,10 @@ export default function Ranking({ liga, ruta, ir }) {
   }, [liga]);
   const ascSvs = useMemo(() => Object.keys((liga.d.ligas && liga.d.ligas.asc) || {}), [liga]);
   const paises = useMemo(() => Array.from(new Set((liga.d.tabla || []).map((f) => f.cc).filter(Boolean))).sort((a, b) => nombrePais(a).localeCompare(nombrePais(b), 'es')), [liga]);
-  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '', lg: '', pcat: 'tem' }));
+  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '', lg: '', pcat: 'tem', rq: 0, aq: 0 }));
   const TL = useMemo(() => tablasDeLigas(liga), [liga]);
   const est = {
-    lg: TL.L(e.lg) ? e.lg : '', pm: e.pm, pcat: e.pcat,
+    lg: TL.L(e.lg) ? e.lg : '', pm: e.pm, pcat: e.pcat, rq: e.rq, aq: e.aq,
     pais: e.pais || (yoF && yoF.cc) || paises[0] || '',
     svr: svs.includes(e.svr) ? e.svr : (yoF && svs.includes(yoF.sv) ? yoF.sv : svs[0] || ''),
     asv: ascSvs.includes(e.asv) ? e.asv : ascSvs[0] || '',
@@ -809,7 +823,7 @@ export default function Ranking({ liga, ruta, ir }) {
     return { liga, sem, duelos: duelos || (liga.d.duelos || null), G, Gmal, ligas, A, TL, lunLig, e: est, pide: req(liga, 'competitivo') || 10,
       fin: fase && fase.termina && !liga.pre ? diaMes(fase.termina) : '',
       tiers: (liga.d.crews_tiers && liga.d.crews_tiers.nombres) || [] };
-  }, [liga, sem, duelos, G, Gmal, ligas, TL, lunLig, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [liga, sem, duelos, G, Gmal, ligas, TL, lunLig, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg, est.rq, est.aq]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hay = (id) => !R[id].hay || R[id].hay(c);
   const rk = hay(pedido) ? pedido : 'tem';
@@ -848,7 +862,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const luego = useLuego();
   const abajo = useRef(null);
   const mas = useRef(null);
-  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]);
+  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg, est.rq, est.aq]);
   const suelta = !!(g0 || r.no);          // los que se dividen por dentro no llevan filtros
   const t = norm(bus.trim());
   const sigo = useMemo(() => new Set(liga.sigue || []), [liga]);
@@ -960,7 +974,7 @@ export default function Ranking({ liga, ruta, ir }) {
             {luego ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
             {luego && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
             <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
-            {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg} r={r} c={c} L={L} ir={ir} />
+            {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg + est.rq + est.aq} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
             {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : <div className="kpe" />}
           </div>

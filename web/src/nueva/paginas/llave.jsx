@@ -12,7 +12,7 @@ import { nombreLl, pubsDe } from './eventos_util.jsx';
 import LlaveViva from './llave_viva.jsx';
 import LlaveDoble from './llave_doble.jsx';
 
-function Guardada({ liga, n, ir }) {
+function Guardada({ liga, n, ir, momento }) {
   const [L] = useLlave(liga, n);
   const G = useGrabados(n, quienId());
   const ll = L && L !== 'error' ? L : null;
@@ -25,7 +25,7 @@ function Guardada({ liga, n, ir }) {
       </LlaveDoble>
     );
   }
-  return <VentanaLlave liga={liga} n={n} enPagina alCerrar={() => { if (/llave/.test(location.pathname + location.hash)) ir('eventos'); }} abrir={(x) => ir('llave/' + encodeURIComponent(x))} ir={ir} />;
+  return <VentanaLlave liga={liga} n={n} enPagina momento={momento} alCerrar={() => { if (/llave/.test(location.pathname + location.hash)) ir('eventos'); }} abrir={(x) => ir('llave/' + encodeURIComponent(x))} ir={ir} />;
 }
 
 export default function Llave({ liga, ruta, ir }) {
@@ -38,5 +38,7 @@ export default function Llave({ liga, ruta, ir }) {
       </div>
     );
   }
-  return <Guardada liga={liga} n={n} ir={ir} />;
+  // un link de «Compartir este momento»: `?t=<batalla>-<segundo>`
+  const m = /^(\d{1,4})-(\d{1,5})$/.exec((ruta && ruta.q && ruta.q.t) || '');
+  return <Guardada liga={liga} n={n} ir={ir} momento={m ? { k: m[1], s: Number(m[2]) } : null} />;
 }

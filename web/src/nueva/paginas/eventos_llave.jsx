@@ -16,7 +16,8 @@ import { QUE as NOTAS, pedir as pedirNota } from '../../calificar.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
 import { VentanaReporte } from '../reportar.jsx';
 import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
-import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienId, saltar, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
+import { Escena } from './eventos_escena.jsx';
+import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, largoDe, mover, quienId, saltar, segundo, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
 import { llano, miniatura, partir, useCatalogo } from './videos_datos.jsx';
 import { esDoble } from '../../arriba.jsx';
 import { useAltoDe } from '../alto.jsx';
@@ -256,7 +257,8 @@ export function Nota({ n, nombre, ir }) {
   );
 }
 
-export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, aSuSitio }) {
+/** `momento`: `{k, s}`, la batalla y el segundo de un link de «Compartir este momento» (`?t=<k>-<segundo>`, como los de la página de antes) */
+export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, aSuSitio, momento = null }) {
   usarCss('n-eventos', css);
   const [rep, setRep] = useState(false);
   const ref = useRef(null);
@@ -276,6 +278,16 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
   const [ver, setVer] = useState(false);
   const [ronda, setRonda] = useState(0);
   const [dijo, setDijo] = useState('');
+  const [dijoM, setDijoM] = useState('');
+  const yaMo = useRef('');
+  // el momento de un link: suena esa batalla desde ahí. Si el navegador no deja sin un toque, el escenario dice «Escuchar desde 1:23»
+  useEffect(() => {
+    const y = momento && xs.find((x) => String(x.k) === String(momento.k));
+    const m = y ? n + '-' + momento.k + '-' + momento.s : '';
+    if (!y || yaMo.current === m) return;   // una vez: volver a tocar la que suena la pausa
+    yaMo.current = m;
+    tocar(n, nombreLl(liga, (liga.d.llaves || {})[n]), xs, y.k, momento.s < largoDe(y) ? momento.s : 0);
+  }, [xs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // abrir y cerrar: es un <dialog> a toda la pantalla; el foco vuelve a donde estaba
   useLayoutEffect(() => {
@@ -454,11 +466,12 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
     const delDia = diaK ? (liga.d.calendario || []).filter((x) => x.ll && liga.diaClave(x.t) === diaK).sort((a, b) => (a.t < b.t ? -1 : 1)) : [];
     const kDia = delDia.findIndex((x) => String(x.ll) === String(n));
     const nomCal = (x) => nombreLl(liga, (liga.d.llaves || {})[x.ll], x.n);
-    const compartir = async () => {
-      const u = enlaceLlave(n);
+    const compartir = async (cual) => {
+      const mo = cual === 'momento' && S.y;
+      const u = enlaceLlave(n) + (mo ? '?t=' + S.y.k + '-' + segundo() : ''), di = mo ? setDijoM : setDijo;
       if (navigator.share && W.matchMedia && W.matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: titulo, url: u }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-      setDijo((await copiar(u)) ? 'Enlace copiado' : 'No se pudo copiar');
-      setTimeout(() => setDijo(''), 2600);
+      di((await copiar(u)) ? 'Enlace copiado' : 'No se pudo copiar');
+      setTimeout(() => di(''), 2600);
     };
     const bajaA = (id) => { const x = ref.current && ref.current.querySelector('#' + id); if (x) x.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); };
     const ultima = g ? g[g.length - 1] : null;
@@ -468,7 +481,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
         <div className="ev-to"><div className="ev-an">
           <button type="button" className="ev-x" onClick={cerrar}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>Cerrar</button>
           <b>{titulo}</b>
-          <button type="button" className="ev-x" onClick={compartir} aria-live="polite">{dijo || 'Compartir'}</button>
+          <button type="button" className="ev-x" onClick={() => compartir()} aria-live="polite">{dijo || 'Compartir'}</button>
         </div></div>
 
         {g ? (
@@ -479,6 +492,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
               <div className="lv-re">
                 <div className="lv-pa">
                   <div className="ft-sc" id="evsc">
+                    {String(S.ll) === String(n) && S.y ? <Escena sv={ll.sv} y={S.y} on={S.on} carga={S.carga} desde={S.desde} mudo /> : null}
                     <button type="button" className="lv-po" aria-label="Escuchar las batallas" onClick={() => tocar(n, titulo, xs)}
                       style={{ backgroundImage: 'linear-gradient(rgba(3,3,4,.3),rgba(3,3,4,.86))' + (escena(ll.sv) ? ",url('" + escena(ll.sv) + "')" : '') }}>
                       <span className="ft-la">{(ultima.nombres || []).slice(0, 3).map((l, i) => (
@@ -499,7 +513,10 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
                     {g.length > 4 ? <button type="button" className="lv-mas" aria-expanded={mas} onClick={() => setMas(!mas)}>{mas ? 'Mostrar menos' : 'Mostrar ' + (g.length - 4) + ' más'}</button> : null}
                     {g.length > 4 && mas ? <div className="lv-rs">{g.slice(4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} gano={quienGano ? ganoDe(y) : ''} />)}</div> : null}
                   </div>
-                  {g.some(ganoDe) ? <button type="button" className="ev-lk lv-qg" aria-pressed={quienGano} onClick={() => setQuienGano(!quienGano)}>{quienGano ? 'Esconder quién ganó' : 'Mostrar quién ganó'}</button> : null}
+                  <div className="lv-2b">
+                    {g.some(ganoDe) ? <button type="button" className="ev-lk" aria-pressed={quienGano} onClick={() => setQuienGano(!quienGano)}>{quienGano ? 'Esconder quién ganó' : 'Mostrar quién ganó'}</button> : null}
+                    <button type="button" className="ev-lk" disabled={!(String(S.ll) === String(n) && S.y)} aria-live="polite" onClick={() => compartir('momento')}>{dijoM || 'Compartir este momento'}</button>
+                  </div>
                   <BajarAudio G={G} ir={(r) => { cerrar(); ir(r); }} />
                 </div>
               </div>

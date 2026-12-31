@@ -648,7 +648,7 @@
 .ev-qv-t{margin:18px 0 0;font-weight:800}
 /* ajustes de la pasada visual (27/12) */
 .ev-ro{--pa:max(clamp(18px,3vw,40px),calc((var(--vp,100vw) - 1360px)/2 + clamp(18px,3vw,40px)))}
-.lv-mas{text-align:left}
+.lv-mas{text-align:left;padding:0 14px}
 #evv:focus{outline:0;box-shadow:none}
 .ev-li .ev-pq.uno{flex:0 0 auto;min-height:230px}
 .ev-li .ev-so{flex:1;align-content:start;border-top:1px solid #2a2a2f}
@@ -664,7 +664,8 @@
 .ob .pl{clip-path:polygon(0 0,100% 50%,0 100%)}.ob.so .pl{clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0)}
 .am .ev-lk{text-decoration-color:#111;border-color:#111}
 .lv-gz{display:block;font-size:16px;font-weight:800;color:var(--a);line-height:1.25}
-.lv-qg{align-self:flex-start;margin:0 18px 12px}
+.lv-2b{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 18px 12px}
+.lv-2b button:disabled{opacity:.4;cursor:default}
 .lv-w .ev-ac .ev-bt.ev-bt{font-size:26px;min-height:56px;padding:0 24px}
 .lv-vi{background:#0b0b0d;padding:clamp(34px,4vw,54px) 0}.lv-vi h3{font-size:44px;margin-bottom:16px}
 .ev-vs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}.ev-vs button{flex:none;width:158px;text-align:left}

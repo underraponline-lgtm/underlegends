@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { limpio, quienMira } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
 import { Boton, Cara, Escudo, Tarjeta, useLiga } from '../piezas.jsx';
+import { Escena } from './eventos_escena.jsx';
 import { conEscena, conPuesto, diaCorto, gano, ladoTxt, mmss, nombreLl, nombreSv, pl } from './eventos_util.jsx';
 
 const RONDA = { dieciseisavos: 'Dieciseisavos', octavos: 'Octavos', cuartos: 'Cuartos', semifinales: 'Semifinal', semifinal: 'Semifinal', tercer: 'Tercer puesto', final: 'Final' };
@@ -21,7 +22,7 @@ export const quienId = () => { const q = quienMira(); return (q && q.dc && q.dc.
 
 // ── el reproductor: uno para toda la página. Lo que cambia poco (qué suena) y lo que cambia cuatro veces por segundo (por
 // dónde va) se avisan por separado, para que el avance no redibuje la página
-const P = { au: null, ll: '', titulo: '', xs: [], i: -1, on: false, carga: false, t: 0 };
+const P = { au: null, ll: '', titulo: '', xs: [], i: -1, on: false, carga: false, t: 0, desde: 0 };
 const oyeE = new Set(), oyeT = new Set();
 const avisa = () => oyeE.forEach((f) => f());
 function audio() {
@@ -36,40 +37,44 @@ function audio() {
   P.au = a;
   return a;
 }
-function pon(i) {
+function pon(i, desde = 0) {
   const a = audio(), y = P.xs[i];
   if (!a || !y) return;
-  P.i = i; P.t = 0; P.carga = true;
+  P.i = i; P.t = 0; P.carga = true; P.desde = desde;
   a.src = y.url;
+  // un link a un momento: recién con los datos del audio se puede saltar. Si ya suena otra, no
+  if (desde) a.addEventListener('loadedmetadata', () => { if (P.i === i && P.desde === desde && (!a.duration || desde < a.duration)) a.currentTime = desde; }, { once: true });
   const p = a.play();
   if (p && p.catch) p.catch(() => { P.carga = false; avisa(); });
   avisa();
   oyeT.forEach((f) => f());
 }
-/** Suena esa batalla (`k`) de ese evento; si ya es la que suena, pausa o sigue. Sin `k`, la primera */
-export function tocar(ll, titulo, xs, k) {
+/** Suena esa batalla (`k`) de ese evento; si ya es la que suena, pausa o sigue. Sin `k`, la primera. `desde`: el segundo */
+export function tocar(ll, titulo, xs, k, desde) {
   const a = audio();
   if (!a || !xs.length) return;
   const i = k == null ? (String(P.ll) === String(ll) && P.i >= 0 ? P.i : 0) : xs.findIndex((y) => String(y.k) === String(k));
   if (i < 0) return;
   if (String(P.ll) === String(ll) && P.i === i && a.src) { if (a.paused) a.play().catch(() => {}); else a.pause(); return; }
   P.ll = String(ll); P.titulo = titulo; P.xs = xs;
-  pon(i);
+  pon(i, desde);
 }
 export function mover(n) { if (P.xs[P.i + n]) pon(P.i + n); }
 export function alternar() { const a = P.au; if (!a || !P.ll) return; if (a.paused) a.play().catch(() => {}); else a.pause(); }
 export function callar() {
   const a = P.au;
   if (a) { a.pause(); a.removeAttribute('src'); }
-  P.ll = ''; P.xs = []; P.i = -1; P.on = false; P.carga = false; P.t = 0;
+  P.ll = ''; P.xs = []; P.i = -1; P.on = false; P.carga = false; P.t = 0; P.desde = 0;
   avisa();
 }
+/** Por dónde va, para «Compartir este momento» */
+export const segundo = () => Math.floor(P.t || 0);
 export function saltar(seg) { const a = P.au; if (a && P.ll) a.currentTime = Math.max(0, seg); }
 /** Qué suena: `{ll, titulo, xs, i, on, carga, y}` (se redibuja sólo cuando cambia) */
 export function useSonando() {
   const [, set] = useState(0);
   useEffect(() => { const f = () => set((n) => n + 1); oyeE.add(f); return () => { oyeE.delete(f); }; }, []);
-  return { ll: P.ll, titulo: P.titulo, xs: P.xs, i: P.i, on: P.on, carga: P.carga, y: P.xs[P.i] || null };
+  return { ll: P.ll, titulo: P.titulo, xs: P.xs, i: P.i, on: P.on, carga: P.carga, desde: P.desde, y: P.xs[P.i] || null };
 }
 /** Los segundos por los que va lo que suena (se redibuja con el avance: sólo en piezas chicas) */
 export function useAvance() {
@@ -157,7 +162,7 @@ function Panel({ liga, e, abrirLlave, ir }) {
   const esta = String(S.ll) === String(e.ll);
   return (
     <>
-      <div className="ft-sc"><div className="ft-pr" style={conPlato(e.sv)}>
+      <div className="ft-sc">{esta && S.y ? <Escena sv={e.sv} y={S.y} on={S.on} carga={S.carga} desde={S.desde} /> : null}<div className="ft-pr" style={conPlato(e.sv)}>
         {conTj.length ? <span>{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span> : camp.length ? <span>{camp.slice(0, 3).map((x, i) => <Cara key={i} k={x.k} n={x.n} t={104} className="ev-k" />)}</span> : null}
         <div><b className="ev-tg">{titulo}</b><small>{nombreSv(liga, e.sv)}{e.dia ? ', ' + diaCorto(e.dia, hoyK).toLowerCase() : ''}</small>{camp.length ? <small>{gano(camp)}</small> : null}</div>
       </div></div>
