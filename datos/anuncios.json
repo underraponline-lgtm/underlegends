@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T02:57:06+00:00",
+ "cuando": "2026-12-31T03:33:00+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -24,6 +24,35 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
+  },
+  {
+   "nombre": "mesi",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1588031770530414868",
+   "cuando": "2026-12-31T03:11:18",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "nc",
+   "orgs": [
+    {
+     "n": "nc",
+     "id": ""
+    }
+   ],
+   "autor_h": "46b9d2f4c4b6ec95",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "chill",
+   "modalidad": "5v5",
+   "horario": "cuando haya equipos pares",
+   "fecha": "",
+   "premios": "aura",
+   "staff": {},
+   "autor": "nc",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "Hades",
@@ -771,35 +800,6 @@
    "premios": "PUNTOS DE RANKING",
    "staff": {},
    "autor": "Mark",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "mesi",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1575750398981972011",
-   "cuando": "2026-11-27T05:49:31",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@nc02467 @gocho444.",
-   "orgs": [
-    {
-     "n": "nc02467 @gocho444",
-     "id": ""
-    }
-   ],
-   "autor_h": "46b9d2f4c4b6ec95",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "1v1",
-   "horario": "YA",
-   "fecha": "",
-   "premios": "PUNTOS DE RANKING",
-   "staff": {},
-   "autor": "nc",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -9304,6 +9304,97 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1588036201900679199",
+   "cuando": "2026-12-31T03:28:54"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "595648807920861205",
+   "msg_id": "1588035328764150026",
+   "cuando": "2026-12-31T03:25:26"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "770698169830867054",
+   "msg_id": "1588034017612005440",
+   "cuando": "2026-12-31T03:20:14"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "794200141023412244",
+   "msg_id": "1588033958862528624",
+   "cuando": "2026-12-31T03:20:00"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1588033653538300177",
+   "cuando": "2026-12-31T03:18:47"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1588033586194550805",
+   "cuando": "2026-12-31T03:18:31"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1588033545803137079",
+   "cuando": "2026-12-31T03:18:21"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1435446345304637492",
+   "msg_id": "1588032740761014526",
+   "cuando": "2026-12-31T03:15:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1588032658884010057",
+   "cuando": "2026-12-31T03:14:50"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1515482513106272366",
+   "msg_id": "1588032023702929594",
+   "cuando": "2026-12-31T03:12:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1492592375812587551",
+   "msg_id": "1588032018615377963",
+   "cuando": "2026-12-31T03:12:17"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1588031990458749059",
+   "cuando": "2026-12-31T03:12:10"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588031920057356310",
+   "cuando": "2026-12-31T03:11:53"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37212,97 +37303,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1571260724401930374",
    "cuando": "2026-11-14T20:29:09"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "897942226955563068",
-   "msg_id": "1571260689152999516",
-   "cuando": "2026-11-14T20:29:00"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1236088830604476526",
-   "msg_id": "1571260333182554207",
-   "cuando": "2026-11-14T20:27:36"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "816486976949714955",
-   "msg_id": "1571260289524178956",
-   "cuando": "2026-11-14T20:27:25"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1217564137383526470",
-   "msg_id": "1571260250768547951",
-   "cuando": "2026-11-14T20:27:16"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "505444041719021569",
-   "msg_id": "1571260043997872412",
-   "cuando": "2026-11-14T20:26:27"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "849765868819972166",
-   "msg_id": "1571259965585367041",
-   "cuando": "2026-11-14T20:26:08"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1508771760709963930",
-   "msg_id": "1571259941124186163",
-   "cuando": "2026-11-14T20:26:02"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1490902626970239088",
-   "msg_id": "1571259907552976938",
-   "cuando": "2026-11-14T20:25:54"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1571259897629380731",
-   "cuando": "2026-11-14T20:25:52"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1071185986366742630",
-   "msg_id": "1571259816427524167",
-   "cuando": "2026-11-14T20:25:32"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1571259785309855805",
-   "cuando": "2026-11-14T20:25:25"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1571259772701774040",
-   "cuando": "2026-11-14T20:25:22"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1259661900816453722",
-   "msg_id": "1571259765563203749",
-   "cuando": "2026-11-14T20:25:20"
   }
  ]
 }
