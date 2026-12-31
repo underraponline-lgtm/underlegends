@@ -6,7 +6,7 @@
 
 ## 1. Todos los servidores donde está el bot
 
-31 servidores: 18 socios y 13 que no son socios.
+33 servidores: 19 socios y 14 que no son socios.
 
 | Servidor | ID | Socio |
 |---|---|---|
@@ -23,7 +23,7 @@
 | 𝐅𝐅𝐒 𝐋𝐄𝐀𝐆𝐔𝐄 | `1367688812892913774` | FFS |
 | [EFS] Early Freestyle Sessions T3 | `1403986527431954482` | no es socio |
 | 🔥 𝐃𝐈𝐒𝐂𝐎𝐑𝐃 𝐒𝐓𝐘𝐋𝐄 🎤 | `1443770831598649528` | DDS |
-| ✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ ¦ Forza Era | `1467763447117778989` | URB |
+| ✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | `1467763447117778989` | URB |
 | [FFA] Freestyle For All 👾 | `1468472442925092958` | FFA |
 | 🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌 | `1469009547971526659` | DDF |
 | ⟡ 𝙋𝙞𝙭𝙚𝙡𝙑𝙚𝙧𝙨𝙚 ┊ 𝙎𝙤𝙘𝙞𝙖𝙡 ┊ 𝙂𝙖𝙢𝙞𝙣𝙜 ┊ 𝙎𝙛𝙬 ⟡ | `1481116983582785620` | no es socio |
@@ -32,19 +32,21 @@
 | 🔱 La Confederación 🔱 | `1537330461536161833` | no es socio |
 | 🎙🪯 ¦¦ Under Freestyle Legion (UFL) ¦¦ Ciclo 2 | `1538596086644736041` | UFL |
 | FFA¦ FOOTBALL FOR ALL | `1546191503255146578` | no es socio |
+| 𝑴𝑶𝑩 ¦ 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻 | `1556354416251240590` | MOB |
 | Plaza Underground | `1556371751817183292` | no es socio |
 | 𝐖𝐎𝐑𝐋𝐃   𝐎𝐅  𝐅𝐑𝐄𝐄        ¦      𓆩    ⚡    𓆪 | `1558593868587339868` | WOF |
 | 🔥LKR (Champios Legue)🐉 | `1558611504046153750` | LKR |
 | SERVIDOR DE ROBLOX Y MINECRAFT | `1562848623719612426` | no es socio |
 | DIMENSION DEL FREESTYLE | `1568326936810356806` | no es socio |
 | Kuraza freestyle | `1570132805663596675` | KUR |
-| ARVENTIA | `1575253697167106189` | no es socio |
+| 🛸 𖤐 GALACTICOS DEL FREESTYLE 𖤐 🛸 | `1573588234410131528` | no es socio |
+| ARVENTIA│Hip Hop & Freestyle | `1575253697167106189` | no es socio |
 | 𝗖𝗢𝗡𝗖𝗥𝗘𝗧𝗘 𝗝𝗨𝗡𝗚𝗟𝗘 🌴 | `1581037446085218559` | no es socio |
 | L̡̍̏̓́i̛̐̌̈̈g̗̔̍̆̃ạ̅̒̑̇ Ì̛̄̆̌N̞̍̐̉̈FRAMUNDO | `1583714872322170963` | no es socio |
 
 ## 2. Los socios, por tier
 
-21 socios. «Bot»: si el bot está adentro. «Graba»: cuándo entra el grabador. «VS»: si el VS en vivo puede leer y mencionar ahí (se prende o apaga en el Dashboard). «Le falta»: las listas del código donde no está.
+22 socios. «Bot»: si el bot está adentro. «Graba»: cuándo entra el grabador. «VS»: si el VS en vivo puede leer y mencionar ahí (se prende o apaga en el Dashboard). «Le falta»: las listas del código donde no está.
 
 ### Tier 1 (5)
 
@@ -66,7 +68,7 @@
 | FVS | Freestyle Versus | `1283205153624952975` | sí | con llave o anuncio | sí | — |
 | DDS | Discord Style | `1443770831598649528` | sí | con llave o anuncio | sí | Su tema de colores en la página, Su silueta atrás de los títulos |
 
-### Tier 3 (11)
+### Tier 3 (12)
 
 | Sigla | Servidor | ID | Bot | Graba | VS | Le falta |
 |---|---|---|---|---|---|---|
@@ -81,6 +83,7 @@
 | FMS | FMS Arena | `1576312192322773173` | **no** | no: sin bot | **no** | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | FRE | Freestyle Master | `1582837639525048483` | **no** | no: sin bot | **no** | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | KUR | Kuraza freestyle | `1570132805663596675` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
+| MOB | 𝑴𝑶𝑩 ¦ 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻 | `1556354416251240590` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos, La invitación permanente de la Liga |
 
 ### Tier 4 (1)
 
@@ -102,7 +105,8 @@
 | Plaza Underground | `1556371751817183292` | sacar Discord ID (`solo_identidad`: PLAZA) |
 | SERVIDOR DE ROBLOX Y MINECRAFT | `1562848623719612426` | nada: nadie lo anotó |
 | DIMENSION DEL FREESTYLE | `1568326936810356806` | nada: nadie lo anotó |
-| ARVENTIA | `1575253697167106189` | nada: nadie lo anotó |
+| 🛸 𖤐 GALACTICOS DEL FREESTYLE 𖤐 🛸 | `1573588234410131528` | nada: nadie lo anotó |
+| ARVENTIA│Hip Hop & Freestyle | `1575253697167106189` | nada: nadie lo anotó |
 | 𝗖𝗢𝗡𝗖𝗥𝗘𝗧𝗘 𝗝𝗨𝗡𝗚𝗟𝗘 🌴 | `1581037446085218559` | nada: nadie lo anotó |
 | L̡̍̏̓́i̛̐̌̈̈g̗̔̍̆̃ạ̅̒̑̇ Ì̛̄̆̌N̞̍̐̉̈FRAMUNDO | `1583714872322170963` | nada: nadie lo anotó |
 
@@ -125,9 +129,9 @@ Siguen anotados en `datos/servidores.json` por su historia; nada los trata como 
 | El bot de Discord (antiraid, «¿dónde estoy?», el vigía) | `bot/worker.js` | escrita (el Worker no lee el repo); `desplegar.py` la compara | falla | — |
 | Sus llaves suman al ranking | `sheet/rankings.py` | escrita + aprobados del /setup y altas del Dashboard (`tiers.con_setup()`) | falla | — |
 | El mapa de la Liga | `bot/paginas/mapa_datos.js` | escrita | falla | — |
-| El cuadrado de su color en la ficha del VS | `bot/avisos.js `VS_SV`` | `python herramientas/emojis_vs.py --aplicar` (sube emojis a Discord) | arte | FMS, FRE, KUR |
-| Su tema de colores en la página | `web/src/temas.js `TEMAS_SV`` | escrita, con su CSS en vivo.css | arte | FDS, LKR, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR |
-| Su silueta atrás de los títulos | `web/src/piezas.jsx `SILUETAS`` | escrita, con su máscara en comun/logos_sv/ | arte | FDS, LKR, CH, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR |
+| El cuadrado de su color en la ficha del VS | `bot/avisos.js `VS_SV`` | `python herramientas/emojis_vs.py --aplicar` (sube emojis a Discord) | arte | FMS, FRE, KUR, MMO |
+| Su tema de colores en la página | `web/src/temas.js `TEMAS_SV`` | escrita, con su CSS en vivo.css | arte | FDS, LKR, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO |
+| Su silueta atrás de los títulos | `web/src/piezas.jsx `SILUETAS`` | escrita, con su máscara en comun/logos_sv/ | arte | FDS, LKR, CH, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO |
 | Dónde está el bot | `datos/bot_en.json` | la escribe el ciclo (servidores_de.py) | dato | — |
 | Su tier | `datos/niveles.json` | la escribe el ciclo (bot/tiers.py) | dato | — |
-| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | — |
+| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | MMO |

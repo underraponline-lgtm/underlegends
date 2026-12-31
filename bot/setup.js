@@ -345,7 +345,14 @@ export function canalInvitacion(guild, cs) {
   return texto[0] || null;
 }
 
-/** Una sigla de 3 letras que nadie use, de las iniciales del nombre. El ciclo la vuelve a mirar (`sigla_libre()` de
+/** 🏷️ La sigla que el servidor ya usa en su nombre: tres mayúsculas entre corchetes o paréntesis («[EFS] Early…», «Legion (UFL)»), o al
+ *  principio y separadas del resto con un signo («MOB | MIC…», «#FDS ╏…»). Igual que `sigla_suya()` de bot/tiers.py. Pura. */
+export function siglaSuya(nombre) {
+  const t = nfkd(nombre).replace(/[\u0300-\u036f]/g, '');
+  const m = t.match(/[[(【『「]\s*([A-Z]{3})\s*[\])】』」]/) || t.match(/^[^A-Za-z0-9]*([A-Z]{3})\s*[|╏┃│¦·•:/(-]/);
+  return m ? [m[1]] : [];
+}
+/** Una sigla de 3 letras que nadie use: la suya si la trae en el nombre, y si no, de las iniciales del nombre. El ciclo la vuelve a mirar (`sigla_libre()` de
  *  bot/tiers.py) antes de escribirla: ésta es una propuesta, para que Dlx la vea en el DM. */
 export function siglaPropuesta(nombre, usadas) {
   const usad = new Set([...(usadas || [])].map((x) => String(x).toUpperCase()));
@@ -354,7 +361,7 @@ export function siglaPropuesta(nombre, usadas) {
   const ini = palabras.map((p) => p[0]).join('');
   const todo = palabras.join('');
   // 🔤 SIEMPRE 3 LETRAS (23/11/2026, Dlx: «DW should be 3 letters always»; el /setup proponía de 2 a 6 y entraron DW y UFLUC)
-  const cands = [];
+  const cands = siglaSuya(nombre);
   if (ini.length >= 3) cands.push(ini.slice(0, 3));
   if (todo.length >= 3) cands.push(todo.slice(0, 3));
   if (ini.length >= 2) for (const x of todo.slice(1)) cands.push(ini.slice(0, 2) + x);

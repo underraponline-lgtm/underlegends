@@ -1142,7 +1142,7 @@
    "guild_id": "1556354416251240590",
    "en_el_sheet": false,
    "confirmado": true,
-   "sigla": "MMO",
+   "sigla": "MOB",
    "tier": 3,
    "alta": "setup",
    "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",

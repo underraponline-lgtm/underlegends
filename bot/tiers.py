@@ -298,6 +298,15 @@ def beneficios(nivel, elegidos=None, codigo=None, pendientes=None):
     return out, bloq
 
 
+def sigla_suya(nombre):
+    """La sigla que el servidor ya usa en su nombre: tres mayúsculas entre corchetes o paréntesis («[EFS] Early…», «Legion (UFL)»), o al
+    principio y separadas del resto con un signo («MOB | MIC…», «#FDS ╏…»). Igual que `siglaSuya()` de bot/setup.js. Pura."""
+    import unicodedata
+    t = ''.join(c for c in unicodedata.normalize('NFKD', str(nombre or '')) if not unicodedata.combining(c))
+    m = re.search(r'[\[(【『「]\s*([A-Z]{3})\s*[\])】』」]', t) or re.match(r'[^A-Za-z0-9]*([A-Z]{3})\s*[|╏┃│¦·•:/(-]', t)
+    return [m.group(1)] if m else []
+
+
 def sigla_libre(propuesta, nombre, usadas):
     """La sigla de un servidor del /setup: la propuesta (la que vio Dlx en el DM) si está libre; si no, de las iniciales
     del nombre, como `siglaPropuesta()` de bot/setup.js. 2 a 6 letras, que nadie use como código ni como sigla."""
@@ -312,7 +321,8 @@ def sigla_libre(propuesta, nombre, usadas):
     palabras = [re.sub(r'[^A-Z]', '', w) for w in re.split(r'[^A-Z0-9]+', t)]
     palabras = [w for w in palabras if w]
     ini, todo = ''.join(w[0] for w in palabras), ''.join(palabras)
-    cands = ([ini[:3]] if len(ini) >= 3 else []) + ([todo[:3]] if len(todo) >= 3 else [])
+    # 🏷️ la que ellos mismos se ponen en el nombre va primero (31/12/2026: «MOB | MIC ON THE BEAT» entró como MMO)
+    cands = sigla_suya(nombre) + ([ini[:3]] if len(ini) >= 3 else []) + ([todo[:3]] if len(todo) >= 3 else [])
     if len(ini) >= 2:
         cands += [ini[:2] + x for x in todo[1:]]
     if ini:
@@ -1910,6 +1920,9 @@ def _self_check():
     s3 = {'XA': {'confirmado': True, 'alta': 'setup', 'guild_id': G3, 'suma_aprobada': '2026-11-20T10:00Z'},
           'AB': {'confirmado': True, 'alta': 'setup', 'guild_id': G4, 'suma_aprobada': '2026-11-21T10:00Z'}}
     ok(aprobados_setup(s3) == ['XA', 'AB'], 'en el orden en que se aprobaron, no por sigla: la vitrina crece sólo al final')
+    sig = [('𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻', 'MOB'), ('[EFS] Early Freestyle Sessions T3', 'EFS'), ('🎙🪯 || Under Freestyle Legion (UFL) || Ciclo 1', 'UFL'), ('#FDS ╏FREESTYLE DISCORD SERIES', 'FDS'), ('THE COSMIC RAP', 'TCR'), ('ARVENTIA│Hip Hop & Freestyle', 'AHH'), ('CONCRETE JUNGLE', 'CON')]
+    ok(all(sigla_libre('', n, set()) == q for n, q in sig) and sigla_libre('', 'MOB | MIC ON THE BEAT', {'MOB'}) == 'MMO',
+       'la sigla que el servidor ya usa en su nombre va primero (igual que en bot/setup.js)', [sigla_libre('', n, set()) for n, _ in sig])
     ok(sigla_libre('XYZ', 'algo', {'AAA'}) == 'XYZ' and sigla_libre('AAA', 'Freestyle Zona Ártica', {'AAA'}) == 'FZA'
        and sigla_libre('', 'Freestyle Zona Ártica', {'FZA'}) == 'FRE' and sigla_libre('x', '', {'AAA'}) == 'SAA'
        and sigla_libre('', 'Danger World', set()) == 'DAN' and sigla_libre('UFLUC', 'Under Freestyle League', set()) == 'UFL',

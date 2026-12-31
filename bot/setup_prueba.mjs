@@ -142,6 +142,9 @@ ok(SU.siglaPropuesta('Freestyle Zona Ártica', ['FRZ']) === 'FZA' && SU.siglaPro
   && SU.siglaPropuesta('', ['X']) === 'SAA' && SU.siglaPropuesta('🔥', []) === 'SAA'
   && SU.siglaPropuesta('Under Freestyle League', []) === 'UFL' && SU.siglaPropuesta('Danger World', []) === 'DAN',
 'la sigla propuesta: las iniciales sin tildes (igual que `sigla_libre()` de bot/tiers.py)');
+// 🏷️ la que ya usan en su nombre va primero; los mismos casos en bot/tiers.py
+const SIG = [['𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻', 'MOB'], ['[EFS] Early Freestyle Sessions T3', 'EFS'], ['🎙🪯 || Under Freestyle Legion (UFL) || Ciclo 1', 'UFL'], ['#FDS ╏FREESTYLE DISCORD SERIES', 'FDS'], ['THE COSMIC RAP', 'TCR'], ['ARVENTIA│Hip Hop & Freestyle', 'AHH'], ['CONCRETE JUNGLE', 'CON']];
+ok(SIG.every(([n, s]) => SU.siglaPropuesta(n, []) === s) && SU.siglaPropuesta('MOB | MIC ON THE BEAT', ['MOB']) === 'MMO', 'la sigla que el servidor ya usa en su nombre va primero', SIG.map(([n]) => SU.siglaPropuesta(n, [])).join());
 
 ok(SU.leerSu(SU.idSu('ch', 'an')).a === 'ch' && SU.leerSu(SU.idSu('ch', 'an')).x === 'an' && SU.leerSu('su:v0:ir:1') === null
   && SU.leerSu('cfg:nick') === null && SU.idSu('si', '1234567890123456789012').length <= 100,
