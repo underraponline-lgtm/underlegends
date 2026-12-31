@@ -23,7 +23,7 @@ function EnGrande({ S, alTitulo }) {
   }, []);
   const entera = () => (document.fullscreenElement ? document.exitFullscreen() : caja.current.requestFullscreen()).catch(() => {});
   return (
-    <dialog className="rp-g" ref={ref} aria-label={'Escuchando ' + vsTxt(S.y, liga)} onCancel={(e) => e.stopPropagation()} onClose={(e) => { e.stopPropagation(); agrandar(false); }}>
+    <dialog className="rp-g" data-zona="grabaciones" ref={ref} aria-label={'Escuchando ' + vsTxt(S.y, liga)} onCancel={(e) => e.stopPropagation()} onClose={(e) => { e.stopPropagation(); agrandar(false); }}>
       <div className="rp-gi" ref={caja}>
         <header><p><b className="gr">{S.titulo}</b><span>{abajo(S)}{cual(S)}</span></p>
           <button type="button" className="rp-ce" onClick={() => ref.current.close()}>Cerrar<Cruz /></button></header>
@@ -49,7 +49,7 @@ export function BarraSonando({ alTitulo }) {
   // ⚠️ «En grande» va AL LADO de la barra y no adentro: las reglas de la barra (que en el celular esconden botones) también le pegarían
   return (
     <>
-    <div className={'ev-ra' + (S.on ? ' so' : '')} id="evra" role="region" aria-label="Lo que está sonando">
+    <div className={'ev-ra' + (S.on ? ' so' : '')} id="evra" data-zona="grabaciones" role="region" aria-label="Lo que está sonando">
       <Linea y={S.y} className="rp-fi" />
       <div className="ev-an">
         <Pasos S={S} medio={<BotonJuega S={S} id="evra2" />} />

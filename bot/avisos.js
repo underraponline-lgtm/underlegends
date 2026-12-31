@@ -127,6 +127,7 @@ import * as RDP from './redes_premio.js';
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
 import * as RP from './redes_panel.js';
+import * as QU from './que_se_usa.js';
 // 🎧 la invitación a quien escucha y no compite, tras cada campeón (26/12/2026, apagada). bot/invitar_oyentes.js
 import * as INV from './invitar_oyentes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
@@ -4816,6 +4817,8 @@ const RUTAS = {
   '/avisos/dueno/lanzar': 'POST', '/avisos/dueno/lanzar-parte': 'POST', '/avisos/lanzar-ciclo': 'POST',
   // 📈 los números de las redes (26/12/2026): lo del Dashboard, y lo del motor con su clave
   '/avisos/dueno/redes': 'POST', '/avisos/redes-ciclo': 'POST',
+  // 🗂️ qué opciones se usan y cuáles no (31/12/2026, bot/que_se_usa.js)
+  '/avisos/dueno/uso': 'POST',
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
   // 📸 el Instagram que Dlx puso a mano (23/12/2026): lo lee sólo el motor de los videos, con la clave del ciclo. Ver `igMano()`
   '/avisos/ig-mano-ciclo': 'GET',
@@ -8331,12 +8334,15 @@ export async function rutaAvisos(req, env, ruta) {
       if (kk) p.push([kk, Math.max(0, Math.min(3600, Math.round(Number(x[1]) || 0)))]);
     }
     const va = { c };
+    // 🗂️ y qué opciones tuvo adelante, una vez por semana y por parte (bot/que_se_usa.js)
+    const o = QU.leer(d, claveClic);
+    if (o.length) va.o = o;
     if (p.length && /^[a-z0-9]{10,24}$/.test(String(d.k || ''))) {
       Object.assign(va, { p, k: String(d.k), por: 'web' });
       const ses = sesDe(req);
       if (ses) va.ses = ses;
     }
-    if (!Object.keys(c).length && !va.p) return json({ error: 'faltan datos' }, 400);
+    if (!Object.keys(c).length && !va.p && !va.o) return json({ error: 'faltan datos' }, 400);
     return elObjeto(env).fetch('https://avisos/clics', { method: 'POST', body: JSON.stringify(va),
       headers: { 'content-type': 'application/json' } });
   }
@@ -10204,6 +10210,18 @@ export async function rutaAvisos(req, env, ruta) {
       return json({ error: 'no' }, 403);
     }
     return elObjeto(env).fetch('https://avisos/redes', { method: 'POST', body: JSON.stringify({ por: q.id }), headers: { 'content-type': 'application/json' } });
+  }
+  // 🗂️ QUÉ SE USA Y QUÉ NO, botón por botón (31/12/2026). Dlx y los admins. Sólo cantidades: quién tocó qué está en «Qué lleva a qué», y eso
+  // lo ve sólo Dlx
+  if (ruta === '/avisos/dueno/uso') {
+    const crudo = await req.text();
+    if (crudo.length > 1000) return json({ error: 'demasiado grande' }, 413);
+    let d; try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || Array.isArray(d) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (!RP.puede(await rolesPanel(q.id))) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/uso-opciones', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
   }
   // 📈 y lo que leyó el motor (`redes_panel.py`), con la clave del ciclo
   if (ruta === '/avisos/redes-ciclo') {
@@ -13512,6 +13530,7 @@ export class Avisos {
       if (ruta === '/lanzar') { const r = await LZ.accion(this, d, DUENO); return json(r, r.estado || 200); }
       if (ruta === '/lanzar-ciclo') return json(LZ.ciclo(this, d));
       // 📈 los números de las redes (26/12/2026)
+      if (ruta === '/uso-opciones') { this.clicsVolcar(); return json({ ok: true, ...this.delMinuto('resumen:opciones', 600, () => QU.panel(this, diaET)) }); }
       if (ruta === '/redes') { const r = RP.panel(this, d.por, DUENO); return json(r, r.estado || 200); }
       if (ruta === '/redes-ciclo') return json(RP.ciclo(this, d));
       if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
@@ -28104,6 +28123,7 @@ export class Avisos {
       if (!hoy.has(kk) && hoy.size >= CLICS_MAX_K) continue;
       hoy.set(kk, (hoy.get(kk) || 0) + v);
     }
+    if (d && Array.isArray(d.o)) QU.sumar(this, d.o.slice(0, 160).filter((k) => claveClic(k)));
     return json({ ok: true });
   }
 
@@ -28191,6 +28211,7 @@ export class Avisos {
 
   /** 👆 Los toques juntados, a la base (con el mismo tope de teclas distintas por día que antes). */
   clicsVolcar() {
+    QU.volcar(this, diaET());
     const buf = this.clicsBuf;
     if (!buf || !buf.size) return;
     this.clicsBuf = new Map();

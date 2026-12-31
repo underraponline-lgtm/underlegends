@@ -273,7 +273,7 @@ const AVISOS = {
   // 🚀 lanzar un video a las redes (26/12/2026, Dlx y los admins). `lanzar-ciclo` no va acá: es del motor
   '/api/avisos/dueno/lanzar': 'POST', '/api/avisos/dueno/lanzar-parte': 'POST',
   // 📈 los números de las redes (26/12/2026, Dlx y los admins). `redes-ciclo` no va acá: es del motor
-  '/api/avisos/dueno/redes': 'POST',
+  '/api/avisos/dueno/redes': 'POST', '/api/avisos/dueno/uso': 'POST',
   // 📺 la clave de Instagram/TikTok del directo de hoy (01/12/2026, sólo el owner). ⚠️ `directo-ciclo` NO va acá: es del grabador
   '/api/avisos/dueno/directo': 'POST', '/api/avisos/dueno/mando': 'POST',
   // 🏷️ los roles de cada perfil (cualquiera) y ponerlos (sólo Dlx), 13/10/2026. ⚠️ `roles-estados` NO va acá

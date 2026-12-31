@@ -1587,7 +1587,7 @@ export function Visor({ liga, grupos, abierto, onCerrar, onVisto, vistos = {}, r
   const der = vecinos(1);
   return (
     <div className="hv-ov" onClick={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="hv-box" role="dialog" aria-modal="true" aria-label="Historias"
+      <div className="hv-box" data-zona="historias" role="dialog" aria-modal="true" aria-label="Historias"
         onPointerDown={empieza} onPointerUp={suelta} onPointerCancel={corta} onPointerLeave={corta}>
         {escs.length ? <div className={'hv-fondo' + (escs.length > 1 ? ' dos' : '')} key={'f' + s.id} aria-hidden="true">{escs.map((u) => <i key={u} style={{ backgroundImage: 'url(' + u + ')' }} />)}</div> : null}
         <div className="hv-velo" aria-hidden="true" />

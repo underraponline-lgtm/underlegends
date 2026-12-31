@@ -132,6 +132,9 @@ const X = '([\\p{Lu}\\d«¿¡#].{0,80}?)';
 const PUESTOS = { Campeón: 'Champion', Subcampeón: 'Runner-up', Tercero: 'Third', Cuarto: 'Fourth', Semifinal: 'Semifinal', Cuartos: 'Quarterfinals', Octavos: 'Round of 16',
   Dieciseisavos: 'Round of 32' };
 const P = '(' + Object.keys(PUESTOS).join('|') + ')';
+//: el puesto escrito después de una coma («Valhalla, campeón»), y la ronda delante de un evento («Cuartos, Copa Underap»)
+const LLEGO = { campeón: 'champion', subcampeón: 'runner-up', finalista: 'finalist', tercero: 'third', cuarto: 'fourth', semifinal: 'semifinal', cuartos: 'quarterfinals', octavos: 'round of 16', dieciseisavos: 'round of 32' };
+const L = '(' + Object.keys(LLEGO).join('|') + ')';
 const FECHA_EN = '((?:[A-Z][a-z]+, )?[A-Z][a-z]+ \\d+)';
 const REGLAS = [
   [P + ' en ' + X, (m) => PUESTOS[m[1]] + ' at ' + m[2]],
@@ -165,6 +168,57 @@ const REGLAS = [
   ['Ver entero: ' + X, (m) => 'Watch in full: ' + m[1]],
   ['Anotarme: ' + X, (m) => 'Sign me up: ' + m[1]],
   [X + ', ver el evento', (m) => cola(m[1]) + ', see the event'],
+  // 🧑 las que llevan el nombre de alguien que no está en la tabla (31/12/2026, Dlx: «en el idioma de inglés, no todo está realmente en inglés»)
+  [X + ', ' + L, (m) => m[1] + ', ' + LLEGO[m[2]]],
+  ['Un evento: ' + X + ', ' + L + '\\.', (m) => 'One event: ' + m[1] + ', ' + LLEGO[m[2]] + '.'],
+  ['(Cuartos|Octavos|Dieciseisavos), ' + X, (m) => PUESTOS[m[1]] + ', ' + m[2]],
+  // (cada palabra con mayúscula: «Ganaste tu batalla contra Konan» no es un cruce)
+  ['([\\p{Lu}\\d][^ ]*(?: [\\p{Lu}\\d][^ ]*){0,2}) contra ' + X, (m) => m[1] + ' vs ' + m[2]],
+  ['contra ' + X, (m) => 'vs ' + m[1]],
+  ['(\\d\\S*) videos', (m) => numeroIngles(m[1]) + ' videos'],
+  ['((?:[A-Z]{2,6}, )*[A-Z]{2,6}) y ([A-Z]{2,6})', (m) => m[1] + ' and ' + m[2]],
+  ['Hoy a las (\\d+:\\d\\d [AP]M) hay evento en ' + X + ' y se entra gratis\\. Vente conmigo:', (m) => 'There’s an event today at ' + m[1] + ' at ' + m[2] + ' and it’s free. Come with me:'],
+  ['Historia de ' + X, (m) => m[1] + '’s story'],
+  ['Me uní a ' + X, (m) => 'I joined ' + m[1]],
+  ['Cazaste a ' + X, (m) => 'You took down ' + cola(m[1])],
+  ['([Cc])azó a ' + X, (m) => (m[1] === 'C' ? 'Took down ' : 'took down ') + cola(m[2])],
+  ['Vas igual que ' + X, (m) => 'You’re tied with ' + m[1]],
+  ['Felicitar a ' + X, (m) => 'Congratulate ' + cola(m[1])],
+  ['Felicitaste a ' + X, (m) => 'You congratulated ' + cola(m[1])],
+  ['Ir al perfil de ' + X, (m) => 'Go to ' + m[1] + '’s profile'],
+  ['Los emblemas de ' + X, (m) => m[1] + '’s emblems'],
+  ['Emblemas: ' + X, (m, tr) => 'Emblems: ' + m[1].split(', ').map(tr).join(', ')],
+  ['Ver de cerca: Título «(.+)»', (m, tr) => 'See up close: Title “' + tr(m[1]) + '”'],
+  ['Ver de cerca: ' + X, (m, tr) => 'See up close: ' + tr(m[1])],
+  ['Mirar y escuchar aquí: ' + X, (m) => 'Watch and listen here: ' + m[1]],
+  ['Anotarte en ' + X, (m) => 'Sign up for ' + m[1]],
+  ['Entrar a ' + X, (m) => 'Join ' + m[1]],
+  ['Seguir a ' + X, (m) => 'Follow ' + m[1]],
+  ['Otra de ' + X, (m) => 'Another one from ' + m[1]],
+  ['Cortos: ' + X, (m) => 'Shorts: ' + m[1]],
+  ['Corto, ' + X, (m) => 'Short, ' + m[1]],
+  ['Ver el minutazo de ' + X, (m) => 'Watch ' + m[1] + '’s minutazo'],
+  ['Segundo ' + X + ', tercero ' + X + '\\.', (m) => 'Second ' + m[1] + ', third ' + m[2] + '.'],
+  ['(\\S*\\d), primero en ' + X, (m) => numeroIngles(m[1]) + ', first in ' + m[2]],
+  [X + ', (\\S*\\d) vistas', (m) => m[1] + ', ' + numeroIngles(m[2]) + ' views'],
+  [X + ' tomó la punta de ' + X, (m) => m[1] + ' took the lead in ' + m[2]],
+  ['Gané un evento de ' + X + ' con ' + X, (m) => 'I won a ' + m[1] + ' event with ' + m[2]],
+  [X + ' llegó al (\\d+) del Pase', (m) => m[1] + ' reached level ' + m[2] + ' of the Pass'],
+  [X + ' pasa a rango (SSS|SS|S|A|B|C|D|E)', (m) => m[1] + ' moves up to rank ' + m[2]],
+  ['Con una victoria pasas a ' + X, (m) => 'With one win you pass ' + m[1]],
+  ['para pasar a ' + X, (m) => 'to pass ' + m[1]],
+  ['Gánale a ' + X, (m) => 'Beat ' + m[1]],
+  ['Le gana a ' + X, (m) => 'Beats ' + m[1]],
+  ['Te ganó en ' + X + ', el ' + FECHA_EN + '\\.', (m) => 'They beat you at ' + m[1] + ', on ' + m[2] + '.'],
+  ['Sale con tu nombre: ' + X, (m) => 'It goes out with your name: ' + m[1]],
+  ['Vas (\\d+)\\.º en la Temporada\\. Te faltan (\\S+) puntos para alcanzar a ' + X + '\\.', (m) => 'You’re number ' + m[1] + ' in the Season. You need ' + numeroIngles(m[2]) + ' points to catch ' + m[3] + '.'],
+  ['Ahí suelen organizar ' + X + '\\.', (m) => 'Usual hosts there: ' + cola(m[1]) + '.'],
+  ['Sale al cruzarse tres veces\\. Con ' + X + ' van dos', (m) => 'It comes out after you meet three times. With ' + cola(m[1]) + ' it’s been two'],
+  ['A cualquier hora\\. Su último evento fue hace (\\d+) días\\.', (m) => 'At any time. Their last event was ' + m[1] + ' days ago.'],
+  ['Estás en la división ' + X + ', con (\\S+) de ELO\\. Ellos son los más parecidos a ti\\. Toca una cara\\.', (m, tr) => 'You’re in the ' + tr(m[1]) + ' division, with ' + numeroIngles(m[2]) + ' ELO. These are the closest to you. Tap a face.'],
+  ['(Hierro|Bronce|Plata|Oro|Diamante|Mítico|Legendario|Maestro)( [IVX]+)?, en ' + X, (m, tr) => tr(m[1]) + (m[2] || '') + ', at ' + m[3]],
+  // un día del calendario, dicho entero: «sábado 5 de diciembre, hoy, 2 eventos, Copa Soolar, rapeaste tú»
+  [FECHA_EN + '(, hoy)?, (\\d+) eventos?, (.+?)(, rapeaste tú)?', (m) => m[1] + (m[2] ? ', today' : '') + ', ' + m[3] + (m[3] === '1' ? ' event, ' : ' events, ') + m[4] + (m[5] ? ', you rapped' : '')],
   // 🛍️ las piezas de la Tienda: su nombre sale del diccionario (31/12/2026)
   [X + ' ya es tuya', (m, tr) => tr(m[1]) + ' is yours now'],
   [X + ', es tuya', (m, tr) => tr(m[1]) + ', yours'],

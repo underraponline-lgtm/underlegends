@@ -198,7 +198,7 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, esti
     const u = !casa && charla.length ? charla[charla.length - 1] : null;
     const otra = u && !u.r.pensando && !u.r.duda && !u.r.ops ? burbuja.temas.find((id) => id !== u.r.id && !vistas.has(id)) : '';
     return (
-      <section ref={caja} tabIndex={-1} className={'ulb-p ulb-bu' + (lista ? ' ya' : '') + (u ? ' con' : '')} style={estilo} role="dialog" aria-label="Pregúntale a ULAYA">
+      <section ref={caja} tabIndex={-1} className={'ulb-p ulb-bu' + (lista ? ' ya' : '') + (u ? ' con' : '')} style={estilo} data-zona="ulaya" role="dialog" aria-label="Pregúntale a ULAYA">
         <h2>{u ? u.p : burbuja.t}</h2>
         <button type="button" className="ulb-x" aria-label="Cerrar" onClick={() => onCerrar(true)}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="3.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
         <div className="ulb-bh" ref={hilo} aria-live="polite">
@@ -221,7 +221,7 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, esti
     );
   }
   return (
-    <section ref={caja} tabIndex={-1} className={'ulb-p' + (lista ? ' ya' : '')} role="dialog" aria-label="Pregúntale a ULAYA">
+    <section ref={caja} tabIndex={-1} className={'ulb-p' + (lista ? ' ya' : '')} data-zona="ulaya" role="dialog" aria-label="Pregúntale a ULAYA">
       <header className="ulb-cab">
         <img src="/pj/ulaya.webp" alt="" width="128" height="128" />
         <div><h2>ULAYA</h2><p>Te contesto con la Guía y los datos de la Liga</p></div>

@@ -13,6 +13,7 @@
 // 🔧 Los textos que faltan los junta herramientas/textos_ingles.py, recorriendo la página publicada.
 import DIC from './ingles.json';
 import { buscar as enDic, nombresDe, numeroIngles, rxHuecos } from './ingles_base.js';
+import { eraAtributo, eraTexto } from './original.js';
 
 const ATRIBUTOS = ['placeholder', 'title', 'aria-label'];
 const LETRA = /\p{L}/u;
@@ -48,7 +49,7 @@ export function ingles(sombra) {
     const p = n.parentNode;
     if (!p || p.nodeName === 'STYLE' || p.nodeName === 'SCRIPT' || p.translate === false) return;
     const v = traducir(n.nodeValue);
-    if (v != null && v !== n.nodeValue) { n.nodeValue = v; puesto.set(n, v); }
+    if (v != null && v !== n.nodeValue) { eraTexto(n, n.nodeValue, v); n.nodeValue = v; puesto.set(n, v); }
   };
   const enAtr = new WeakMap();
   const atributos = (el) => {
@@ -58,7 +59,7 @@ export function ingles(sombra) {
       const ya = enAtr.get(el) || {};
       if (!x || ya[a] === x) continue;
       const v = traducir(x);
-      if (v != null && v !== x) { ya[a] = v; enAtr.set(el, ya); el.setAttribute(a, v); }
+      if (v != null && v !== x) { ya[a] = v; enAtr.set(el, ya); eraAtributo(el, a, x, v); el.setAttribute(a, v); }
     }
   };
   // 📅 las iniciales de la semana (los calendarios de Eventos, el Inicio y el panel): letra por letra no se pueden traducir

@@ -30,7 +30,7 @@ export const Tabla = ({ H, L, et }) => (
     <tbody>{L.map((r, j) => <tr key={j}>{r.map((x, i) => (i ? <td key={i}>{x}</td> : <th key={i} scope="row">{x}</th>))}</tr>)}</tbody></table></div>
 );
 /** Los números grandes en fila: `[[número, qué es]]` */
-export const Grandes = ({ L }) => <ul className="sf-vz">{L.filter(Boolean).map(([n, t]) => <li key={t}><strong className="gr">{n}</strong><span>{t}</span></li>)}</ul>;
+export const Grandes = ({ L }) => <ul className={L.filter(Boolean).length === 4 ? 'sf-vz c4' : 'sf-vz'}>{L.filter(Boolean).map(([n, t]) => <li key={t}><strong className="gr">{n}</strong><span>{t}</span></li>)}</ul>;
 /** Las barras del artifact con algo más al lado del número: `[[texto, número, lo que se lee, clave]]` */
 export function BarrasD({ L, tope }) {
   const m = tope || Math.max(1, ...L.map((x) => x[1] || 0));

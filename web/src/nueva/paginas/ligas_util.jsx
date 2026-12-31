@@ -390,9 +390,25 @@ export const Lo = ({ sv, z = 44 }) => <Escudo sv={sv} t={z} className="lg-lo" />
 
 const FL = 'M15 3 6 12l9 9', FR = 'm9 3 9 9-9 9';
 export const Flecha = ({ der }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={der ? FR : FL} fill="none" stroke="currentColor" strokeWidth="4" /></svg>;
-/** Las dos flechas de una fila que se desliza. `fila`: el `ref` de la lista; `que`: qué son («Afiches») */
+/** Las dos flechas de una fila que se desliza. `fila`: el `ref` de la lista; `que`: qué son («Afiches»). En la punta dan la vuelta (31/12/2026:
+ * en la primera, «anteriores» no hacía nada), y si todo entra no salen */
 export function Flechas({ fila, que }) {
-  const mover = (d) => { const x = fila.current; if (x) x.scrollBy({ left: d * x.clientWidth * 0.82, behavior: quieto() ? 'auto' : 'smooth' }); };
+  const [sirve, setSirve] = useState(true);
+  useEffect(() => {
+    const x = fila.current;
+    if (!x || !W.ResizeObserver) return undefined;
+    const o = new W.ResizeObserver(() => setSirve(x.scrollWidth - x.clientWidth > 8));
+    o.observe(x);
+    if (x.firstElementChild) o.observe(x.firstElementChild);
+    return () => o.disconnect();
+  }, [fila]);
+  const mover = (d) => {
+    const x = fila.current;
+    if (!x) return;
+    const fin = x.scrollWidth - x.clientWidth, va = d < 0 && x.scrollLeft < 4 ? fin : d > 0 && x.scrollLeft > fin - 4 ? 0 : x.scrollLeft + d * x.clientWidth * 0.82;
+    x.scrollTo({ left: va, behavior: quieto() ? 'auto' : 'smooth' });
+  };
+  if (!sirve) return null;
   return (
     <div className="lg-fl">
       <button type="button" aria-label={que + ': anteriores'} onClick={() => mover(-1)}><Flecha /></button>

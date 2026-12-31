@@ -373,6 +373,20 @@ export function dropsDelChat(o, filas, desdeT) {
 }
 
 /** 📊 Todo junto, sólo números (lo guarda media hora quien llama): lo piden el Dashboard y `herramientas/que_lleva_a_que.py` */
+/** 🎧 Cuánta gente escucha, y hasta dónde (31/12/2026): personas con cuenta y pestañas sin cuenta que oyeron la radio o lo grabado */
+export function oyentes(filas) {
+  const out = {};
+  for (const f of filas) {
+    const m = /^(radio|grabaciones):· (suena (.+)|(\d+) minutos)$/.exec(f.que);
+    if (!m) continue;
+    const z = out[m[1]] || (out[m[1]] = { con: new Set(), sin: new Set(), que: {}, min: {} });
+    (ID.test(f.q) ? z.con : z.sin).add(f.q);
+    const k = m[4] ? z.min : z.que, n = m[4] || m[3];
+    (k[n] = k[n] || new Set()).add(f.q);
+  }
+  const cu = (x) => Object.fromEntries(Object.entries(x).map(([k, s]) => [k, s.size]));
+  return Object.fromEntries(Object.entries(out).map(([k, z]) => [k, { con: z.con.size, sin: z.sin.size, que: cu(z.que), min: cu(z.min) }]));
+}
 export function resumen(o, { dia, ahora = Date.now(), dias = 7 }) {
   const hoy = dia(ahora), d7 = dia(ahora - dias * DIA_MS), dJ = dia(ahora - JUNTO_DIAS * DIA_MS);
   const todas = filasDe(o, dJ, hoy), haciendo = (f) => !MIRAR.test(f.que);
@@ -401,7 +415,7 @@ export function resumen(o, { dia, ahora = Date.now(), dias = 7 }) {
     + "AND tarea NOT IN ('entrar', 'dias', 'dias30') GROUP BY 1, 2", ahora - JUNTO_DIAS * DIA_MS, ahora).toArray();
   const hechos = o.sql.exec('SELECT quien, dia, que FROM confirmado WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().concat(tareas).map((f) => [String(f.quien), f.dia, 'hecho:' + f.que]);
   const junto = o.sql.exec('SELECT quien, dia, que FROM acciones WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, f.que]).concat(hechos);
-  return { t: ahora, desde: t0, dias, camino: camino(vs), grupos: porGrupos(vs, (q) => de.get(q), hechosSem), avisos: trasAviso(envios.filter((e) => e.t >= t0), filas),
+  return { t: ahora, desde: t0, dias, oyen: oyentes(filas), camino: camino(vs), grupos: porGrupos(vs, (q) => de.get(q), hechosSem), avisos: trasAviso(envios.filter((e) => e.t >= t0), filas),
     embudo: embudo(todas, hechos), chat: dropsDelChat(o, todas.filter(haciendo), ahora - JUNTO_DIAS * DIA_MS), junto: correlacion(junto, hoy), junto_dias: JUNTO_DIAS };
 }
 

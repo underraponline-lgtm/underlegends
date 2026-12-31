@@ -1447,6 +1447,28 @@ const ok = (cond, que, det) => {
     ok(cl.links['discord instagram'][0] === 2 && !cl.n['links:discord instagram'] && Object.keys(cl.links).length === 1,
       'la página de los links se ve en el Dashboard aunque otras cosas se toquen más', JSON.stringify(cl.links));
     o.sql.exec("DELETE FROM clics WHERE k LIKE 'ranking:relleno%' OR k LIKE 'links:%'");
+    // 🗂️ qué opciones se usan y cuáles no (31/12/2026, bot/que_se_usa.js)
+    {
+      const clicsAntes = o.sql.exec('SELECT dia, k, n FROM clics').toArray(), van = [];
+      const envO = { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, op) => { van.push([u, op.body]); return new Response('{"ok":true}'); } }) } };
+      const manda = async (c) => (await A.rutaAvisos(new Request('https://x/avisos/clics', { method: 'POST', body: JSON.stringify(c) }), envO, '/avisos/clics')).status;
+      ok(await manda({ o: { radio: ['abrirla', 'canal beats', '<b>'], 'Mal Zona': ['x'], tienda: 'no es lista' } }) === 200
+        && van[0][1] === JSON.stringify({ c: {}, o: ['radio:abrirla', 'radio:canal beats'] }) && await manda({ o: { radio: ['<b>'] } }) === 400,
+      '🗂️ qué opciones hay: sólo etiquetas limpias, y sin ninguna no pasa', JSON.stringify(van));
+      const filas0 = o.sql.exec('SELECT COUNT(*) AS n FROM estado').toArray()[0].n;
+      for (let i = 0; i < 6; i++) o.clics({ o: ['radio:abrirla', 'radio:canal beats', '<mala>'] });
+      o.clics({ c: { 'radio:abrirla': 3, 'radio:· minuto beats': 7 } });
+      ok(o.sql.exec('SELECT COUNT(*) AS n FROM estado').toArray()[0].n === filas0, '🗂️ se juntan en memoria: seis navegadores, ni una escritura');
+      o.clicsVolcar();
+      const u = await (await o.fetch(new Request('https://avisos/uso-opciones', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } }))).json();
+      ok(u.ok && u.opciones['radio:abrirla'][0] === 6 && u.opciones['radio:canal beats'][1] === A.diaET() && !u.opciones['<mala>']
+        && u.clics.some((x) => x[0] === 'radio:abrirla' && x[1] === 3 && x[2] === 3) && !u.clics.some((x) => x[0] === 'radio:canal beats')
+        && u.radio.length === 14 && u.radio[13][0] === A.diaET() && u.radio[13][1].beats === 7 && !Object.keys(u.radio[12][1]).length,
+      '🗂️ el Dashboard sabe qué se tocó, qué vieron todos y no tocó nadie, y cuántos minutos sonó la radio por día', JSON.stringify([u.opciones, u.clics, u.radio.slice(-1)]));
+      ok((await A.rutaAvisos(new Request('https://x/avisos/dueno/uso', { method: 'POST', body: '{}' }), envO, '/avisos/dueno/uso')).status === 401, '🗂️ sin cuenta no se ve');
+      o.sql.exec("DELETE FROM clics WHERE k LIKE 'radio:%'"); o.sql.exec("DELETE FROM estado WHERE k IN ('opciones', 'resumen:opciones')"); if (o.estadoMem) o.estadoMem.delete('opciones');
+      ok(o.sql.exec('SELECT dia, k, n FROM clics').toArray().length === clicsAntes.length, '(quedó como estaba)');
+    }
     o.medidasGuardar(Date.now(), true);
     ok((o.leer('medidas') || {}).kv && o.medidasVer().kv['cfg:*'] === md.kv['cfg:*'],
       'guardar lo medido no lo cuenta dos veces');
@@ -5751,7 +5773,7 @@ const ok = (cond, que, det) => {
       ok(JSON.parse(jc['lg:lobby-sola']).cerrada === 1 && JSON.parse(jc['lg:cerradas']).premium && JSON.parse(jc['lg:cerradas'])['promo:x'] && jc['lg:cambios'] === '"9.82"',
         '🪟 la ventana que cerraste en un dispositivo no vuelve en el otro', JSON.stringify(jc));
       // 🔎 TODA MARCA QUE LA PÁGINA NUEVA GUARDA EN EL NAVEGADOR dice si sigue a la cuenta o es de este aparato, y por qué
-      const AQUI = { 'lg:dc': 'quién eres: la sesión', 'lg:yo': 'quién eres', 'lg:nueva': 'qué página', 'lg:borrador': 'lo que ibas escribiendo', 'lg:hv-subido': 'cañería de las historias',
+      const AQUI = { 'lg:opc': 'qué partes ya contó este navegador qué opciones tienen (medir.js)', 'lg:dc': 'quién eres: la sesión', 'lg:yo': 'quién eres', 'lg:nueva': 'qué página', 'lg:borrador': 'lo que ibas escribiendo', 'lg:hv-subido': 'cañería de las historias',
         'lg:historias2': 'las historias vistas tienen su propia ruta (`/api/avisos/historias`)', 'lg:de': 'de dónde llegó: medir', 'lg:secc': 'medir', 'lg:visita': 'medir', 'lg:visita_sem': 'medir',
         'lg:ses-no': 'con la sesión cerrada no hay cuenta donde guardarlo', 'lg:ex-enc': 'lo que ibas contestando', 'lg:busco-t': 'una búsqueda abierta en este aparato', 'lg:ligavotos': 'el voto lo guarda el servidor',
         'lg:plazas-gps': 'dónde está este aparato: nunca sale de acá', 'lg:mapas': 'qué aplicación de mapas tiene este teléfono', 'lg:oir-ibas': 'por dónde ibas oyendo', 'lg:db-errores': 'Dashboard',

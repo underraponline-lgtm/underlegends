@@ -154,6 +154,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'lanzar.js',
            # 📈 `redes_panel.js` desde el 26/12/2026 (los números de las seis redes en el Dashboard): avisos.js
            'redes_panel.js',
+           # 🗂️ `que_se_usa.js` desde el 31/12/2026 (qué opciones se usan y cuáles no, y cuánto se escucha): avisos.js
+           'que_se_usa.js',
            # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
            'escritas.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js

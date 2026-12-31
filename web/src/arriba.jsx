@@ -1117,7 +1117,7 @@ function PromoVideo({ vid, tit }) {
   return (
     <div className="st-pv">
       <Miniatura vid={vid} cls="st-promo" />
-      <button type="button" className="st-pv-play" aria-label={'Mirar y escuchar acá: ' + (tit || 'el video')} title="Mirar y escuchar acá"
+      <button type="button" className="st-pv-play" aria-label={'Mirar y escuchar aquí: ' + (tit || 'el video')} title="Mirar y escuchar aquí"
         onPointerDown={parar} onPointerUp={parar} onClick={(e) => { e.stopPropagation(); setVer(true); }}>
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
       </button>

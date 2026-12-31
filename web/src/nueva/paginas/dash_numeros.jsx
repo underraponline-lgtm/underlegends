@@ -14,13 +14,14 @@ import { Bt, Cargando, Sel, mil, pl, Tab } from './dash_nucleo.jsx';
 import { Mas, Quien, Tabla, elDia, signo } from './dash_numeros_piezas.jsx';
 import * as G from './dash_numeros_gente.jsx';
 import * as P from './dash_numeros_pagina.jsx';
+import * as Uso from './dash_numeros_uso.jsx';
 import Ahora from './dash_numeros_ahora.jsx';
 
 /** La meta de raperos por semana que puso Dlx (20/12/2026): la misma que la línea de «Hoy» */
 const META = { n: 200, hasta: '2027-01-31', txt: 'el 31 de enero' };
 /** Las vistas: [clave, nombre, quién la dibuja, si hay con qué]. Las marcadas son nuevas, como en el artifact */
 const GRU = [['La gente', [['vu', 'Quién vuelve', G.Vuelve], ['qq', 'Qué lleva a qué', G.Lleva, (D) => D.owner, 1], ['di', 'Día por día', G.Dias], ['se', 'Por servidor', G.PorServidor, null, 1], ['de', 'De dónde llegan', G.Llegan, null, 1], ['eq', 'El equipo', G.Equipo, null, 1]]],
-  ['La página y lo demás', [['pa', 'La página', P.Pagina], ['ac', 'Qué hace la gente', P.Hacen], ['bm', 'Buscados y misiones', P.Buscados, (D) => D.owner, 1], ['re', 'Las redes', P.Redes, (D) => !!D.d.redes, 1], ['ps', 'El Pase', P.Pase], ['pu', 'Los Puntos', P.Puntos], ['cr', 'Las crews', P.Crews],
+  ['La página y lo demás', [['pa', 'La página', P.Pagina], ['ac', 'Qué hace la gente', P.Hacen], ['us', 'Botón por botón', Uso.Botones, (D) => !!D.d.redes, 1], ['es', 'Lo que se escucha', Uso.Escuchan, (D) => !!D.d.redes, 1], ['bm', 'Buscados y misiones', P.Buscados, (D) => D.owner, 1], ['re', 'Las redes', P.Redes, (D) => !!D.d.redes, 1], ['ps', 'El Pase', P.Pase], ['pu', 'Los Puntos', P.Puntos], ['cr', 'Las crews', P.Crews],
     ['ch', 'Los chats', P.Chats, (D) => D.ve('reportes')], ['dr', 'Dragón Drops', P.Drops]]]];
 
 /** Cuántos días van de esa semana, si es la de ahora; 0 si ya cerró */

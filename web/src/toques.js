@@ -3,6 +3,7 @@
 import { alSoltar, soltar } from './contar.js';
 import { noEsGente } from './errores.js';
 import { DUENO } from './liga.js';
+import { atributoDe, textoDe } from './original.js';
 import { alVer } from './visto.js';
 
 /** 🔗 El canal del link por el que se llegó (`?de=urbanstreet` o `?utm_source=…`), o `''`. La misma regla que `CANAL` de
@@ -18,6 +19,32 @@ export function canalDe(busqueda) {
 // presionan más»). Cada toque de un botón o un link, en cualquier sección, como «sección:etiqueta»: el texto del botón
 // sin números ni emojis, o adónde lleva el link. Se juntan y salen de a tandas (cada 15 s o al irse), así un toque no
 // es un pedido. Nunca quién: el Worker sólo suma (`clics()` en bot/avisos.js)
+// 🧍 (31/12/2026) un botón que dice el nombre de alguien («Felicitar a Konan») contaba uno por persona, y el botón de verdad no se veía: el
+// nombre pasa a «alguien». Los nombres los pone la página (`ponNombres()`), y se buscan tal cual están escritos
+let _nombres = null;
+export const ponNombres = (f) => { _nombres = f; };
+function sinNombres(t) {
+  const N = _nombres && _nombres();
+  if (!N || !N.size) return t;
+  const p = t.split(' ');
+  const out = [];
+  for (let i = 0; i < p.length; i++) {
+    let n = Math.min(4, p.length - i);
+    for (; n > 0; n--) if (N.has(p.slice(i, i + n).join(' ').replace(/^[«"(¿¡]+|[»").,:;?!]+$/g, ''))) break;
+    if (n > 0) { out.push('alguien'); i += n - 1; } else out.push(p[i]);
+  }
+  return out.join(' ');
+}
+/** Lo que dice un botón, en español. Un campo o un menú, su nombre: el texto de un `select` son todas sus opciones juntas */
+function diceClic(el) {
+  const al = atributoDe(el, 'aria-label');
+  if (al) return al;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) {
+    const l = (el.labels && el.labels[0]) || null;
+    return (l && textoDe(l, true)) || atributoDe(el, 'title') || atributoDe(el, 'placeholder') || el.name || el.type || '';
+  }
+  return textoDe(el);
+}
 const IR_A = { r: 'perfil', sv: 'servidor', crew: 'crew', pais: 'país', llave: 'llave', evento: 'evento' };
 export function etiquetaClic(el) {
   if (!el || !el.getAttribute) return '';
@@ -31,7 +58,7 @@ export function etiquetaClic(el) {
     const seg = href.replace(/^https?:\/\/[^/]+/, '').replace(/^\/?#?\/?(freestyle-rap\/)?/, '').split(/[/?#]/)[0];
     return '→ ' + (IR_A[seg] || seg || 'inicio').slice(0, 30);
   }
-  const t = String(el.getAttribute('aria-label') || el.textContent || '').replace(/\d+([.,]\d+)*/g, '#')
+  const t = sinNombres(String(diceClic(el)).replace(/\s+/g, ' ').trim()).replace(/\d+([.,]\d+)*/g, '#')
     // (con `u`, cada punto de c\u00F3digo por separado: el selector de variante y el unidor se van solos, a prop\u00F3sito)
     // eslint-disable-next-line no-misleading-character-class
     .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -90,6 +117,7 @@ function tandaClics() {
   if (_CLICS.t) { clearTimeout(_CLICS.t); _CLICS.t = null; }
   const c = _CLICS.c;
   _CLICS.c = {};
+  _sueltos = 0;
   const ps = _PASOS.splice(0, 40), k = ps.length ? codigoPestana('lg:paso') : '';
   if (!Object.keys(c).length && !k) return null;
   const ya = Date.now();
@@ -97,7 +125,20 @@ function tandaClics() {
 }
 alSoltar(tandaClics);
 const mandarClics = () => soltar();
+// 📻 LO QUE SE USA SIN TOCAR UN BOTÓN: los minutos que suena la radio, una tecla. Sale con la tanda que siga, y sola recién cuando se
+// juntan `SOLA`: escuchar una hora no son sesenta pedidos (31/12/2026, Dlx: «traquear cada acción… qué opciones son usadas»)
+const SOLA = 10;
+let _sueltos = 0;
+export function sumarUso(zona, que, n = 1) {
+  if (noEsGente() || esDuenoAca()) return;
+  const k = (zona + ':' + que).slice(0, 64);
+  _CLICS.c[k] = Math.min(200, (_CLICS.c[k] || 0) + n);
+  _sueltos += n;
+  if (_sueltos >= SOLA) mandarClics();
+}
 export function contarClic(seccion, el) {
+  // ni los robots ni el navegador de Dlx: con cien personas por día, los suyos movían la lista
+  if (noEsGente() || esDuenoAca()) return;
   const e = etiquetaClic(el);
   const s = String(seccion || 'otra').replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 20) || 'otra';
   if (!e) return;

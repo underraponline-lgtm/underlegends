@@ -10,6 +10,7 @@ import { ATAJOS, ESTADO_J, FIN_CORRIDA, ESTADO_CORRIDA, LOGS_VISTO, MARCA_J, NOM
   renuevaKV, saludDe, sinAyuda, useCuotas, useLogs, useSaludLl, volverA } from '../../dashboard.jsx';
 import css from './dash_numeros.css?inline';
 import { Bt, Caja, Cargando, Lo, Tab, cls, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
+import Herramientas from './dash_herramientas.jsx';
 import { BarrasD, Grandes, Mas, Nada, PrimeraSv, Tabla, cien, corto, diaDe, juntas, limpiaT } from './dash_numeros_piezas.jsx';
 
 const sinCab = (t) => String(t || '').replace(/^\S+\s/, '');
@@ -224,7 +225,7 @@ function Ulaya({ D }) {
 }
 
 //: 30/12/2026, Dlx: «muy importante, organizado». Era una página de 5.800 px en el celular; ahora son cuatro partes, y arriba siempre si algo falla
-const SIS = [['', 'Cómo está'], ['hacer', 'Hacer algo'], ['gasto', 'Lo que se gasta'], ['historial', 'Lo que pasó']];
+const SIS = [['', 'Cómo está'], ['hacer', 'Hacer algo'], ['gasto', 'Lo que se gasta'], ['historial', 'Lo que pasó'], ['herramientas', 'Herramientas']];
 export default function Sistema({ D, partes = [] }) {
   usarCss('n-dash-numeros', css);
   const { d } = D, todo = !!d.sistema, q = useCuotas(todo), l = useLogs(todo), LL = useSaludLl(todo), s = d.sistema || {}, en = SIS.some((x) => x[0] === partes[0]) ? partes[0] : '';
@@ -235,6 +236,7 @@ export default function Sistema({ D, partes = [] }) {
       {en ? null : <><div className="sf-g2"><Partes d={d} q={q} logs={l} /><Revisiones d={d} /></div><Errores d={d} /></>}
       {en === 'hacer' ? <>{D.ve('ajustes') ? <Callar D={D} /> : null}<div className="sf-g2"><Hacer D={D} /><Atajos /></div><AMano D={D} /></> : null}
       {en === 'gasto' ? <Gasto q={q} /> : null}
+      {en === 'herramientas' ? <Herramientas D={D} /> : null}
       {en === 'historial' ? <><div className="sf-g2"><Cambios D={D} /><Avisos l={l} S={LL && LL.s} /></div><Caja t="Más del sistema">
         <Mas t="Cómo entran las llaves">{LL ? <Llaves S={LL.s} /> : <Cargando />}</Mas>
         <Mas t="Llaves que cambiaron después de sumar">{LL ? <Cambiadas C={LL.c} /> : <Cargando />}</Mas>

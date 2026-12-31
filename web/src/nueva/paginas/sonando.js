@@ -7,6 +7,8 @@
 // ⚠️ Lo que cambia poco (qué suena) y lo que cambia cuatro veces por segundo (por dónde va) se avisan por separado: así el avance no redibuja la página.
 // ⚠️ Sin WebAudio: con él un iPhone en silencio se queda mudo.
 import { useEffect, useState } from 'react';
+import { sumarUso } from '../../toques.js';
+import { contarMinutos } from '../medir.js';
 
 const lee = (k, v) => { try { return { ...v, ...JSON.parse(localStorage.getItem(k) || '{}') }; } catch (e) { return v; } };
 const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
@@ -46,13 +48,14 @@ function afuera() {
     m.metadata = y ? new MediaMetadata({ title: (y.nombres || []).join(' vs ') || 'Batalla', artist: P.titulo || 'Under Legends', album: 'Under Legends', artwork: [{ src: location.origin + '/ul-192.png', sizes: '192x192', type: 'image/png' }] }) : null;
     m.playbackState = y ? (P.on ? 'playing' : 'paused') : 'none';
   } catch (e) { /* sin esa pantalla */ }
-  Object.keys(MANDA).forEach((k) => { try { m.setActionHandler(k, !y || (k === 'nexttrack' && P.i >= P.xs.length - 1) ? null : MANDA[k]); } catch (e) { /* ese botón no existe acá */ } });
+  Object.keys(MANDA).forEach((k) => { try { m.setActionHandler(k, !y || (k === 'nexttrack' && P.i >= P.xs.length - 1) ? null : (e) => { sumarUso('grabaciones', 'con los audífonos o la pantalla'); MANDA[k](e); }); } catch (e) { /* ese botón no existe acá */ } });
 }
 function afueraVa() {
   const m = typeof navigator !== 'undefined' && navigator.mediaSession, a = P.au;
   if (m && m.setPositionState && a && a.duration > 0 && a.duration !== Infinity) try { m.setPositionState({ duration: a.duration, playbackRate: a.playbackRate || 1, position: Math.min(a.currentTime, a.duration) }); } catch (e) { /* sin barra afuera */ }
 }
 
+const y0 = () => { const y = P.xs[P.i]; return !!(y && y.previa); };
 function audio() {
   if (P.au || typeof Audio === 'undefined') return P.au;
   const a = new Audio();
@@ -69,6 +72,8 @@ function audio() {
   a.addEventListener('ended', () => { anotaIba(0); if (P.i < P.xs.length - 1) pon(P.i + 1); else callar(); });
   a.addEventListener('error', () => { if (P.ll) { P.carga = false; P.on = false; P.mal = true; avisa(); } });
   P.au = a;
+  // 🎧 cuánto se escuchan las batallas grabadas (Números → La radio y lo grabado)
+  contarMinutos('grabaciones', () => (P.on && !P.carga && !P.mudo ? (y0() ? 'adelanto' : 'batallas') : ''));
   return a;
 }
 function pon(i, desde = 0) {
@@ -148,7 +153,7 @@ export function teclas(e) {
   const k = e.key.toLowerCase(), boton = en && en.closest('button,a,[role=button]');
   const f = { ' ': boton ? null : alternar, k: alternar, arrowleft: () => brinca(-5), arrowright: () => brinca(5), j: () => brinca(-10), l: () => brinca(10), m: silencio, n: () => mover(1), p: anterior }[k];
   if (!f || ((k === ' ' || k.startsWith('arrow')) && !suelto) || (k.startsWith('arrow') && en && en.matches('input[type=range]'))) return;
-  e.preventDefault(); f();
+  e.preventDefault(); f(); sumarUso('grabaciones', 'con el teclado');
 }
 
 /** Qué suena: `{ll, titulo, xs, i, on, carga, mal, y, …}` (se redibuja sólo cuando cambia) */

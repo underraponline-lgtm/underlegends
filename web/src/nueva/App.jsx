@@ -33,7 +33,8 @@ import cssMueve from './mueve.css?inline';
 import { usarCss } from '../css.js';
 import { useDeAntes } from './de_antes.js';
 import { faltan as faltanToques, pedido as pidenToques } from './toques.js';
-import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
+import { enIngles } from '../idioma.js';
+import { abrio, anotarOpciones, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, nombresDeLaLiga, seccionDe } from './medir.js';
 
 const Toques = lazy(() => import('./toques.jsx'));
 const W = typeof window !== 'undefined' ? window : {};
@@ -117,6 +118,9 @@ const Cargando = () => <main className="nv-cargando" role="status"><span>Cargand
 const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
   comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores', plazas: 'Plazas', colabora: 'Colabora', postula: 'Postulaciones',
   entrada: 'Under Legends', guia: 'Guía', cambios: 'Changelog', tarjetas: 'Tarjetas', votar: 'Votar', avisos: 'Avisos', sueltas: 'Soporte' };
+
+const TITULOS_EN = { Eventos: 'Events', 'Tu cuenta': 'Your account', Perfil: 'Profile', Llave: 'Bracket', Ligas: 'Leagues', Comunidad: 'Community', Tienda: 'Store', Pase: 'Pass', Servidores: 'Servers', Plazas: 'Cyphers',
+  Colabora: 'Collaborate', Postulaciones: 'Applications', 'Guía': 'Guide', Tarjetas: 'Cards', Votar: 'Vote', Avisos: 'Notifications', Soporte: 'Support' };
 
 export default function App() {
   const [D, setD] = useState(() => W.D || null);
@@ -292,6 +296,9 @@ export default function App() {
   useEffect(() => { llego(); }, []);
   useEffect(() => { abrio(seccion); }, [seccion]);
   useEffect(() => escucharToques(() => aqui.s), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (liga) nombresDeLaLiga(liga); }, [liga]);
+  // qué opciones hay en esta parte, cuando ya está dibujada y quieta
+  useEffect(() => { if (!liga) return undefined; const t = setTimeout(() => (W.requestIdleCallback || setTimeout)(() => anotarOpciones(aqui.s)), 7000); return () => clearTimeout(t); }, [seccion, !liga]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { aqui.o = estoyAqui(() => aqui.s); return () => { if (aqui.o) aqui.o.parar(); aqui.o = null; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = setTimeout(() => { if (aqui.o) aqui.o.avisar(30000); }, 3000); return () => clearTimeout(t); }, [seccion]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -302,7 +309,8 @@ export default function App() {
   useDeAntes();
 
   // el título de la pestaña (un perfil pone el suyo)
-  useEffect(() => { if (TITULOS[ruta.nombre]) document.title = TITULOS[ruta.nombre] === 'Under Legends' ? 'Under Legends' : TITULOS[ruta.nombre] + ' · Under Legends'; }, [ruta.nombre]);
+  // el título de la pestaña vive fuera de lo que traduce ingles.js
+  useEffect(() => { const t = TITULOS[ruta.nombre]; if (t) document.title = t === 'Under Legends' ? t : ((enIngles() && TITULOS_EN[t]) || t) + ' · Under Legends'; }, [ruta.nombre]);
 
   // una ruta que la página nueva todavía no tiene: la abre la de hoy. Normalmente lo resuelve el primer script antes de
   // llegar aquí; esto es la red por si se llegó igual

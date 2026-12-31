@@ -9,6 +9,7 @@ import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
 import { cargaTapa } from '../tapa.js';
 import { ajx, ponAjx } from './ajustes_nueva.js';
+import { contarMinutos } from './medir.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CN = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
@@ -52,7 +53,7 @@ export function sonando(R, canal) {
 }
 
 // ── la pista: una sola, con el volumen que sube y baja de a poco. En iPhone el volumen no se deja cambiar: va por WebAudio ──
-const P = { a: null, g: null, cx: null, v: 0, t: 0 };
+const P = { a: null, g: null, cx: null, v: 0, t: 0, guarda: 0 };
 function pista() {
   if (!P.a) { P.a = new Audio(); P.a.preload = 'none'; P.a.crossOrigin = 'anonymous'; P.a.volume = 0; }
   return P.a;
@@ -102,7 +103,7 @@ function Suma({ empieza, alCerrar }) {
   };
   const cerrar = () => { try { d.current.close(); } catch (e) { alCerrar(); } };
   return (
-    <dialog className="ulr-d" ref={d} aria-label="Suma la tuya" onClose={alCerrar} onClick={(e) => { if (e.target === d.current) cerrar(); }}>
+    <dialog className="ulr-d" data-zona="radio" ref={d} aria-label="Suma la tuya" onClose={alCerrar} onClick={(e) => { if (e.target === d.current) cerrar(); }}>
       <button type="button" className="u-x" aria-label="Cerrar" onClick={cerrar}><Sv d={I.x} /></button>
       {listo ? <><h2>Ya la tenemos</h2><p role="status">La oímos y, si entra, te avisamos en tu campana.</p><button type="button" className="u-en" onClick={cerrar}>Listo</button></> : (
         <><h2>Suma la tuya</h2><p>Tu tema, tu beat o una rima tuya. La oímos antes de que suene, y sale con tu nombre y tu perfil.</p>
@@ -232,6 +233,11 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
     return () => { vivo = false; };
   }, [suena, src]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 🎧 cuánto se escucha de verdad cada canal (medir.js): suena, y no está callada
+  const canalSuena = useRef('');
+  canalSuena.current = suena && src ? (CN[canal.c] || canal.c).toLowerCase() : '';
+  useEffect(() => contarMinutos('radio', () => (P.a && !P.a.paused && P.v > 0 ? canalSuena.current : '')), []);
+
   // dónde va: siempre abajo a la izquierda; en el celular, encima de la barra (y en el Lobby, encima de lo tuyo)
   const acomoda = useCallback(() => {
     const e = n.current;
@@ -283,20 +289,20 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const prende = () => { const v = toco ? !on : true; despierta(); setToco(true); setOn(v); S('on', v ? 1 : 0); ponAjx({ pausa: v ? undefined : 1 }); };
   const elige = (j) => { despierta(); setToco(true); setCn(j); setOn(true); S('on', 1); ponAjx({ canal: j || undefined, pausa: undefined }); };
   // arrastrando se guarda al soltar, no en cada paso
-  const volumen = (v) => { setVo(v); clearTimeout(P.g); P.g = setTimeout(() => ponAjx({ vol: v === 30 ? undefined : v, pausa: undefined }), 400); despierta(); setToco(true); setOn(true); S('on', 1); if (P.a && !P.a.paused) { clearInterval(P.t); pon(v / 100); } };
-  const b = (r, t, c, f) => <button type="button" className={'u-k ' + c} data-r={r} aria-label={t} title={t} onClick={f}><Sv d={I[r]} /></button>;
+  const volumen = (v) => { setVo(v); clearTimeout(P.guarda); P.guarda = setTimeout(() => ponAjx({ vol: v === 30 ? undefined : v, pausa: undefined }), 400); despierta(); setToco(true); setOn(true); S('on', 1); if (P.a && !P.a.paused) { clearInterval(P.t); pon(v / 100); } };
+  const b = (r, t, c, f) => <button type="button" className={'u-k ' + c} data-r={r} data-clic={r === 'es' ? 'guardarla' : 'suma la tuya'} aria-label={t} title={t} onClick={f}><Sv d={I[r]} /></button>;
   return (
     <>
       <aside ref={n} className={'ulr' + (vista === 'c' ? ' u-vc' : '') + (Y.su ? ' u-su' : '') + (ya ? ' u-ya' : '') + (ab ? ' u-ab' : '') + (aj ? ' u-aj' : '') + (on ? '' : ' u-pa')}
-        aria-label="La radio de la Liga" style={{ '--v': vo + '%', '--y': Y.y + 'px' }} onKeyDown={tecla}
+        aria-label="La radio de la Liga" data-zona="radio" style={{ '--v': vo + '%', '--y': Y.y + 'px' }} onKeyDown={tecla}
         onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !qui.current) lue(true, 130); }}
         onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; qui.current = false; lue(false, 320); }}
         onBlur={(e) => { if (ab && e.relatedTarget && !n.current.contains(e.relatedTarget) && !n.current.matches(':hover')) abre(false); }}>
         <div className="ulr-b" inert={ab ? undefined : ''}>
           <div className="u-le">
             <div className="u-ns">
-              <button type="button" className="u-q" onClick={perfil} title={rima ? 'Ver la batalla' : fila ? 'Ver su perfil' : 'Ver su canal'}>{rima ? s.titulo : s.quien}</button>
-              <a className="u-t" target="_blank" rel="noopener" href={yt || undefined} title={rima ? 'Ver la batalla en YouTube' : 'Oírla entera en YouTube'}>{rima ? s.quien : s.titulo}</a>
+              <button type="button" className="u-q" data-clic={fila ? 'su perfil' : 'su canal'} onClick={perfil} title={rima ? 'Ver la batalla' : fila ? 'Ver su perfil' : 'Ver su canal'}>{rima ? s.titulo : s.quien}</button>
+              <a className="u-t" data-clic="oírla en youtube" target="_blank" rel="noopener" href={yt || undefined} title={rima ? 'Ver la batalla en YouTube' : 'Oírla entera en YouTube'}>{rima ? s.quien : s.titulo}</a>
             </div>
             {b('es', 'Guardar la radio', 'u-es', (e) => abre(false, e.detail === 0))}
             <i className="u-li" />
@@ -304,15 +310,15 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
           <div className="u-ft">
             <Foto key={s.id} src={yt ? 'https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg' : ''} className="u-ca" lazy={false} />
             {r2 && yt ? <Foto key={s.id + 'r'} src={r2 + '/web/ra-' + s.id + '.webp'} className="u-ca" lazy={false} /> : null}
-            <button type="button" className="u-k" data-r="on" aria-label={on ? 'Apagar la radio' : 'Encender la radio'} title={on ? 'Apagar la radio' : 'Encender la radio'} style={on ? undefined : { opacity: 0.6 }} onClick={prende}><Sv d={I.on} /></button>
+            <button type="button" className="u-k" data-r="on" data-clic={on ? 'apagarla' : 'encenderla'} aria-label={on ? 'Apagar la radio' : 'Encender la radio'} title={on ? 'Apagar la radio' : 'Encender la radio'} style={on ? undefined : { opacity: 0.6 }} onClick={prende}><Sv d={I.on} /></button>
           </div>
           <span className="u-eq" aria-hidden="true"><Sv d={I.no} /></span>
         </div>
-        <button type="button" className="ulr-p" aria-expanded={ab} aria-label={on ? 'Abrir la radio. Suena ' + s.titulo + ', ' + s.quien : 'Abrir la radio, está apagada'} onClick={(e) => { qui.current = false; abre(true, e.detail === 0); }} />
+        <button type="button" className="ulr-p" data-clic="abrirla" aria-expanded={ab} aria-label={on ? 'Abrir la radio. Suena ' + s.titulo + ', ' + s.quien : 'Abrir la radio, está apagada'} onClick={(e) => { qui.current = false; abre(true, e.detail === 0); }} />
         <div className="ulr-c">
-          <div className="u-cs" role="group" aria-label="Canal">{canales.map((c, j) => <button key={c.c} type="button" aria-pressed={c === canal} onClick={() => elige(j)}>{CN[c.c] || c.c}</button>)}</div>
+          <div className="u-cs" role="group" aria-label="Canal">{canales.map((c, j) => <button key={c.c} type="button" data-clic={'canal ' + (CN[c.c] || c.c).toLowerCase()} aria-pressed={c === canal} onClick={() => elige(j)}>{CN[c.c] || c.c}</button>)}</div>
           <div className="u-r3">
-            {IOS ? <button type="button" className="u-ma" onClick={() => setSuma(true)}><Sv d={I.ma} />Suma la tuya</button> : (
+            {IOS ? <button type="button" className="u-ma" data-clic="suma la tuya" onClick={() => setSuma(true)}><Sv d={I.ma} />Suma la tuya</button> : (
               <><div className="u-vo"><Sv d={I.so} /><input type="range" min="0" max="100" step="5" aria-label="Volumen" value={vo} onChange={(e) => volumen(Number(e.target.value))} /></div>
                 {b('ma', 'Suma la tuya', 'u-ma', () => { if (!quienMira().dc && W.urlLogin) { location.href = W.urlLogin(); return; } setSuma(true); })}</>
             )}

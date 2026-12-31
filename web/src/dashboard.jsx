@@ -1813,7 +1813,7 @@ function SeccionesNumeros({ s, toques }) {
 
 // 👆 QUÉ SE TOCA EN TODA LA PÁGINA (16/10/2026, `clics()` en bot/avisos.js): cada botón o link, por sección
 export const NOMBRE_SECC_C = Object.assign({}, NOMBRE_SECC, { otra: 'Otra', dashboard: 'Dashboard', ajustes: 'Ajustes',
-  misiones: 'Misiones', ligas: 'Ligas' });
+  misiones: 'Misiones', ligas: 'Ligas', radio: 'La radio', grabaciones: 'Las batallas grabadas', ulaya: 'ULAYA', historias: 'Las historias', discord: 'El bot' });
 function ClicsNumeros({ c }) {
   const filas = Object.entries((c && c.n) || {}).map(([k, v]) => [k, v[0] || 0, v[1] || 0]).filter((f) => f[1] || f[2]);
   if (!filas.length) return <p className="pronto-p">Todavía no se tocó nada desde que se cuenta.</p>;
