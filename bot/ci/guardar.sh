@@ -239,7 +239,7 @@ for f in cartas_selladas bloqueadas_selladas; do
 done
 # ✋ LO QUE TAMBIÉN SE ESCRIBE A MANO SE UNE: ver herramientas/unir_a_mano.py. El 19/12/2026 esto le borró a Dlx la
 # decisión de la #771, subida mientras corría el ciclo
-A_MANO=" decisiones a_mano akas_a_mano insignias_a_mano recalculados nombres_llaves formatos_llaves "
+A_MANO=" decisiones a_mano akas_a_mano insignias_a_mano recalculados nombres_llaves formatos_llaves servidores t1_lista akas anuncio_programado "
 for f in $A_MANO; do
   git show "HEAD:datos/$f.json" > "/tmp/gen/base_$f.json" 2>/dev/null || true
 done

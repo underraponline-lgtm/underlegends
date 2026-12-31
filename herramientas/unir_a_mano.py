@@ -11,13 +11,58 @@ decisión de Dlx se borró sin un solo aviso, y el evento siguió pagándole a �
 
 La regla, clave por clave: lo que un lado no tocó (es igual a la base) toma lo del otro —también si el otro lo BORRÓ—.
 Si los dos tocaron lo mismo, gana el que se subió (origin): es lo que alguien escribió sabiendo que el ciclo existe.
-Las listas: lo de la corrida, más lo que agregó origin, menos lo que origin sacó."""
+Las listas: lo de la corrida, más lo que agregó origin, menos lo que origin sacó.
+
+🔴 31/12/2026: a `servidores.json` y a `t1_lista.json` nadie los había sumado. El ciclo le devolvió a MOB la sigla vieja a los 20 minutos,
+y el 1/12 había deshecho la bandera de Makmah (Dlx: «es venezuela»), que siguió mal un mes. La Lista es una TABLA (`FILAS`): se une fila
+por fila, y celda por celda; como lista suelta, quien cambió de los dos lados quedaba dos veces."""
 import io
 import json
+import os
 import re
 import sys
 
 NADA = object()
+#: los que son una tabla (`grilla`): qué columna dice de quién es la fila, y qué columnas no se pueden repetir
+FILAS = {'t1_lista': (7, (4, 7))}
+
+
+def _con_clave(filas, col):
+    """`{clave: fila}`; las que no tienen nombre (títulos y renglones vacíos), por su orden"""
+    out, n = {}, 0
+    for r in filas:
+        k = str(r[col]).strip() if len(r) > col else ''
+        if not k:
+            k, n = ('', n), n + 1
+        if k in out:
+            raise ValueError('dos filas con «%s»' % (k,))
+        out[k] = r
+    return out
+
+
+def unir_filas(base, mio, suyo, col, unicas):
+    """Tres tablas en una: el orden es el de la corrida y lo que agregó origin entra detrás de su vecina"""
+    b, m, s = (_con_clave(x, col) for x in (base, mio, suyo))
+    orden = list(m)
+    antes = None
+    for k in s:
+        if k not in m:
+            orden.insert(orden.index(antes) + 1 if antes in m or antes in orden else 0, k)
+        antes = k
+    out = []
+    for k in orden:
+        tres = [x.get(k, NADA) for x in (b, m, s)]
+        if all(isinstance(x, list) for x in tres) and len({len(x) for x in tres}) == 1:
+            out.append([unir(*celdas) for celdas in zip(*tres)])
+        else:
+            r = unir(*[x if x is NADA else tuple(x) for x in tres])
+            if r is not NADA:
+                out.append(list(r))
+    for c in unicas:
+        v = [str(r[c]) for r in out if len(r) > c and str(r[c]).strip()]
+        if len(v) != len(set(v)):
+            raise ValueError('la unión repite a alguien (columna %d)' % c)
+    return out
 
 
 def unir(base, mio, suyo):
@@ -53,7 +98,17 @@ def main(a):
     except (OSError, ValueError, IndexError):
         base = {}
     mio, suyo = json.loads(mio_t), json.loads(suyo_t)
-    d = unir(base, mio, suyo)
+    como = FILAS.get(os.path.splitext(os.path.basename(a[2]))[0])
+    if como:
+        try:
+            d = dict(unir({k: v for k, v in base.items() if k != 'grilla'}, {k: v for k, v in mio.items() if k != 'grilla'},
+                          {k: v for k, v in suyo.items() if k != 'grilla'}))
+            d['grilla'] = unir_filas(base.get('grilla') or [], mio['grilla'], suyo['grilla'], *como)
+        except (KeyError, ValueError) as e:
+            print('⚠️ %s no se pudo unir (%s): queda lo de la corrida' % (os.path.basename(a[2]), e))
+            return 1
+    else:
+        d = unir(base, mio, suyo)
     # si no hubo nada que juntar, el archivo tal cual: varios están acomodados a mano
     if d == mio or d == suyo:
         with io.open(a[2], 'w', encoding='utf-8', newline='') as f:
@@ -62,6 +117,10 @@ def main(a):
     m = re.search(r'\n( +)\S', mio_t)
     t = json.dumps(d, ensure_ascii=False, indent=len(m.group(1)) if m else None,
                    separators=None if m or '": ' in mio_t[:2000] else (',', ':'))
+    if como:
+        # la tabla, un renglón por persona, como la escribe el ciclo
+        cabeza = json.dumps({k: v for k, v in d.items() if k != 'grilla'}, ensure_ascii=False, indent=1)[:-2]
+        t = '%s,\n "grilla": [\n%s\n ]\n}' % (cabeza, ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in d['grilla']))
     if mio_t.endswith('\n'):
         t += '\n'
     with io.open(a[2], 'w', encoding='utf-8', newline='\n') as f:
@@ -86,7 +145,6 @@ def _auto():
     ok(unir(b, mio, b) == mio and unir(b, b, suyo) == suyo, 'si un solo lado cambió, gana ése entero')
     ok(unir({'k': 1}, {'k': 2}, {'k': 3}) == {'k': 3}, 'los dos tocaron lo mismo: gana lo subido')
     ok(unir({'k': 1}, {}, {'k': 1}) == {}, 'lo que borró el ciclo queda borrado')
-    import os
     import tempfile
     with tempfile.TemporaryDirectory() as t:
         p = [os.path.join(t, x) for x in ('mio', 'suyo', 'sale', 'base')]
@@ -96,6 +154,23 @@ def _auto():
         main(p)
         s = _leer(p[2])
         ok(json.loads(s) == r and '\n "equipos"' in s and not s.endswith('\n'), 'el archivo sale con el mismo formato')
+    # 📋 la Lista: la bandera corregida a mano se queda, la foto nueva que trajo el ciclo también, y nadie sale dos veces
+    F = lambda n, cc, i, foto, k: [n, cc, '', '', i, foto, '', k]   # noqa: E731
+    b2 = [['', '', '', '', '', '', '', ''], F('Makmah AR', 'VE', '1', 'a', 'Makmah'), F('Ana', 'AR', '2', 'a', 'Ana'), F('Leo', 'AR', '', '', 'Leo')]
+    m2 = [b2[0], F('Makmah AR', 'VE', '1', 'b', 'Makmah'), b2[2], b2[3], F('Nuevo', 'CL', '9', 'c', 'Nuevo')]
+    s2 = [b2[0], F('Makmah VE', 'VE', '1', 'a', 'Makmah'), F('Tito', 'PE', '5', '', 'Tito'), b2[2], F('Leo', 'AR', '7', '', 'Leo')]
+    r2 = unir_filas(b2, m2, s2, 7, (4, 7))
+    ok([x[7] for x in r2] == ['', 'Makmah', 'Tito', 'Ana', 'Leo', 'Nuevo'] and r2[1][0] == 'Makmah VE' and r2[1][5] == 'b' and r2[4][4] == '7',
+       'la Lista, celda por celda: la bandera de Makmah (1/12) y la foto nueva se quedan las dos')
+    ok(unir_filas(b2, b2, s2, 7, (4, 7)) == s2 and unir_filas(b2, m2, b2, 7, (4, 7)) == m2, 'la Lista: si un solo lado cambió, gana ése')
+    ok([x[7] for x in unir_filas(b2, m2, b2[:2] + b2[3:], 7, (4, 7))] == ['', 'Makmah', 'Leo', 'Nuevo'], 'quien se sacó a mano no vuelve')
+    try:
+        unir_filas(b2, b2 + [F('Ana 2', 'AR', '3', '', 'Ana 2')], b2 + [F('Otra', 'AR', '3', '', 'Otra')], 7, (4, 7))
+        ok(False, 'dos altas de la misma cuenta')
+    except ValueError:
+        ok(True, 'dos altas de la misma cuenta: no se une a ciegas')
+    ok(unir({'s': {'MMO': {'sigla': 'MMO'}}}, {'s': {'MMO': {'sigla': 'MMO', 'lg': [1]}}}, {'s': {'MMO': {'sigla': 'MOB'}}})
+       == {'s': {'MMO': {'sigla': 'MOB', 'lg': [1]}}}, 'la sigla de MOB corregida mientras corría el ciclo (31/12)')
     print('unir_a_mano: %s' % ('todo bien' if not mal else '%d mal' % len(mal)))
     return 1 if mal else 0
 
