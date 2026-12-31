@@ -13530,7 +13530,7 @@ export class Avisos {
       if (ruta === '/lanzar') { const r = await LZ.accion(this, d, DUENO); return json(r, r.estado || 200); }
       if (ruta === '/lanzar-ciclo') return json(LZ.ciclo(this, d));
       // 📈 los números de las redes (26/12/2026)
-      if (ruta === '/uso-opciones') { this.clicsVolcar(); return json({ ok: true, ...this.delMinuto('resumen:opciones', 600, () => QU.panel(this, diaET)) }); }
+      if (ruta === '/uso-opciones') { this.clicsVolcar(); return json({ ok: true, ...this.delMinuto('resumen:uso', 600, () => QU.panel(this, diaET)) }); }
       if (ruta === '/redes') { const r = RP.panel(this, d.por, DUENO); return json(r, r.estado || 200); }
       if (ruta === '/redes-ciclo') return json(RP.ciclo(this, d));
       if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
