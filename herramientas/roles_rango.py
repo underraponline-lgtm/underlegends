@@ -44,6 +44,7 @@ import requests
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 sys.path.insert(0, BASE)
+sys.path.insert(0, os.path.join(BASE, 'bot'))
 sys.path.insert(0, os.path.join(BASE, 'sheet'))
 
 from comun.rangos import UMBRAL, de_score  # noqa: E402
@@ -163,10 +164,10 @@ def _rol(s, metodo, gid, uid, rid):
 
 
 def miembros(s, gid):
+    import miembros as _MI
     out, after = {}, '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, gid),
-                  params={'limit': 1000, 'after': after}, timeout=40)
+        r = _MI.pagina(s, gid, after, timeout=40)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + .3)
             continue

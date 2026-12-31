@@ -224,10 +224,14 @@ def leer_dra(tok):
     """`(miembros {did: [roles]}, bots, nombres {did: nombre})`, paginado de a 1000. Sólo lee.
 
     El cursor va por `int`: los snowflakes tienen 17 a 19 dígitos y `max()` sobre texto retrocede (verificados.py)."""
+    import miembros as _MI
     s = _sesion(tok)
     miembros, bots, nombres, after = {}, set(), {}, '0'
     while True:
-        r = _pedir(s, 'GET', '/guilds/%s/members' % GUILD, params={'limit': 1000, 'after': after})
+        r = _MI.pagina(s, GUILD, after)
+        if r is not None and r.status_code == 429:
+            time.sleep(float(r.json().get('retry_after', 2)) + 0.3)
+            continue
         if r is None or r.status_code != 200:
             raise RuntimeError('no pude listar DRA: %s' % (r.status_code if r is not None else '—'))
         lote = r.json()

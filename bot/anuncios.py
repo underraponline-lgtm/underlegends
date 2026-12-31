@@ -1410,6 +1410,45 @@ def oficial_de(m, servidor, canal, guild, canal_id):
             'link': 'https://discord.com/channels/%s/%s/%s' % (guild, canal_id, mid) if guild and canal_id and mid else ''}
 
 
+def bajar_canal(s, cid, lim, cual=''):
+    """`(mensajes, estado)` de un canal, del más nuevo al más viejo: `'leído'`, `'sin respuesta'` o el número que contestó
+    Discord. No toca nada de afuera: se llama de a varios a la vez (`leer()`).
+
+    🔴 UN TIMEOUT DE DISCORD TUMBABA LA LECTURA ENTERA. El 25/09/2026 a las 11:23 AM ET un `ReadTimeout` de un solo canal cortó
+    el script: `datos/anuncios.json` no se actualizó y el paso quedó en verde (lo vio la lectura de los logs). Un reintento, y
+    si tampoco, se sigue con el canal siguiente. ⚠️ Un 429 se espera y se pide de nuevo: no es un canal cerrado."""
+    import requests
+    msgs, antes, malas, esperas = [], None, 0, 0
+    while len(msgs) < lim:
+        pa = {'limit': min(100, lim - len(msgs))}
+        if antes:
+            pa['before'] = antes
+        try:
+            r = s.get('https://discord.com/api/v10/channels/%s/messages' % cid, params=pa, timeout=25)
+        except requests.exceptions.RequestException as e:
+            malas += 1
+            if malas < 2:
+                continue
+            print('   ⚠️ %s: Discord no contestó (%s)' % (cual, str(e)[:70]))
+            return msgs, 'sin respuesta'
+        if r.status_code == 429 and esperas < 4:
+            esperas += 1
+            try:
+                time.sleep(min(30, float(r.json().get('retry_after', 1)) + .3))
+            except (ValueError, TypeError, AttributeError):
+                time.sleep(1.5)
+            continue
+        if r.status_code != 200:
+            return msgs, r.status_code
+        malas = 0
+        lote = r.json()
+        if not lote:
+            break
+        msgs += lote
+        antes = lote[-1].get('id')
+    return msgs, 'leído'
+
+
 def leer(s, por_canal=None):
     """`(anuncios, inscripciones)` de todos los canales que se puedan.
 
@@ -1428,8 +1467,13 @@ def leer(s, por_canal=None):
     # 🖼️ los afiches ya leídos, y cuántos se piden en esta corrida (ver `texto_de_imagen()`)
     leer.ocr = _ocr_memoria()
     cuenta_ocr = [0]
-    for cid, nombre, cod, tipo, gid, cat in canales(s):
-        lim = por_canal or POR_CANAL.get(tipo, 25)
+    # ⚡ los canales se bajan de a varios a la vez y se leen en orden (31/12/2026): de uno en uno era casi un minuto de cada
+    # vuelta del ciclo, esperando a Discord. Ver `bajar_canal()`
+    from concurrent.futures import ThreadPoolExecutor
+    lista = list(canales(s))
+    with ThreadPoolExecutor(6) as ex:
+        bajados = list(ex.map(lambda x: bajar_canal(s, x[0], por_canal or POR_CANAL.get(x[3], 25), '%s · %s' % (x[2], x[1])), lista))
+    for (cid, nombre, cod, tipo, gid, cat), (msgs, estado) in zip(lista, bajados):
         # 🔴 DISCORD DA 100 POR PEDIDO Y ANTES SE PEDIA UNO SOLO, asi que
         # `inscripciones: 100` no era una eleccion: era el techo de la API
         # disfrazado de configuracion.
@@ -1450,40 +1494,12 @@ def leer(s, por_canal=None):
         #
         # ⚠️ Se pagina con `before`, que es el ultimo id visto. `limit` sigue
         # siendo 100 por pedido porque es el maximo que la API acepta.
-        msgs, antes = [], None
-        while len(msgs) < lim:
-            pa = {'limit': min(100, lim - len(msgs))}
-            if antes:
-                pa['before'] = antes
-            # 🔴 UN TIMEOUT DE DISCORD TUMBABA LA LECTURA ENTERA. El
-            # 25/09/2026 a las 11:23 AM ET un `ReadTimeout` de un solo canal
-            # cortó el script: `datos/anuncios.json` no se actualizó y el paso
-            # quedó en verde (lo vio la lectura de los logs). Un reintento, y
-            # si tampoco, se sigue con el canal siguiente.
-            r = None
-            for intento in (1, 2):
-                try:
-                    r = s.get('https://discord.com/api/v10/channels/%s/messages' % cid,
-                              params=pa, timeout=25)
-                    break
-                except requests.exceptions.RequestException as e:
-                    if intento == 2:
-                        print('   ⚠️ %s · %s: Discord no contestó (%s)'
-                              % (cod, nombre, str(e)[:70]))
-            if r is None:
-                if tipo == 'eventos':
-                    leer.fallaron.add(cod)
-                break
-            if r.status_code != 200:
-                if r.status_code in (401, 403, 404):
-                    leer.mal_sv.add(cod)
-                break
+        if estado == 'sin respuesta' and tipo == 'eventos':
+            leer.fallaron.add(cod)
+        if estado in (401, 403, 404):
+            leer.mal_sv.add(cod)
+        if msgs or estado == 'leído':
             leer.ok_sv.add(cod)
-            lote = r.json()
-            if not lote:
-                break
-            msgs += lote
-            antes = lote[-1].get('id')
         if not msgs:
             continue
         for m in msgs:

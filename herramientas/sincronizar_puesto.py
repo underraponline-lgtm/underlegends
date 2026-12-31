@@ -295,10 +295,10 @@ class SinServidor(Exception):
 
 
 def bajar(s, gid):
+    import miembros as _MI
     out, after = {}, '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, gid),
-                  params={'limit': 1000, 'after': after}, timeout=40)
+        r = _MI.pagina(s, gid, after, timeout=40)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + .3)
             continue

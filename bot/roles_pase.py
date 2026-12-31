@@ -146,9 +146,10 @@ def _rol(s, metodo, uid, rid, razon):
 
 def miembros_dra(s):
     """`{discord_id: miembro}` de DRA (de a mil, con el cursor por número: ver `roles_rango.miembros()`)."""
+    import miembros as _MI
     out, after = {}, '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, GUILD_DRA), params={'limit': 1000, 'after': after}, timeout=40)
+        r = _MI.pagina(s, GUILD_DRA, after, timeout=40)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + .3)
             continue

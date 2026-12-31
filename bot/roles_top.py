@@ -171,9 +171,13 @@ def correr(aplicar):
         print('   ⚠️ top 5: faltan los roles en DRA (python bot/roles_top.py --crear)')
         return 1
     ids = INA.mapa_ids(INA._json(os.path.join(BASE, 'datos', 'padron.json'), []), RK.canon)
+    import miembros as _MI
     roles_de, after = {}, '0'
     while True:
-        r = _pedir(s, 'GET', '/guilds/%s/members' % G, params={'limit': 1000, 'after': after})
+        r = _MI.pagina(s, G, after)
+        if r.status_code == 429:
+            time.sleep(float(r.json().get('retry_after', 1)) + 0.3)
+            continue
         if not r.ok:
             print('   ⚠️ top 5: la lista de miembros dio %s' % r.status_code)
             return 1

@@ -41,6 +41,7 @@ import requests
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 sys.path.insert(0, os.path.join(BASE, 'sheet'))
+sys.path.insert(0, os.path.join(BASE, 'bot'))
 
 API = 'https://discord.com/api/v10'
 # ⚠️ EL ORDEN ES LA PRIORIDAD PARA LOS MENSAJES DIRECTOS. Ver arriba.
@@ -195,10 +196,10 @@ def env(clave):
 
 
 def miembros(s, gid):
+    import miembros as _MI
     out, after = set(), '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, gid),
-                  params={'limit': 1000, 'after': after}, timeout=40)
+        r = _MI.pagina(s, gid, after, timeout=40)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + .3)
             continue

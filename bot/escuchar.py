@@ -123,6 +123,7 @@ import contextlib
 import datetime
 import difflib
 import io
+import functools
 import json
 import os
 import re
@@ -1581,6 +1582,7 @@ def _sin_marcas(x):
     return x.strip(' *`')
 
 
+@functools.lru_cache(maxsize=200000)
 def norm(s):
     """El nombre sin emojis, menciones, tildes ni puntuacion.
 
@@ -5125,6 +5127,38 @@ def a_releer(cid, ms, pendientes):
                   and (int((v or {}).get('vistas') or 0) < RELEER_VECES or en_espera(v)) and (viejo is None or int(k) < viejo))
 
 
+def de_a_varios(s, pedidos, a_la_vez=6):
+    """⚡ `[(url, params)]` pedidos de a varios a la vez: las respuestas, EN EL MISMO ORDEN (31/12/2026).
+
+    El ciclo leía los canales de uno en uno, y el tiempo se iba en esperar la vuelta de cada pedido. Cada canal tiene su
+    propio límite en Discord y el de la cuenta es de 50 por segundo: con seis a la vez van unos 20. ⚠️ Y UN 429 SE ESPERA Y
+    SE PIDE DE NUEVO: antes ese canal se saltaba en silencio, como uno sin permiso, y su llave esperaba a la otra vuelta."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def uno(x):
+        import requests
+        for i in range(4):
+            try:
+                r = s.get(x[0], params=x[1], timeout=30)
+            except requests.exceptions.RequestException:
+                if i:                                    # dos veces sin respuesta: que se sepa, como antes
+                    raise
+                time.sleep(1)
+                continue
+            if r.status_code != 429:
+                return r
+            try:
+                time.sleep(min(30, float(r.json().get('retry_after', 1)) + .3))
+            except (ValueError, TypeError, AttributeError):
+                time.sleep(1.5)
+        return r
+    pedidos = list(pedidos)
+    if len(pedidos) < 2:
+        return [uno(x) for x in pedidos]
+    with ThreadPoolExecutor(min(a_la_vez, len(pedidos))) as ex:
+        return list(ex.map(uno, pedidos))
+
+
 def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
     """Mira los ultimos mensajes de cada canal y devuelve las llaves.
 
@@ -5154,11 +5188,12 @@ def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
     pendientes, releidas = releer_pendientes(), []
     guardadas = fases_guardadas()
     antes = json.dumps(guardadas, sort_keys=True)
-    for cid, canal, servidor, guild in _canales(s, solo, guilds, extra):
+    canales = list(_canales(s, solo, guilds, extra))
+    # 📜 un servidor recién sumado, hondo (`hondos()`): sus llaves desde el arranque de la temporada
+    leidos = de_a_varios(s, [('https://discord.com/api/v10/channels/%s/messages' % c[0],
+                              {'limit': HONDO if str(c[3]) in hondo else por_canal}) for c in canales])
+    for (cid, canal, servidor, guild), rr in zip(canales, leidos):
         n_ch += 1
-        # 📜 un servidor recién sumado, hondo (`hondos()`): sus llaves desde el arranque de la temporada
-        rr = s.get('https://discord.com/api/v10/channels/%s/messages' % cid,
-                   params={'limit': HONDO if str(guild) in hondo else por_canal}, timeout=30)
         if rr.status_code != 200:
             continue              # sin permiso de leer: se salta, no falla
         ms = rr.json()
@@ -5232,7 +5267,6 @@ def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
                 texto2, mid = fase_de_llave(h, fases, guardadas)
                 if texto2:
                     h['texto'], h['fase_previa'] = texto2, mid
-        time.sleep(0.05)
     if json.dumps(guardadas, sort_keys=True) != antes:
         try:
             guardar_fases(guardadas)
@@ -6811,14 +6845,13 @@ def leer_veredictos(s, canales, ahora_ms=None):
     ahora_ms = ahora_ms or int(time.time() * 1000)
     corte = ahora_ms - VER_HORAS * 3600000
     filas = []
-    for cid, d in sorted((canales or {}).items()):
+    orden = sorted((canales or {}).items())
+    primeras = de_a_varios(s, [('https://discord.com/api/v10/channels/%s/messages' % cid, {'limit': 100}) for cid, _d in orden])
+    for (cid, d), r1 in zip(orden, primeras):
         antes, leidos = None, 0
         while leidos < VER_TOPE:
-            params = {'limit': 100}
-            if antes:
-                params['before'] = antes
-            r = s.get('https://discord.com/api/v10/channels/%s/messages' % cid,
-                      params=params, timeout=30)
+            r = r1 if not antes else s.get('https://discord.com/api/v10/channels/%s/messages' % cid,
+                                           params={'limit': 100, 'before': antes}, timeout=30)
             if r.status_code != 200:
                 break
             ms = r.json() or []
@@ -7047,6 +7080,25 @@ def _self_check():
                           '[FINAL]\n[A] 🆚 [C]', True),
     ]
     mal = 0
+    # ⚡ de a varios a la vez, en el mismo orden, y un 429 se pide de nuevo
+    class _R429:
+        def __init__(self, st, d=None):
+            self.status_code, self.d = st, d or {}
+
+        def json(self):
+            return self.d
+
+    class _S429:
+        veces = {}
+
+        def get(self, u, params=None, timeout=None):
+            n = self.veces[u] = self.veces.get(u, 0) + 1
+            time.sleep(0.01 if u != 'c0' else 0.05)
+            return _R429(429, {'retry_after': 0}) if u == 'c1' and n == 1 else _R429(200, u)
+    _rs = de_a_varios(_S429(), [('c%d' % i, None) for i in range(9)])
+    ok = [r.json() for r in _rs] == ['c%d' % i for i in range(9)] and _S429.veces['c1'] == 2 and de_a_varios(_S429(), []) == []
+    print('   %s los canales se piden de a varios y vuelven en orden; un 429 se espera y se pide de nuevo' % ('✅' if ok else '🔴'))
+    mal += 0 if ok else 1
     # 🐉 la llave de MATANZA DE DIOSES (12/10/2026): la ronda partida en dos mitades vuelve a ser una, y el adjunto que se
     # llama como una llave es el que se lee, no el flyer que va primero
     _mtz = ('MATANZA DE DIOSES\nCUARTOS\nLuzzano vs MCO\nJuanpa vs Zeta\nCUARTOS\nRoad vs Panchok\nGeas vs Rubik\n'

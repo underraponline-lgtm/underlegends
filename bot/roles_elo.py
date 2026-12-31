@@ -76,6 +76,7 @@ def por_id(elos, ids, minimo):
 
 
 def correr(aplicar):
+    import miembros as _MI
     import json
     import requests
     import fotos as F
@@ -102,7 +103,7 @@ def correr(aplicar):
     deberia = {q: escalon(e) for q, e in nivel.items() if escalon(e)}
     roles_de, after = {}, '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, G), params={'limit': 1000, 'after': after}, timeout=60)
+        r = _MI.pagina(s, G, after, timeout=60)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + 0.5)
             continue

@@ -2919,9 +2919,35 @@ def para_vigia(d=None):
     return {'lista': (d.get('vigia') or []), 'todas': (d.get('todas') or [])}
 
 
+#: ⚡ lo que `adelantar()` ya bajó: `{(canal, páginas, límite): mensajes}`. Cada uno se usa una vez
+_PREVIO = {}
+
+
+def adelantar(s, pedidos, a_la_vez=6):
+    """⚡ Los canales de las ligas, de a varios a la vez, antes de leerlas de a una (31/12/2026): el paso tardaba 69 segundos
+    y casi todo era esperar a Discord. `pedidos`: `[(canal, páginas, límite)]`. Lo que falle acá no se guarda: `_mensajes()`
+    lo pide como siempre."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def uno(x):
+        try:
+            return x, _mensajes(s, *x)
+        except Exception:                                # noqa: BLE001  (sin red: lo pide el que lo lee, y ahí se ve)
+            return x, None
+    xs = list(dict.fromkeys(x for x in pedidos if str(x[0] or '').isdigit()))
+    if xs:
+        with ThreadPoolExecutor(min(a_la_vez, len(xs))) as ex:
+            listos = list(ex.map(uno, xs))
+        _PREVIO.update({x: ms for x, ms in listos if ms})
+    return len(xs)
+
+
 def _mensajes(s, canal, paginas, limite=100):
     """Los mensajes de un canal, del más viejo al más nuevo: `[{id, t, content, adj}]`. Sólo lo que hace falta: de los
     adjuntos, las imágenes (`adj`: `[{u, w, h, ct}]`, el link de Discord vence y no se guarda)."""
+    ya = _PREVIO.pop((canal, paginas, limite), None)
+    if ya is not None:
+        return ya
     out, antes = [], None
     for _ in range(paginas):
         url = 'https://discord.com/api/v10/channels/%s/messages?limit=%d%s' % (canal, limite, '&before=' + antes if antes else '')
@@ -3197,6 +3223,14 @@ def correr(aplicar=False):
     reparto = {}
     por_mas = {}
     quien_id = _raw_de_id()
+    antes_de = []
+    for L in LIGAS.values():
+        if L['sv'] in sin_ligas:
+            continue
+        x = ubicar(L, mapa[L['sv']]['lst']) if mapa.get(L['sv']) else dict(L, faltan=[])
+        antes_de += [(x.get(q), n, lim) for q, n, lim in (('ver', PAGINAS, 100), ('tabla', 1, 30), ('an', 1, ANUNCIOS_LEER))
+                     if x.get(q) and q not in x['faltan']]
+    adelantar(s, antes_de)
     for lid, L in LIGAS.items():
         if L['sv'] in sin_ligas:
             continue

@@ -75,6 +75,7 @@ def plan(deberia, roles_de, ids_nivel):
 
 
 def correr(aplicar):
+    import miembros as _MI
     import requests
     import fotos as F
     s = requests.Session()
@@ -91,7 +92,7 @@ def correr(aplicar):
         deberia = {q: nivel(n) for q, n in juzgadas(json.load(f).get('votos')).items() if nivel(n)}
     roles_de, after = {}, '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (API, G), params={'limit': 1000, 'after': after}, timeout=60)
+        r = _MI.pagina(s, G, after, timeout=60)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + 0.5)
             continue

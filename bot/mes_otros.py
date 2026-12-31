@@ -614,6 +614,7 @@ def _nombres_lista(s, guilds):
     """`{clave: nombre de la Lista}` con los nombres de Discord de cada uno —usuario, visible y apodo en cada servidor de
     la Liga—. Un anuncio que escribe «zaik0009» o «l3wito» a mano, sin mencionar, es Zaik y LEWITO (Dlx, 18/10/2026:
     «asegurate que tengas los nombres de todos bien»). ⚠️ SÓLO EN MEMORIA: no va al repo, que es público."""
+    import miembros as _MI
     import time
     import multiplicadores as MU
     with io.open(os.path.join(BASE, 'datos', 'padron.json'), encoding='utf-8') as f:
@@ -628,7 +629,7 @@ def _nombres_lista(s, guilds):
             if pags >= 60:
                 print('   ⚠️ %s tiene más de 60.000 miembros: los nombres quedan cortados ahí' % gid)
                 break
-            r = s.get('https://discord.com/api/v10/guilds/%s/members' % gid, params={'limit': 1000, 'after': after}, timeout=40)
+            r = _MI.pagina(s, gid, after, timeout=40)
             if r.status_code == 429:
                 esperas += 1
                 if esperas > 10:

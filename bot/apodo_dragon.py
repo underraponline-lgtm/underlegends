@@ -43,6 +43,7 @@ def nuevo(m, rol, ahora):
 
 
 def correr(aplicar):
+    import miembros as _MI
     import time
 
     import requests
@@ -54,7 +55,7 @@ def correr(aplicar):
                       'X-Audit-Log-Reason': RAZON})
     ahora, van, after = dt.datetime.now(dt.timezone.utc), [], '0'
     while True:
-        r = s.get('%s/guilds/%s/members' % (api, g), params={'limit': 1000, 'after': after}, timeout=60)
+        r = _MI.pagina(s, g, after, timeout=60)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + 0.5)
             continue

@@ -163,11 +163,11 @@ def gente_con_id():
 # ── Discord ───────────────────────────────────────────────────────────────
 def avatares_del_servidor(s, gid):
     """`{discord_id: hash_o_None}` de los miembros, paginado por `after`."""
+    import miembros as _MI
     out, after, pag = {}, '0', 0
     while True:
         for _ in range(5):
-            r = s.get('%s/guilds/%s/members' % (API_DC, gid),
-                      params={'limit': 1000, 'after': after}, timeout=40)
+            r = _MI.pagina(s, gid, after, timeout=40)
             if r.status_code == 429:
                 time.sleep(float(r.json().get('retry_after', 1)) + .3)
                 continue

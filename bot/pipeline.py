@@ -1941,6 +1941,12 @@ def main():
     # `guardar.sh` (o este programa al terminar, en una PC). Sin ellos no se sigue: ver bot/insc_privadas.py
     import insc_privadas as _INSC
     _INSC.abrir(estricto=correr)
+    # 👥 la lista de miembros de cada servidor, una vez por corrida: ver bot/miembros.py. En el temporal, y se borra al terminar
+    if correr and not os.environ.get('UL_MIEMBROS'):
+        import atexit
+        import tempfile
+        os.environ['UL_MIEMBROS'] = tempfile.mkdtemp(prefix='ul-miembros-')
+        atexit.register(shutil.rmtree, os.environ['UL_MIEMBROS'], ignore_errors=True)
     # 🔑 EL ID DEL OPERATIVO, UNA VEZ: los scripts que se lanzan abajo lo
     # heredan en `ID_OPERATIVO` en vez de preguntarle cada uno a Apps
     # Script. Ver `explorar_operativo.id_operativo()`. Si falla, cada uno

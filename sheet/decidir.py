@@ -357,7 +357,7 @@ def _del_equipo_escrito_distinto(det, bs):
 def decision_batalla(det):
     """Quién ganó según ✅ Decidir: un lado del detalle, `''` si no se jugó,
     `None` si todavía no se decidió. Lo lee `llaves_a_entrada.py`."""
-    bs, k = _decisiones().get('batallas') or {}, clave_batalla(det)
+    bs, k = _leidas().get('batallas') or {}, clave_batalla(det)
     d = bs.get(k)
     if d is None:
         # 🏷️ LO QUE SE CONTESTÓ CUANDO EL LECTOR TODAVÍA DEJABA EL RÓTULO PEGADO AL NOMBRE (19/12/2026): el staff de WOF
@@ -3042,7 +3042,7 @@ def numeros_a_sacar():
     """Los números de evento que Dlx dijo que son OTRO evento contado dos veces (`sacar` de decisiones.json).
     `procesar_entrada.sacar_descartados()` los saca de las tres hojas y del hub."""
     out = set()
-    for k in (_decisiones().get('sacar') or {}):
+    for k in (_leidas().get('sacar') or {}):
         try:
             out.add(int(k))
         except ValueError:
@@ -3861,7 +3861,7 @@ def _escrito_existe(e, aka_filas):
         # revisión, 14/10/2026). Se retira sin cerrar
         return bool(filas_escritas(esc)) and any(f in filas for f in filas_escritas(esc))
     if esc.get('batalla'):
-        v = (_decisiones().get('batallas') or {}).get(clave_batalla(esc['batalla'])) or {}
+        v = (_leidas().get('batallas') or {}).get(clave_batalla(esc['batalla'])) or {}
         return str(v.get('por') or '').startswith('el ciclo')
     if esc.get('alta'):
         return str(esc['alta'][1]) in _lista_por_id()
@@ -5278,7 +5278,7 @@ def disfraz_en(p, eventos, ll=None, tapados=(), dlx=None):
         return None
     claves = {c: p['detalle'] for _x, c in hechos}
     no_claves = set(claves_quien([x for x in _solas_d().get('solas') or [] if x.get('deshecha')]))
-    ya_q = set((_decisiones().get('quien') or {}))
+    ya_q = set((_leidas().get('quien') or {}))
     otros, tapados = [], set(tapados or ())
     for n, L in sorted(ll.items(), key=lambda x: int(x[0]) if str(x[0]).isdigit() else 0):
         if n in nums or (k, n) in tapados:
@@ -6851,12 +6851,40 @@ def interpretar(p, respuesta):
     return ('error', 'no entiendo «%s»: elige una opción de la lista' % r)
 
 
+#: lo último que leyó `_leidas()`: `{(archivo, cuándo, cuánto pesa): decisiones}`
+_LEIDAS = {}
+
+
+def _leidas():
+    """⚡ Lo mismo que `_decisiones()`, SÓLO PARA LEER: el mismo objeto para todos mientras el archivo no cambie.
+
+    Medido el 31/12/2026: el lector de llaves pregunta por cada batalla y cada nombre, y cada pregunta abría y leía el
+    archivo entero (300 KB, 5 ms): 63 de los 170 segundos del paso más lento del ciclo. ⚠️ QUIEN VA A CAMBIAR ALGO usa
+    `_decisiones()`, que lee de nuevo y olvida lo guardado. Con `_decisiones` cambiada por una prueba, manda la prueba."""
+    if _decisiones is not _DE_VERDAD:
+        return _decisiones()
+    try:
+        st = os.stat(DECISIONES)
+    except OSError:
+        return {}
+    k = (DECISIONES, st.st_mtime_ns, st.st_size)
+    if k not in _LEIDAS:
+        d = _decisiones()
+        _LEIDAS[k] = d
+    return _LEIDAS[k]
+
+
 def _decisiones():
+    _LEIDAS.clear()
     try:
         with io.open(DECISIONES, encoding='utf-8') as f:
             return json.load(f) or {}
     except (OSError, ValueError):
         return {}
+
+
+#: la función de arriba, para que `_leidas()` sepa si una prueba la cambió
+_DE_VERDAD = _decisiones
 
 
 def anotar_sacados(quien):
@@ -6889,7 +6917,7 @@ def no_rankear():
     ⚠️ SALE DEL RANKING, NO DE LA LLAVE: quien le ganó al troll conserva
     su duelo ganado. Ver `rankings.agregar()`.
     """
-    out = {norm(k) for k in (_decisiones().get('no_rankear') or {})}
+    out = {norm(k) for k in (_leidas().get('no_rankear') or {})}
     try:
         with io.open(os.path.join(BASE, 'datos', 'identidades.json'),
                      encoding='utf-8') as f:
@@ -6918,14 +6946,14 @@ def llave_elegida(ev, sv, fecha, eventos=None):
     """⚖️ 'organizador' / 'veredictos' / None: cuál de las dos llaves de `ev · sv · fecha` eligió Dlx en «Dos llaves».
     Lo lee el lector (`llaves_a_entrada.llave_de_veredictos_para()`), con la misma búsqueda que `decision_evento()`.
     `eventos`: `llaves_elegidas` de `decisiones.json`, si ya se tiene (para probarla)."""
-    el = eventos if eventos is not None else (_decisiones().get('llaves_elegidas') or {})
+    el = eventos if eventos is not None else (_leidas().get('llaves_elegidas') or {})
     v = entrada_evento(el, '%s · %s · %s' % (ev, sv, fecha), (ev, sv, fecha))[1]
     return (v or {}).get('llave') if (v or {}).get('llave') in ('organizador', 'veredictos') else None
 
 
 def _decision_de_evento(ev, sv, fecha):
     """La decisión entera de `ev · sv · fecha` (ver `decision_evento()`), o `None`."""
-    return entrada_evento(_decisiones().get('eventos') or {}, '%s · %s · %s' % (ev, sv, fecha), (ev, sv, fecha))[1]
+    return entrada_evento(_leidas().get('eventos') or {}, '%s · %s · %s' % (ev, sv, fecha), (ev, sv, fecha))[1]
 
 
 def entrada_evento(eventos, det, partes=None):
@@ -7035,7 +7063,7 @@ def integrantes_equipo(ev, sv, fecha, equipo):
     puede saber —ME TIENE SIN CUIDADO se anotó como PARIA + KRAVITZ y la
     llave los pone además como pareja aparte— lo dice él, acá.
     """
-    eq = _decisiones().get('equipos') or {}
+    eq = _leidas().get('equipos') or {}
     ke = norm(_sin_bandera(equipo))
     for clave, v in eq.items():
         if clave.startswith('_'):
@@ -7075,7 +7103,7 @@ def cobra_ronda(ev, sv, fecha):
     llama parecido, no es él con apodo y cobra solo: `sheet/motor.py`, `gano_y_no_siguio()`.
     """
     out = {}
-    for clave, v in (_decisiones().get('cobra') or {}).items():
+    for clave, v in (_leidas().get('cobra') or {}).items():
         if clave.startswith('_'):
             continue
         p = [x.strip() for x in clave.split(' · ')]
@@ -7090,7 +7118,7 @@ def cobra_ronda(ev, sv, fecha):
 def _del_evento(seccion, ev, sv, fecha):
     """`[(nombre de la clave, valor)]` de una sección «evento · sv · fecha · nombre» de `datos/decisiones.json`."""
     out = []
-    for clave, v in (_decisiones().get(seccion) or {}).items():
+    for clave, v in (_leidas().get(seccion) or {}).items():
         if clave.startswith('_'):
             continue
         p = [x.strip() for x in clave.split(' · ')]

@@ -220,7 +220,7 @@ def _no_cuentan():
     try:
         import decidir as DEC
         return any((v or {}).get('decision') == 'no cuenta'
-                   for v in (DEC._decisiones().get('eventos') or {}).values())
+                   for v in (DEC._leidas().get('eventos') or {}).values())
     except Exception:                                    # noqa: BLE001
         return False
 
@@ -304,7 +304,7 @@ def rutas_raras(ev, nombre, sv, fecha, batallas, hoy=None, decisiones=None):
     if decisiones is None:
         try:
             import decidir as DEC
-            decisiones = DEC._decisiones().get('batallas') or {}
+            decisiones = DEC._leidas().get('batallas') or {}
             pre = DEC.clave_batalla(DEC.detalle_batalla(nombre, sv, fecha, 'x', ['a', 'b'])).split('|')[:3]
         except Exception:                                # noqa: BLE001
             decisiones, pre = {}, None

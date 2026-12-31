@@ -119,10 +119,10 @@ def _miembros(s):
     '999…' (18) le gana a '1000…' (19), que es mayor de verdad, y el
     cursor **retrocede**. Esta medido en `herramientas/roles_rango.py`.
     """
+    import miembros as _MI
     out, after = {}, '0'
     while True:
-        r = s.get('https://discord.com/api/v10/guilds/%s/members' % GUILD_DRA,
-                  params={'limit': 1000, 'after': after}, timeout=40)
+        r = _MI.pagina(s, GUILD_DRA, after, timeout=40)
         if r.status_code == 429:
             time.sleep(float(r.json().get('retry_after', 1)) + .3)
             continue
