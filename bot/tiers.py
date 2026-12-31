@@ -446,6 +446,19 @@ def canales_del_setup(aj, svs):
     return cambios
 
 
+def desde_que_suma(x, ahora=None):
+    """🗓️ `suma_en` ('t2'): Dlx dijo que sí, pero desde ESA temporada (MOB, 31/12/2026: entró a tres días del cierre de la T1, *«sería injusto
+    que ahora cuenten sus eventos»*). `None` sin eso; si no, ¿ya es esa temporada? Pide las dos cosas: su día y que sea la de ahora"""
+    cual = x.get('suma_en')
+    if not cual:
+        return None
+    if BASE not in sys.path:
+        sys.path.insert(0, BASE)
+    from comun import temporada as T
+    a = T.arranque(cual)
+    return bool(a) and T.ACTUAL == cual and T.instante(ahora or dt.datetime.now(dt.timezone.utc)) >= T.instante(a)
+
+
 def aprobar_setup(aj, svs, ahora=None):
     """✅ Lo que decidió Dlx (`aj['setup_suma']`, `{guild: {si, t}}`) sobre los del /setup: `suma_aprobada` (la hora)
     es un ESPEJO de `si: true`. Sin decisión, o con «Todavía no» —también un «Deshacer»—, no está aprobado. Sólo mira
@@ -459,6 +472,9 @@ def aprobar_setup(aj, svs, ahora=None):
             continue
         d = dec.get(str(x.get('guild_id')))
         si = isinstance(d, dict) and d.get('si') is True
+        ya = desde_que_suma(x, ahora)
+        if ya is not None:                               # antes de esa temporada no suma, tampoco con el botón; después, sola
+            si = ya and (si or not isinstance(d, dict))
         if si and not x.get('suma_aprobada'):
             x['suma_aprobada'] = t
             cambios.append(sv)
@@ -1917,6 +1933,17 @@ def _self_check():
     camb2 = aprobar_setup({'setup_suma': {G3: {'si': False, 't': 2}}}, s1, ahora=ah)
     ok(camb2 == ['FNC'] and 'suma_aprobada' not in s1['FNC'] and 'suma_avisada' not in s1['FNC'] and 'FNC' in pendientes_setup(s1)
        and aprobar_setup({}, s1) == [], '«Todavía no» (o un «Deshacer») lo vuelve a apagar; sin decisión, nada cambia')
+    from comun import temporada as T
+
+    def en(dec, dia):
+        x4 = {'FNC': {'confirmado': True, 'alta': 'setup', 'guild_id': G3, 'suma_en': 't2'}}
+        aprobar_setup({'setup_suma': dec}, x4, ahora=dt.datetime.fromisoformat(dia + 'T17:00:00+00:00'))
+        return bool(x4['FNC'].get('suma_aprobada'))
+    si4, no4 = {G3: {'si': True, 't': 1}}, {G3: {'si': False, 't': 1}}
+    ok(T.ACTUAL != 't1' or (en({}, '2026-12-31'), en(si4, '2027-01-02')) == (False, False),
+       '«desde la T2»: en la T1 no suma, ni tocando «Que sumen»')
+    ok(T._con_t2('t2', '2027-02-01', lambda: (en({}, '2027-01-20'), en({}, '2027-02-02'), en(si4, '2027-02-02'), en(no4, '2027-02-02')))
+       == (False, True, True, False), 'y con la T2 corriendo suma sola, salvo que Dlx haya dicho «Todavía no»')
     s3 = {'XA': {'confirmado': True, 'alta': 'setup', 'guild_id': G3, 'suma_aprobada': '2026-11-20T10:00Z'},
           'AB': {'confirmado': True, 'alta': 'setup', 'guild_id': G4, 'suma_aprobada': '2026-11-21T10:00Z'}}
     ok(aprobados_setup(s3) == ['XA', 'AB'], 'en el orden en que se aprobaron, no por sigla: la vitrina crece sólo al final')
