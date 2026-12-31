@@ -10,6 +10,12 @@ on:
         description: el evento (ffa-2026-11-23)
         required: true
         type: string
+      # 🔁 el video ya subido estaba mal y se rehace (31/12/2026, #847): sin esto, con el mismo título no sube otro
+      otra_vez:
+        description: subirlo aunque ya haya uno con ese título
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: youtube-evento
@@ -50,6 +56,7 @@ jobs:
       - name: armar y subir
         env:
           EV: ${{ inputs.ev }}
+          OTRA: ${{ inputs.otra_vez && '--otra-vez' || '' }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
           case "$EV" in *[!a-z0-9-]*|"") echo "✗ el evento tiene que ser como ffa-2026-11-23"; exit 1;; esac
@@ -61,5 +68,5 @@ jobs:
           echo "· armar ($(date -u +%H:%M) UTC)"
           python evento_youtube.py --local "$EV" --sal "$RUNNER_TEMP/yt" >> "$R" 2>&1 || { echo "✗ el video no se armó: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$R" | tail -1)"; exit 1; }
           echo "· subir ($(date -u +%H:%M) UTC)"
-          python subir_youtube.py "$RUNNER_TEMP/yt/$EV.json" >> "$R" 2>&1 || { echo "✗ no se subió: $(grep -oE '^[A-Za-z_.]*(Error|Exception)|[0-9]{3} [A-Za-z ]{3,40}' "$R" | tail -1)"; exit 1; }
-          echo "  youtube: $(tail -1 "$R" | grep -oE '^(subido PRIVADO|ya estaba en el canal)' || echo 'no subido')"
+          python subir_youtube.py "$RUNNER_TEMP/yt/$EV.json" $OTRA >> "$R" 2>&1 || { echo "✗ no se subió: $(grep -oE '^[A-Za-z_.]*(Error|Exception)|[0-9]{3} [A-Za-z ]{3,40}' "$R" | tail -1)"; exit 1; }
+          echo "  youtube: $(grep -oE '^(subido PRIVADO|subido NO LISTADO|ya estaba en el canal)' "$R" | tail -1 | grep . || echo 'no subido')"
