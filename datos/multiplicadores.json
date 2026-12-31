@@ -2922,15 +2922,17 @@
    "semillero": {
     "nuevos": {
      "URBF": 2,
+     "FFA": 1,
      "WOF": 2,
-     "FFA": 1
+     "FVS": 1
     },
     "gente": {
      "DDF": 9,
      "WOF": 9,
      "URBF": 18,
      "KUR": 8,
-     "FFA": 19
+     "FFA": 19,
+     "FVS": 7
     },
     "gana": null
    },
@@ -2945,7 +2947,7 @@
     "FDS": 0,
     "FFA": 19,
     "FRZ": 0,
-    "FVS": 0,
+    "FVS": 7,
     "LKR": 0,
     "SGR": 0,
     "SR": 0,

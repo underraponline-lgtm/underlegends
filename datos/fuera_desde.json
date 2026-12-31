@@ -22,19 +22,6 @@
    "sv-ffa": "2026-12-28",
    "sv-urbf": "2026-12-28"
   },
-  "gocho": {
-   "bloq-competitivo": "2026-12-27",
-   "bloq-pais": "2026-12-27",
-   "competitivo": "2026-12-27",
-   "pais": "2026-12-27",
-   "servidor": "2026-12-27",
-   "sv-ch": "2026-12-27",
-   "sv-dra": "2026-12-27",
-   "sv-ffa": "2026-12-27",
-   "sv-fvs": "2026-12-27",
-   "sv-sr": "2026-12-27",
-   "temporada": "2026-12-27"
-  },
   "neismcumacryu": {
    "servidor": "2026-12-28",
    "sv-dra": "2026-12-28",
@@ -102,8 +89,8 @@
    "temporada": "2026-12-26"
   }
  },
- "pasaban": 556,
- "cuando": "2026-12-31T05:33:59Z",
+ "pasaban": 557,
+ "cuando": "2026-12-31T05:50:56Z",
  "borradas": [
   [
    "malva",

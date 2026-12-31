@@ -21950,7 +21950,7 @@
     ],
     "AGUSTÍN51K": [
      0,
-     2,
+     3,
      0,
      0,
      0,
@@ -22125,6 +22125,14 @@
      0
     ],
     "Benja mvp": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Benjixo": [
      0,
      1,
      0,
@@ -22942,7 +22950,7 @@
     ],
     "Mathhias": [
      0,
-     2,
+     3,
      0,
      0,
      0,
@@ -22966,7 +22974,7 @@
     ],
     "Medster": [
      1,
-     1,
+     2,
      0,
      0,
      0,
@@ -23462,7 +23470,7 @@
     ],
     "Vince": [
      1,
-     1,
+     2,
      0,
      0,
      0,
@@ -23597,6 +23605,14 @@
      0
     ],
     "compare": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "feka 🇮🇱": [
      0,
      1,
      0,
@@ -23860,8 +23876,8 @@
       5
      ],
      "s": [
-      "FVS",
-      "URBF"
+      "URBF",
+      "FVS"
      ]
     },
     "ALEFH": {
@@ -24440,12 +24456,21 @@
     },
     "Mathhias": {
      "d": [
-      0,
+      3,
       6
      ],
      "s": [
       "LKR",
       "UFLUC"
+     ]
+    },
+    "Medster": {
+     "d": [
+      3
+     ],
+     "s": [
+      "CEU",
+      "URBF"
      ]
     },
     "Molt": {
@@ -24764,6 +24789,15 @@
       "FFA"
      ]
     },
+    "Vince": {
+     "d": [
+      3
+     ],
+     "s": [
+      "CEU",
+      "URBF"
+     ]
+    },
     "Vize": {
      "d": [
       1
@@ -24872,7 +24906,7 @@
      0
     ],
     "AGUSTÍN51K": [
-     "Thaniel",
+     "Saiko",
      "escena",
      null,
      0
@@ -24940,7 +24974,7 @@
      0
     ],
     "Agente sombra": [
-     "AGUSTÍN51K",
+     "Volk",
      "escena",
      null,
      0
@@ -25100,6 +25134,12 @@
       "05/12",
       "cuartos"
      ],
+     0
+    ],
+    "Benjixo": [
+     "Motera",
+     "escena",
+     null,
      0
     ],
     "Bishop": [
@@ -25643,13 +25683,13 @@
      0
     ],
     "Faso": [
-     "LitKunai",
+     "Medster",
      "escena",
      null,
      0
     ],
     "Fejka 🇮🇱": [
-     "Vize",
+     "Vince",
      "escena",
      null,
      0
@@ -26101,7 +26141,7 @@
      0
     ],
     "LitKunai": [
-     "SONIC_DORADITO",
+     "Medster",
      "escena",
      null,
      0
@@ -26327,7 +26367,7 @@
      0
     ],
     "Medster": [
-     "Vize",
+     "LitKunai",
      "escena",
      null,
      0
@@ -26825,7 +26865,7 @@
      0
     ],
     "Saiko": [
-     "Xervoe",
+     "AGUSTÍN51K",
      "escena",
      null,
      0
@@ -27056,7 +27096,7 @@
      0
     ],
     "VINS FEQUA VENHIKSO": [
-     "LitKunai",
+     "Vince",
      "escena",
      null,
      0
@@ -27108,7 +27148,7 @@
      0
     ],
     "Vize": [
-     "R-Flow",
+     "Medster",
      "escena",
      null,
      0
@@ -27319,6 +27359,12 @@
       "26/11",
       "cuartos"
      ],
+     0
+    ],
+    "feka 🇮🇱": [
+     "Vince",
+     "escena",
+     null,
      0
     ],
     "hello kitty": [
@@ -28912,6 +28958,16 @@
       "CH"
      ]
     },
+    "Mathhias": {
+     "d": [
+      2,
+      6
+     ],
+     "s": [
+      "FVS",
+      "UFLUC"
+     ]
+    },
     "Mc Glock": {
      "d": [
       4,
@@ -29171,7 +29227,9 @@
      ]
     },
     "Vince": {
-     "d": [],
+     "d": [
+      3
+     ],
      "s": [
       "CEU",
       "UFLUC"
@@ -29221,7 +29279,7 @@
    },
    "presas": {
     "1200": [
-     "CrisZJ",
+     "DarnBless",
      "escena",
      null,
      0
@@ -29424,6 +29482,12 @@
       "05/12",
       "cuartos"
      ],
+     0
+    ],
+    "Benjixo": [
+     "Mathhias",
+     "escena",
+     null,
      0
     ],
     "Bishop": [
@@ -29641,7 +29705,7 @@
      0
     ],
     "Dantemx": [
-     "Julda",
+     "Galaby",
      "escena",
      null,
      0
@@ -29804,7 +29868,7 @@
      0
     ],
     "Faso": [
-     "Dios",
+     "Vince",
      "escena",
      null,
      0
@@ -30252,7 +30316,7 @@
      0
     ],
     "LitKunai": [
-     "Dios",
+     "Vince",
      "escena",
      null,
      0
@@ -31018,13 +31082,13 @@
      0
     ],
     "TøKīØ🦠🧠": [
-     "Drexx",
+     "DarnBless",
      "escena",
      null,
      0
     ],
     "VINS FEQUA VENHIKSO": [
-     "Dios",
+     "Vince",
      "escena",
      null,
      0
@@ -31075,7 +31139,7 @@
      0
     ],
     "Vize": [
-     "Afinnpapa",
+     "Vince",
      "escena",
      null,
      0
@@ -31249,6 +31313,12 @@
       "13/12",
       "octavos"
      ],
+     0
+    ],
+    "feka 🇮🇱": [
+     "Vince",
+     "escena",
+     null,
      0
     ],
     "giansito": [

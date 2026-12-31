@@ -574,7 +574,12 @@
 },
 "gocho": {
 "rg": "B",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "neo": {
 "rg": "B",
@@ -1109,6 +1114,15 @@
 "temporada"
 ]
 },
+"agustin51k": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "rbk": {
 "rg": "",
 "c": [
@@ -1377,14 +1391,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agustin51k": {
-"rg": "",
-"c": [
 "pais",
 "servidor",
 "temporada"
@@ -3082,56 +3088,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-09T21:41:57Z",
-"quien": [
-"Marcos"
-],
-"rg": "D",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T21:41:57Z",
-"quien": [
-"Marcos"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T21:41:57Z",
-"quien": [
-"Artezzy"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T22:02:26Z",
-"quien": [
-"Carlosmo"
-],
-"carta": "pais"
-},
-{
-"tipo": "rango",
-"t": "2026-11-09T22:37:22Z",
-"quien": [
-"Verc"
-],
-"rg": "S",
-"primero": false
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T23:08:19Z",
-"quien": [
-"Evangeline"
-],
-"carta": "servidor"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-09T23:08:19Z",
@@ -6753,6 +6709,55 @@
 ],
 "rk": "temporada",
 "pos": 9
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"Gocho"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"Gocho"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"Gocho"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"Gocho"
+],
+"carta": "temporada"
+},
+{
+"tipo": "rango",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"AGUSTÍN51K"
+],
+"rg": "C",
+"primero": true
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T05:49:54Z",
+"quien": [
+"AGUSTÍN51K"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -8942,7 +8947,7 @@
 "n": "Brix",
 "k": "",
 "de": 211,
-"a": 183
+"a": 184
 },
 {
 "n": "Guess",
@@ -8954,7 +8959,7 @@
 "n": "Saiko",
 "k": "saiko",
 "de": 93,
-"a": 83
+"a": 84
 }
 ],
 "sorpresas": []

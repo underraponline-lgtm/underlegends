@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1150
+   "vistas": 1151
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,16 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1777
-  },
-  "1578102297156780155": {
-   "canal": "1511963625793912892",
-   "desde": "2026-12-31T05:33:50+00:00",
-   "evento": "AYUNTAMIENTO DE NECTAR",
-   "fecha": "03/12",
-   "por": "batalla",
-   "sv": "URBF",
-   "vistas": 0
+   "vistas": 1778
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -82,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 1008
+   "vistas": 1009
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -109,7 +100,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 1015
+   "vistas": 1016
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -136,7 +127,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 576
+   "vistas": 577
   }
  }
 }

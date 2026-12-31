@@ -1371,6 +1371,13 @@
   }
  },
  "agustin51k": {
+  "competitivo": {
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1798696262476
+   ]
+  },
   "pais": {
    "EMBAJADOR": [
     "EMBAJADOR",
@@ -1393,6 +1400,11 @@
     "🏆 CAMPEÓN",
     "t1",
     1793029252929
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798696262476
    ]
   },
   "temporada": {
@@ -1410,6 +1422,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793029252929
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1798696262476
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -15090,6 +15107,11 @@
  },
  "mcnadie": {
   "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1798696262476
+   ],
    "🎯 COMPLETO": [
     "🎯 COMPLETO",
     "t1",
@@ -25785,6 +25807,15 @@
     "🧳 VIAJERO",
     "t1",
     1793133210111
+   ]
+  }
+ },
+ "vince": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798696262476
    ]
   }
  },

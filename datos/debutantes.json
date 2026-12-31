@@ -5306,6 +5306,7 @@
    "vencido": false
   },
   "TommyHighfier": {
+   "avisado": "2026-12-31",
    "chat": "2026-12-31",
    "con": null,
    "cumplido": "",
@@ -5504,15 +5505,16 @@
   },
   "Vince": {
    "avisado": "2026-12-11",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-31",
+   "con": 865,
+   "cumplido": "2026-12-03T17:35:07+00:00",
    "debut": "2026-12-03T16:46:15+00:00",
    "did": "727641517312966716",
    "evento": "FU BATTLE NIGHT II",
    "n": 864,
    "sv": "CEU",
    "vence": "2026-12-10T16:46:15+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Vize": {
    "avisado_cumplido": "2026-12-29",
@@ -6203,6 +6205,17 @@
    "n": 551,
    "sv": "FFA",
    "vence": "2026-11-07T06:06:01+00:00",
+   "vencido": true
+  },
+  "feka": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-03T17:35:07+00:00",
+   "did": "",
+   "evento": "AYUNTAMIENTO DE NECTAR",
+   "n": 865,
+   "sv": "URBF",
+   "vence": "2026-12-10T17:35:07+00:00",
    "vencido": true
   },
   "fenix": {
