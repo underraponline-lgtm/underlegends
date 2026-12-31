@@ -10,6 +10,7 @@ import { abrirPremium, nombreLetra, useLetraMia, useYaPremium } from '../premium
 import { cargarLetra } from '../letras/muestras.js';
 import { cerrada as yaCerrada, cerrarLaDeHoy, cierra, quiereCamino, unaPorDia, useCuentaLeida } from '../una_dia.js';
 import { LoQuePaso } from './lobby_paso.jsx';
+import { ParaTiLobby } from './lobby_eventos.jsx';
 import { useAjx } from '../ajustes_nueva.js';
 import { ver } from '../../visto.js';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -898,6 +899,7 @@ export default function Lobby({ liga, ruta, ir }) {
       {X.pri === 'ah' ? <SuenaAhora liga={liga} salas={salas} fijas={fijas} dc={dc} /> : null}
       <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} rapear={rapear} />
       <UltimaHora liga={liga} ir={ir} />
+      <ParaTiLobby liga={liga} dc={dc} />
       <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} rapear={rapear} />
       <PorPartes primero={0}>
         {X.sinplz ? null : <Plazas liga={liga} ir={ir} d={plazas} />}

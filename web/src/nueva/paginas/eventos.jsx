@@ -22,6 +22,7 @@ import { BarraSonando } from './reproductor.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
 import { Horas } from './eventos_horas.jsx';
 import { useAncha } from './comunidad_util.jsx';
+import { ParaTiEventos } from './lobby_eventos.jsx';
 
 const Flecha = ({ izq }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={izq ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} /></svg>;
 const cuposDe = (c) => (c.px ? parseInt((/\d+/.exec(String(c.px.cupos || '')) || [''])[0], 10) || 0 : 0);
@@ -861,6 +862,7 @@ export default function Eventos({ liga, ruta, ir }) {
     <main id="evm" ref={raiz}>
       <h1 className="ev-ocu">Eventos</h1>
       <Hoy liga={liga} hoy={hoy} est={est} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave} verQuienes={setQuienes} bajarA={bajarA} ir={ir} J={J} />
+      <ParaTiEventos liga={liga} dc={dc} />
       <Calendario liga={liga} cal={cal} est={est} grab={grab} mios={mios} J={J} diaRuta={diaRuta} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave}
         alDeHoy={() => bajarA('arriba')} bajarA={bajarA} />
       <PorPartes primero={partes[0] === 'resultados' ? 9 : 0}>
