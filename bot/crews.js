@@ -1289,9 +1289,13 @@ export function crewAccion(o, d) {
     if (ad) return mal('adorno', 409, { cual: ad });
     // el escudo armado sale del catálogo de la Liga: no hay nada que revisar
     const visto = d.logo_url ? d.logo_v === 'ok' : true;
+    // 🛡️ el escudo que ya tiene, guardado otra vez: no cambia nada y no se cobra. Cobraba otros 1.000 a quien tocaba dos
+    // veces, o de nuevo porque la respuesta tardó (31/12/2026). Si había una imagen esperando revisión, se descarta y se devuelve
+    const igual = logo === c.logo;
+    if (igual && !c.logo_pend) return { ok: true, viejos: [], logo: 'ok', precio: 0 };
     // 💸 cuesta (`PRECIO_LOGO`); `chequeoLogo()` ya lo miró antes de pasarlo por la IA, y acá otra vez: entre las dos
     // pudo gastar en otra cosa
-    const precio = yo.mod ? 0 : crewConfig(o).precio_logo;
+    const precio = yo.mod || igual ? 0 : crewConfig(o).precio_logo;
     const al = precio ? alcanza(o, d, precio) : { s: 0 };
     if (al.error) return al;
     // lo que se reemplaza se borra de R2 (lo hace `crewConImagen()`, que es la que puede esperar)
@@ -1300,7 +1304,7 @@ export function crewAccion(o, d) {
       // el que esperaba revisión no se llegó a ver: lo que se pagó por él vuelve
       if (c.logo_pend) { viejos.push(c.logo_pend); devolverLogo(o, c, ahora); }
       if (visto) {
-        if (c.logo) viejos.push(c.logo);
+        if (c.logo && !igual) viejos.push(c.logo);
         // ⚠️ `logo_t` sólo para lo que pasó el filtro: es «lo que aprobó el filtro» del Dashboard, y un escudo no es una imagen
         o.sql.exec("UPDATE crews SET logo = ?, logo_pend = '', logo_t = ?, logo_pend_t = 0, logo_pago = 0, logo_pago_q = '', t = ? WHERE id = ?",
           logo, d.logo_url ? ahora : 0, ahora, c.id);
@@ -1427,6 +1431,8 @@ function borrar(o, c, por, ahora, aviso = null) {
   // 19/10/2026 el «se cerró» le llegaba sólo a quien la página conocía por otro lado—
   const gente = filas(o, 'SELECT k FROM crew_miembros WHERE crew = ?', c.id).map((r) => [r.k, idDe(o, r.k)]);
   o.state.storage.transactionSync(() => {
+    // 💸 el logo pagado que nadie llegó a revisar vuelve a quien lo pagó (31/12/2026: al cerrar se perdían los 1.000)
+    devolverLogo(o, crewDe(o, c.id), ahora);
     // 🗑️ sus logos, a la basura: si no, quedaban en R2 para siempre, públicos —también uno que nadie revisó—
     tirar(o, [c.logo, c.logo_pend]);
     o.sql.exec('DELETE FROM crew_miembros WHERE crew = ?', c.id);
@@ -1605,7 +1611,11 @@ export function crewsSiglas(o, d) {
  * algo se rompió del lado del ciclo (un padrón a medias) y no se toca nada.
  */
 export function crewVerificar(o, d, ahora = Date.now()) {
+  // ↩️ a mano (`python bot/crews_verificar.py --volver`): quien salió por cambiarse el nombre, de vuelta
+  if (d && Array.isArray(d.volver)) return { ok: true, volvieron: crewVolver(o, d.volver.slice(0, 10), ahora), anunciar: [] };
   if (!d || !Array.isArray(d.sin) || d.sin.length > 2000) return mal('datos');
+  // 🔀 primero los que cambiaron de nombre: con la clave vieja, abajo quedarían «sin verificar»
+  const mudados = crewRenombrar(o, Array.isArray(d.mudan) ? d.mudan.slice(0, 200) : []);
   const sin = new Map();
   for (const x of d.sin) {
     const k = String((x && x.k) || '');
@@ -1651,7 +1661,82 @@ export function crewVerificar(o, d, ahora = Date.now()) {
   const anunciar = filas(o, 'SELECT m.k, m.pend, c.nombre FROM crew_miembros m JOIN crews c ON c.id = m.crew ' +
     'WHERE m.pend > 0 AND m.pend_av = 0').map((r) => Object.assign({ n: r.k, id: '', sv: '' }, sin.get(r.k) || {},
     { k: r.k, crew: r.nombre, hasta: r.pend }));
-  return { ok: true, sin: cuantosSin, de: todos.length, marcados, verificados, lideres: lideres.length, anunciar };
+  return { ok: true, sin: cuantosSin, de: todos.length, marcados, verificados, lideres: lideres.length, mudados, anunciar };
+}
+
+/** `[vieja, nueva, id]` bien formado, o null. */
+function parNombre(x) {
+  const [v, n, id] = Array.isArray(x) ? x.map((y) => String(y || '')) : [];
+  return v && n && v !== n && v.length <= 60 && n.length <= 60 ? { v, n, id: /^[0-9]{5,25}$/.test(id || '') ? id : '' } : null;
+}
+
+/**
+ * 🔀 QUIEN CAMBIÓ DE NOMBRE SIGUE EN SU CREW (31/12/2026). Todo lo de acá va con la clave del nombre, y un renombre la
+ * cambia: la fila vieja quedaba «sin verificar», la crew pasaba a otro y a los 7 días salía (dos personas, el 22/12). El
+ * ciclo manda quiénes (`renombres()` de bot/crews_verificar.py) y todo lo suyo pasa a la clave nueva: el lugar, el rol, los
+ * representantes, los pedidos, los premios sin reclamar y el historial.
+ * ⚠️ Si la fila tiene una cuenta y no es la de la persona nueva, no se toca: un alias mal puesto no le da la crew a otro.
+ */
+export function crewRenombrar(o, pares) {
+  let n = 0;
+  for (const x of pares) {
+    const p = parNombre(x);
+    if (!p) continue;
+    const m = miembroDe(o, p.v);
+    if (!m || miembroDe(o, p.n) || (m.quien && p.id && m.quien !== p.id)) continue;
+    o.state.storage.transactionSync(() => {
+      o.sql.exec('UPDATE crew_miembros SET k = ? WHERE k = ?', p.n, p.v);
+      const c = crewDe(o, m.crew);
+      let reps = [];
+      try { reps = JSON.parse((c && c.reps) || '[]'); } catch (e) { reps = []; }
+      if (reps.includes(p.v)) o.sql.exec('UPDATE crews SET reps = ? WHERE id = ?', JSON.stringify(reps.map((r) => (r === p.v ? p.n : r))), m.crew);
+      // `OR IGNORE` y después borrar: donde la clave nueva ya tenía lo suyo, queda lo suyo
+      for (const [t, col] of DE_ALGUIEN) {
+        o.sql.exec('UPDATE OR IGNORE ' + t + ' SET ' + col + ' = ? WHERE ' + col + ' = ?', p.n, p.v);
+        o.sql.exec('DELETE FROM ' + t + ' WHERE ' + col + ' = ?', p.v);
+      }
+      // 🖼️ la imagen de su tarjeta de crew está guardada con la clave vieja: se dibuja de nuevo
+      o.sql.exec('DELETE FROM crew_img WHERE k = ?', p.v);
+    });
+    n += 1;
+  }
+  return n;
+}
+
+/** las columnas de crews que guardan la clave de una persona (menos `crew_miembros.k` y `crew_img.k`, que van aparte) */
+const DE_ALGUIEN = [['crew_prefs', 'k'], ['crew_inv', 'k'], ['crew_inv', 'de'], ['crew_ped', 'k'], ['crew_salidas', 'k'], ['crew_links', 'por'],
+  ['crew_log', 'k'], ['crew_log', 'por'], ['crew_respeto', 'de'], ['crew_respeto', 'a'], ['crew_empuje', 'de'], ['crew_empuje', 'a'],
+  ['crew_premios', 'k'], ['crew_premios', 'con']];
+
+/**
+ * ↩️ Quien salió por eso antes de este arreglo, de vuelta a su crew: sólo si salió «sin verificar» en los últimos 30 días, no
+ * está en ninguna, y la suya sigue y tiene lugar. ⚠️ Si era el Líder vuelve de Colíder: el que manda hoy no pierde su lugar
+ * sin que nadie se lo diga. Devuelve los nombres de las crews.
+ */
+function crewVolver(o, pares, ahora) {
+  const out = [];
+  for (const x of pares) {
+    const p = parNombre(x);
+    if (!p || miembroDe(o, p.n) || miembroDe(o, p.v)) continue;
+    const s = fila(o, "SELECT crew, t FROM crew_log WHERE que = 'salio_sin_verificar' AND k = ? AND t > ? ORDER BY t DESC LIMIT 1", p.v, ahora - 30 * DIA);
+    const c = s && crewDe(o, s.crew);
+    if (!c || cuantos(o, c.id) >= CREW_MAX) continue;
+    const marca = fila(o, "SELECT t FROM crew_log WHERE crew = ? AND que = 'sin_verificar' AND k = ? ORDER BY t DESC LIMIT 1", c.id, p.v);
+    // al Líder sin verificar se le sacó la crew en el mismo momento en que se lo marcó
+    const mandaba = marca && fila(o, "SELECT id FROM crew_log WHERE crew = ? AND que = 'lider' AND por = 'liga' AND t BETWEEN ? AND ?", c.id, marca.t - 5000, marca.t + 5000);
+    const entro = fila(o, 'SELECT MIN(t) AS t FROM crew_log WHERE crew = ? AND k = ? AND t < ?', c.id, p.v, marca ? marca.t : s.t);
+    o.state.storage.transactionSync(() => {
+      o.sql.exec('INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES (?, ?, ?, ?, ?)', p.n, c.id, mandaba ? 'colider' : 'miembro', p.id,
+        (entro && entro.t) || c.creada);
+      for (const [t, col] of DE_ALGUIEN) {
+        o.sql.exec('UPDATE OR IGNORE ' + t + ' SET ' + col + ' = ? WHERE ' + col + ' = ?', p.n, p.v);
+        o.sql.exec('DELETE FROM ' + t + ' WHERE ' + col + ' = ?', p.v);
+      }
+      anotar(o, c.id, 'entro', p.n, 'liga');
+    });
+    out.push(c.nombre);
+  }
+  return out;
 }
 
 /**

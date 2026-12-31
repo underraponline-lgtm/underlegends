@@ -367,7 +367,9 @@ def paso(estado, div, vivas, orden=None):
     # (sólo de quien está en una crew: el archivo va al repo en cada corrida, y la Liga entera no hace falta)
     if sem_d and sem_d == estado.get('sem') and (vivas or {}).get('crews'):
         en_crew = {k for c in vivas['crews'] for k in contados(c)}
-        estado['ev'] = {k: xs for k, xs in ev_de_divisiones(div).items() if k in en_crew}
+        ev = {k: xs for k, xs in ev_de_divisiones(div).items() if k in en_crew}
+        if ev or not estado.get('ev'):                      # la vacía no pisa, igual que los puntos (`_paso()`)
+            estado['ev'] = ev
         duos(estado, vivas, orden)
     return cambios
 
@@ -378,7 +380,9 @@ def _paso(estado, div, vivas):
         return []
     # 📅 la foto por día va con la de la semana: sólo si es la semana de ahora (una vieja no pisa nada)
     if sem_d >= (estado.get('sem') or ''):
-        estado['dia'] = dia_de_divisiones(div)
+        dia = dia_de_divisiones(div)
+        if dia or sem_d != estado.get('sem') or not estado.get('dia'):
+            estado['dia'] = dia
     if not estado.get('sem'):
         estado['sem'], estado['pts'] = sem_d, pts
         return []
@@ -392,7 +396,10 @@ def _paso(estado, div, vivas):
         if not (vivas or {}).get('crews'):
             return []
         return cerrar(estado, vivas, sem_d, pts)
-    estado['pts'] = pts
+    # 🛡️ una foto vacía no pisa a una con puntos (31/12/2026): el día que se cambia de temporada los resultados arrancan en
+    # cero, y si cae a mitad de semana esa semana cerraba en 0 y bajaban todas. Dentro de una semana los puntos no se van
+    if pts or not estado.get('pts'):
+        estado['pts'] = pts
     return []
 
 
@@ -656,6 +663,10 @@ def _auto():
        and pw['cofre']['pdt'] == 500, 'la página: los dúos, los eventos de cada uno y lo que paga')
     ok(trenes(cv['crews'][0], {'a': [7], 'b': [7], 'c': [7], 'd': [7], 'e': [7, 8], 'z': [7], 'f': [8]}) == [[7, ['a', 'b', 'c', 'd', 'e']]],
        'el tren: el evento donde jugaron cinco de la crew (sin contar a quien está sin verificarse)')
+    foto = json.dumps([ed['pts'], ed['ev'], ed['dia']], sort_keys=True)
+    paso(ed, dv('2026-11-23', {}, {}), cv, orden)
+    ok(ed['pts'] and ed['ev'] and json.dumps([ed['pts'], ed['ev'], ed['dia']], sort_keys=True) == foto,
+       'una foto vacía de la misma semana no pisa la que tiene puntos: al cambiar de temporada bajaban todas')
     paso(ed, dv('2026-11-30', {}, {}), cv, orden)
     u = ed['ult']
     ok(u['crews']['X']['cofre'] == [6, 3, 1] and [x for x in u['premios'] if x[2] == 'cofre'] == [['X', 'b', 'cofre', True],

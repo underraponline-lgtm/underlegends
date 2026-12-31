@@ -398,6 +398,50 @@ if (!DatabaseSync) {
   const ES2 = 'esc:rombo.puno.0e0e10.f2b705';
   const le = yo(950, 'esca', { accion: 'logo', escudo: ES2, inicial: 9000 });
   ok(le.ok && pubE().logo === ES2 && !(le.viejos || []).some((u) => /^https:/.test(u)), 'cambiar al escudo: se ve ya');
+  // 🛡️ guardar otra vez el escudo que ya tiene no cobra (31/12/2026: cobraba 1.000 más por tocar dos veces)
+  const plata = (q) => db.prepare('SELECT COALESCE(SUM(monto), 0) AS n FROM tienda WHERE quien = ?').get(q).n;
+  yo(955, 'escb', { accion: 'crear', nombre: 'Escudo Dos', sigla: 'ED', logo_url: undefined, logo_v: undefined, escudo: ES, inicial: 20000 });
+  const pubF = () => CW.crewsPublico(o).crews.find((c) => c.id === 'Escudo Dos') || {};
+  const le1 = yo(955, 'escb', { accion: 'logo', escudo: ES2, inicial: 20000 });
+  const antes = plata(id(955));
+  const le2 = yo(955, 'escb', { accion: 'logo', escudo: ES2, inicial: 20000 });
+  ok(le1.precio > 0 && le2.ok && le2.precio === 0 && plata(id(955)) === antes && pubF().logo === ES2, 'el mismo escudo dos veces se paga una');
+  // 💸 y cerrar la crew con una imagen pagada que nadie revisó la devuelve
+  const lp = yo(955, 'escb', { accion: 'logo', logo_url: 'https://pub.r2.dev/logos-crews/pend.webp', logo_v: 'dudoso', inicial: 20000 });
+  const le3 = yo(955, 'escb', { accion: 'logo', escudo: ES2, inicial: 20000 });
+  ok(lp.logo === 'revisar' && le3.ok && le3.precio === 0 && plata(id(955)) === antes && !(le3.viejos || []).includes(ES2),
+    'volver al escudo de siempre descarta la imagen que esperaba y devuelve lo que costó');
+  yo(955, 'escb', { accion: 'logo', logo_url: 'https://pub.r2.dev/logos-crews/pend2.webp', logo_v: 'dudoso', inicial: 20000 });
+  ok(plata(id(955)) === antes - lp.precio && yo(955, 'escb', { accion: 'borrar' }).cerrada && plata(id(955)) === antes,
+    'cerrar la crew con un logo pagado en revisión devuelve lo que costó');
+
+  // 🔀 quien cambia de nombre sigue en su crew (31/12/2026: dos personas salieron así, una era la Líder)
+  CW.sembrar(o, { crews: [{ id: 'Renombres', gente: ['rviejo', 'rdos', 'rtres'] }] });
+  db.prepare("UPDATE crew_miembros SET quien = ? WHERE k = 'rviejo'").run(id(970));
+  db.prepare("UPDATE crews SET reps = ? WHERE id = 'Renombres'").run(JSON.stringify(['rviejo', 'rdos']));
+  db.prepare("INSERT INTO crew_premios (sem, k, tipo, crew, monto, con, t) VALUES ('2026-12-21', 'rviejo', 'cofre', 'Renombres', 500, '', ?)").run(tv);
+  db.prepare("INSERT INTO crew_respeto (sem, de, a, crew, t) VALUES ('2026-12-28', 'rdos', 'rviejo', 'Renombres', ?)").run(tv);
+  const uno = (q, ...ps) => db.prepare(q).get(...ps);
+  ok(CW.crewRenombrar(o, [['rviejo', 'rnuevo', '7999999999']]) === 0 && uno("SELECT k FROM crew_miembros WHERE k = 'rviejo'"),
+    'si la cuenta no es la misma, no se le da la crew a otro');
+  ok(CW.crewRenombrar(o, [['rviejo', 'rdos', id(970)], ['', 'x'], null, ['rno', 'rx', '']]) === 0, 'ni si el nombre nuevo ya está en una crew, ni con un par mal hecho');
+  const vm = CW.crewVerificar(o, { sin: [], mudan: [['rviejo', 'rnuevo', id(970)]] }, tv + 5000);
+  const rn = uno("SELECT * FROM crew_miembros WHERE k = 'rnuevo'");
+  ok(vm.mudados === 1 && vm.marcados === 0 && vm.lideres === 0 && rn && rn.rol === 'lider' && rn.pend === 0 && rn.quien === id(970)
+    && !uno("SELECT k FROM crew_miembros WHERE k = 'rviejo'") && uno("SELECT reps FROM crews WHERE id = 'Renombres'").reps === '["rnuevo","rdos"]'
+    && uno("SELECT k FROM crew_premios WHERE sem = '2026-12-21' AND crew = 'Renombres'").k === 'rnuevo'
+    && uno("SELECT a FROM crew_respeto WHERE de = 'rdos' AND crew = 'Renombres'").a === 'rnuevo',
+  'con el nombre nuevo sigue de Líder, sin marca, con sus premios, su respeto y su lugar entre los representantes');
+  // ↩️ y quien ya había salido por eso, de vuelta: el Líder de Colíder, porque hoy manda otro
+  const tr = Date.now();
+  CW.crewVerificar(o, { sin: [{ k: 'rnuevo' }] }, tr);
+  CW.crewVencer(o, tr + CW.PEND_MS + 1);
+  ok(!uno("SELECT k FROM crew_miembros WHERE k = 'rnuevo'") && uno("SELECT k FROM crew_miembros WHERE crew = 'Renombres' AND rol = 'lider'").k === 'rdos', 'así salía');
+  const vv = CW.crewVerificar(o, { volver: [['rnuevo', 'rfinal', id(970)]] }, tr + CW.PEND_MS + 1000);
+  const rf = uno("SELECT * FROM crew_miembros WHERE k = 'rfinal'");
+  ok(vv.ok && vv.volvieron.join() === 'Renombres' && rf && rf.rol === 'colider' && rf.quien === id(970) && rf.pend === 0
+    && uno("SELECT k FROM crew_miembros WHERE crew = 'Renombres' AND rol = 'lider'").k === 'rdos', 'vuelve a su crew');
+  ok(CW.crewVerificar(o, { volver: [['rnuevo', 'rfinal', id(970)], ['nuncaestuvo', 'zz', '']] }, tr + CW.PEND_MS + 2000).volvieron.length === 0, 'una sola vez, y nadie que no haya salido así');
   // 🧩 las piezas del 16/11/2026: división, borde, tercer color y la sigla, que la pone el objeto y la sigue al cambiar
   const ES3 = 'esc:estandarte.sigla.1b2a4a.c9a227.partido.doble.7a1f3d';
   const l3 = yo(950, 'esca', { accion: 'logo', escudo: ES3 + '.ZZZ', inicial: 9000 });
