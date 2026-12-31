@@ -1,5 +1,5 @@
 /* 🎡 la ruleta del día, regla por regla de la maqueta (une.js) */
-.gr2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;min-height:0}
+.gr-dos{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;min-height:0}
 .gr-d{position:relative;justify-self:center;height:min(100%,520px);max-height:calc(100dvh - 190px);max-width:100%;aspect-ratio:1}
 .gr-d>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gr-g{transform-origin:50% 50%;will-change:transform}
@@ -15,8 +15,12 @@
 .gr-s li{height:42px;display:grid;place-items:center;background:rgba(11,11,13,.86);box-shadow:inset 0 0 0 2px #55555f;font-weight:900;font-size:18px}
 .gr-s .si{background:var(--v);color:#04110e;box-shadow:none}
 .gr-s .hoy{background:var(--a);color:#111;box-shadow:none}
+/* el premio de la semana trae el botón de la página (blanco) y la ventana lo pintaba de blanco: no se leía «Cobrar 50» */
+.gr-r .rac{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:800}
+.gr-r .rac button.cmt{margin:0;color:#111}
+.gr-r .rac button.cmt:disabled{background:#17876f;color:#fff}
 .gw-k{position:absolute;z-index:5;left:var(--x);top:var(--y);width:12px;height:18px;background:var(--k);pointer-events:none}
-@media(max-width:740px){.gr2{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px}
+@media(max-width:740px){.gr-dos{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px}
 .gr-d{height:auto;width:min(100%,46dvh);max-height:none}
 .gr-r{min-height:262px;gap:10px;align-content:start}
 .gr-r h2{font-size:42px}

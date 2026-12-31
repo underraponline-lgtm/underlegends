@@ -2,7 +2,7 @@
 :where(.en) :is(h1,h2,h3,p,ol,ul){margin:0;padding:0}
 :where(.en) :is(ol,ul){list-style:none}
 :where(.en) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0}
-.en{display:block;min-height:100svh;background:#030304;color:var(--b)}
+:where(main).en{display:block;min-height:100svh;background:#030304;color:var(--b)}
 .en h1,.en h2{font-weight:900;font-stretch:125%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 .en h2{font-size:clamp(31px,4.4vw,60px)}
 .en h2.gr{font-stretch:62%}
@@ -444,7 +444,7 @@
 .en .par li:nth-child(3):before{display:none}
 }
 @media(max-width:740px){
-.en{font-size:17px}
+:where(main).en{font-size:17px}
 .en .ops{flex-direction:column;height:auto;gap:12px}
 .en .ops li,.en .ops li.on{flex:none;height:min(48vw,300px)}
 .en .op>.fo,.en .on .op>.fo{filter:none;scale:1}

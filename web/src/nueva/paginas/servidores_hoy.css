@@ -82,7 +82,7 @@
 .so-hoy .aparece>*:nth-child(12){animation-delay:0.495s}
 @media (prefers-reduced-motion: reduce){.so-hoy .aparece>*{animation:none}}
 .so-hoy .sec[id]{scroll-margin-top:58px}
-.so-hoy .buscar input{flex:1;min-width:0;border:0;background:transparent;color:var(--tinta);font:600 14px/1 Archivo,sans-serif;outline:none;padding:0}
+.so-hoy .buscar input{flex:1;min-width:0;border:0;background:transparent;color:var(--tinta);font:600 16px/1 Archivo,sans-serif;outline:none;padding:0}
 .so-hoy .buscar input::placeholder{color:var(--gris)}
 .so-hoy .buscar:focus-within{outline:3px solid var(--verde);outline-offset:1px}
 .so-hoy .pronto-p{margin:14px;font:400 15px/1.5 Archivo,sans-serif;color:var(--gris);max-width:60ch}

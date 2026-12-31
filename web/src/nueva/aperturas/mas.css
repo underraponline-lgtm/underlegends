@@ -1,6 +1,9 @@
 /* lo que la página le suma al escenario: la pregunta de «todos o uno», la espera mientras baja y el evento de hoy */
 #ap .ap-m{background:var(--a);color:#0b0a0d}
-#ap .ap-q{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:22px;padding:70px 18px 40px;text-align:center}
+/* «Cerrar» y el sonido van por encima de la pregunta: los tapaba y no se podían tocar */
+#ap.elige .ap-a{z-index:4}
+#ap .ap-q{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:22px;padding:70px 18px 40px;text-align:center}
+#ap .ap-q .ap-h{text-wrap:balance}
 #ap .ap-q3{display:flex;align-items:flex-end;justify-content:center;height:min(40vh,300px,56vw)}
 #ap .ap-q3 img{height:72%;width:auto;margin:0 -16px;animation:apq 1.9s cubic-bezier(.77,0,.175,1) infinite alternate}
 #ap .ap-q3 img:nth-child(2){height:100%;z-index:1;animation-delay:-.6s}#ap .ap-q3 img:nth-child(3){animation-delay:-1.3s}

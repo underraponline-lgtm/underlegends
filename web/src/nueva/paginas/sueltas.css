@@ -2,7 +2,7 @@
 :where(.su) :is(h1,h2,h3,p,ol,ul,fieldset){margin:0;padding:0}
 :where(.su) :is(ol,ul){list-style:none}
 :where(.su) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0}
-.su{display:block;min-height:100svh;background:#030304;color:var(--b)}
+:where(main).su{display:block;min-height:100svh;background:#030304;color:var(--b)}
 .su .su-n{background:#030304;color:var(--b)}
 .su .su-vd{background:var(--v);color:#04110e}
 .su .su-vd .lk{text-decoration-color:var(--m)}

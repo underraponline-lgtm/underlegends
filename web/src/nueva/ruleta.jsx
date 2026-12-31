@@ -80,7 +80,7 @@ export function Ruleta({ liga, R, alCerrar }) {
         <div className="gw-h"><span />
           <button type="button" className="gw-so" aria-pressed={so} aria-label="Sonido" onClick={sonido}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M4 9v6h4l6 5V4L8 9z" fill="currentColor" stroke="none" />{so ? <path d="M17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}</svg></button>
           <button type="button" className="gw-x" aria-label="Cerrar" onClick={cerrar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></div>
-        <div className="gr2">
+        <div className="gr-dos">
           <div className="gr-d">
             <svg viewBox="0 0 256 256" aria-hidden="true">
               <circle cx="128" cy="128" r="126" fill="#0b0b0d" /><circle cx="128" cy="128" r="117" fill="none" stroke="#e41373" strokeWidth="15" />

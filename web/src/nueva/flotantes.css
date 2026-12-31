@@ -175,7 +175,7 @@
 @media(prefers-reduced-motion:no-preference){.nv-fl .gw[open]{animation:gwa .3s cubic-bezier(.2,.9,.3,1)}@keyframes gwa{from{opacity:0;scale:.95}}}
 .nv-fl .ge .lb-op{display:flex;align-items:center;gap:12px}
 /* la radio */
-.nv-fl .ulr{--d:68px;--w:236px;--fo:#16161b;position:fixed;z-index:54;bottom:0;left:22px;width:var(--w);height:var(--d);translate:0 calc(var(--y,0px)*-1);color:#fff;font-size:16px;line-height:1.2;pointer-events:none;-webkit-user-select:none;user-select:none}
+.nv-fl .ulr{--d:68px;--w:236px;--fo:#16161b;position:fixed;z-index:54;bottom:var(--sb,0px);left:22px;width:var(--w);height:var(--d);translate:0 calc(var(--y,0px)*-1);color:#fff;font-size:16px;line-height:1.2;pointer-events:none;-webkit-user-select:none;user-select:none}
 .nv-fl .ulr.u-de{left:auto;right:22px}
 .nv-fl .ulr.u-ya:not(.u-ar){transition:translate .3s cubic-bezier(.3,1.2,.5,1)}
 .nv-fl .ulr button,.nv-fl .ulr a{touch-action:none;color:inherit;text-decoration:none;font-family:inherit;letter-spacing:0;text-transform:none}

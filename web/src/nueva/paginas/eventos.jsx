@@ -254,7 +254,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
         onKeyDown={(e) => { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!d) return; e.preventDefault(); const kk = diaMas(k, d); elegir(kk); const b = e.currentTarget.parentNode.querySelector('[data-d="' + kk + '"]'); if (b) b.focus(); }}
         data-d={k}>
         <b>{fd(k).getUTCDate()}</b>
-        {G && !sog ? <i className="gr2" /> : null}
+        {G && !sog ? <i className="ev-g2" /> : null}
         {s ? <span className="lo">{y && liga.yo ? <Cara k={liga.yo.k} n={liga.yo.n} t={0} className="ev-k tuy" /> : <Escudo sv={s} t={40} />}{sog ? <small className="oi">{G}</small> : n ? <small>+{n}</small> : null}</span> : null}
       </button>
     );
@@ -295,7 +295,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
       <div className={'ev-pq' + (uno ? ' uno' : '')} key={idEv(c)} style={conEscena(c.sv)}>
         <button type="button" className={est(c) === 'cancelado' ? 'xno' : ''} onClick={() => tocar(c)}>
           <span><time>{est(c) === 'vivo' ? 'En vivo' : hora(est.cuando(c))}</time><b className="ev-tg">{tituloDe(liga, c, true)}</b><small>{detalle(c)}</small></span>
-          {conTj.length ? <span className="tq">{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span>
+          {conTj.length ? <span className="ev-tq">{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span>
             : camp.length ? <span className="cq">{camp.slice(0, 3).map((x, i) => <Cara key={i} k={x.k} n={x.n} t={58} className="ev-k" />)}</span>
               : <Escudo sv={c.sv} t={48} className="ev-log" />}
         </button>

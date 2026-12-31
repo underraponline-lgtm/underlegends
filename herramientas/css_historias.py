@@ -83,19 +83,26 @@ def armar():
             return ':where(.hsv) ' + s
         return '.hsv' + s if re.match(r'\.(app|noche|calma)\b', s) else '.hsv ' + s
 
-    def reglas(t):
+    def reglas(t, mouse=False):
         sale = []
         for cab, cu in bloques(t):
             if cab.startswith(('@media', '@supports', '@container')):
-                d = reglas(cu)
+                # dentro de un «reduced-motion» no hace falta: ahí el :hover sólo quita
+                d = reglas(cu, mouse or 'hover' in cab or 'reduced-motion' in cab)
                 if d:
                     sale.append(cab + '{' + ''.join(d) + '}')
             elif cab.startswith('@'):
                 continue
             else:
                 s = [pone(x) for x in parte(cab) if sirve(x)]
+                cu = '{' + re.sub(r'\s+', ' ', cu) + '}'
+                # en el celular el :hover se queda pegado después de tocar: suelto, sólo para quien tiene mouse
+                h = [] if mouse else [x for x in s if ':hover' in x]
+                s = [x for x in s if x not in h]
+                if h:
+                    sale.append('@media (hover: hover) and (pointer: fine){' + ','.join(h) + cu + '}')
                 if s:
-                    sale.append(','.join(s) + '{' + re.sub(r'\s+', ' ', cu) + '}')
+                    sale.append(','.join(s) + cu)
         return sale
 
     t = re.sub(r'/\*.*?\*/', '', lee('estilo.css') + '\n' + lee('vivo.css'), flags=re.S)

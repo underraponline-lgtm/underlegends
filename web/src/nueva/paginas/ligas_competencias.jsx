@@ -166,7 +166,7 @@ export default function Competencias({ liga, sub }) {
     + '. Cada uno tiene unos 10 raperos' + (nJ ? ' y ' + nJ + ' jornadas' + (dC.length && dC.length < 4 ? ', que cierran ' + ju(dC) + ' a las ' + hora(L.cierres[0]) : '') : '') + '.' : '';
   return (
     <>
-      <section className="lg-h co" style={fondoH(escenaLg(liga, 'mercado'), GRAD)}>
+      <section className="lg-h lg-hco" style={fondoH(escenaLg(liga, 'mercado'), GRAD)}>
         <div className="an">
           <div className="lg-tx">
             <h1 className="gr la">{dl ? 'Vas ' + ordinal(dl.pos) + ' en ' + (dl.g.id === 'elite' ? 'la Élite' : nombreLiga(C, dl.g)) : 'Entras solo, con rapear en un evento'}</h1>

@@ -4,6 +4,7 @@
 //
 // ⚠️ Las clases `cbq1…cbq8` son las de la maqueta (la 9 y la 10 son nuestras): cuando la barra no entra, se va apretando de a un paso (menos aire, sin
 // Plazas, sin Tienda, sólo el dragón, Premium sin su palabra…) hasta que entra. Allá van en `<html>`; acá, en la cabecera.
+import { enIngles } from '../idioma.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { diaISO, hora, utc } from '../liga.js';
@@ -164,7 +165,9 @@ function ahora(liga) {
     const min = Math.max(1, Math.round((e.t - ya) / 60000));
     if (min < 60) return { t: 'En ' + min + ' min', sv: e.x.sv, di: e.x.nombre + ' empieza en ' + min + (min === 1 ? ' minuto' : ' minutos') };
     if (diaISO(new Date(e.t)) !== diaISO(new Date(ya))) return null;
-    return { t: 'Hoy ' + hora(e.c), sv: e.x.sv, di: 'Hoy a las ' + hora(e.c) + ': ' + e.x.nombre };
+    // el botón mide 92 px en un iPhone: «Hoy 7:30 PM» son 94 y salía cortado por los dos lados
+    const h = hora(e.c);
+    return { t: h.length > 4 || enIngles() ? h : 'Hoy ' + h, sv: e.x.sv, di: 'Hoy a las ' + h + ': ' + e.x.nombre };
   } catch (x) { return null; }
 }
 

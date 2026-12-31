@@ -47,8 +47,7 @@
 .nv-hoy .prb-pas{min-height:48px;padding:4px 14px 4px 16px;gap:10px;font-size:16px}
 .nv-hoy .prb-pas b{font-size:20px}
 /* lo que flota sube un renglón para no quedar debajo */
-.nv:has(.prb.chica) :is(.nv-fl,.cab .ula.ula-lob,.ula){--sb:calc(env(safe-area-inset-bottom,0px) + 54px)}
-.nv:has(.prb.chica) .nv-fl .ulr{bottom:54px}
+.nv:has(.prb.chica) :is(.nv-fl,.cab .ula.ula-lob,.ula,.mdz-b){--sb:calc(env(safe-area-inset-bottom,0px) + 54px)}
 }
 .calma .nv-hoy .prb,.calma.nv-hoy .prb{animation:none}
 /* «La página se actualizó» espera a que se cierre la franja: las dos van abajo al centro y tapaba «Ahora no» (30/12/2026) */

@@ -1,7 +1,7 @@
 /* ===== la Tienda, en la página nueva =====
    Lo de la maqueta está en tienda_maq.css (lo escribe un programa) y la ventana en ../ventana.css. Aquí va sólo lo que la página
    real le agrega. ⚠️ Los dibujos de las piezas (`.ta-…`) no son de aquí: su CSS lo manda el servidor con el arte. */
-.tt{background:var(--n);color:var(--b);min-height:80vh}
+:where(main).tt{background:var(--n);color:var(--b);min-height:80vh}
 .tt :where(ol,ul){list-style:none;margin:0;padding:0}
 .tt :where(h1,h2,h3,p,dl,dd){margin:0}
 .tt .an{width:min(1360px,100%)}

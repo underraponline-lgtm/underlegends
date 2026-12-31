@@ -246,7 +246,7 @@ footer svg polygon{fill:#f6f6f6}
 .nv-hoja-abajo::backdrop{background:rgba(3,3,4,.72)}
 .nv-hoja-abajo .nv-hoja-c{overflow:auto;overscroll-behavior:contain;padding:22px clamp(18px,4vw,40px) 14px;min-height:0}
 .nv-hoja-abajo h3{font-size:inherit;margin:0;color:inherit}
-.nv-zcl{flex:none;min-height:60px;background:var(--b);color:#111;text-align:center;font-weight:900;font-size:19px;padding-bottom:var(--sb,0px)}
+.nv-zcl{flex:none;min-height:calc(60px + var(--sb,0px));background:var(--b);color:#111;text-align:center;font-weight:900;font-size:19px;padding-bottom:var(--sb,0px)}
 @keyframes nv-sube{from{translate:0 40px;opacity:0}}
 @media(max-width:740px){.nv-hoja-abajo{max-height:88svh}}
 @media(prefers-reduced-motion:reduce){.nv-hoja-abajo{animation:none}}
@@ -360,7 +360,7 @@ footer svg polygon{fill:#f6f6f6}
 }
 @media(max-width:740px){
 .nvprb{display:none}
-.nv{font-size:17px;padding-bottom:70px}
+.nv{font-size:17px;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))} /* la barra mide 79 y, en el iPhone, 34 más: «English» quedaba debajo */
 .cab .an{min-height:64px}
 .cab .ma{font-size:17px;gap:8px}
 .cab .an{gap:4px 6px}

@@ -1,6 +1,7 @@
 // 📷 «TU HISTORIA» (28/12/2026, bot/mi_historia.js): la ventana para subirla (`#zhn` de la maqueta), la lista de las últimas 24 horas
 // (`/api/historias-hoy`, la misma para todos) y cómo se ve la de alguien en el Lobby de quien lo sigue.
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usarCss } from '../css.js';
 import css from './mi_historia.css?inline';
 import hv from './hv.css?inline';
@@ -61,7 +62,8 @@ export function NuevaHistoria({ liga, O, arte, alCerrar, alSubir }) {
     nuevas.set(j.mia.id, j.mia); H = juntar(H || []); window.dispatchEvent(new Event(EV));
     cerrar(); alSubir();
   };
-  return (
+  // sale de la fila de historias del Lobby: ahí adentro sus botones medían 78 px, como los círculos, y «Subir» quedaba con la flecha abajo
+  const ventana = (
     <dialog className="hnv" ref={ref} aria-label="Tu historia" onClose={alCerrar} onClick={(e) => { if (e.target === ref.current) cerrar(); }}>
       <div className="hnv-v">
         <img className={'pf-zv1' + (foto && i < 0 ? ' pf-fo' : '')} src={foto && i < 0 ? foto.u : fondoH(liga, s || {})} alt="" />
@@ -80,6 +82,8 @@ export function NuevaHistoria({ liga, O, arte, alCerrar, alSubir }) {
       </div>
     </dialog>
   );
+  const host = document.getElementById('inicio-nuevo'), nv = host && host.shadowRoot && host.shadowRoot.querySelector('.nv');
+  return nv ? createPortal(ventana, nv) : ventana;
 }
 
 /** La de alguien que sigues, en el Lobby: las suyas una por una y al perfil */
