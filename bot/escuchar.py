@@ -5132,23 +5132,27 @@ def de_a_varios(s, pedidos, a_la_vez=6):
 
     El ciclo leía los canales de uno en uno, y el tiempo se iba en esperar la vuelta de cada pedido. Cada canal tiene su
     propio límite en Discord y el de la cuenta es de 50 por segundo: con seis a la vez van unos 20. ⚠️ Y UN 429 SE ESPERA Y
-    SE PIDE DE NUEVO: antes ese canal se saltaba en silencio, como uno sin permiso, y su llave esperaba a la otra vuelta."""
+    SE PIDE DE NUEVO: antes ese canal se saltaba en silencio, como uno sin permiso, y su llave esperaba a la otra vuelta.
+    Hasta doce veces, y no cuatro: medido con 499 mensajes de unos pocos canales, los seis pedidos se reparten el mismo
+    límite y a alguno le toca esperar varias rondas seguidas."""
     from concurrent.futures import ThreadPoolExecutor
 
     def uno(x):
         import requests
-        for i in range(4):
+        cortes = 0
+        for i in range(12):
             try:
                 r = s.get(x[0], params=x[1], timeout=30)
             except requests.exceptions.RequestException:
-                if i:                                    # dos veces sin respuesta: que se sepa, como antes
+                cortes += 1
+                if cortes > 1:                           # dos veces sin respuesta: que se sepa, como antes
                     raise
                 time.sleep(1)
                 continue
             if r.status_code != 429:
                 return r
             try:
-                time.sleep(min(30, float(r.json().get('retry_after', 1)) + .3))
+                time.sleep(min(30, float(r.json().get('retry_after', 1)) + .3 + .1 * i))
             except (ValueError, TypeError, AttributeError):
                 time.sleep(1.5)
         return r
@@ -7094,9 +7098,9 @@ def _self_check():
         def get(self, u, params=None, timeout=None):
             n = self.veces[u] = self.veces.get(u, 0) + 1
             time.sleep(0.01 if u != 'c0' else 0.05)
-            return _R429(429, {'retry_after': 0}) if u == 'c1' and n == 1 else _R429(200, u)
+            return _R429(429, {'retry_after': 0}) if u == 'c1' and n < 6 else _R429(200, u)
     _rs = de_a_varios(_S429(), [('c%d' % i, None) for i in range(9)])
-    ok = [r.json() for r in _rs] == ['c%d' % i for i in range(9)] and _S429.veces['c1'] == 2 and de_a_varios(_S429(), []) == []
+    ok = [r.json() for r in _rs] == ['c%d' % i for i in range(9)] and _S429.veces['c1'] == 6 and de_a_varios(_S429(), []) == []
     print('   %s los canales se piden de a varios y vuelven en orden; un 429 se espera y se pide de nuevo' % ('✅' if ok else '🔴'))
     mal += 0 if ok else 1
     # 🐉 la llave de MATANZA DE DIOSES (12/10/2026): la ronda partida en dos mitades vuelve a ser una, y el adjunto que se
