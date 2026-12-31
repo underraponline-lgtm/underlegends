@@ -187,18 +187,26 @@ export function respuestaTxt(r) {
 }
 
 // ── EL OBJETO ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-/** 📥 Lo del ciclo: los interruptores y las listas. Reemplaza todo (son unos cientos de filas, y llega sólo si cambió). */
+/** ✍️ Deja una tabla igual a `nuevas` (`{quien: [valores]}`) tocando sólo lo distinto. Borrar todo y volver a escribirlo eran
+ *  ~500 filas escritas para cambiar cinco, varias veces por día (medido el 31/12/2026). */
+function igualar(o, tabla, cols, nuevas) {
+  const falta = new Map(Object.entries(nuevas));
+  for (const f of o.sql.exec(`SELECT quien, ${cols.join(', ')} FROM ${tabla}`).toArray()) {
+    const x = falta.get(f.quien);
+    if (!x) o.sql.exec(`DELETE FROM ${tabla} WHERE quien = ?`, f.quien);
+    else if (cols.every((c, i) => f[c] === x[i])) falta.delete(f.quien);
+  }
+  for (const [k, x] of falta) o.sql.exec(`INSERT OR REPLACE INTO ${tabla} (quien, ${cols.join(', ')}) VALUES (?, ${cols.map(() => '?').join(', ')})`, k, ...x);
+}
+
+/** 📥 Lo del ciclo: los interruptores y las listas. Quedan iguales a lo que llega (son unos cientos de filas, y llega sólo si cambió). */
 export function ciclo(o, d, ahora = Date.now()) {
   const R = limpiarCiclo(d);
   if (R.error) return R;
   o.guardar('rg_cfg', { on: R.on, t: ahora });
-  o.sql.exec('DELETE FROM rg_datos');
-  o.sql.exec('DELETE FROM rg_inact');
-  for (const [k, v] of Object.entries(R.inact)) o.sql.exec('INSERT INTO rg_inact (quien, nombre, dias) VALUES (?, ?, ?)', k, v[0], v[1]);
+  igualar(o, 'rg_inact', ['nombre', 'dias'], R.inact);
   const ks = new Set([...Object.keys(R.rev), ...Object.keys(R.crew)]);
-  for (const k of ks) {
-    o.sql.exec('INSERT INTO rg_datos (quien, rev, crew) VALUES (?, ?, ?)', k, JSON.stringify(R.rev[k] || []), R.crew[k] ? JSON.stringify(R.crew[k]) : '');
-  }
+  igualar(o, 'rg_datos', ['rev', 'crew'], Object.fromEntries([...ks].map((k) => [k, [JSON.stringify(R.rev[k] || []), R.crew[k] ? JSON.stringify(R.crew[k]) : '']])));
   o.sql.exec('DELETE FROM rg_llamado WHERE t < ?', ahora - 30 * DIA);
   return { ok: true, on: R.on, personas: ks.size, inactivos: Object.keys(R.inact).length };
 }

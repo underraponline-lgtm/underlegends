@@ -226,8 +226,9 @@ const MIN = 60 * 1000;
 const HORA = 60 * MIN;
 // 📏 cuánto después del último pedido se guarda lo medido (ver `medPronto()`): menos que los ~10 s en que el objeto se
 // duerme. Mientras espera no puede dormirse, así que cada tanda cuesta estos segundos de más (13.000 GB-s gratis por día;
-// el objeto gasta ~450)
-const MED_QUIETO = 2000;
+// el objeto gasta ~450). Con 2 s una visita se partía en varias tandas y cada una escribía: 4.821 filas en 15 horas para
+// 1.151 despertares. Con 8 entran en una (31/12/2026)
+export const MED_QUIETO = 8000;
 // 🗂️ LAS RUTAS PÚBLICAS GUARDADAS Y LO QUE LAS TIRA (09/11/2026): ver `delMinuto()`. Desde que su copia vive también en
 // `estado`, sobrevive a que el objeto se duerma — y entonces quien elige un marco tiene que verlo al volver a pedir
 // `/pases` (la página lo hace, ver `refrescarPases()` en web/src/pase.js; el 26/10 «la carta se revertía»). Sólo las
@@ -26830,7 +26831,9 @@ export class Avisos {
   guardarAplausosRec() {
     try {
       this.sql.exec('INSERT INTO aplausos_rec (id, ks, n) SELECT a.id, p.ks, COUNT(*) FROM aplausos a JOIN aplaudidas p ON p.id = a.id ' +
-        'WHERE true GROUP BY a.id ON CONFLICT(id) DO UPDATE SET n = MAX(aplausos_rec.n, excluded.n), ks = excluded.ks');
+        'WHERE true GROUP BY a.id ON CONFLICT(id) DO UPDATE SET n = MAX(aplausos_rec.n, excluded.n), ks = excluded.ks ' +
+        // ✍️ sólo la que cambió: reescribía todas en cada vuelta (31/12/2026)
+        'WHERE excluded.n > aplausos_rec.n OR excluded.ks <> aplausos_rec.ks');
     } catch (e) { /* sin aplausos: nada que guardar */ }
   }
 
