@@ -95102,5 +95102,154 @@
    "min": 56,
    "v": 1
   }
+ },
+ "871": {
+  "dia": "2026-12-31",
+  "escala": "8-15",
+  "fecha": "31/12",
+  "links": [
+   "https://discord.com/channels/1300152346189496330/1394905025230147584/1588298008255267069"
+  ],
+  "n": 871,
+  "nombre": "PROSU TE ODIO VOL.1",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Prosu",
+       "Lilñaño"
+      ],
+      "Prosu",
+      ""
+     ],
+     [
+      [
+       "Masino",
+       "ONZASS",
+       "Walker"
+      ],
+      "Masino",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "CJ",
+       "black d 🇺🇸",
+       "Craxero 🇲🇽"
+      ],
+      "CJ",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Erian",
+       "_Mateo",
+       "Drakm"
+      ],
+      "Erian",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Masino",
+       "Prosu"
+      ],
+      "Masino",
+      ""
+     ],
+     [
+      [
+       "CJ",
+       "Erian"
+      ],
+      "CJ",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "CJ",
+       "Masino"
+      ],
+      "CJ",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DW",
+  "tabla": [
+   [
+    "CJ",
+    "Campeón",
+    7500
+   ],
+   [
+    "Masino",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Craxero 🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Walker",
+    "Cuartos",
+    2000
+   ],
+   [
+    "_Mateo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "black d 🇺🇸",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 83,
+   "v": 1
+  }
  }
 }

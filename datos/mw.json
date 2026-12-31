@@ -326,10 +326,22 @@
     "o": 92,
     "sv": "FFA",
     "cc": "us",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 871,
+     "evento": "PROSU TE ODIO VOL.1",
+     "sv": "DW",
+     "t": "2026-12-31T20:49:14Z",
+     "por": [
+      {
+       "n": "Prosu",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Jult",

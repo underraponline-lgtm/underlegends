@@ -510,6 +510,14 @@
 "rg": "A",
 "c": []
 },
+"masino": {
+"rg": "A",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "valen": {
 "rg": "C",
 "c": [
@@ -518,6 +526,10 @@
 "servidor",
 "temporada"
 ]
+},
+"cj": {
+"rg": "",
+"c": []
 },
 "keider": {
 "rg": "C",
@@ -581,20 +593,8 @@
 "temporada"
 ]
 },
-"masino": {
-"rg": "A",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "neo": {
 "rg": "B",
-"c": []
-},
-"cj": {
-"rg": "",
 "c": []
 },
 "darnbless": {
@@ -616,6 +616,15 @@
 ]
 },
 "dyzz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"onzass": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -660,15 +669,6 @@
 },
 "leonart": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"onzass": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -8878,8 +8878,8 @@
 "tipo": "resnoche",
 "t": "2027-01-01T08:00:00Z",
 "dia": "2026-12-31",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 19,
 "campeones": [
 {
 "ev": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
@@ -8891,12 +8891,29 @@
 "masino"
 ]
 ]
+},
+{
+"ev": "PROSU TE ODIO VOL.1",
+"sv": "DW",
+"ll": 871,
+"quien": [
+[
+"CJ",
+"cj"
+]
+]
 }
 ],
 "suman": [
 {
 "n": "Masino",
 "k": "masino",
+"pts": 12500,
+"ev": 2
+},
+{
+"n": "CJ",
+"k": "cj",
 "pts": 7500,
 "ev": 1
 },
@@ -8904,12 +8921,6 @@
 "n": "El Retiro",
 "k": "",
 "pts": 5000,
-"ev": 1
-},
-{
-"n": "Lalox",
-"k": "lalox",
-"pts": 3500,
 "ev": 1
 }
 ],
@@ -8925,6 +8936,12 @@
 "k": "",
 "de": 184,
 "a": 164
+},
+{
+"n": "Masino",
+"k": "masino",
+"de": 66,
+"a": 55
 }
 ],
 "sorpresas": []
@@ -9013,7 +9030,7 @@
 "makmah": 2,
 "oasis": 3,
 "pichulamc": 0,
-"erian": 1,
+"erian": 0,
 "praiseriza": 2,
 "snow": 0,
 "six": 1,
@@ -9040,7 +9057,7 @@
 "zignos": 0,
 "molusco": 0,
 "guess": 2,
-"walker": 4,
+"walker": 0,
 "delux": 0,
 "hassan": 1,
 "sinlimites": 0,
@@ -9073,7 +9090,7 @@
 "bna": 0,
 "paria": 0,
 "last": 0,
-"masino": 1,
+"masino": 2,
 "teito": 0,
 "keider": 0,
 "andres": 0,
@@ -9142,7 +9159,7 @@
 "catarsis": 0,
 "ezze": 0,
 "bastyretro": 0,
-"lilnano": 1,
+"lilnano": 0,
 "zekha": 1,
 "evangeline": 0,
 "leyenda": 0,
@@ -9173,7 +9190,7 @@
 "pomberito": 1,
 "andy": 0,
 "emilioalva": 0,
-"cj": 0,
+"cj": 1,
 "lewito": 0,
 "chase": 4,
 "zeta": 0,
