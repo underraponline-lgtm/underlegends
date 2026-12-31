@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T05:56:08+00:00",
+ "cuando": "2026-12-31T06:25:54+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -24,35 +24,6 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
-  },
-  {
-   "nombre": "rizas x la minima",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1588059127551102987",
-   "cuando": "2026-12-31T05:00:00",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "nc",
-   "orgs": [
-    {
-     "n": "nc",
-     "id": ""
-    }
-   ],
-   "autor_h": "78a9632c77e88d80",
-   "cupos_texto": "12",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "chill",
-   "modalidad": "1vs1",
-   "horario": "ya uwu",
-   "fecha": "",
-   "premios": "aura",
-   "staff": {},
-   "autor": "Erian 恵理久",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "mesi",
@@ -800,6 +771,35 @@
    "premios": "PUNTOS DE RANKING",
    "staff": {},
    "autor": "Colesito",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "DISCORD TIENE LETRA BORN AGAIN",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1575938923929145355",
+   "cuando": "2026-11-27T18:18:38",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Mark",
+     "id": "1471344428064178248"
+    }
+   ],
+   "autor_h": "083e8ba732c6a3e5",
+   "cupos_texto": "16/12/8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "D",
+   "modalidad": "NORMAL",
+   "horario": "AL MOMENTO QUÉ HAYA INSCRIPCIONES COMPLETAS",
+   "fecha": "",
+   "premios": "PUNTOS DE RANKING",
+   "staff": {},
+   "autor": "Mark",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -9297,6 +9297,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1338567692239765617",
+   "msg_id": "1588079016265650330",
+   "cuando": "2026-12-31T06:19:02"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37289,13 +37296,6 @@
    "discord_id": "692881329573986317",
    "msg_id": "1571309112434888796",
    "cuando": "2026-11-14T23:41:25"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "1403518820022222929",
-   "msg_id": "1571308859547590657",
-   "cuando": "2026-11-14T23:40:25"
   }
  ]
 }
