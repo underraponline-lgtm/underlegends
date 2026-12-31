@@ -911,7 +911,8 @@ def correr(ahora=None, aplicar=False, votos=None):
         # 11 AM: las llaves de esa noche se leen después, así que `TARDE` la vuelve a cerrar con ellas (sólo las de antes
         # del cierre: `cazar()` mira la hora de cada una)
         act = {'temporada': temp, 'descanso': True}
-        if hist and hist[-1].get('fin') and dt.timedelta(0) <= ahora - _de_iso(hist[-1]['fin']) < TARDE:
+        # 🔴 Sin ninguna llave leída no se toca: volver a cerrar con la lista vacía borraba las cazas y dejaba a todos en «se escondió»
+        if hist and evs and hist[-1].get('fin') and dt.timedelta(0) <= ahora - _de_iso(hist[-1]['fin']) < TARDE:
             hist = hist[:-1] + [cerrar_periodo(hist[-1], evs, pool_o, temp, pool_cc)]
     elif espera:
         act = {'temporada': temp, 'proximo': _iso(espera)}
@@ -1111,8 +1112,10 @@ def _self_check_cierre(ok):
         ok(e[caen[0]] == 'cazado' and e[caen[1]] == 'sobrevivio' and len(d['historial']) == 1,
            '🌙 una llave del domingo 3 a la noche leída después todavía cuenta; una del 4/1 no')
         ya = json.dumps(d['historial'], sort_keys=True)
-        evs[:] = []
         d = correr(en(2027, 1, 4, 11, 22), aplicar=True)
+        ok(json.dumps(d['historial'], sort_keys=True) == ya, '🌙 lunes 4/1, con las mismas llaves: lo cerrado queda igual')
+        evs[:] = []                                      # no se pudo leer ninguna llave
+        d = correr(en(2027, 1, 4, 11, 52), aplicar=True)
         ok(d['actual'] == {'temporada': 'prueba', 'descanso': True} and json.dumps(d['historial'], sort_keys=True) == ya,
            '🌙 lunes 4/1: ni lista nueva ni nada que cambie en lo cerrado')
         # la T2 inventada: su primera semana espera, y el lunes siguiente sale la lista
@@ -1325,7 +1328,9 @@ def _self_check():
     dc['actual']['fin'] = '2027-01-04T05:00:00Z'
     ok(suma(dc)[0].get('Cid') == {'pts': 2500, 'caz': 0, 'czd': 0, 'sob': 1},
        '🏁 y sobrevivir la semana que termina con la temporada suma a la temporada')
-    mal += _self_check_cierre(ok)
+    # ⚠️ sin `mal +=`: Python lee `mal` ANTES de llamar, y lo que `ok()` contaba adentro se perdía (31/12/2026: una en rojo
+    # y al final «todo bien»)
+    _self_check_cierre(ok)
     # 🎯 las condiciones (06/12/2026)
     evc = {'sv': 'FFA', 'rondas': [[([['A'], ['B']], {'A'}, ''), ([['C'], ['D']], {'C'}, '')],
                                    [([['A'], ['C']], {'C'}, '')]]}

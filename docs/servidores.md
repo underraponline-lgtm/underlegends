@@ -6,7 +6,7 @@
 
 ## 1. Todos los servidores donde está el bot
 
-33 servidores: 19 socios y 14 que no son socios.
+33 servidores: 20 socios y 13 que no son socios.
 
 | Servidor | ID | Socio |
 |---|---|---|
@@ -21,7 +21,7 @@
 | 🛰 ❘❙❚ 𝘛𝘏𝘌 𝘊𝘖𝘚𝘔𝘐𝘊 𝘙𝘈𝘗 ❚❙❘ 🚀 | `1340833594033311786` | no es socio |
 | 𝐒𝐀𝐋𝐆𝐀𝐃𝐎 𝐑𝐄𝐂𝐎𝐑𝐃𝐒 | `1343820906358771798` | SGR |
 | 𝐅𝐅𝐒 𝐋𝐄𝐀𝐆𝐔𝐄 | `1367688812892913774` | FFS |
-| [EFS] Early Freestyle Sessions T3 | `1403986527431954482` | no es socio |
+| [EFS] Early Freestyle Sessions T3 | `1403986527431954482` | EFS |
 | 🔥 𝐃𝐈𝐒𝐂𝐎𝐑𝐃 𝐒𝐓𝐘𝐋𝐄 🎤 | `1443770831598649528` | DDS |
 | ✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | `1467763447117778989` | URB |
 | [FFA] Freestyle For All 👾 | `1468472442925092958` | FFA |
@@ -46,7 +46,7 @@
 
 ## 2. Los socios, por tier
 
-22 socios. «Bot»: si el bot está adentro. «Graba»: cuándo entra el grabador. «VS»: si el VS en vivo puede leer y mencionar ahí (se prende o apaga en el Dashboard). «Le falta»: las listas del código donde no está.
+23 socios. «Bot»: si el bot está adentro. «Graba»: cuándo entra el grabador. «VS»: si el VS en vivo puede leer y mencionar ahí (se prende o apaga en el Dashboard). «Le falta»: las listas del código donde no está.
 
 ### Tier 1 (5)
 
@@ -68,7 +68,7 @@
 | FVS | Freestyle Versus | `1283205153624952975` | sí | con llave o anuncio | sí | — |
 | DDS | Discord Style | `1443770831598649528` | sí | con llave o anuncio | sí | Su tema de colores en la página, Su silueta atrás de los títulos |
 
-### Tier 3 (12)
+### Tier 3 (13)
 
 | Sigla | Servidor | ID | Bot | Graba | VS | Le falta |
 |---|---|---|---|---|---|---|
@@ -84,6 +84,7 @@
 | FRE | Freestyle Master | `1582837639525048483` | **no** | no: sin bot | **no** | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | KUR | Kuraza freestyle | `1570132805663596675` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | MOB | 𝑴𝑶𝑩 ¦ 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻 | `1556354416251240590` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
+| EFS | [EFS] Early Freestyle Sessions T3 | `1403986527431954482` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos, La invitación permanente de la Liga |
 
 ### Tier 4 (1)
 
@@ -98,7 +99,6 @@
 | hh | `1045234440009420810` | sacar Discord ID (`solo_identidad`: LIVONIA) |
 | 𝐓𝐄𝐊𝐊𝐄𝐑𝐒 🀄 | `1095469193144586350` | sacar Discord ID (`solo_identidad`: TEKKERS) |
 | 🛰 ❘❙❚ 𝘛𝘏𝘌 𝘊𝘖𝘚𝘔𝘐𝘊 𝘙𝘈𝘗 ❚❙❘ 🚀 | `1340833594033311786` | sacar Discord ID (`solo_identidad`: COSMIC) |
-| [EFS] Early Freestyle Sessions T3 | `1403986527431954482` | nada: nadie lo anotó |
 | ⟡ 𝙋𝙞𝙭𝙚𝙡𝙑𝙚𝙧𝙨𝙚 ┊ 𝙎𝙤𝙘𝙞𝙖𝙡 ┊ 𝙂𝙖𝙢𝙞𝙣𝙜 ┊ 𝙎𝙛𝙬 ⟡ | `1481116983582785620` | nada: nadie lo anotó |
 | 🔱 La Confederación 🔱 | `1537330461536161833` | sacar Discord ID (`solo_identidad`: CONFED) |
 | FFA¦ FOOTBALL FOR ALL | `1546191503255146578` | nada: nadie lo anotó |
@@ -129,9 +129,9 @@ Siguen anotados en `datos/servidores.json` por su historia; nada los trata como 
 | El bot de Discord (antiraid, «¿dónde estoy?», el vigía) | `bot/worker.js` | escrita (el Worker no lee el repo); `desplegar.py` la compara | falla | — |
 | Sus llaves suman al ranking | `sheet/rankings.py` | escrita + aprobados del /setup y altas del Dashboard (`tiers.con_setup()`) | falla | — |
 | El mapa de la Liga | `bot/paginas/mapa_datos.js` | escrita | falla | — |
-| El cuadrado de su color en la ficha del VS | `bot/avisos.js `VS_SV`` | `python herramientas/emojis_vs.py --aplicar` (sube emojis a Discord) | arte | FMS, FRE, KUR, MMO |
-| Su tema de colores en la página | `web/src/temas.js `TEMAS_SV`` | escrita, con su CSS en vivo.css | arte | FDS, LKR, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO |
-| Su silueta atrás de los títulos | `web/src/piezas.jsx `SILUETAS`` | escrita, con su máscara en comun/logos_sv/ | arte | FDS, LKR, CH, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO |
+| El cuadrado de su color en la ficha del VS | `bot/avisos.js `VS_SV`` | `python herramientas/emojis_vs.py --aplicar` (sube emojis a Discord) | arte | FMS, FRE, KUR, MMO, EFS |
+| Su tema de colores en la página | `web/src/temas.js `TEMAS_SV`` | escrita, con su CSS en vivo.css | arte | FDS, LKR, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO, EFS |
+| Su silueta atrás de los títulos | `web/src/piezas.jsx `SILUETAS`` | escrita, con su máscara en comun/logos_sv/ | arte | FDS, LKR, CH, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO, EFS |
 | Dónde está el bot | `datos/bot_en.json` | la escribe el ciclo (servidores_de.py) | dato | — |
 | Su tier | `datos/niveles.json` | la escribe el ciclo (bot/tiers.py) | dato | — |
-| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | — |
+| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | EFS |

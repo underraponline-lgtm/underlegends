@@ -768,6 +768,7 @@
    "tag": "CULTURA",
    "volvio": "2026-11-26",
    "leer_hondo_hasta": "2026-12-03",
+   "nota_t1": "31/12/2026: sacaron el bot el 29/12. Dlx: sigue contando para la T1, vuelva el bot o no; si sigue en la T2 se decide después.",
    "nota_vuelta": "26/11/2026: Cypherhood volvió a poner el bot (Dlx: «Cypherhood metió el bot ya»). El alta del Dashboard se cargó con el ID de ULAYA por error: se descartó y se reactivó esta entrada, con su sigla, logos y carta de siempre."
   },
   "DDS": {
@@ -1187,6 +1188,7 @@
    "sigla": "EFS",
    "tier": 3,
    "alta": "setup",
+   "suma_en": "t2",
    "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
    "setup": {
     "plantilla": "completa",
