@@ -315,7 +315,7 @@ function RivalesGl({ g, X }) {
       <CaraGl g={r} cls="cara pv-rv-c" /><span><span className="pv-et"><b>{et}</b></span><b>{nombre(r)}</b><small>{det}</small></span>
     </button>
   );
-  const b = g.b[0];
+  const b = g.b.find((x) => X.porK.get(x[2]));   // la mejor contra UNA persona: por equipos el rival es «México»
   const rv = b && X.porK.get(b[2]);
   if (rv) xs.push(caja('vic', 'vic', rv, 'Su mejor victoria', <>le ganó en {limpioEv((X.ev[b[0]] || [])[1])} · <em>+{n1(b[4])}</em></>));
   if (g.pos) {

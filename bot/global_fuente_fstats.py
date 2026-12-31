@@ -406,15 +406,60 @@ def _url_foto(i):
 
 # Las selecciones del Mundial de freestyle. En la gran final (12/12/2026) la llave escribió «Chile» contra «México», un
 # nombre por lado, así que pasaba por un 1 contra 1 y dieciséis países entraron al ranking como si fueran personas.
-SELECCIONES = {_norm(x) for x in (
-    'Argentina', 'Bolivia', 'Brasil', 'Chile', 'Colombia', 'Costa Rica', 'Cuba', 'Ecuador', 'El Salvador', 'España',
-    'Estados Unidos', 'Guatemala', 'Honduras', 'México', 'Nicaragua', 'Panamá', 'Paraguay', 'Perú', 'Puerto Rico',
-    'República Dominicana', 'Uruguay', 'Venezuela')}
+SELECCIONES = {_norm(x): cc for x, cc in (
+    ('Argentina', 'ar'), ('Bolivia', 'bo'), ('Brasil', 'br'), ('Chile', 'cl'), ('Colombia', 'co'), ('Costa Rica', 'cr'),
+    ('Cuba', 'cu'), ('Ecuador', 'ec'), ('El Salvador', 'sv'), ('España', 'es'), ('Estados Unidos', 'us'),
+    ('Guatemala', 'gt'), ('Honduras', 'hn'), ('México', 'mx'), ('Nicaragua', 'ni'), ('Panamá', 'pa'), ('Paraguay', 'py'),
+    ('Perú', 'pe'), ('Puerto Rico', 'pr'), ('República Dominicana', 'do'), ('Uruguay', 'uy'), ('Venezuela', 've'))}
 
 
 def _entre_selecciones(lados):
     """País contra país. Se piden LOS DOS: alguien puede llamarse Cuba, pero no rapea contra Honduras."""
     return len(lados) == 2 and all(len(x['nombres']) == 1 and _norm(x['nombres'][0]) in SELECCIONES for x in lados)
+
+
+def _alineacion(lado):
+    """`(país o '', [nombres])` de un lado de equipo: la página escribe «México», «Aczino», «&», «Azuky», «&», «Jony Beltran»."""
+    ns = [n for n in lado['nombres'] if n.strip() not in ('&', 'y', '')]
+    if len(ns) > 1 and _norm(ns[0]) in SELECCIONES:
+        return ns[0], ns[1:]
+    return '', ns
+
+
+def _cruce_de_equipos(variantes):
+    """🌎 La variante de una batalla que trae las DOS alineaciones, del mismo tamaño y de dos o más; None si no hay.
+
+    31/12/2026, Dlx: «el ranking global no se actualiza… sigue con la primera semana». El Mundial (4 al 12/12/2026) fue lo
+    único grande que hubo en el mundo desde el 28/11 y no sumaba nada: sus 45 cruces son país contra país. Pero la página
+    dice quiénes rapearon en CADA cruce, con los cambios (Force por Skone en España), así que se cuenta con la regla que
+    ya tienen los eventos por equipos: los puntos se reparten entre los integrantes (Dlx, 22/09/2026). Un 2 contra 1 sigue
+    afuera: no es una batalla pareja."""
+    for v in sorted(variantes, key=lambda v: -sum(len(x['nombres']) for x in v[2] or [])):
+        if len(v[2] or []) != 2:
+            continue
+        a, b = _alineacion(v[2][0]), _alineacion(v[2][1])
+        if len(a[1]) == len(b[1]) >= 2:
+            return v, a, b
+    return None
+
+
+def _nombrar_equipos(equipos):
+    """A una alineación sin país escrito («Chang & Lancer Lirical & Letra») le pone el de la misma gente en otro cruce de
+    la misma competencia. Sin ninguno, los nombres de los suyos."""
+    con = [({p['id'] for p in e[x]['gente']}, e[x]['equipo']) for e in equipos for x in 'ab' if e[x]['equipo']]
+    for e in equipos:
+        for x in 'ab':
+            if not e[x]['equipo']:
+                yo = {p['id'] for p in e[x]['gente']}
+                igual = {n for ids, n in con if len(ids & yo) >= 2}
+                ns = [p['nombre'] for p in e[x]['gente']]
+                e[x]['equipo'] = igual.pop() if len(igual) == 1 else ', '.join(ns[:-1]) + ' y ' + ns[-1]
+            # 🔑 el país que representa: el «Abel» de Ecuador no es el Abel argentino de FMS, y sin país se unían por el
+            # nombre. Sólo si su perfil no dice otro, y nunca pisa el de nacimiento que trae fms.tv (`identidades()`)
+            cc = SELECCIONES.get(_norm(e[x]['equipo']))
+            for p in e[x]['gente'] if cc else ():
+                p['pais'] = p['pais'] or cc
+    return equipos
 
 
 def _quien(lado, perfiles, avisos, donde):
@@ -447,6 +492,8 @@ def _quien(lado, perfiles, avisos, donde):
 def _tipo(comp, padre, partido, nombre_fase):
     """El tipo del evento, con lo que el sitio dice de sí mismo (`type`, `scope`) y el slug."""
     es_rb = (padre or comp).startswith('red-bull-batalla')
+    if (padre or comp).startswith('freestyle-world-cup'):
+        return 'world_cup'
     if not es_rb:
         return 'independiente'
     if 'torneo-de-plazas' in comp:
@@ -482,8 +529,10 @@ def _evento(md, url, fecha=None):
     }, fecha_md
 
 
-def jornada(pagina, url, fecha=None):
-    """Una página de jornada → (evento, batallas, avisos). Sin red: sirve igual para los casos guardados."""
+def jornada(pagina, url, fecha=None, equipos=None):
+    """Una página de jornada → (evento, batallas, avisos). Sin red: sirve igual para los casos guardados.
+
+    `equipos`: una lista donde dejar los cruces de equipos parejos (`_cruce_de_equipos()`). Sin ella, se saltan."""
     avisos = []
     filas = _filas(_vuelo(pagina))
     md = _meta(filas)
@@ -503,6 +552,22 @@ def jornada(pagina, url, fecha=None):
     for bid, variantes in crudas.items():
         etapa = next((v[0] for v in variantes if v[0]), None)
         buenas = [v for v in variantes if v[2] and len(v[2]) == 2 and all(len(x['nombres']) == 1 for x in v[2])]
+        cruce = _cruce_de_equipos(variantes) if equipos is not None and (
+            not buenas or _entre_selecciones(buenas[0][2])) else None
+        if cruce:
+            v, (na, ga), (nb, gb) = cruce
+            votos = [x['votos'][0] if len(x['votos']) == 1 else None for x in v[2]]
+            if None in votos or votos[0] == votos[1]:
+                continue      # aplazado o sin resultado: no hay nada que contar todavía
+            donde = '%s, %s' % (nom, bid)
+            equipos.append({
+                'id': 'fstats:' + bid, 'fuente': 'fstats', 'url': SITIO + '/battle/' + bid, 'evento': ev,
+                'ronda': _ronda(etapa),
+                # sin aviso por cada uno: en el Mundial casi ninguno trae su perfil en la página, y se une por nombre y país
+                'a': {'equipo': na, 'gente': [_quien({'nombres': [n], 'fotos': []}, perfiles, [], donde) for n in ga]},
+                'b': {'equipo': nb, 'gente': [_quien({'nombres': [n], 'fotos': []}, perfiles, [], donde) for n in gb]},
+                'gana': 'a' if votos[0] > votos[1] else 'b', 'replica': any(x[3] for x in variantes), 'votos': votos})
+            continue
         if not buenas:
             saltadas[_ronda(etapa)] = saltadas.get(_ronda(etapa), 0) + 1
             v = max(variantes, key=lambda v: len(v[2] or []))
@@ -755,8 +820,8 @@ def _hoy():
 
 
 def leer(desde='2026-09-22', hasta='2026-12-31', red=True):
-    """Returns {'batallas': [...], 'mvp': [], 'avisos': [...]} for battles dated within [desde, hasta]."""
-    avisos, batallas, eventos = [], [], []
+    """Returns {'batallas': [...], 'equipos': [...], 'mvp': [], 'avisos': [...]} for battles dated within [desde, hasta]."""
+    avisos, batallas, eventos, equipos = [], [], [], []
     hoy = _hoy()
     if red:
         try:
@@ -783,14 +848,20 @@ def leer(desde='2026-09-22', hasta='2026-12-31', red=True):
                 continue
             eventos.append((pagina, url, None))
     for pagina, url, fecha in eventos:
-        ev, bats, av = jornada(pagina, url, fecha)
+        eq = []
+        ev, bats, av = jornada(pagina, url, fecha, eq)
         if ev and not (desde <= (ev['fecha'] or '') <= hasta):
             continue      # sólo pasa sin red: en vivo el calendario ya filtró por fecha
         avisos += av
         batallas += bats
+        equipos += eq
+    if equipos:
+        _nombrar_equipos(equipos)
+        avisos.append('%d cruces por equipos en %d evento(s): los puntos se reparten entre los integrantes' % (
+            len(equipos), len({e['evento']['id'] for e in equipos})))
     if red and not eventos and not any(a.startswith('🔴') for a in avisos):
         avisos.append('no hay jornadas jugadas entre %s y %s (fuera de FMS y exhibiciones)' % (desde, min(hasta, hoy)))
-    return {'batallas': batallas, 'mvp': [], 'avisos': avisos}
+    return {'batallas': batallas, 'equipos': equipos, 'mvp': [], 'avisos': avisos}
 
 
 # ─────────────────────────────── los casos (fixtures) ───────────────────────────────
@@ -886,6 +957,7 @@ CASOS_VIVOS = (
     ('fstats_plazas_final.html', '/competition/red-bull-batalla-torneo-de-plazas/2026-2027/final'),
     ('fstats_combate_mortal.html', '/competition/combate-mortal-freestyle-internacional/2026/final'),
     ('fstats_fu_fecha5.html', '/competition/fu/2026/fecha-5'),
+    ('fstats_mundial_final.html', '/competition/freestyle-world-cup/2026/final'),
     ('fstats_calendario.html', '/calendar?date=2026-10'),
 )
 
@@ -1045,8 +1117,28 @@ def _self_check():
     ok(not _filtrar(eventos or [], '2026-09-22', '2026-12-31', '2026-09-30', av),
        'lo que todavía no se jugó no se pide')
 
+    # 🌎 el Mundial: 15 cruces de tres contra tres, con quiénes rapearon en cada uno, y ninguno pasa por un 1 contra 1
+    eq = []
+    ev, bats, av = jornada(caso('fstats_mundial_final.html'), SITIO + '/competition/freestyle-world-cup/2026/final', None, eq)
+    _nombrar_equipos(eq)
+    f = next((e for e in eq if e['ronda'] == 'final'), None)
+    ok(ev['tipo'] == 'world_cup' and ev['fecha'] == '2026-12-12' and not bats and len(eq) == 15
+       and all(len(e[x]['gente']) == 3 for e in eq for x in 'ab'), 'el Mundial: 15 cruces de a tres, y cero batallas de países',
+       (ev, len(bats), len(eq)))
+    ok(f and f['gana'] == 'b' and f['b']['equipo'] == 'Argentina' and f['votos'] == [1, 5]
+       and {p['nombre'] for p in f['b']['gente']} == {'Stuart', 'Larrix', 'Mecha'}
+       and all(p['pais'] == 'ar' for p in f['b']['gente']), 'la final: Argentina 5-1 a México', f)
+    ok(all(e[x]['equipo'] in ('México', 'Argentina', 'España', 'Chile', 'Colombia', 'Perú', 'Venezuela', 'Cuba', 'Uruguay',
+                              'Costa Rica', 'Panamá', 'Puerto Rico', 'Guatemala', 'Honduras', 'El Salvador',
+                              'República Dominicana') for e in eq for x in 'ab'),
+       'la alineación que vino sin país lo toma de su otro cruce', sorted({e[x]['equipo'] for e in eq for x in 'ab'}))
+    ok(not jornada(caso('fstats_mundial_final.html'), SITIO + '/competition/freestyle-world-cup/2026/final')[1],
+       'sin la lista de equipos se saltan, como antes')
+    ok(_cruce_de_equipos([(None, 'li', [lado('Ibán'), {'nombres': ['Mate', '&', 'Was']}], False)]) is None,
+       'un 2 contra 1 no es un cruce parejo')
+
     res = leer(red=False)
-    ok(set(res) == {'batallas', 'mvp', 'avisos'} and res['mvp'] == [], 'leer(red=False): la forma de la respuesta')
+    ok(set(res) == {'batallas', 'equipos', 'mvp', 'avisos'} and len(res['equipos']) == 15 and res['mvp'] == [], 'leer(red=False): la forma de la respuesta')
     ok(res['batallas'] and all('2026-09-22' <= b['evento']['fecha'] <= '2026-12-31' for b in res['batallas'])
        and not any(b['evento']['tipo'] == 'plazas_final' for b in res['batallas']),
        'leer(red=False): sólo la ventana (la final de Plazas del 19/09 queda afuera)')

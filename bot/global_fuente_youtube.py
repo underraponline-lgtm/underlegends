@@ -27,6 +27,7 @@ nombre aparezca con dos banderas distintas — «ABEL 🇪🇨» y «ABEL» de u
 ⚠️ YOUTUBE NO DEJA SACAR MÉTRICAS DE SUS DATOS: no se lee ni se guarda ninguna vista ni like. Sólo quién, en qué
 ronda, de qué evento, cuándo, y el id del video como prueba.
 """
+import concurrent.futures
 import datetime as dt
 import glob
 import html
@@ -53,10 +54,11 @@ CANALES = os.path.join(BASE, 'datos', 'global_canales.json')
 CASOS = os.path.join(SCR, 'global_casos')
 VER = 'https://www.youtube.com/watch?v='
 
-PAUSA = 1.0         # ~1 pedido por segundo
+PAUSA = 1.0         # ~1 pedido por segundo y por hilo
+HILOS = 3           # canales a la vez
 MAX_PAGINAS = 12    # 30 videos por página: hasta ~390 por canal
 MARGEN = 21         # se pagina 3 semanas más allá de `desde`: un evento que arrancó antes no entra a medias
-MAX_EXACTAS = 6     # preguntas al reproductor por canal y corrida
+MAX_EXACTAS = 12    # preguntas al reproductor por canal y corrida (cada día exacto se aprende una sola vez: ver `fechas`)
 JUNTOS = 30         # dos tandas con el mismo nombre a más de esto son dos ediciones
 
 # ── el diccionario cerrado de rondas ─────────────────────────────────────────────────────────────────────────────────
@@ -655,8 +657,17 @@ def _casos():
     return out
 
 
-def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None):
-    """`(resultado, resumen)`. `resumen` es por canal, para `--ver`; `leer()` devuelve sólo el resultado."""
+#: `leer()` acepta `fechas={video: día}` y devuelve las que sabe ahora (lo mira `leer_fuentes()` de global_ranking.py)
+GUARDA_FECHAS = True
+
+
+def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None, fechas=None):
+    """`(resultado, resumen)`. `resumen` es por canal, para `--ver`; `leer()` devuelve sólo el resultado.
+
+    🗓️ `fechas`: los días exactos que ya se averiguaron, por video. YouTube redondea cada vez más («hace 1 mes», «hace 2
+    meses»), así que sin guardarlos la fecha de un evento se corría sola un día por día y los del principio de la
+    temporada se caían de la ventana (31/12/2026: DEM Santa Cruz, con 7 batallas, desapareció el 30/12)."""
+    sabidas, preguntadas, fallaron = dict(fechas or {}), {}, []
     d0, d1 = _dia(desde), _dia(hasta)
     if d0 is None or d1 is None:
         from comun import temporada
@@ -665,21 +676,46 @@ def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None):
     cfg = _config()
     casos = {} if red else _casos()
     avisos, resumen, leidos = [], {}, []
-    for c in cfg.get('canales') or []:
-        if solo and c['slug'] not in solo:
-            continue
+    van = [c for c in cfg.get('canales') or [] if not solo or c['slug'] in solo]
+    bajados = {}
+    if red:
+        hoy = dt.datetime.now(ET).date()
+
+        def uno(c):
+            try:
+                bajados[c['id']] = bajar(c['id'], d0, hoy)
+            except Exception as e:  # noqa: BLE001 — se guarda y se decide abajo
+                bajados[c['id']] = e
+            time.sleep(PAUSA)
+        # de a tres canales (31/12/2026: en fila eran un cuarto de hora), y al final otra vuelta tranquila para los que
+        # contestaron vacío: casi siempre es YouTube que esa vez no mandó la lista, y al rato la manda
+        with concurrent.futures.ThreadPoolExecutor(max_workers=HILOS) as tp:
+            list(tp.map(uno, van))
+        for c in van:
+            if isinstance(bajados[c['id']], Exception):
+                time.sleep(4 * PAUSA)
+                uno(c)
+    for c in van:
         resumen[c['slug']] = {'nombre': c['nombre'], 'pais': c.get('pais'), 'error': None}
         if red:
-            hoy = dt.datetime.now(ET).date()
             try:
-                vs, ctx = bajar(c['id'], d0, hoy)
+                if isinstance(bajados[c['id']], Exception):
+                    raise bajados[c['id']]
+                vs, ctx = bajados[c['id']]
             except Exception as e:  # noqa: BLE001 — un canal caído no tumba a los demás
                 resumen[c['slug']]['error'] = '%s: %s' % (type(e).__name__, str(e)[:120])
                 avisos.append('%s: no pude leerlo (%s)' % (c['nombre'], resumen[c['slug']]['error']))
+                fallaron.append(c['slug'])
                 continue
+            for v in vs:
+                v['ex'] = v['ex'] or _dia(sabidas.get(v['v']))
             resumen[c['slug']].update(yt=ctx.get('nombre'), pags=ctx.get('pags'), videos=len(vs))
-            leidos.append((c, vs, (lambda vid, ctx=ctx: publicada(ctx, vid)), hoy))
-            time.sleep(PAUSA)
+            def exacta(vid, ctx=ctx):
+                d = publicada(ctx, vid)
+                if d:
+                    preguntadas[vid] = d.isoformat()
+                return d
+            leidos.append((c, vs, exacta, hoy))
         else:
             caso = casos.get(c['id'])
             if not caso:
@@ -759,7 +795,17 @@ def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None):
     if dobles:
         avisos.append('mismo nombre con dos países, van como dos personas: ' + ', '.join(dobles[:12]))
     avisos = avisos + lineas + finales + detalles
-    return {'batallas': unicas, 'mvp': [], 'avisos': avisos}, resumen
+    # se guardan sólo las de los videos que dan batallas o que se preguntaron: es un día por id, nada más del video
+    dan = {b['id'][3:] for b in unicas}
+    for _c, vs, _e, _h in leidos if red else ():
+        for v in vs:
+            if v['v'] in dan and v.get('ex') and not v.get('derivada'):
+                sabidas[v['v']] = v['ex'].isoformat()
+    sabidas.update(preguntadas)
+    sabidas = {v: d for v, d in sabidas.items() if d >= (d0 - dt.timedelta(days=60)).isoformat()}
+    todos = [c['slug'] for c in cfg.get('canales') or []]
+    return {'batallas': unicas, 'mvp': [], 'avisos': avisos, 'fechas': sabidas,
+            'sin_leer': [(x, todos) for x in fallaron]}, resumen
 
 
 _MOTIVO = {'no_batalla': 'no son batallas (clips, compilados, shorts)', 'equipos': 'de equipos',
@@ -767,9 +813,9 @@ _MOTIVO = {'no_batalla': 'no son batallas (clips, compilados, shorts)', 'equipos
            'sin_tipo': 'sin tipo', 'fuera': 'fuera de la ventana', 'repetida': 'repetidas'}
 
 
-def leer(desde='2026-09-22', hasta='2026-12-31', red=True):
-    """Returns {'batallas': [...], 'mvp': [], 'avisos': [...]} for battles dated within [desde, hasta]."""
-    return correr(desde, hasta, red)[0]
+def leer(desde='2026-09-22', hasta='2026-12-31', red=True, fechas=None):
+    """Returns {'batallas': [...], 'mvp': [], 'avisos': [...], 'fechas': {...}, 'sin_leer': [...]}."""
+    return correr(desde, hasta, red, fechas=fechas)[0]
 
 
 # ── self-check ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -828,7 +874,7 @@ def _self_check():
     # los casos reales
     r, resumen = correr('2026-09-22', '2026-12-31', red=False)
     bs = r['batallas']
-    ok(set(r) == {'batallas', 'mvp', 'avisos'} and r['mvp'] == [], 'la forma de la respuesta')
+    ok(set(r) == {'batallas', 'mvp', 'avisos', 'fechas', 'sin_leer'} and r['mvp'] == [], 'la forma de la respuesta')
     for b in bs:
         ok(b['ronda'] in ('filtro', '32avos', '16avos', 'octavos', 'cuartos', 'semifinal', 'tercer', 'final'),
            'ronda fuera del diccionario: %r' % b['ronda'])
