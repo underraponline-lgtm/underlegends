@@ -398,9 +398,6 @@
   "Choloma": {
    "servidor": "d777d545be0a:ff92c9978b23:15af16"
   },
-  "Chompi": {
-   "servidor": "79605ae09ff9:ff92c9978b23:055f77"
-  },
   "Chop": {},
   "Cinexfilo": {
    "competitivo": "d2b95dc1e63c:80f3998a1d45",
@@ -1690,7 +1687,7 @@
    "competitivo": "98a63f1be54a:80f3998a1d45",
    "pais": "ba742efdf01e:3da57c9f368f",
    "servidor": "e99656a0abb4:ff92c9978b23:0a428e",
-   "temporada": "91cf9d83b5d1:5f05c0ae5cf9"
+   "temporada": "cc96472ab0a9:7fd7c9fe956c"
   },
   "OG": {
    "competitivo": "bfdf2eedd897:80f3998a1d45",
@@ -2749,5 +2746,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2026-12-31T17:20:14+00:00"
+ "cuando": "2026-12-31T19:43:45+00:00"
 }
