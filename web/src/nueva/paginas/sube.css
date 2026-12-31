@@ -1,0 +1,20 @@
+/* «¿Cómo subo?»: la ventana de las cinco del Competitivo (sube.jsx). La abren el Ranking y el perfil: por eso va aparte */
+.sub5{position:fixed;inset:0;width:min(680px,calc(100vw - 28px));height:fit-content;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:0;background:#0b0b0d;color:#fff}
+.sub5::backdrop{background:rgba(3,3,4,.8)}
+.sub5>div{padding:26px;display:grid;gap:16px}
+.sub5 h2{margin:0 52px 0 0;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(38px,6vw,54px);line-height:.95}
+.sub5 p{margin:0;font-size:17px;line-height:1.4}
+.sub5 .x5{position:absolute;right:10px;top:10px;width:48px;height:48px;display:grid;place-items:center}
+.sub5 .x5 svg{width:24px;stroke:currentColor;stroke-width:3;fill:none}
+.sub5 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sub5 li{background:#17171b;padding:14px 18px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.sub5 li h3{margin:0;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:32px;line-height:1}
+.sub5 li h3 small{font-size:16px;font-weight:700;font-stretch:100%;text-transform:none;color:#c9c9cf;margin-left:12px;white-space:nowrap}
+.sub5 li strong{font-weight:900;font-stretch:62%;font-size:40px;line-height:.9;font-variant-numeric:tabular-nums}
+.sub5 li i{grid-column:1/-1;height:12px;background:#2b2b31;margin:4px 0 6px}
+.sub5 li i:before{content:"";display:block;height:100%;width:var(--v);background:#8d8d95}
+.sub5 li.mas i:before{background:var(--m)}
+.sub5 li p{grid-column:1/-1}
+.sub5 li .c5{color:#c9c9cf;font-size:16px}
+.sub5 .f5{font-size:16px;color:#c9c9cf}
+@media(max-width:560px){.sub5>div{padding:20px 14px}.sub5 li{padding:12px 14px 14px}.sub5 li h3 small{display:block;margin:4px 0 0}}

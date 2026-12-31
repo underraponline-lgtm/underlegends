@@ -1177,6 +1177,7 @@ button.pf-zga{width:100%;height:100%}
 .pf-zhi span>.pf-zcwi{width:100%;height:100%}
 .pf-zv4 .pf-zcwi.pf-zlo{width:min(58%,240px);height:auto;aspect-ratio:1;border-radius:12px}
 /* el cartel de un cambio de rango y «Compite en otro servidor» */
+.pf-zr4 .pf-zfy{display:flex;flex-wrap:wrap;gap:0 18px}
 .pf-zr4 .pf-zfy .pf-lk{text-align:left;line-height:1.3}
 .pf-zrs{width:112px;height:140px;border:5px solid var(--m);display:grid;place-content:center;text-align:center;font-size:84px;line-height:.9;background:#1b1b20}
 .pf-zrs{background:var(--a);color:#111;border:0}

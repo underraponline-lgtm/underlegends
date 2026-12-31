@@ -9,6 +9,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
+import Sube from './sube.jsx';
 import css from './perfiles.css?inline';
 import { Bandera, Boton, Cara, Escudo, Foto, Hoja, Vacio, escena } from '../piezas.jsx';
 import { hora, limpio, num, siglaDe, utc } from '../../liga.js';
@@ -655,11 +656,11 @@ const FORMA_MIO = { Campeón: ['1.º', 'pf-zfo1'], Subcampeón: ['2.º', 'pf-zfo
 // en el perfil de los demás la columna es más angosta: «Cuartos» no entraba en su casilla
 const FORMA_CORTA = { Cuartos: '4tos', Octavos: '8vos' };
 const DIM = { Eficiencia: ['Eficiencia', 'Sacarle mucho a cada evento'], Consistencia: ['Constancia', 'Llegar lejos casi siempre'],
-  Dominancia: ['Dominio', 'Ganar los uno contra uno'], Racha: ['Racha', 'Eventos seguidos en semis o más'], Diversidad: ['Diversidad', 'Competir en muchos lugares'] };
+  Dominancia: ['Dominio', 'Ganar el evento entero'], Racha: ['Racha', 'Eventos seguidos en semis o más'], Diversidad: ['Diversidad', 'Competir en muchos lugares'] };
 const DIMS = ['Eficiencia', 'Consistencia', 'Dominancia', 'Racha', 'Diversidad'];
 
 function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
-  const [noc, setNoc] = useState(0);
+  const [noc, setNoc] = useState(0), [sube, setSube] = useState(false);
   useEffect(() => { setNoc(0); }, [k]);
   const tot = D.g + D.perd;
   const rd = (p && p.rd) || null;
@@ -733,7 +734,9 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
             ))}
             {pr.length ? <p className="pf-zra">La raya blanca es el promedio de la Liga</p> : null}
           </div>
-          {mio ? <p className="pf-zfy"><button type="button" className="pf-lk" onClick={() => ir('eventos')}>Compite en otro servidor</button></p> : null}
+          {/* cómo se sube cada una (Dlx, 13/11/2026): en el tuyo, con tus números */}
+          {esYo ? <p className="pf-zfy">{((liga.d.guia || {}).score || []).some((x) => x[4]) ? <button type="button" className="pf-lk" onClick={() => setSube(true)}>¿Cómo las subo?</button> : null}{mio ? <button type="button" className="pf-lk" onClick={() => ir('eventos')}>Compite en otro servidor</button> : null}</p> : null}
+          {sube ? <Sube S={liga.d.guia.score} conf={liga.d.guia.conf} dm={dm} nom={(n) => (DIM[n] || [n])[0]} alCerrar={() => setSube(false)} /> : null}
         </div>
       ) : null}
     </div></section>

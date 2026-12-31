@@ -23,6 +23,7 @@ import { Escudo, escudoDe } from '../../escudo.jsx';
 import { useCompetencias } from '../../competencias_datos.js';
 import { enlace, usePerfiles } from '../../piezas.jsx';
 import Semana from './ranking_semana.jsx';
+import Sube from './sube.jsx';
 import Tres from './ranking_tres.jsx';
 import QueDice from './ranking_tarjeta.jsx';
 import { conCrewsVivas } from '../../crews.js';
@@ -443,7 +444,7 @@ function tablaDe(r, c) {
   return m.get(r);
 }
 
-function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica, tres }) {
+function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica, tres, sube }) {
   const L = reyes(tablaDe(r, c));
   const cargando = r.carga && r.carga(c);
   const expl = !cargando && L.length ? r.e(L, c) : '';
@@ -500,6 +501,7 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica, tres }) {
       <div className="kpi">
         <button type="button" className="lk kcb" aria-expanded={cuenta} onClick={() => setCuenta(!cuenta)}>{cuenta ? 'Listo' : '¿Cómo se cuenta?'}</button>
         {!g0 && rk !== 'glo' && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '') + (DICE3[rk] ? ' kq3' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
+        {rk === 'com' && sube ? <button type="button" className="lk" onClick={sube}>¿Cómo subo?</button> : null}
         {DICE3[rk] ? <button type="button" className="lk" onClick={tres}>¿Qué mide cada uno?</button> : null}
       </div>
     </div>
@@ -913,7 +915,7 @@ export default function Ranking({ liga, ruta, ir }) {
   };
   const pon = (x) => setE(Object.assign({}, e, x));
   const tocar = (f) => setSel(angosto && sel === idDe(f) ? '' : idDe(f));
-  const [tres, setTres] = useState(false);
+  const [tres, setTres] = useState(false), [sube, setSube] = useState(false);
   const explica = (letra) => {
     setTj(letra);
     const va = (n) => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); else if (n) setTimeout(() => va(n - 1), 80); };
@@ -983,7 +985,7 @@ export default function Ranking({ liga, ruta, ir }) {
           <div className="kgr" ref={ponGrilla}>
             {luego ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
             {luego && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
-            <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} tres={() => setTres(true)} />
+            <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} tres={() => setTres(true)} sube={((liga.d.guia || {}).score || []).some((x) => x[4]) ? () => setSube(true) : null} />
             {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg + est.rq + est.aq} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
             {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : <div className="kpe" />}
@@ -1033,6 +1035,7 @@ export default function Ranking({ liga, ruta, ir }) {
         </div>
       </section>
 
+      {sube ? <Sube S={liga.d.guia.score} conf={liga.d.guia.conf} dm={yoK && perf && perf.p && perf.p[yoK] && (perf.p[yoK].dm || []).some((x) => x) ? perf.p[yoK].dm : null} alCerrar={() => setSube(false)} /> : null}
       {tres ? <Tres yoK={yoK} alCerrar={() => setTres(false)} filas={['tem', 'com', 'elo'].filter(hay).map((id) => ({ id, t: R[id].t, a: 'ranking/' + RUTA[id], dice: DICE3[id], tono: TONO[R[id].c], L: reyes(tablaDe(R[id], c)) }))} /> : null}
 
       <PorPartes primero={0}>
