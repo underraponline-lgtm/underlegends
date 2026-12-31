@@ -29,6 +29,7 @@ se unen solos por nombre (los pros tienen nombres únicos), y la Liga con los de
 ⚠️ UNA FUENTE QUE FALLA NO BORRA LO SUYO: si una no contesta, se quedan sus batallas de la semana anterior y se avisa.
 """
 import datetime as dt
+import concurrent.futures
 import importlib
 import io
 import json
@@ -100,6 +101,7 @@ VUELTAS = 3
 SEMILLA_TIPO = {'rb_internacional': 8, 'fms_internacional': 8, 'world_cup': 8, 'fms_jornada': 7.5,
                 'rb_nacional': 5, 'rb_regional': 3.5, 'plazas_final': 3.5, 'independiente': 3.5, 'plaza': 3}
 FINALISTA_NACIONAL = 6.5
+SEMILLA_EQUIPO = 3.5  # el piso de quien representó a su país: en equipo no se prueba la fuerza de cada uno, así que no es 8
 SEMILLA_LIGA = (1.5, 4.5)  # del ELO más bajo al más alto de la Liga
 SEMILLA_NADA = 2.0
 
@@ -130,16 +132,36 @@ def ahora_et():
 
 # ── 1. Leer ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def leer_fuentes(red=True, previo=None, solo=None):
-    """`(batallas, mvps, semillas_liga, estado, plantel)`. Una fuente que falla deja lo suyo de la semana anterior."""
+    """`(batallas, mvps, semillas_liga, estado, plantel, equipos)`. Una fuente que falla deja lo suyo de la vez anterior.
+
+    `equipos`: los cruces de equipos parejos (el Mundial, tres contra tres), que no son batallas de dos personas."""
     desde, hasta = temporada.FECHAS[temporada.ACTUAL]
     previo = previo or {}
-    batallas, mvps, semillas, estado, plantel = [], [], {}, {}, []
+    batallas, mvps, semillas, estado, plantel, equipos = [], [], {}, {}, [], []
+    # ⏱️ Todas a la vez (31/12/2026): son sitios distintos y cada una cuida su propio ritmo de pedidos. En fila eran 20
+    # minutos de los 30 que tiene la corrida. Los módulos se importan antes, en este hilo; las respuestas se juntan en el
+    # orden de siempre, así que la tabla sale igual
+    pedidas = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(FUENTES)) as tp:
+        for nombre, modulo in FUENTES:
+            if solo and nombre not in solo:
+                continue
+            try:
+                mod = importlib.import_module(modulo)
+            except Exception as e:  # noqa: BLE001 — una fuente que ni se importa no tumba a las demás
+                pedidas[nombre] = e
+                continue
+            # 🗓️ las fechas exactas que ya se saben (YouTube): sin ellas cada día se recalculan de «hace 2 meses»
+            ya = {'fechas': previo.get('fechas') or {}} if getattr(mod, 'GUARDA_FECHAS', False) else {}
+            pedidas[nombre] = tp.submit(mod.leer, desde, hasta, red=red, **ya)
     for nombre, modulo in FUENTES:
-        if solo and nombre not in solo:
+        if nombre not in pedidas:
             continue
         av, ok = [], True
         try:
-            r = importlib.import_module(modulo).leer(desde, hasta, red=red) or {}
+            if isinstance(pedidas[nombre], Exception):
+                raise pedidas[nombre]
+            r = pedidas[nombre].result() or {}
         except Exception as e:  # noqa: BLE001 — cualquier error de una fuente se avisa y se sigue con las demás
             r, ok = {}, False
             av.append('no pude leerla (%s: %s)' % (type(e).__name__, str(e)[:160]))
@@ -151,7 +173,16 @@ def leer_fuentes(red=True, previo=None, solo=None):
             mvps.extend(m for m in previo.get('mvp') or [] if m.get('fuente') in (nombre, 'urbanroosters'))
         else:
             mvps.extend(r.get('mvp') or [])
+            quedan = de_los_que_fallaron(viejas, bs, r.get('sin_leer'), desde, hasta)
+            if quedan:
+                av.append('%d canal(es) no respondieron: quedan sus %d batallas de la vez anterior' % (
+                    len(r['sin_leer']), len(quedan)))
+                bs = bs + quedan
         batallas.extend(bs)
+        eq = list(r.get('equipos') or [])
+        equipos.extend(eq if ok else [e for e in previo.get('equipos') or [] if e.get('fuente') == nombre])
+        if r.get('fechas'):
+            previo['fechas'] = r['fechas']
         semillas.update(r.get('semillas') or {})
         # El plantel de las ligas pro (hoy sólo FMS): sin él, quien todavía no jugó en la T1 no aparece.
         pl = list(r.get('plantel') or [])
@@ -160,7 +191,26 @@ def leer_fuentes(red=True, previo=None, solo=None):
         plantel.extend(pl)
         av.extend(r.get('avisos') or [])
         estado[nombre] = {'n': len(bs), 'ok': ok, 'av': av[:40]}
-    return batallas, mvps, semillas, estado, plantel
+    return batallas, mvps, semillas, estado, plantel, equipos
+
+
+def de_los_que_fallaron(viejas, nuevas, sin_leer, desde, hasta):
+    """📺 Las batallas de la vez anterior de los canales que hoy no respondieron.
+
+    31/12/2026: la noche del 30/12 YouTube no le dio a la corrida la lista de Titanes Liricistas y sus 14 batallas
+    salieron del ranking; el 29/12, las de tres canales (43). Volvían solas al otro día, y mientras tanto todos los de
+    ese canal bajaban. El id de un evento es `yt-<slug del canal>-<evento>`, y un slug puede empezar como otro
+    (`dem` y `dem-peru`): por eso `sin_leer` trae pares `(slug, los otros slugs)`."""
+    ya, out = {b['id'] for b in nuevas}, []
+    for slug, otros in sin_leer or []:
+        largos = tuple('yt-%s-' % o for o in otros if o != slug and o.startswith(slug + '-'))
+        for b in viejas:
+            e = b['evento']
+            if (b['id'] not in ya and e['id'].startswith('yt-%s-' % slug) and not (largos and e['id'].startswith(largos))
+                    and desde <= (e.get('fecha') or '') <= hasta):
+                ya.add(b['id'])
+                out.append(b)
+    return out
 
 
 # ── 2. Juntar lo repetido ────────────────────────────────────────────────────────────────────────────────────────────
@@ -296,7 +346,7 @@ def pros_de(plantel, a_mano):
     return out
 
 
-def identidades(batallas, mvps, alias=None, extra=None):
+def identidades(batallas, mvps, alias=None, extra=None, equipos=None):
     """`(de_id, personas)`: de cada id de fuente a la clave global, y los datos de cada persona.
 
     `extra`: gente que entra aunque no tenga batallas en la ventana (los pros de `pros_de()`): «habrá todos».
@@ -322,6 +372,14 @@ def identidades(batallas, mvps, alias=None, extra=None):
         q = m.get('quien') or {}
         if q.get('id'):
             ids.setdefault(q['id'], {'nombre': q.get('nombre'), 'pais': q.get('pais'), 'fuente': 'fms', 'otros': set()})
+    # 🌎 los que compitieron por equipos: van al final, para que la persona siga siendo la de sus batallas de a uno
+    for e in equipos or []:
+        for lado in ('a', 'b'):
+            for p in e[lado]['gente']:
+                x = ids.setdefault(p['id'], {'nombre': p['nombre'], 'pais': p.get('pais'), 'fuente': e['fuente'],
+                                             'otros': set(), 'foto': p.get('foto') or ''})
+                x['pais'] = x['pais'] or p.get('pais')
+                x['otros'] |= {q['id'] for q in e['b' if lado == 'a' else 'a']['gente']}
 
     def raiz(i, vistos=()):
         j = une.get(i)
@@ -345,7 +403,10 @@ def identidades(batallas, mvps, alias=None, extra=None):
             candidatos = [o for kk in ks for o in pros.get(kk, [])]
             for otro in candidatos:
                 xo = ids[otro]
-                if xo['fuente'] == x['fuente'] or frozenset((i, otro)) in separa:
+                # Dos perfiles de la misma fuente son dos personas, salvo que uno sea provisorio (`fstats:?chang`: la
+                # página del Mundial no trae su perfil) y los dos digan el mismo país: es el mismo Chang de Venezuela.
+                gemelo = '?' in i + otro and x['pais'] and x['pais'] == xo['pais']
+                if (xo['fuente'] == x['fuente'] and not gemelo) or frozenset((i, otro)) in separa:
                     continue
                 if x['pais'] and xo['pais'] and x['pais'] != xo['pais']:
                     continue
@@ -455,7 +516,7 @@ def grupos_de(k, p, escena, tipos, a_mano=None, pro_hist=False):
 
 
 # ── 4. La fuerza con la que arranca cada uno ─────────────────────────────────────────────────────────────────────────
-def semillas_iniciales(batallas, de_id, personas, elo_liga=None, a_mano=None, pro_keys=None):
+def semillas_iniciales(batallas, de_id, personas, elo_liga=None, a_mano=None, pro_keys=None, equipos=None):
     """`(s0, escena)`. La escena NO sale de dónde jugó en la ventana sino de quién es: pro si está en `pros_de()`,
     plaza si es de afuera de la Liga, Liga si es de la Liga. Jugar una final nacional de Red Bull no te hace pro."""
     s0, escena = {}, {}
@@ -474,6 +535,10 @@ def semillas_iniciales(batallas, de_id, personas, elo_liga=None, a_mano=None, pr
                 v = FINALISTA_NACIONAL
             if v:
                 s0[k] = max(s0.get(k, 0), v)
+    for e in equipos or []:
+        for lado in ('a', 'b'):
+            for p in e[lado]['gente']:
+                s0[de_id[p['id']]] = max(s0.get(de_id[p['id']], 0), SEMILLA_EQUIPO)
     elo = {de_id[i]: e for i, e in (elo_liga or {}).items() if i in de_id and e is not None}
     if elo:
         orden = sorted(elo.values())
@@ -510,21 +575,21 @@ def _margen(b, lado):
     return 0.10 if r >= 0.99 else 0.05 if r >= 0.5 else 0.0
 
 
-def puntos(batallas, mvps, de_id, personas, s0, escena):
+def puntos(batallas, mvps, de_id, personas, s0, escena, equipos=()):
     """`{clave: {...}}` con el total, las batallas que cuentan y los títulos, y la fuerza final."""
     fuerza = dict(s0)
     for _ in range(VUELTAS):
-        out = _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena)
+        out = _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena, equipos)
         tope = max([x['p'] for x in out.values()] + [1e-9])
         fuerza = {k: 0.5 * s0.get(k, SEMILLA_NADA) + 0.5 * (1 + 9 * math.sqrt(max(out[k]['p'], 0) / tope))
                   for k in personas}
-    out = _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena)
+    out = _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena, equipos)
     for k in out:
         out[k]['f'] = round(fuerza.get(k, SEMILLA_NADA), 2)
     return out
 
 
-def _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena):
+def _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena, equipos=()):
     por = {k: {'bat': [], 'tit': [], 'camino': {}} for k in personas}
     finales = {}
     for b in batallas:
@@ -555,14 +620,47 @@ def _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena):
             else:
                 f['semi'].append(pierde)
 
+    # 🌎 POR EQUIPOS (el Mundial, tres contra tres): la cuenta de siempre contra la fuerza media del otro equipo, y los
+    # puntos se REPARTEN entre los integrantes. Es la regla de los eventos por equipos de la Liga (Dlx, 22/09/2026: «se
+    # reparten entre los 3»). El título también: cada uno se lleva su parte de las victorias.
+    for b in equipos or ():
+        ev = b['evento']
+        w = PESO.get(ev.get('tipo'), PESO['resto'])
+        r = RONDA.get(b.get('ronda'), 1.0)
+        quien = {x: [de_id[p['id']] for p in b[x]['gente']] for x in 'ab'}
+        media = {x: sum(fuerza.get(k, SEMILLA_NADA) for k in quien[x]) / float(len(quien[x])) for x in 'ab'}
+        for lado, otro in (('a', 'b'), ('b', 'a')):
+            n = len(quien[lado])
+            cod, res = _resultado(b, lado, media[lado], media[otro])
+            for yo in quien[lado]:
+                extra = _margen(b, lado)
+                if res > 0 and any(escena.get(el) != escena.get(yo) or (
+                        personas[el].get('cc') and personas[yo].get('cc') and personas[el]['cc'] != personas[yo]['cc'])
+                        for el in quien[otro]):
+                    extra += FUERA_DE_ESCENA
+                p = w * media[otro] * res * r * (1 + extra) / n
+                por[yo]['bat'].append((p, ev['id'], b.get('ronda'), b[otro]['equipo'], cod, 1, (round(media[otro], 2), n)))
+                c = por[yo]['camino'].setdefault(ev['id'], [0.0, 0])
+                c[0] += p
+                c[1] += 1.0 / n if cod in ('G', 'GR') else 0
+        if b.get('ronda') in ('final', 'semifinal') and b.get('gana') in ('a', 'b'):
+            f = finales.setdefault(ev['id'], {'w': w, 'finales': [], 'semi': []})
+            ganan, pierden = quien[b['gana']], quien['b' if b['gana'] == 'a' else 'a']
+            if b['ronda'] == 'final':
+                f['finales'] += [(g, None) for g in ganan] + [(None, p) for p in pierden]
+            else:
+                f['semi'] += pierden
+
     def titulo(k, ev_id, w):
         run, ganadas = por[k]['camino'].get(ev_id, [0.0, 0])
         return TITULO_CAMINO * run + w * TITULO_POR_GANADA * ganadas
 
     for ev_id, f in finales.items():
         for campeon, finalista in f['finales']:
-            por[campeon]['tit'].append((titulo(campeon, ev_id, f['w']), ev_id, 1))
-            por[finalista]['tit'].append((FINALISTA * titulo(finalista, ev_id, f['w']), ev_id, 2))
+            if campeon:
+                por[campeon]['tit'].append((titulo(campeon, ev_id, f['w']), ev_id, 1))
+            if finalista:
+                por[finalista]['tit'].append((FINALISTA * titulo(finalista, ev_id, f['w']), ev_id, 2))
         for k in f['semi']:
             por[k]['tit'].append((SEMIFINALISTA * titulo(k, ev_id, f['w']), ev_id, 3))
     for m in mvps:
@@ -585,9 +683,10 @@ def _una_vuelta(batallas, mvps, de_id, personas, fuerza, escena):
 
 # ── 6. Armar la salida ───────────────────────────────────────────────────────────────────────────────────────────────
 def armar(batallas, mvps, semillas_liga, estado, alias=None, a_mano=None, cuando=None, pros=None, subir_fotos=False,
-          grupos=None, historia=None):
+          grupos=None, historia=None, equipos=None):
+    equipos = list({e['id']: e for e in equipos or []}.values())
     batallas = deduplicar(batallas)
-    de_id, personas = identidades(batallas, mvps, alias, extra=pros)
+    de_id, personas = identidades(batallas, mvps, alias, extra=pros, equipos=equipos)
     batallas = deduplicar(batallas, de_id)  # otra vez, por persona: dos fuentes que escriben distinto el nombre
     por_pro = {}
     for p in pros or []:
@@ -606,10 +705,10 @@ def armar(batallas, mvps, semillas_liga, estado, alias=None, a_mano=None, cuando
                 por_pro.setdefault(k, [])
                 if not por_pro[k]:
                     por_pro[k].append(liga)
-    s0, escena = semillas_iniciales(batallas, de_id, personas, semillas_liga, a_mano, pro_keys=por_pro)
-    calc = puntos(batallas, mvps, de_id, personas, s0, escena)
+    s0, escena = semillas_iniciales(batallas, de_id, personas, semillas_liga, a_mano, pro_keys=por_pro, equipos=equipos)
+    calc = puntos(batallas, mvps, de_id, personas, s0, escena, equipos)
     eventos, ev_i = [], {}
-    for b in sorted(batallas, key=lambda x: (x['evento'].get('fecha') or '', x['evento']['id'])):
+    for b in sorted(batallas + equipos, key=lambda x: (x['evento'].get('fecha') or '', x['evento']['id'])):
         e = b['evento']
         if e['id'] not in ev_i:
             ev_i[e['id']] = len(eventos)
@@ -643,7 +742,9 @@ def armar(batallas, mvps, semillas_liga, estado, alias=None, a_mano=None, cuando
         gente.append({'k': k, 'n': p['n'], 'cc': p.get('cc'), 'esc': escena.get(k, 'liga'), 'lg': p.get('lg'),
                       'p': round(c['p'], 1), 'pb': round(c['pb'], 1), 'pt': round(c['pt'], 1),
                       'nb': c['nb'], 'jb': c['jb'], 'f': c['f'],
-                      'b': [[ev_i[e], r, el, cod, round(pts, 1), nf] for pts, e, r, el, cod, nf in c['bat'] if pts > 0],
+                      # por equipos, `el` es el equipo («México») y viene además [fuerza media del otro, cuántos son]
+                      'b': [[ev_i[e], r, el, cod, round(pts, 1), nf] + [list(z) for z in eq]
+                            for pts, e, r, el, cod, nf, *eq in c['bat'] if pts > 0],
                       't': [[ev_i[e], puesto, round(pts, 1)] for pts, e, puesto in c['tit'] if pts > 0]})
         # `gs` sólo si dice más que `esc` (la página lee `g.gs || [g.esc]`): son 1.261 filas en un archivo que se baja entero
         ph = pro_por_carrera(H.get(k)) if gente[-1]['esc'] != 'pro' else []
@@ -692,28 +793,35 @@ def correr(red=False, escribir=True):
     if red:
         try:
             import global_fuente_shorts as GS
-            sh, av = GS.actualizar(aplicar=escribir)
+            hilo = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+            los_shorts = hilo.submit(GS.actualizar, aplicar=escribir)   # a la vez que las fuentes; se espera más abajo
+        except Exception as e:                           # noqa: BLE001 — sin shorts nuevos quedan los guardados
+            los_shorts = None
+            print('⚠️ los shorts no se leyeron: %s' % str(e)[:100])
+        leido = leer_fuentes(True, previo)
+        try:
+            sh, av = los_shorts.result() if los_shorts else ([], ['no se leyeron'])
             print('📱 shorts: %d guardados%s' % (len(sh), (' · ' + '; '.join(av[:3])) if av else ''))
         except Exception as e:                           # noqa: BLE001 — sin shorts nuevos quedan los guardados
             print('⚠️ los shorts no se leyeron: %s' % str(e)[:100])
         # 🎞️ los videos de los canales (cortos y largos) los lee el CICLO una vez por día (`global_fuente_clips.py --ciclo`,
         # paso 2b8): un solo escritor de datos/global_clips.json. Acá sólo se rearma el archivo de la página, más abajo
     if red:
-        batallas, mvps, semillas, estado, plantel = leer_fuentes(True, previo)
+        batallas, mvps, semillas, estado, plantel, equipos = leido
         if escribir:
-            _escribir(BATALLAS, {'batallas': batallas, 'mvp': mvps, 'semillas': semillas, 'fu': estado,
-                                 'plantel': plantel, 't': ahora_et().isoformat()})
+            _escribir(BATALLAS, {'batallas': batallas, 'equipos': equipos, 'mvp': mvps, 'semillas': semillas, 'fu': estado,
+                                 'plantel': plantel, 'fechas': previo.get('fechas') or {}, 't': ahora_et().isoformat()})
     else:
         batallas, mvps = previo.get('batallas') or [], previo.get('mvp') or []
         semillas, estado = previo.get('semillas') or {}, previo.get('fu') or {}
-        plantel = previo.get('plantel') or []
+        plantel, equipos = previo.get('plantel') or [], previo.get('equipos') or []
         if not batallas:
             # Sin nada guardado, sólo la Liga, que sale de los archivos del ciclo. Las de afuera sin red leen sus
             # casos de prueba: una foto vieja que no puede llegar al ranking de verdad.
-            batallas, mvps, semillas, estado, plantel = leer_fuentes(False, previo, solo={'liga'})
+            batallas, mvps, semillas, estado, plantel, equipos = leer_fuentes(False, previo, solo={'liga'})
     out = armar(batallas, mvps, semillas, estado, _leer(ALIAS, {}), _leer(SEMILLAS, {}),
                 pros=pros_de(plantel, _leer(PROS, {})), subir_fotos=red and escribir, grupos=_leer(GRUPOS, {}),
-                historia=_leer(HISTORIA, {}))
+                historia=_leer(HISTORIA, {}), equipos=equipos)
     flechas(out, _leer(SALIDA, {}))
     if escribir:
         _escribir(SALIDA, out, compacto=True)
@@ -983,6 +1091,45 @@ def _self_check():
                                _b('fms', 'f', 'fms_jornada', '2026-10-01', 'jornada', 'Sol', 'Rival1', 'a')], [])
     if de_id['liga:sol'] == de_id['fms:sol']:
         mal.append('un «Sol» de la Liga y uno de FMS no se unen solos')
+    # 🌎 el Mundial: tres contra tres. Se reparte, no crea un «México» en la tabla, y no une al Abel de Ecuador con el de
+    # Argentina
+    def _eq(ev, ronda, a, b, gana, votos):
+        lado = lambda q: {'equipo': q[0], 'gente': [{'nombre': n, 'id': 'fstats:?' + claves.clave(n), 'pais': q[1]} for n in q[2]]}
+        return {'id': 'fstats:%s-%s-%s' % (ev, a[0], b[0]), 'fuente': 'fstats', 'ronda': ronda, 'gana': gana, 'replica': False,
+                'votos': votos, 'a': lado(a), 'b': lado(b),
+                'evento': {'id': ev, 'nombre': ev, 'tipo': 'world_cup', 'fecha': '2026-12-12', 'pais': None}}
+    AR, MX, EC = ('Argentina', 'ar', ['Mecha', 'Larrix', 'Stuart']), ('México', 'mx', ['Aczino', 'Azuky', 'Jony']), (
+        'Ecuador', 'ec', ['Abel', 'Switch', 'Punch'])
+    solo = [_b('fms', 'j1', 'fms_jornada', '2026-10-18', 'jornada', 'MECHA', 'ABEL', 'a', votos=[5, 0], pa='ar', pb='ar')]
+    eqs = [_eq('wc', 'semifinal', MX, EC, 'a', [3, 0]), _eq('wc', 'final', MX, AR, 'b', [1, 5])]
+    cuando = dt.datetime(2026, 12, 14, 17, tzinfo=ET)
+    sin = {x['k']: x for x in armar(solo, [], {}, {}, cuando=cuando)['g']}
+    o5 = armar(solo, [], {}, {}, cuando=cuando, equipos=eqs + eqs[:1])
+    con = {x['k']: x for x in o5['g']}
+    m = con.get('mecha') or {}
+    if len(con) != 10 or any(x['n'] in ('México', 'Argentina', 'Ecuador') for x in con.values()):
+        mal.append('el Mundial suma nueve personas y ningún país: %r' % sorted(x['n'] for x in con.values()))
+    if not m or m['p'] <= sin['mecha']['p'] or m['jb'] != 2 or not any(t[1] == 1 for t in m['t']):
+        mal.append('Mecha suma su parte del Mundial y su título: %r' % m)
+    fin = next((x for x in m.get('b') or [] if x[1] == 'final'), None)
+    fz = PESO['world_cup'] * RONDA['final'] * (1 + 0.05 + FUERA_DE_ESCENA) / 3.0
+    if not fin or fin[2] != 'México' or fin[6][1] != 3 or abs(fin[4] - fz * fin[6][0]) > 0.2:
+        mal.append('la final del Mundial se reparte entre los tres: %r' % (fin,))
+    if con['stuart']['pt'] != con['larrix']['pt'] or not any(t[1] == 2 for t in con['aczino']['t']) or not any(
+            t[1] == 3 for x in con.values() if x['n'] == 'Switch' for t in x['t']) and con['switch']['p'] > 0:
+        mal.append('el título se reparte igual entre los campeones, y el finalista tiene el suyo')
+    ch = _b('fstats', 'v', 'independiente', '2026-11-14', 'final', 'Punch', 'Otro', 'a', pa='ec', pb='mx')
+    zz = _b('fstats', 'v', 'independiente', '2026-11-14', 'semifinal', 'Switch', 'Otro', 'a', pa='mx', pb='mx')
+    o6 = sorted(x['cc'] for x in armar([ch, zz], [], {}, {}, cuando=cuando, equipos=eqs)['g'] if x['n'] in ('Punch', 'Switch'))
+    if o6 != ['ec', 'ec', 'mx']:
+        mal.append('Punch de Ecuador es uno solo; Switch de México y el de Ecuador son dos: %r' % o6)
+    # 📺 un canal que no respondió conserva lo suyo, y sólo lo suyo
+    vj = [_b('youtube', 'yt-dem-uno', 'plaza', '2026-10-05', 'final', 'A', 'B', 'a'),
+          _b('youtube', 'yt-dem-peru-dos', 'plaza', '2026-10-05', 'final', 'C', 'D', 'a'),
+          _b('youtube', 'yt-dem-viejo', 'plaza', '2026-08-05', 'final', 'E', 'F', 'a')]
+    q = de_los_que_fallaron(vj, [], [('dem', ['dem', 'dem-peru'])], '2026-09-22', '2027-01-03')
+    if [b['evento']['id'] for b in q] != ['yt-dem-uno'] or de_los_que_fallaron(vj, vj, [('dem', [])], '2026-09-22', '2027-01-03'):
+        mal.append('un canal caído conserva sus batallas de la ventana, y no las de otro: %r' % [b['evento']['id'] for b in q])
     for m in mal:
         print('🔴', m)
     print('✅ global_ranking: bien' if not mal else '🔴 global_ranking: %d problemas' % len(mal))
@@ -997,7 +1144,7 @@ def _ver(out, quien):
             print('#%d %s (%s, %s): %.1f = %.1f de batallas (%d de %d) + %.1f de títulos · fuerza %.1f'
                   % (i + 1, g['n'], g['cc'] or '—', g['esc'], g['p'], g['pb'], g['nb'], g['jb'], g['pt'], g['f']))
             nombres = {x['k']: x['n'] for x in out['g']}
-            for e, r, el, cod, pts, nf in g['b']:
+            for e, r, el, cod, pts, nf, *_eq in g['b']:
                 print('   %6.1f  %s · %s · %s %s%s' % (pts, ev[e][1], r, cod, nombres.get(el, el),
                                                        '' if nf > 1 else ' (una fuente)'))
             for e, puesto, pts in g['t']:

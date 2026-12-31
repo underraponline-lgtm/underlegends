@@ -392,6 +392,140 @@
    "pais": "es",
    "tipo": "plaza",
    "renombra": {"─": "|"}
+  },
+  {
+   "id": "UCvPuM3g03QwNIVugw7zquFw",
+   "slug": "general-rap",
+   "nombre": "General Rap Alicante",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"NACIONAL GENERAL RAP 2026": "GENERAL RAP NACIONAL 2026", " !": ""},
+   "reglas": [{"si": ["general rap nacional"], "tipo": "independiente"}]
+  },
+  {
+   "id": "UCmdQNhhc6m-X9gs3eRRv7NA",
+   "slug": "boomback",
+   "nombre": "Boom Back Toledo",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCubmi_EvEl4Uu_JY_RfoDag",
+   "slug": "valdeskills",
+   "nombre": "ValdeSkills",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC_JQyMEgQ2MaWYwpp6L61Og",
+   "slug": "sureste-manda",
+   "nombre": "Sureste Manda",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCNJZuirTaexbldGcBkvQvrQ",
+   "slug": "audi-free",
+   "nombre": "Audi Free",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCfjgUDAkXifVfzI9vJGR_BA",
+   "slug": "renap",
+   "nombre": "RENAP Mallorca",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCINIfuTN-dM4h6hAHvn63nw",
+   "slug": "gladiator",
+   "nombre": "Gladiator Battles",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"Cumpelaños": "Cumpleaños"}
+  },
+  {
+   "id": "UCxLuYhun6iao9ubpdHdT5GQ",
+   "slug": "street-gandia",
+   "nombre": "Street Battle Gandia",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCGw_1oc1klcl5TjpTdlvOVw",
+   "slug": "under-lleida",
+   "nombre": "Under Lleida",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {" I ": " | "}
+  },
+  {
+   "id": "UC_Bi9j9RE2CHUf6LRceJ4XQ",
+   "slug": "durden",
+   "nombre": "Durden Battle",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCdBhclbpaAYSYCmusLzAMIQ",
+   "slug": "elparke",
+   "nombre": "Elparke Freestyle",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UC-si8AdxaDFujh2LITx71Gw",
+   "slug": "gallos-norte",
+   "nombre": "Gallos del Norte",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "renombra": {"(GRAN FINAL💍) ": ""}
+  },
+  {
+   "id": "UCQn9liBjW5fRyjy7wtG0PHQ",
+   "slug": "costa-battles",
+   "nombre": "Costa Battles",
+   "pais": "es",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCJMlPETeZ_zVbNcOLnU_DUg",
+   "slug": "best-level",
+   "nombre": "Best Level Freestyle",
+   "pais": "co",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
+  },
+  {
+   "id": "UCSEOcJkptLDl0IV73qK0rhQ",
+   "slug": "punchline",
+   "nombre": "Punchline Underworld",
+   "pais": "co",
+   "tipo": "plaza",
+   "pais_sin_bandera": true,
+   "reglas": [{"si": ["final nacional"], "tipo": "independiente"}]
+  },
+  {
+   "id": "UC3COnbbho_9AKCiL0hcS6xg",
+   "slug": "master-rappers",
+   "nombre": "Master Rappers League",
+   "pais": "co",
+   "tipo": "plaza",
+   "pais_sin_bandera": true
   }
  ]
 }

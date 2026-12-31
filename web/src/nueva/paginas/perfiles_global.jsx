@@ -190,8 +190,9 @@ function Famoso({ liga, id, ir }) {
   const gano = g.b.filter((b) => b[3] !== 'PR');
   // quién está cerca: a quién le ganó más arriba y los dos de al lado en la tabla
   const cerca = [];
-  const mejor = gano[0] && X.porK.get(gano[0][2]);
-  if (mejor) cerca.push(['Su mejor victoria', mejor, '+' + dec(gano[0][4]), ({ final: 'En la final de ', semifinal: 'En la semifinal de ' }[gano[0][1]] || 'En ') + sinAnio((X.ev[gano[0][0]] || [])[1]).replace(/, (Gran )?Final( Nacional)?$/i, ''), 'v']);
+  const vm = gano.find((b) => X.porK.get(b[2]));   // contra UNA persona: en el Mundial, por equipos, el rival es «México»
+  const mejor = vm && X.porK.get(vm[2]);
+  if (mejor) cerca.push(['Su mejor victoria', mejor, '+' + dec(vm[4]), ({ final: 'En la final de ', semifinal: 'En la semifinal de ' }[vm[1]] || 'En ') + sinAnio((X.ev[vm[0]] || [])[1]).replace(/, (Gran )?Final( Nacional)?$/i, ''), 'v']);
   if (g.pos) [X.G[g.i - 1], X.G[g.i + 1], X.G[g.i + 2]].filter((x) => x && x.pos).slice(0, 2).forEach((x, i) => {
     cerca.push(['En el puesto ' + x.pos, x, Math.abs(x.p - g.p) < 10 ? dec(Math.abs(x.p - g.p)) : num(Math.round(Math.abs(x.p - g.p))), x.pos < g.pos ? 'puntos arriba' : 'puntos abajo', i ? 'n' : 'm']);
   });

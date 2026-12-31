@@ -295,11 +295,13 @@ function factores(X, b) {
   const tipo = (X.ev[b[0]] || [])[2];
   const peso = X.peso[tipo] ?? X.peso.resto ?? 0;
   const r = X.porK.get(b[2]);
-  const f = r && r.f ? r.f : 1;
+  // 🌎 por equipos (el Mundial): b[6] = [fuerza media del otro equipo, cuántos son], y los puntos se reparten entre ellos
+  const n = b[6] ? b[6][1] : 1;
+  const f = b[6] ? b[6][0] : r && r.f ? r.f : 1;
   const res = RES[b[3]] || 1;
   const rx = X.ronda[b[1]] || 1;
-  const base = peso * f * res * rx;
-  return { peso, f, res, rx, base, extra: Math.max(0, b[4] - base), tipo: TIPO[tipo] || tipo || 'Otro' };
+  const base = (peso * f * res * rx) / n;
+  return { peso, f, res, rx, n, base, extra: Math.max(0, b[4] - base), tipo: TIPO[tipo] || tipo || 'Otro' };
 }
 /** sus puntos agrupados por evento: batallas + título, de mayor a menor */
 function porEvento(g) {
@@ -315,7 +317,7 @@ function Factores({ X, b, tu = false }) {
     <span className="gl-fac">
       <span>{n2(f.peso)} {min1(f.tipo)}</span>×<span>{n2(f.f)} fuerza de {rivalDe(X, b)}</span>×
       <span>{n2(f.res)} {b[3] === 'GR' ? 'con réplica' : b[3] === 'PR' ? (tu ? 'perdiste ajustado' : 'perdió ajustado') : (tu ? 'ganaste' : 'ganó')}</span>×
-      <span>{n2(f.rx)} {RONDA[b[1]] || 'ronda'}</span>{f.extra >= 0.05 ? <>+<span>{n1(f.extra)} de extras</span></> : null}
+      <span>{n2(f.rx)} {RONDA[b[1]] || 'ronda'}</span>{f.n > 1 ? <>÷<span>{f.n} del equipo</span></> : null}{f.extra >= 0.05 ? <>+<span>{n1(f.extra)} de extras</span></> : null}
     </span>
   );
 }

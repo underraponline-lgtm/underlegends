@@ -28,8 +28,8 @@ nombre sale de urbanroosters. Y el id 9083 (la foto «EXTRA-PLAYER») es un como
 1Tobi) y tiene erratas en los totales («143-239»). Se empareja por puntos —el total y la suma de los jueces— y se
 orienta por los nombres que ya se conocen y por el ganador, nunca por el orden del título.
 
-⚠️ NO VAN: la World Cup (país contra país: no hay a quién darle la batalla) y el 2 contra 1 (un lado son dos personas).
-Se saltan y se avisa.
+⚠️ NO VAN: la World Cup (acá es país contra país, sin quiénes rapearon; la cuenta `global_fuente_fstats.py`, que trae las
+alineaciones) y el 2 contra 1 (un lado son dos personas). Se saltan y se avisa.
 
 ⚠️ EL PAÍS ES EL DE NACIMIENTO (`birth_place`), NO EL DE LA LIGA: Stuart es argentino y compite en Chile, Chuty es
 español y compite en México.
@@ -491,8 +491,8 @@ def _jornadas(secciones, etiquetas, desde, hasta, avisos):
                           % (j['evento']['nombre'], j['evento']['fecha'], fecha))
         j['batallas'].extend(s['batallas'])
     if selecciones[0]:
-        avisos.append('Freestyle World Cup: %d cruces país contra país (%d con resultado) no van: una selección no es '
-                      'una persona' % tuple(selecciones))
+        avisos.append('Freestyle World Cup: %d cruces país contra país (%d con resultado) no van acá: los cuenta '
+                      'Freestylestats, que dice quiénes rapearon' % tuple(selecciones))
     return jornadas, en_pagina
 
 
