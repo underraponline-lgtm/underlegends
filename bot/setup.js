@@ -866,6 +866,21 @@ export function dmLlego(v) {
     fila(...[botonEntrar(v.invUrl), enlace('Verlo en el Dashboard', HUB + '/freestyle-rap/dashboard')].filter(Boolean))]));
 }
 
+//: 📨 cuánto sirven los botones del recordatorio a los dueños (31/12/2026, Dlx: «que expiren dentro de 2 semanas»)
+export const RECORDAR_VIVE = 14 * 86400000;
+/** El recordatorio y cómo queda vencido. `v` = `{gid, nombre, icono (dirección)}`. Pura. */
+export const recordarSetup = (v, ahora = Date.now()) => {
+  const nombre = limpiarNombre(v.nombre), t = ahora + RECORDAR_VIVE;
+  return { msg: ST.setupRecordarMsg({ nombre, icono: v.icono, como: idSu('como', v.gid), vence: t }), t, final: ST.setupVencidoMsg({ nombre }) };
+};
+/** Lo que contesta su botón: los pasos, o que venció. La fecha sale del id del mensaje, que trae cuándo se mandó. Pura. */
+export function comoSeHace(i, gid, ahora = Date.now()) {
+  let nacio = NaN;
+  try { nacio = Number((BigInt(i.message.id) >> 22n) + 1420070400000n); } catch (e) { nacio = NaN; }
+  if (ahora - nacio > RECORDAR_VIVE) return ST.setupVencidoMsg({});
+  return ST.setupComoMsg({ servidor: /^\d{15,22}$/.test(String(gid || '')) ? 'https://discord.com/channels/' + gid : '', guia: HUB + '/freestyle-rap/guia' });
+}
+
 /** Cuántos componentes, cuántas letras de texto y el id más largo de un mensaje: lo que Discord rechaza si se pasa. */
 export function medir(msg) {
   let componentes = 0, letras = 0, idMax = 0;
@@ -1019,6 +1034,8 @@ export function componente(i, env, ctx, h) {
     h.luego(ctx, decidir(i, env, s));
     return diferir(6);
   }
+  // 📨 «¿Quieres saber cómo se hace?», del recordatorio al dueño: llega por privado, sin servidor. No lee ni escribe nada
+  if (s.a === 'como') return new Response(JSON.stringify({ type: 7, data: comoSeHace(i, s.x) }), { headers: { 'content-type': 'application/json' } });
   if (!i.guild_id) return h.aviso('Esto va adentro de un servidor.');
   if (!puedeSetup(i)) return h.aviso('Ya no tienes permiso para configurar este servidor (hace falta Administrador o *Gestionar servidor*).');
   h.luego(ctx, correr(i, env, h, s));

@@ -102,6 +102,36 @@ export function setupInicioMsg(d) {
     V.T('-# Tarda unos 2 minutos.'),
     DR.im('c_servidor')]);
 }
+// 📨 EL RECORDATORIO A LOS DUEÑOS (31/12/2026). Dlx: «escribe a esos dueños un recordatorio… que tienen que correr el comando setup…
+// un botón, ¿quieres saber cómo se hace?… y que expiren en 2 semanas». Es un privado, UNA vez, a los servidores que tienen el bot y no lo
+// configuraron. El botón cambia el mismo mensaje por los pasos; vencido, por `setupVencidoMsg()`, que no tiene botones.
+/** `d` = `{nombre (ya limpio), icono, como (custom_id), vence (ms)}`. Pura */
+export function setupRecordarMsg(d) {
+  return DR.panel(COLOR.servidor, [DR.im('p_servidor', 'Tu servidor'),
+    V.seccion('## Falta un paso en ' + d.nombre + '\n¡Hola! Te escribo de parte de **Dlx**, de **Under Legends** (la Liga Global). Ya estoy en tu servidor, '
+      + 'pero todavía nadie corrió **/setup**, así que tus eventos no le suman puntos a tu gente.', V.mini(d.icono)),
+    V.T('La Temporada 1 cierra este **domingo 3 de enero**. Si lo dejas listo en enero, tus eventos cuentan para la **Temporada 2**, que arranca '
+      + 'en febrero.\nSon unos 2 minutos, y no cambio nada en tu servidor hasta que toques **Aplicar**.'),
+    V.fila(V.boton('¿Quieres saber cómo se hace?', d.como, 1, { emoji: { name: '🧭' } })),
+    V.T('-# Es el único recordatorio que te mando. Los botones sirven hasta el <t:' + Math.floor(d.vence / 1000) + ':D>.'),
+    DR.im('c_servidor')]);
+}
+/** Los pasos, resumidos. `d` = `{servidor (el link para abrirlo), guia}`. Pura */
+export function setupComoMsg(d) {
+  return DR.panel(COLOR.servidor, [DR.im('p_servidor', 'Tu servidor'),
+    V.T('## Así se hace, en 2 minutos\n**1. Escribe /setup** en cualquier canal de tu servidor. Pueden tú o quien tenga *Gestionar servidor*.\n'
+      + '**2. Mis permisos.** Te digo si me falta alguno para leer tus eventos.\n'
+      + '**3. Cuánto hago.** Eliges *Liga completa*, *Lo básico* o *Sólo leer*.\n'
+      + '**4. Tus canales.** Yo busco los de anuncios, inscripciones, llaves y veredictos; tú corriges.\n'
+      + '**5. Toca Aplicar.** Hasta ahí no cambia nada en tu servidor.'),
+    V.T('Después el equipo de la Liga lo revisa, y te aviso en tu servidor cuando tus eventos empiecen a sumar.'),
+    V.fila(d.servidor ? V.enlace('Ir a mi servidor', d.servidor, '🚀') : null, V.enlace('Qué es la Liga', d.guia, '📖')),
+    DR.im('c_servidor')]);
+}
+/** El mismo mensaje cuando venció: sin botones. Pura */
+export function setupVencidoMsg(d) {
+  return DR.panel(COLOR.borra, [V.T('### ⏳ Este aviso venció\nPara sumar **' + ((d && d.nombre) || 'tu servidor') + '** a la Liga, escribe **/setup** en tu servidor cuando quieras.')]);
+}
 /** Paso 6, la confirmación. `d` = `{nombre, icono, cabeza (la pieza «PASO 6 DE 6»), fuera, configurado, chips, nota, comp (los renglones
  *  de lo comprobado), mal (cuántas cosas fallan), panel, kit, cambiar, comprobar}`. Pura */
 export function setupListoMsg(d) {
