@@ -200,7 +200,7 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [Y, setY] = useState({ y: 22, su: true });
   const [li, setLi] = useState({ w: 0, d: 0 });
   const [, setTic] = useState(0);
-  const n = useRef(null), re = useRef(0), qui = useRef(false), ult = useRef(null);
+  const n = useRef(null), re = useRef(0), qui = useRef(false), ult = useRef(null), rim = useRef(null);
   // la que apagaste o cambiaste en otro dispositivo llega con la cuenta, un segundo después de abrir: si acá no la tocaste, manda eso
   const tocada = useRef(false);
   tocada.current = toco;
@@ -217,7 +217,9 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
     // 📡 «En vivo» del Dashboard: sacar o sumar una canción se oye enseguida
     const suelta = alCambiar(['radio'], () => { radioT = 0; pide(); });
     pide();
-    const t = setInterval(() => { if (!document.hidden) pide(); }, 150000);
+    rim.current = pide;
+    // escondida no pide, salvo que esté sonando Rimas: el enlace de cada batalla se da un rato antes de que suene
+    const t = setInterval(() => { if (!document.hidden || (rim.on && P.a && !P.a.paused && Date.now() - radioT > 600000)) pide(); }, 150000);
     const vis = () => { if (!document.hidden) pide(); };
     document.addEventListener('visibilitychange', vis);
     return () => { vivo = false; suelta(); clearInterval(t); document.removeEventListener('visibilitychange', vis); if (P.a) va(0, 400, () => P.a.pause()); };
@@ -232,6 +234,9 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const rima = !!canal && canal.c === 'rimas';
   const hay = !!s;
   const suena = on && toco && !cede && hay;
+  rim.on = rima;
+  // le tocó a una batalla y el enlace no está: se pide ya, en vez de tres minutos en silencio
+  useEffect(() => { if (bat && !src && suena && rim.current) rim.current(); }, [bat, src, suena, s && s.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // cambia sola cuando termina la pista, aunque no esté sonando
   useEffect(() => {
