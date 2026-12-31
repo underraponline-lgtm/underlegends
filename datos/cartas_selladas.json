@@ -271,10 +271,10 @@
    "servidor": "09b6aba527d2:ff92c9978b23:874d2d"
   },
   "Bloody": {
-   "competitivo": "71f63a2fb64e:80f3998a1d45",
-   "pais": "dfdef9f79f28:3da57c9f368f",
+   "competitivo": "f09d21baee8a:80f3998a1d45",
+   "pais": "f2b0783649cb:3da57c9f368f",
    "servidor": "25407d0844c8:ff92c9978b23:552866",
-   "temporada": "83c6dd610c4f:7fd7c9fe956c"
+   "temporada": "46e453905827:7fd7c9fe956c"
   },
   "Blue": {
    "competitivo": "d8bfffa8c9aa:80f3998a1d45",
@@ -300,8 +300,8 @@
    "temporada": "8454c60808fd:7fd7c9fe956c"
   },
   "Brix": {
-   "competitivo": "b557468292d8:80f3998a1d45",
-   "pais": "0ca6511c5041:3da57c9f368f",
+   "competitivo": "7afa36532727:80f3998a1d45",
+   "pais": "68d36dd7460e:3da57c9f368f",
    "servidor": "b30c89eb2281:ff92c9978b23:89fd7c",
    "temporada": "93b71a142f2e:7fd7c9fe956c"
   },
@@ -1221,8 +1221,8 @@
    "servidor": "411fec4dda48:ff92c9978b23:15af16"
   },
   "Lalox": {
-   "competitivo": "1b2ad9d14535:80f3998a1d45",
-   "pais": "be554f8f9832:3da57c9f368f",
+   "competitivo": "379dc0fb259a:80f3998a1d45",
+   "pais": "ed01f155688a:3da57c9f368f",
    "servidor": "5e9e77a66afe:ff92c9978b23:80ef9d",
    "temporada": "c7bc811bd30e:7fd7c9fe956c"
   },
@@ -1290,7 +1290,7 @@
   },
   "Lizeninn": {
    "competitivo": "b43b02d8f768:80f3998a1d45",
-   "pais": "fc9ea3bbae57:3da57c9f368f",
+   "pais": "a1216fd9971a:3da57c9f368f",
    "servidor": "052a4126a12c:ff92c9978b23:41bf9f",
    "temporada": "4abb8e137cd2:7fd7c9fe956c"
   },
@@ -1434,8 +1434,8 @@
    "servidor": "163e436b1746:f6b1a2c2ef8d:055f77"
   },
   "Masino": {
-   "competitivo": "69a6fceb3bb6:80f3998a1d45",
-   "pais": "771658829401:3da57c9f368f",
+   "competitivo": "f0e6bb86172f:80f3998a1d45",
+   "pais": "44bad399054c:3da57c9f368f",
    "servidor": "8d8eff0945d8:ff92c9978b23:b62d58",
    "temporada": "66ce0e800e7f:7fd7c9fe956c"
   },
@@ -1595,8 +1595,8 @@
   },
   "NAW": {},
   "NC": {
-   "competitivo": "3d767d401c57:80f3998a1d45",
-   "pais": "cd3f182e07f7:3da57c9f368f",
+   "competitivo": "a85cc458b857:80f3998a1d45",
+   "pais": "5a296945251a:3da57c9f368f",
    "servidor": "82a5ee5f43da:ff92c9978b23:039304",
    "temporada": "f2eea30db53b:7fd7c9fe956c"
   },
@@ -2743,5 +2743,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2026-12-31T22:08:16+00:00"
+ "cuando": "2026-12-31T22:17:53+00:00"
 }
