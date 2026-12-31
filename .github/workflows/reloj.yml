@@ -1,0 +1,39 @@
+# 🕰️ LAS PRUEBAS DE SIEMPRE, CON EL RELOJ EN EL MES QUE VIENE (31/12/2026).
+#
+# Lo que depende del mes, de la semana o del año falla el día que cambia, no antes. El 27 de cada mes se corren los comandos
+# de chequeos.yml creyendo que ya es la última noche, el día 1 y el primer lunes del mes que viene: quedan días para arreglarlo.
+# Ver herramientas/reloj_adelantado.py. Sin secretos: no publica ni escribe nada.
+name: reloj
+
+on:
+  workflow_dispatch:
+  schedule:
+    # DÍA 27, 16:00 UTC  =  12:00 EDT (marzo–noviembre)
+    #                    =  11:00 EST (noviembre–marzo)
+    - cron: '0 16 27 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  reloj:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cual: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -q -r requirements.txt
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: python herramientas/reloj_adelantado.py --proximo ${{ matrix.cual }}

@@ -45,12 +45,15 @@ def _leer(nombre):
         return {}
 
 
-def _fecha(ddmm, anio):
+def _fecha(ddmm, d0):
+    """«02/01» -> «2027-01-02». La hoja no trae año: un mes anterior al del arranque (`d0`) es del año siguiente. Con el año del
+    arranque para todos (hasta el 31/12/2026), lo del 1 al 3 de enero quedaba antes de la temporada y no contaba, sin avisar."""
     m = re.match(r'^\s*(\d{1,2})/(\d{1,2})', str(ddmm or ''))
     if not m:
         return None
     try:
-        return dt.date(anio, int(m.group(2)), int(m.group(1))).isoformat()
+        mes = int(m.group(2))
+        return dt.date(int(d0[:4]) + (mes < int(d0[5:7])), mes, int(m.group(1))).isoformat()
     except ValueError:
         return None
 
@@ -67,7 +70,6 @@ def leer(desde=None, hasta=None, red=False, filas_1v1=None, filas_eventos=None, 
     """{'batallas': [...], 'mvp': [], 'avisos': [...], 'semillas': {id: elo}} con los 1v1 de la Liga en la ventana."""
     d0, d1 = temporada.FECHAS[temporada.ACTUAL]
     desde, hasta = desde or d0, hasta or d1
-    anio = int(d0[:4])
     canon = _canon()
     v = filas_1v1 if filas_1v1 is not None else (_leer('t1_1v1.json').get('filas') or [])
     ev = filas_eventos if filas_eventos is not None else (_leer('t1_eventos.json').get('filas') or [])
@@ -87,7 +89,7 @@ def leer(desde=None, hasta=None, red=False, filas_1v1=None, filas_eventos=None, 
         except (TypeError, ValueError):
             part = 0
         eventos[n] = {'nombre': str(f[1] or '#%d' % n).strip(), 'sv': str(f[2] or '').strip(), 'part': part,
-                      'fecha': _fecha(f[3], anio)}
+                      'fecha': _fecha(f[3], d0)}
 
     pais = {}
     for f in res:
@@ -107,7 +109,7 @@ def leer(desde=None, hasta=None, red=False, filas_1v1=None, filas_eventos=None, 
         except (TypeError, ValueError):
             continue
         e = eventos.get(n) or {}
-        fecha = e.get('fecha') or _fecha(f[1], anio)
+        fecha = e.get('fecha') or _fecha(f[1], d0)
         if not fecha or not (desde <= fecha <= hasta):
             continue
         a, b = persona(f[4]), persona(f[5])
@@ -151,13 +153,16 @@ def _self_check():
     v = [[900, '01/10', 'FFA', 'final', 'Ana', 'Bea', 'Ana', 'Bea'],
          [900, '01/10', 'FFA', 'semifinales', 'Ana', 'Cami', 'Ana', 'Cami'],
          [901, '02/10', 'FFA', '5 vidas', 'Bea', 'Bea', 'Bea', 'Bea'],
-         [902, '01/08', 'FFA', 'final', 'Ana', 'Dora', 'Ana', 'Dora']]
+         [902, '01/08', 'FFA', 'final', 'Ana', 'Dora', 'Ana', 'Dora'],
+         [903, '02/01', 'FFA', 'final', 'Cami', 'Ana', 'Cami', 'Ana']]
     ev = [[900, 'COPA PRUEBA', 'FFA', '01/10', 12, '8+'], [901, 'CHICA', 'FFA', '02/10', 4, '4+']]
-    r = leer('2026-09-22', '2026-12-31', filas_1v1=v, filas_eventos=ev,
+    r = leer('2026-09-22', '2027-01-03', filas_1v1=v, filas_eventos=ev,
              filas_resultados=[[900, '01/10', 'FFA', '8+', 'Ana', 'ar', 'Campeón', 100]])
     b = r['batallas']
-    if len(b) != 2:
-        mal.append('esperaba 2 batallas (la de agosto queda afuera y la de Bea contra Bea no cuenta), hay %d' % len(b))
+    if len(b) != 3:
+        mal.append('esperaba 3 batallas (la de agosto queda afuera y la de Bea contra Bea no cuenta), hay %d' % len(b))
+    if [x['evento']['fecha'] for x in b][-1:] != ['2027-01-02']:
+        mal.append('el 02/01 de una temporada que arrancó en septiembre es del año siguiente: %r' % [x['evento']['fecha'] for x in b])
     if b and (b[0]['gana'] != 'a' or b[0]['ronda'] != 'final' or b[0]['evento']['tipo'] != 'liga'):
         mal.append('la final de Ana: %r' % b[0])
     if b and b[0]['a']['pais'] != 'ar':
