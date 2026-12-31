@@ -586,7 +586,9 @@
   "fabrircion12": "Brix",
   "narizdeldiablo": "N del D",
   "tadeo": "ALEFH",
-  "juancitomco": "MCO"
+  "juancitomco": "MCO",
+  "leyfontanaprodigy": "Prodigy",
+  "llave1koz": "K-Oz"
  },
  "pares": [
   [
@@ -2960,6 +2962,14 @@
   [
    "Juancito//MCO",
    "MCO"
+  ],
+  [
+   "LEY FONTANA / PRODIGY",
+   "Prodigy"
+  ],
+  [
+   "Llave 1 k-oz",
+   "K-Oz"
   ]
  ],
  "no_confundir": [
