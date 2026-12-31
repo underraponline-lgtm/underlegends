@@ -1458,20 +1458,6 @@
    "vence": "2026-11-21T20:22:29+00:00",
    "vencido": true
   },
-  "Dominic": {
-   "avisado": "2026-11-17",
-   "avisado_cumplido": "2026-12-14",
-   "chat": "2026-11-16",
-   "con": 791,
-   "cumplido": "2026-11-16T21:06:56+00:00",
-   "debut": "2026-11-16T18:48:34+00:00",
-   "did": "",
-   "evento": "SIX SEVEN STYLE 3",
-   "n": 652,
-   "sv": "DDS",
-   "vence": "2026-11-23T18:48:34+00:00",
-   "vencido": false
-  },
   "Dominik el disonantico": {
    "con": null,
    "cumplido": "",
@@ -1608,11 +1594,12 @@
    "vencido": true
   },
   "El Retiro": {
+   "avisado": "2026-12-31",
    "chat": "2026-12-31",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-31T19:46:50+00:00",
-   "did": "",
+   "did": "700600739965435935",
    "evento": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
    "n": 870,
    "sv": "FFA",
@@ -2751,6 +2738,7 @@
    "vencido": true
   },
   "KEIDERREALIDADALTERADA": {
+   "avisado": "2026-12-31",
    "chat": "2026-12-31",
    "con": null,
    "cumplido": "",

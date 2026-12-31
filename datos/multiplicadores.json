@@ -2917,12 +2917,17 @@
      "Drexx",
      9,
      1
+    ],
+    [
+     "OEP",
+     8,
+     1
     ]
    ],
    "semillero": {
     "nuevos": {
      "URBF": 2,
-     "FFA": 1,
+     "FFA": 3,
      "WOF": 2,
      "FVS": 1
     },
@@ -2931,10 +2936,10 @@
      "WOF": 16,
      "URBF": 18,
      "KUR": 8,
-     "FFA": 19,
+     "FFA": 26,
      "FVS": 7
     },
-    "gana": null
+    "gana": "FFA"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2945,7 +2950,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 19,
+    "FFA": 26,
     "FRZ": 0,
     "FVS": 7,
     "LKR": 0,

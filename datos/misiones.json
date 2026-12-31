@@ -11039,10 +11039,17 @@
      0,
      1
     ],
-    "Dominic 🇲🇽": [
+    "Dominic": [
      0,
      1,
      4,
+     0,
+     0
+    ],
+    "Dominic 🇲🇽": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -12266,7 +12273,7 @@
     "Deko": 600,
     "Deuxs": 1300,
     "Dios": 1200,
-    "Dominic 🇲🇽": 600,
+    "Dominic": 600,
     "Dominick": 900,
     "Drexx": 300,
     "Dyzz": 300,
@@ -12419,15 +12426,6 @@
       "CH"
      ]
     },
-    "Afinnpapa": {
-     "d": [
-      2
-     ],
-     "s": [
-      "WOF",
-      "CEU"
-     ]
-    },
     "Agus": {
      "d": [
       0,
@@ -12515,6 +12513,12 @@
       "FFA"
      ]
     },
+    "Choco": {
+     "d": [],
+     "s": [
+      "DDS"
+     ]
+    },
     "Chop": {
      "d": [
       0,
@@ -12590,15 +12594,6 @@
      ],
      "s": [
       "FDS",
-      "DDS"
-     ]
-    },
-    "Dominic 🇲🇽": {
-     "d": [
-      0
-     ],
-     "s": [
-      "CEU",
       "DDS"
      ]
     },
@@ -14005,7 +14000,7 @@
      ],
      0
     ],
-    "Dominic 🇲🇽": [
+    "Dominic": [
      "Lizeninn",
      "revancha",
      [
@@ -14014,6 +14009,12 @@
       "16/11",
       "semifinales"
      ],
+     0
+    ],
+    "Dominic 🇲🇽": [
+     "K-Oz",
+     "escena",
+     null,
      0
     ],
     "Dominick": [
@@ -14096,14 +14097,9 @@
      0
     ],
     "El felpudo 974 🇨🇫": [
-     "Dominic 🇲🇽",
-     "revancha",
-     [
-      652,
-      "DDS",
-      "16/11",
-      "cuartos"
-     ],
+     "Choco",
+     "escena",
+     null,
      0
     ],
     "El felpudo 🇨🇳": [
@@ -14533,7 +14529,7 @@
      0
     ],
     "K-Oz": [
-     "Dominic 🇲🇽",
+     "Sosa",
      "escena",
      null,
      0
@@ -14585,7 +14581,7 @@
      0
     ],
     "Kaotico": [
-     "Afinnpapa",
+     "K-Oz",
      "escena",
      null,
      0
@@ -19684,7 +19680,7 @@
      ],
      0
     ],
-    "Dominic 🇲🇽": [
+    "Dominic": [
      "Lizeninn",
      "revancha",
      [
@@ -19693,6 +19689,12 @@
       "16/11",
       "semifinales"
      ],
+     0
+    ],
+    "Dominic 🇲🇽": [
+     "Sosa",
+     "escena",
+     null,
      0
     ],
     "Dominick": [
@@ -38291,7 +38293,7 @@
      0,
      0
     ],
-    "El Retiro 🇨🇴": [
+    "El Retiro": [
      0,
      1,
      2,
@@ -38653,7 +38655,7 @@
     "Dcet": 600,
     "Deuxs": 600,
     "EIDP": 900,
-    "El Retiro 🇨🇴": 1600,
+    "El Retiro": 1600,
     "Erian": 1000,
     "Gocho": 1000,
     "Guess": 1300,
@@ -38791,7 +38793,7 @@
   "Desio": 600,
   "Deuxs": 3100,
   "Dios": 8900,
-  "Dominic 🇲🇽": 600,
+  "Dominic": 600,
   "Dominick": 7700,
   "Drakm": 300,
   "Drelain": 300,
@@ -38806,7 +38808,7 @@
   "Eber": 900,
   "Eclipsito": 4200,
   "Efimero": 600,
-  "El Retiro 🇨🇴": 1600,
+  "El Retiro": 1600,
   "El Wachin": 600,
   "Elias": 300,
   "Eliot": 2900,

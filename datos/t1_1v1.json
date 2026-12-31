@@ -2041,10 +2041,10 @@
   [652, "16/11", "DDS", "cuartos", "BTRX", "Liam", "BTRX", "Liam"],
   [652, "16/11", "DDS", "cuartos", "CrisZJ", "Fisics", "CrisZJ", "Fisics"],
   [652, "16/11", "DDS", "cuartos", "Lizeninn", "Choco", "Lizeninn", "Choco"],
-  [652, "16/11", "DDS", "cuartos", "Dominic 🇲🇽", "El felpudo 974 🇨🇫", "Dominic 🇲🇽", "El felpudo 974 🇨🇫"],
+  [652, "16/11", "DDS", "cuartos", "Dominic", "El felpudo 974 🇨🇫", "Dominic", "El felpudo 974 🇨🇫"],
   [652, "16/11", "DDS", "semifinales", "BTRX", "CrisZJ", "BTRX", "CrisZJ"],
-  [652, "16/11", "DDS", "semifinales", "Lizeninn", "Dominic 🇲🇽", "Lizeninn", "Dominic 🇲🇽"],
-  [652, "16/11", "DDS", "tercer lugar", "Dominic 🇲🇽", "CrisZJ", "Dominic 🇲🇽", "CrisZJ"],
+  [652, "16/11", "DDS", "semifinales", "Lizeninn", "Dominic", "Lizeninn", "Dominic"],
+  [652, "16/11", "DDS", "tercer lugar", "Dominic", "CrisZJ", "Dominic", "CrisZJ"],
   [652, "16/11", "DDS", "final", "BTRX", "Lizeninn", "BTRX", "Lizeninn"],
   [671, "21/11", "DDS", "cuartos", "Dios", "replisan", "Dios", "replisan", "Revivido: REPLISAN"],
   [671, "21/11", "DDS", "semifinales", "MCO", "Dios", "MCO", "Dios"],
@@ -2325,11 +2325,11 @@
   [866, "30/12", "FVS", "semifinales", "Guess", "Prosu", "Guess", "Prosu"],
   [866, "30/12", "FVS", "final", "MCNadie", "Guess", "MCNadie", "Guess"],
   [870, "31/12", "FFA", "cuartos", "NC", "Brix", "NC", "Brix"],
-  [870, "31/12", "FFA", "cuartos", "El Retiro 🇨🇴", "Bloody", "El Retiro 🇨🇴", "Bloody"],
+  [870, "31/12", "FFA", "cuartos", "El Retiro", "Bloody", "El Retiro", "Bloody"],
   [870, "31/12", "FFA", "cuartos", "Lalox", "KEIDERREALIDADALTERADA🇧🇴", "Lalox", "KEIDERREALIDADALTERADA🇧🇴"],
   [870, "31/12", "FFA", "cuartos", "Masino", "Assuan", "Masino", "Assuan"],
-  [870, "31/12", "FFA", "semifinales", "El Retiro 🇨🇴", "NC", "El Retiro 🇨🇴", "NC"],
+  [870, "31/12", "FFA", "semifinales", "El Retiro", "NC", "El Retiro", "NC"],
   [870, "31/12", "FFA", "semifinales", "Masino", "Lalox", "Masino", "Lalox"],
-  [870, "31/12", "FFA", "final", "Masino", "El Retiro 🇨🇴", "Masino", "El Retiro 🇨🇴"]
+  [870, "31/12", "FFA", "final", "Masino", "El Retiro", "Masino", "El Retiro"]
  ]
 }

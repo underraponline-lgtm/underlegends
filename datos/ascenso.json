@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T20:58:39Z",
+ "t": "2026-12-31T21:14:33Z",
  "sv": {
   "SR": {
    "filas": [
@@ -1763,11 +1763,11 @@
      "Konan"
     ],
     [
-     "Walton El Retiro",
-     "",
+     "El Retiro",
+     "co",
      75,
      75,
-     ""
+     "El Retiro"
     ]
    ],
    "sumado": [
@@ -2516,7 +2516,7 @@
        100
       ],
       [
-       "Walton El Retiro",
+       "El Retiro",
        "Subcampeón",
        75
       ],
