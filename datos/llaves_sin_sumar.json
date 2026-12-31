@@ -5555,6 +5555,112 @@
    ]
   ]
  },
+ "149162653": {
+  "dia": "2026-12-30",
+  "escala": "8-15",
+  "fecha": "30/12",
+  "links": [
+   "https://discord.com/channels/1556354416251240590/1563989408158580837/1587904173549162653"
+  ],
+  "n": 149162653,
+  "nombre": "SUPREMACIA MC",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Leyenda"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Alberion",
+       "Teito"
+      ],
+      "Alberion",
+      ""
+     ],
+     [
+      [
+       "Xplicit",
+       "Némesis 🇨🇴"
+      ],
+      "Xplicit",
+      ""
+     ],
+     [
+      [
+       "Shadow",
+       "Zyntrox 🇺🇾"
+      ],
+      "Shadow",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Alberion"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Xplicit",
+       "Shadow"
+      ],
+      "Xplicit",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "MMO",
+  "tabla": [
+   [
+    "Alberion",
+    "Semifinal",
+    0
+   ],
+   [
+    "Shadow",
+    "Semifinal",
+    0
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    0
+   ],
+   [
+    "Némesis 🇨🇴",
+    "Cuartos",
+    0
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    0
+   ],
+   [
+    "Zyntrox 🇺🇾",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "149317813": {
   "dia": "2026-12-23",
   "escala": "8-15",

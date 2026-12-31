@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T18:02:20+00:00",
+ "cuando": "2026-12-31T18:26:54+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9022,6 +9022,188 @@
    "autor": "Bau",
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886"
+  },
+  {
+   "nombre": "COMETA ESTELAR",
+   "servidor": "MMO",
+   "canal": "📅・anuncios・eventos",
+   "msg_id": "1588246772608930035",
+   "cuando": "2026-12-31T17:25:38",
+   "canal_id": "1556787979090141355",
+   "guild_id": "1556354416251240590",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e01660a0b974f053",
+   "cupos_texto": "16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "AHORA",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "⁺. Filozico .⁺ 🇲🇽"
+    ]
+   },
+   "autor": "⁺. Filozico .⁺ 🇲🇽",
+   "staff_cuentas": {
+    "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+   },
+   "categoria_id": "1556787925918810162",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-30T18:35:28"
+  },
+  {
+   "nombre": "Supremacia",
+   "servidor": "MMO",
+   "canal": "📅・anuncios・eventos",
+   "msg_id": "1587901858624569385",
+   "cuando": "2026-12-30T18:35:04",
+   "canal_id": "1556787979090141355",
+   "guild_id": "1556354416251240590",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e01660a0b974f053",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "AHORA",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "⁺. Filozico .⁺ 🇲🇽"
+    ]
+   },
+   "autor": "⁺. Filozico .⁺ 🇲🇽",
+   "staff_cuentas": {
+    "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+   },
+   "categoria_id": "1556787925918810162",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-30T18:35:28"
+  },
+  {
+   "nombre": "COMPE NOCTURNA",
+   "servidor": "MMO",
+   "canal": "📅・anuncios・eventos",
+   "msg_id": "1587679292240957451",
+   "cuando": "2026-12-30T03:50:40",
+   "canal_id": "1556787979090141355",
+   "guild_id": "1556354416251240590",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e01660a0b974f053",
+   "cupos_texto": "✨ FORMATOS 1v1",
+   "inscriptos": 1,
+   "cupo_total": 1,
+   "rango": "",
+   "modalidad": "",
+   "horario": "AHORA",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "⁺. Filozico .⁺ 🇲🇽"
+    ]
+   },
+   "autor": "⁺. Filozico .⁺ 🇲🇽",
+   "staff_cuentas": {
+    "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+   },
+   "categoria_id": "1556787925918810162",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-30T18:35:28"
+  },
+  {
+   "nombre": "LA CONQUISTA",
+   "servidor": "MMO",
+   "canal": "📅・anuncios・eventos",
+   "msg_id": "1585728410968399976",
+   "cuando": "2026-12-24T18:38:34",
+   "canal_id": "1556787979090141355",
+   "guild_id": "1556354416251240590",
+   "organizador": "filozico 🇲🇽",
+   "orgs": [
+    {
+     "n": "filozico",
+     "id": ""
+    }
+   ],
+   "autor_h": "e01660a0b974f053",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "CUANDO TODO ESTÉ LISTO",
+   "fecha": "HOY",
+   "premios": "ROL CAMPEON Y PUNTOS RANKING",
+   "staff": {
+    "jurado": [
+     "Filozico 🇲🇽"
+    ],
+    "host": [
+     "Filozico 🇲🇽"
+    ],
+    "dj": [
+     "Jockie Music (3)"
+    ]
+   },
+   "autor": "⁺. Filozico .⁺ 🇲🇽",
+   "staff_cuentas": {
+    "Jockie Music (3)": "412347780841865216"
+   },
+   "categoria_id": "1556787925918810162",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-30T18:35:28"
+  },
+  {
+   "nombre": "SUPREMACIA",
+   "servidor": "MMO",
+   "canal": "📅・anuncios・eventos",
+   "msg_id": "1585481276813606973",
+   "cuando": "2026-12-24T02:16:33",
+   "canal_id": "1556787979090141355",
+   "guild_id": "1556354416251240590",
+   "organizador": "filozico 🇲🇽",
+   "orgs": [
+    {
+     "n": "filozico",
+     "id": ""
+    }
+   ],
+   "autor_h": "e01660a0b974f053",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "CUANDO TODO ESTÉ LISTO",
+   "fecha": "HOY",
+   "premios": "ROL CAMPEON Y PUNTOS RANKING",
+   "staff": {
+    "jurado": [
+     "Filozico 🇲🇽"
+    ],
+    "host": [
+     "Filozico 🇲🇽"
+    ],
+    "dj": [
+     "Jockie Music (3)"
+    ]
+   },
+   "autor": "⁺. Filozico .⁺ 🇲🇽",
+   "staff_cuentas": {
+    "Jockie Music (3)": "412347780841865216"
+   },
+   "categoria_id": "1556787925918810162",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-30T18:35:28"
   }
  ],
  "oficiales": [
@@ -9051,6 +9233,15 @@
    "cuando": "2026-12-31T04:12:28",
    "msg_id": "1588047166193012808",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1588047166193012808"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📢・anuncios",
+   "tit": "GENTE FALTAN 20 PA LOS 100 SI INVITAN A SUS AMIGOS LO AGRADECERÍA CUANDO LLEGUEMOS HACEMOS",
+   "tx": "",
+   "cuando": "2026-12-31T03:27:44",
+   "msg_id": "1588035908412768442",
+   "link": "https://discord.com/channels/1556354416251240590/1556786822548422697/1588035908412768442"
   },
   {
    "servidor": "URBF",
@@ -9096,6 +9287,24 @@
    "cuando": "2026-12-30T10:58:28",
    "msg_id": "1587786948301291683",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1587786948301291683"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📢・anuncios",
+   "tit": "¡ESTAMOS BUSCANDO ORGANIZADORES!",
+   "tx": "¿Te gustaría formar parte del equipo de organización de MOB | MIC ON THE BEAT? 🎤 Estamos buscando personas comprometidas y con ganas de aportar al servidor organizando COMPETENCIAS: Organizar batallas de freestyle diaria",
+   "cuando": "2026-12-30T04:41:57",
+   "msg_id": "1587692194788020377",
+   "link": "https://discord.com/channels/1556354416251240590/1556786822548422697/1587692194788020377"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📢・anuncios",
+   "tit": "MUCHACHOS VAMOS A CAMBIAR LAS LIGAS DE ASCENSO POR FMS DEA",
+   "tx": "",
+   "cuando": "2026-12-30T04:25:11",
+   "msg_id": "1587687978069921873",
+   "link": "https://discord.com/channels/1556354416251240590/1556786822548422697/1587687978069921873"
   },
   {
    "servidor": "SGR",
@@ -9267,36 +9476,37 @@
    "cuando": "2026-12-20T21:55:20",
    "msg_id": "1584328376078962781",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1584328376078962781"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "HOY ES LA RED BULL CREW NACIONAL COLOMBIA",
-   "tx": "COMPITEN: 1. PROSU 🇨🇴 2. BLOODY 🇨🇴 3. LORD 🇨🇴 4. BOHEMIO 🇨🇴 5. VANDU 🇨🇴 6. ADRIAGNER 🇨🇴🇳🇮 7. ROBIN MC 🇨🇴 8. JULDA 🇨🇴 9. SAZ 🇨🇴 10. JUANPA 🇨🇴 11. PARTIM 🇨🇴 12. 97 🇨🇴 13. MAJIZTRAL 🇨🇴 14. TRELOK 🇨🇴 15. JUASMIO 🇨🇴 16. O.E.P",
-   "cuando": "2026-12-20T20:39:06",
-   "msg_id": "1584309191298785301",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1584309191298785301"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "tit": "🏟️ BATALLA ESTELAR 🏟️",
-   "tx": "⮞ Llegamos al MAIN EVENT de la JORNADA DEL AÑO , y trajimos dos nombres que representan el trascender de Discord a grandes escenarios. ⮞ Por un lado, 🇲🇽 KYSS 🇲🇽, más agresivo que nunca 💉, buscando cerrar una historia que",
-   "cuando": "2026-12-20T04:45:37",
-   "msg_id": "1584069238572982302",
-   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584069238572982302"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "tit": "🌃 BATALLA CO-ESTELAR 🌃",
-   "tx": "⮞ Estamos más cerca del final, y la JORNADA DEL AÑO ofrece lo mejor de lo mejor, siendo en este caso, 🗨️ UNA CONVERSA ENTRE BICAMPEONES 🏆. ⮞ Por un lado, 🇨🇱 SCORPIO 🇨🇱, que también vuelve a batallar en Snake Rap 🔙, con s",
-   "cuando": "2026-12-20T04:30:02",
-   "msg_id": "1584065319046217759",
-   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584065319046217759"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1588255880653181152",
+   "cuando": "2026-12-31T18:01:50"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1588248208197423298",
+   "cuando": "2026-12-31T17:31:21"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1448524024861822978",
+   "msg_id": "1588247225971114086",
+   "cuando": "2026-12-31T17:27:26"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1588247111571607779",
+   "cuando": "2026-12-31T17:26:59"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -9940,6 +10150,55 @@
    "discord_id": "958103803616444528",
    "msg_id": "1587923866662211708",
    "cuando": "2026-12-30T20:02:32"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1587903923627495445",
+   "cuando": "2026-12-30T18:43:17"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1291167650508181595",
+   "msg_id": "1587902975479906379",
+   "cuando": "2026-12-30T18:39:31"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1503540314948898937",
+   "msg_id": "1587902809502781592",
+   "cuando": "2026-12-30T18:38:51"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1448524024861822978",
+   "msg_id": "1587902792763310234",
+   "cuando": "2026-12-30T18:38:47"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "816166131287064597",
+   "msg_id": "1587902313044119657",
+   "cuando": "2026-12-30T18:36:53"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1358539185778327612",
+   "msg_id": "1587902310539985040",
+   "cuando": "2026-12-30T18:36:52"
+  },
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1587902266235429050",
+   "cuando": "2026-12-30T18:36:42"
   },
   {
    "servidor": "WOF",
@@ -37219,83 +37478,6 @@
    "discord_id": "1345454905325781012",
    "msg_id": "1571315729846767748",
    "cuando": "2026-11-15T00:07:43"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "698611862031433779",
-   "msg_id": "1571315714881622249",
-   "cuando": "2026-11-15T00:07:40"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1571315716693696634",
-   "cuando": "2026-11-15T00:07:40"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "748609435798208655",
-   "msg_id": "1571315702772793375",
-   "cuando": "2026-11-15T00:07:37"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1562212263203578002",
-   "msg_id": "1571315685487939748",
-   "cuando": "2026-11-15T00:07:33"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1463712703658070171",
-   "msg_id": "1571315683109896263",
-   "cuando": "2026-11-15T00:07:32"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1547397892153671792",
-   "msg_id": "1571315681004355685",
-   "cuando": "2026-11-15T00:07:31"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "942540846685909002",
-   "msg_id": "1571310332138360893",
-   "cuando": "2026-11-14T23:46:16"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【✍🏻】Inscripciones",
-   "discord_id": "528945269782478849",
-   "msg_id": "1571310255122681857",
-   "cuando": "2026-11-14T23:45:58"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "559068959845122048",
-   "msg_id": "1571309611850539172",
-   "cuando": "2026-11-14T23:43:24"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【✍🏻】Inscripciones",
-   "discord_id": "724627764455407667",
-   "msg_id": "1571309454819987517",
-   "cuando": "2026-11-14T23:42:47"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【✍🏻】Inscripciones",
-   "discord_id": "692881329573986317",
-   "msg_id": "1571309112434888796",
-   "cuando": "2026-11-14T23:41:25"
   }
  ]
 }

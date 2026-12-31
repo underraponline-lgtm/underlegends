@@ -17891,6 +17891,103 @@
      ],
      "organizador": "nc",
      "cuentas": {}
+    },
+    "1588246772608930035": {
+     "sv": "MMO",
+     "nombre": "COMETA ESTELAR",
+     "mo": "2026-12-31T17:25:38Z",
+     "staff": {
+      "jurado": [
+       "⁺. Filozico .⁺ 🇲🇽"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+     }
+    },
+    "1587901858624569385": {
+     "sv": "MMO",
+     "nombre": "Supremacia",
+     "mo": "2026-12-30T18:35:04Z",
+     "staff": {
+      "jurado": [
+       "⁺. Filozico .⁺ 🇲🇽"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+     }
+    },
+    "1587679292240957451": {
+     "sv": "MMO",
+     "nombre": "COMPE NOCTURNA",
+     "mo": "2026-12-30T03:50:40Z",
+     "staff": {
+      "jurado": [
+       "⁺. Filozico .⁺ 🇲🇽"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
+     }
+    },
+    "1585728410968399976": {
+     "sv": "MMO",
+     "nombre": "LA CONQUISTA",
+     "mo": "2026-12-24T18:38:34Z",
+     "staff": {
+      "jurado": [
+       "Filozico 🇲🇽"
+      ],
+      "host": [
+       "Filozico 🇲🇽"
+      ],
+      "dj": [
+       "Jockie Music (3)"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "filozico",
+       "id": ""
+      }
+     ],
+     "organizador": "filozico 🇲🇽",
+     "cuentas": {
+      "Jockie Music (3)": "412347780841865216"
+     }
+    },
+    "1585481276813606973": {
+     "sv": "MMO",
+     "nombre": "SUPREMACIA",
+     "mo": "2026-12-24T02:16:33Z",
+     "staff": {
+      "jurado": [
+       "Filozico 🇲🇽"
+      ],
+      "host": [
+       "Filozico 🇲🇽"
+      ],
+      "dj": [
+       "Jockie Music (3)"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "filozico",
+       "id": ""
+      }
+     ],
+     "organizador": "filozico 🇲🇽",
+     "cuentas": {
+      "Jockie Music (3)": "412347780841865216"
+     }
     }
    },
    "ver": {

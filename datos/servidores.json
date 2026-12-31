@@ -1127,6 +1127,10 @@
      "1570133256693612604",
      "1587576077255966771",
      "1587576144583065711"
+    ],
+    "lg": [
+     "1587227975840043190",
+     "1587619339513765948"
     ]
    },
    "suma_aprobada": "2026-12-30T00:15Z",
@@ -1142,7 +1146,7 @@
    "guild_id": "1556354416251240590",
    "en_el_sheet": false,
    "confirmado": true,
-   "sigla": "MOB",
+   "sigla": "MMO",
    "tier": 3,
    "alta": "setup",
    "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
