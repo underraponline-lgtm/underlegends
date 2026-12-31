@@ -55,11 +55,13 @@ if _D:
     _t.localtime = lambda s=None: _l(_t.time() if s is None else s)
     _t.strftime = lambda f, x=None: _s(f, _t.localtime() if x is None else x)
 '''
-JS = '''const D = Number(process.env.UL_RELOJ_MAS || 0) * 1000, R = Date;
+JS = '''const D = Number(process.env.UL_RELOJ_MAS || 0) * 1000, R = Date, real = R.now.bind(R);
+let ahora = () => real() + D;   // una prueba que pone su hora (Date.now = …) manda: sin esto se la corríamos y daba 22 rojos falsos
 if (D) globalThis.Date = new Proxy(R, {
-  construct: (T, a, N) => Reflect.construct(T, a.length ? a : [R.now() + D], N),
-  apply: () => new R(R.now() + D).toString(),
-  get: (T, k) => (k === 'now' ? () => R.now() + D : T[k]),
+  construct: (T, a, N) => Reflect.construct(T, a.length ? a : [real() + D], N),
+  apply: () => new R(real() + D).toString(),
+  get: (T, k) => (k === 'now' ? ahora : T[k]),
+  set: (T, k, v) => { if (k === 'now') ahora = v; else T[k] = v; return true; },
 });
 '''
 
@@ -152,9 +154,9 @@ def _auto():
              "d.datetime.utcnow().year,time.strftime('%Y',time.gmtime()),isinstance(a-d.timedelta(days=1),d.datetime),isinstance(d.datetime(2026,1,1).date(),d.date))")
         r = subprocess.run([sys.executable, '-c', c], env=e, capture_output=True, text=True).stdout.split()
         ok(r == ['2027', '2026', '2027', '2027', 'True', 'True'], 'Python cree que es la noche del 31: 2027 en UTC y 2026 en el este', r)
-        c = "const a=new Date();console.log(a.getUTCFullYear(),new Date(Date.now()).getUTCMonth(),new Date(0).getUTCFullYear(),a instanceof Date,Date.UTC(2020,0,1))"
+        c = "const a=new Date();console.log(a.getUTCFullYear(),new Date(Date.now()).getUTCMonth(),new Date(0).getUTCFullYear(),a instanceof Date,Date.UTC(2020,0,1),(Date.now=()=>5,Date.now()))"
         r = subprocess.run(['node', '-e', c], env=e, capture_output=True, text=True).stdout.split()
-        ok(r == ['2027', '0', '1970', 'true', '1577836800000'], 'y Node también, sin tocar las fechas que se le dan', r)
+        ok(r == ['2027', '0', '1970', 'true', '1577836800000', '5'], 'y Node también, sin tocar las fechas que se le dan ni la hora que pone una prueba', r)
     return 1 if mal else 0
 
 
