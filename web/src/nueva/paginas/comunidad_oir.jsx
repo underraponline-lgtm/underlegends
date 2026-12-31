@@ -1,14 +1,16 @@
 // La ventana de Comunidad para escuchar un evento y para ver lo que subió la gente, sin salir de la página (`.cm-rep`).
 // El audio es el de Eventos: la lista pública (`useLista()`), las batallas de cada evento (`useGrabados()`, `filasDe()`) y
-// el reproductor único de `eventos_grabaciones.jsx` (`tocar()`, `alternar()`, `callar()`). Qué se oye entero y qué en
+// el reproductor único de `sonando.js` (`tocar()`, `alternar()`, `callar()`). Qué se oye entero y qué en
 // adelanto lo decide el Worker. Los videos son las promos del muro: un Short de YouTube tiene imagen vertical (`oar2.jpg`).
 // ⚠️ Quién pasó en cada batalla no viene con la grabación: esa línea del artifact no se dibuja.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { quienMira } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
 import { Boton } from '../piezas.jsx';
-import { escena, ladoTxt, mmss, nombreLl, nombreSv } from './eventos_util.jsx';
-import { alternar, callar, enOrden, quienId, rondaTxt, tocar, useAvance, useSonando } from './eventos_grabaciones.jsx';
+import { escena, ladoTxt, mmss, nombreLl, nombreSv, rondaTxt } from './eventos_util.jsx';
+import { enOrden, quienId } from './eventos_grabaciones.jsx';
+import { BotonJuega, Gustos, Linea, Pasos, Reloj } from './mandos.jsx';
+import { alternar, callar, largoDe, teclas, tocar, useSonando } from './sonando.js';
 import { Img, cls } from './comunidad_util.jsx';
 
 const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor" /></svg>;
@@ -32,12 +34,6 @@ function Ventana({ alCerrar, children }) {
   );
 }
 
-const largoDe = (y) => (y ? (y.previa ? y.durp : y.dur) || 0 : 0);
-function Linea({ y }) {
-  const t = useAvance();
-  const d = largoDe(y);
-  return <div className="lin"><u><i style={{ width: (d ? Math.min(100, (t / d) * 100) : 0) + '%' }} /></u><span>{mmss(t)} de {mmss(d)}</span></div>;
-}
 
 /** Escuchar un evento: sus batallas, seguidas. `ll`: el número de la llave */
 export function OirEvento({ liga, ll, sv, nombre, alCerrar }) {
@@ -53,7 +49,7 @@ export function OirEvento({ liga, ll, sv, nombre, alCerrar }) {
   const arranco = useRef(false);
   // suena la primera apenas llegan (el toque que abrió la ventana es el permiso del navegador)
   useEffect(() => { if (xs.length && !arranco.current) { arranco.current = true; tocar(ll, titulo, xs); } }, [xs.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => callar(), []);
+  useEffect(() => { window.addEventListener('keydown', teclas); return () => { window.removeEventListener('keydown', teclas); callar(); }; }, []);
   const y = mia && S.y ? S.y : xs[0] || null;
   const on = mia && S.on;
   return (
@@ -69,9 +65,9 @@ export function OirEvento({ liga, ll, sv, nombre, alCerrar }) {
         {xs.length ? (
           <>
             <div className="ctl2">
-              <button type="button" className="go2" aria-label={on ? 'Pausa' : 'Escuchar'} onClick={() => (mia ? alternar() : tocar(ll, titulo, xs))}>{on ? <Pausa /> : <Play />}</button>
               <div className="ahora">{y ? <><b>{rondaTxt(y.ronda)}</b><strong className="gr">{(y.nombres || []).map((n, i) => <span key={i}>{i ? <i> contra </i> : null}{ladoTxt(liga, n)}</span>)}</strong></> : null}</div>
-              <Linea y={y} />
+              <div className="rp-t"><Linea y={y} quieta={!mia} /><Reloj y={y} quieta={!mia} /></div>
+              <div className="cm-ma"><Pasos S={S} quieta={!mia} medio={<BotonJuega S={S} quieta={!mia} alTocar={() => (mia ? alternar() : tocar(ll, titulo, xs))} />} /><Gustos S={S} /></div>
             </div>
             <ol>
               {xs.map((b) => (

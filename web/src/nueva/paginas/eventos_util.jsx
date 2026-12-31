@@ -306,3 +306,9 @@ export function usePerfilesLiga() {
   }, []);
   return p;
 }
+
+// ── una batalla grabada
+const RONDA = { dieciseisavos: 'Dieciseisavos', octavos: 'Octavos', cuartos: 'Cuartos', semifinales: 'Semifinal', semifinal: 'Semifinal', tercer: 'Tercer puesto', final: 'Final' };
+export const rondaTxt = (r) => RONDA[String(r || '').toLowerCase()] || r || '';
+/** «A vs B», con el nombre de la Liga de cada uno si se sabe quién es */
+export const vsTxt = (y, liga) => (y.nombres || []).map((n) => ladoTxt(liga, n)).join(' vs ');

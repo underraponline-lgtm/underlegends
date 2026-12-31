@@ -14,7 +14,7 @@ import { ponBarraEn } from '../barra.jsx';
 import { Cara, Escudo, Hoja, useLiga } from '../piezas.jsx';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { entrar } from './cuenta_util.jsx';
-import { callar } from './eventos_grabaciones.jsx';
+import { anotaIbas, callar, ibasEn } from './sonando.js';
 import { RONDAS, alternarFuego, alternarGuardado, alternarMenos, dur, enYoutube, eventoDe, fechaTxt, junta, marcarVisto, miniatura, nivel, partir, subDe, useAngosta } from './videos_datos.jsx';
 
 const ORIGEN_YT = 'https://www.youtube-nocookie.com';
@@ -101,12 +101,15 @@ export function Carta({ x, visto, z, ahora, abrir }) {
 }
 
 // ── el reproductor de YouTube: un marco, por postMessage ──
-function useYT({ alTerminar }) {
+function useYT({ alTerminar, recuerda = false }) {
   const marco = useRef(null);
   const listo = useRef(false);
   const cola = useRef([]);
   const actual = useRef('');
   const reloj = useRef(0);
+  // por dónde va, según YouTube: para seguir donde quedaste y para las teclas
+  const va = useRef({ t: 0, d: 0, on: false, anoto: 0 });
+  const anota = () => { if (recuerda && actual.current && va.current.t) anotaIbas('yt-' + actual.current, va.current.t, va.current.d); };
   const fin = useRef(alTerminar);
   // cuánto se miró de cada uno, para el orden de los shorts y los números de la Liga (../../mira.js)
   const mira = useRef({ v: '', desde: 0, seg: 0, fin: false });
@@ -137,6 +140,10 @@ function useYT({ alTerminar }) {
         cola.current.splice(0).forEach(([f, a]) => manda(f, a));
       }
       const st = d.event === 'onStateChange' ? d.info : (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number' ? d.info.playerState : null);
+      const f = d.info || {};
+      if (typeof f.duration === 'number' && f.duration) va.current.d = f.duration;
+      if (typeof f.currentTime === 'number') { va.current.t = f.currentTime; if (va.current.on && Date.now() - va.current.anoto > 5000) { va.current.anoto = Date.now(); anota(); } }
+      if (st != null) { va.current.on = st === 1; if (st === 2) anota(); }
       if (st === 1) {
         const v = actual.current;
         if (mira.current.v !== v) { cierra(); mira.current.v = v; }
@@ -155,7 +162,8 @@ function useYT({ alTerminar }) {
     const w = marco.current && marco.current.contentWindow;
     if (w) w.postMessage(JSON.stringify({ event: 'listening', id: 'vd', channel: 'widget' }), ORIGEN_YT);
   };
-  const src = vid ? ORIGEN_YT + '/embed/' + encodeURIComponent(vid) + '?enablejsapi=1&autoplay=1&playsinline=1&rel=0&modestbranding=1'
+  const iba = useRef(0);
+  const src = vid ? ORIGEN_YT + '/embed/' + encodeURIComponent(vid) + '?enablejsapi=1&autoplay=1&playsinline=1&rel=0&modestbranding=1' + (iba.current ? '&start=' + iba.current : '')
     + (nacioMudo ? '&mute=1' : '') + (ajx().cc ? '&cc_load_policy=1&cc_lang_pref=es' : '') + '&origin=' + encodeURIComponent(location.origin) : '';
   return {
     mudo,
@@ -165,14 +173,17 @@ function useYT({ alTerminar }) {
     poner(v, solo = false) {
       callar();
       clearTimeout(reloj.current);
-      if (v !== actual.current) cierra();
-      actual.current = v;
-      if (!vid) { listo.current = false; cola.current = []; setNacioMudo(!!solo); setMudo(!!solo); setVid(v); return; }
-      manda('loadVideoById', [v]);
+      if (v !== actual.current) { anota(); cierra(); }
+      actual.current = v; va.current = { t: 0, d: 0, on: false, anoto: 0 };
+      const sigue = recuerda ? ibasEn('yt-' + v) : 0;
+      if (!vid) { iba.current = sigue; listo.current = false; cola.current = []; setNacioMudo(!!solo); setMudo(!!solo); setVid(v); return; }
+      manda('loadVideoById', sigue ? [v, sigue] : [v]);
     },
+    alternar() { manda(va.current.on ? 'pauseVideo' : 'playVideo'); },
+    brinca(s) { const t = Math.max(0, va.current.t + s); va.current.t = t; manda('seekTo', [t, true]); },
     volumen(n) { manda('setVolume', [n]); if (n) { manda('unMute'); setMudo(false); } else { manda('mute'); setMudo(true); } },
     sonido(on) { manda(on ? 'unMute' : 'mute'); setMudo(!on); },
-    quitar() { cierra(); clearTimeout(reloj.current); actual.current = ''; listo.current = false; cola.current = []; setVid(''); },
+    quitar() { anota(); cierra(); clearTimeout(reloj.current); actual.current = ''; listo.current = false; cola.current = []; setVid(''); },
   };
 }
 
@@ -324,12 +335,25 @@ function QuienGano({ x }) {
  * elegido por la página. `alSv`: qué hacer al tocar el servidor (buscar todo lo suyo).
  */
 export function VentanaVideo({ v, mios, ahora, alCerrar, abrir, alSv }) {
-  const yt = useYT({});
+  const yt = useYT({ recuerda: true });
   const x = v && v.x;
   const id = x ? x.i : '';
   useEffect(() => {
     if (id) yt.poner(id, !!(v && v.solo)); else yt.quitar();
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // las teclas de siempre, fuera del marco de YouTube (adentro ya tiene las suyas)
+  const mando = useRef(yt); mando.current = yt;
+  useEffect(() => {
+    if (!id) return undefined;
+    const f = (e) => {
+      const n = (e.composedPath && e.composedPath()[0]) || e.target, k = e.key.toLowerCase(), y = mando.current;
+      if (e.ctrlKey || e.metaKey || e.altKey || (n && n.closest && n.closest(k === ' ' ? 'input,textarea,select,button,a' : 'input,textarea,select'))) return;
+      const h = { ' ': y.alternar, k: y.alternar, arrowleft: () => y.brinca(-5), arrowright: () => y.brinca(5), j: () => y.brinca(-10), l: () => y.brinca(10), m: () => y.sonido(y.mudo) }[k];
+      if (h) { e.preventDefault(); h(); }
+    };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, [id]);
   return (
     <Hoja abierta={!!x} alCerrar={alCerrar} className="vd-vh" etiqueta={x ? 'Video: ' + nombreDe(x) : 'Video'}>
       {x ? (

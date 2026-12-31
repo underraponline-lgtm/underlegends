@@ -46,6 +46,8 @@ export function useLetraMia() {
   return i;
 }
 const guardarLetra = (i) => { try { localStorage.setItem('lg:letra', String(i)); } catch (e) { /* queda sólo por ahora */ } W.dispatchEvent(new Event('lg:letra')); };
+// la que elegiste en otro dispositivo (sync_cuenta.js)
+if (W.addEventListener) W.addEventListener('lg:ui', (e) => { if (Array.isArray(e.detail) && e.detail.includes('lg:letra')) W.dispatchEvent(new Event('lg:letra')); });
 
 const LETRAS = [['New Rocker', 400], ['Sedgwick Ave Display', 400], ['Rubik Wet Paint', 400], ['Metal Mania', 400]];
 const letra = ([f, w]) => ({ fontFamily: "'" + f + "'", fontWeight: w, fontStretch: '100%', textTransform: 'none' });

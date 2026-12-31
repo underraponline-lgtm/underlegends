@@ -113,7 +113,7 @@ const DONDE_C = { aro: 'Tu foto', deco: 'Tu foto', nom: 'Tu nombre', perfil: 'Tu
 /** Dónde se ve una pieza, en una frase («En tu tarjeta de Temporada») o corto («Tu tarjeta») */
 export function donde(p, corto) {
   if (!p) return '';
-  if (p.c === 'carta') return corto ? 'Tu tarjeta' : 'En tu tarjeta de ' + CARTA_FX_N[cartaDeFx(p)];
+  if (p.c === 'carta') return corto ? 'Tu tarjeta' : 'En tu tarjeta ' + (cartaDeFx(p) === 'competitivo' ? 'del Competitivo' : 'de ' + CARTA_FX_N[cartaDeFx(p)]);
   return (corto ? DONDE_C[p.c] : DONDE[p.c]) || '';
 }
 

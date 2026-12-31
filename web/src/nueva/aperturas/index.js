@@ -153,7 +153,7 @@ export function mostrarDrops(host, cola0, op = {}) {
     const R = Array.isArray(j.dentro) ? j.dentro : await Promise.all(adentro.map((y) => pedir(y.id)));
     let faltan = 0;
     for (let i = 0; i < adentro.length; i += 1) {
-      if (R[i] && R[i].ok) { anota(R[i]); const F = await fichas(adentro[i], R[i]); L.push(...(F.length > 2 ? junta(F, 2) : F)); } else faltan += 1; // eslint-disable-line no-await-in-loop
+      if (R[i] && R[i].ok) { anota(R[i]); const F = await fichas(adentro[i], R[i]); L.push(...F); } else faltan += 1; // eslint-disable-line no-await-in-loop
     }
     if (j.titulo) L.unshift(fTitulo(Math.min(4, c + 1), j.titulo));
     (Array.isArray(j.ya) ? j.ya : []).forEach((s) => L.push({ id: 'G', r: 2, n: es(s), k: 'Ya los abriste', et: 'Incluido', h: 0.77, img: R2 + 'dr-star.webp' }));
@@ -217,7 +217,7 @@ export function mostrarDrops(host, cola0, op = {}) {
       /* eslint-enable no-await-in-loop */
       if (!L.length) return null;
       if (hechos < n) L.push(fGuardados(n - hechos, huevo));
-      const F = corta(junta(L, 12));
+      const F = corta(junta(L, W.innerHeight < 640 ? 9 : 12));   // en una pantalla baja, doce quedan debajo de los botones
       return { r: mejor(F), n: F.length, ps: F, ...botones(F) };
     } });
   }

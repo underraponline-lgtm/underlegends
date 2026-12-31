@@ -17,7 +17,8 @@ import { DIAS_PLURAL, W, aDonde, armarCal, colorSv, conEscena, conPuesto, copiar
 import { BotonAnotar, VentanaAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { AltoFijo } from '../alto.jsx';
 import { PorPartes, cuandoEste } from '../partes.jsx';
-import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
+import { Grabaciones } from './eventos_grabaciones.jsx';
+import { BarraSonando } from './reproductor.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
 import { Horas } from './eventos_horas.jsx';
 import { useAncha } from './comunidad_util.jsx';

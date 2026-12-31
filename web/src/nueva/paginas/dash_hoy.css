@@ -3,4 +3,8 @@
 @media(hover:none),(max-width:900px){#sfm .dh-det{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 #sfm .dh-ls{display:grid;gap:10px;font-size:17px;line-height:1.45;margin-bottom:16px}
 #sfm .dh-ls button{font-weight:800;text-decoration:underline;text-decoration-color:var(--m);text-underline-offset:4px;min-height:30px}
-#sfm .dh-aj{grid-column:1/-1;font-size:17px;line-height:1.4}
+/* «Gente no es de tu rol»: va en la columna de lo de hoy. A lo ancho empujaba todo lo demás a la columna del menú, de 190 px (31/12/2026) */
+#sfm .dh-aj{grid-column:2;font-size:17px;line-height:1.4}
+#sfm .dh-aj+.sf-pc{grid-column:2}
+#sfm .sf-na:has(+.dh-aj){grid-row:1/span 2}
+@media(max-width:1180px){#sfm .dh-aj,#sfm .dh-aj+.sf-pc{grid-column:1}#sfm .sf-na:has(+.dh-aj){grid-row:auto}}

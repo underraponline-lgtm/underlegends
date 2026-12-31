@@ -13,7 +13,7 @@ import { tusVideos } from '../../tu_video.jsx';
 import { usarCss } from '../../css.js';
 import { Boton, Escudo } from '../piezas.jsx';
 import { Tiras, Ventana } from '../ventana.jsx';
-import { quiereCamino, unaPorDia } from '../una_dia.js';
+import { cerrarLaDeHoy, quiereCamino, unaPorDia, useCuentaLeida } from '../una_dia.js';
 import { cargaTapa } from '../../tapa.js';
 import { pedirRef } from '../../referidos.js';
 import css from './lobby_paso.css?inline';
@@ -86,6 +86,7 @@ export function VentanaPaso({ liga, ir, dc, P, d, alCerrar }) {
     if (d.que === 'video') guarda('lg:tuvideo-visto', lee('lg:tuvideo-visto', []).filter((x) => !d.vs.some((v) => v.rid === x)).concat(d.vs.map((v) => v.rid)).slice(-300));
     else if (d.que === 'nivel') guarda('lg:pase-visto', { temp: P.temp, n: P.nivel });
     else guarda(VISTO, lee(VISTO, []).concat(d.id).slice(-60));
+    cerrarLaDeHoy();
     alCerrar();
   };
   const va = (r) => () => { cerrar(); ir(r); };
@@ -156,7 +157,7 @@ export function LoQuePaso({ liga, ir, dc, P, alSaber }) {
   const k = dc && dc.clave;
   const [d, setD] = useState(undefined);
   const [abre, setAbre] = useState(false);
-  const listo = !!liga.muroListo && P !== undefined;
+  const sabe = useCuentaLeida(), listo = !!liga.muroListo && P !== undefined && sabe;
   const que = useMemo(() => (k && listo && !quiereCamino() ? loQuePaso({ liga, k, P }) : null), [liga, k, P, listo]);
   // se decide una vez por visita, con todo en la mano; si algo no llega en 6 segundos, hoy no salta
   useEffect(() => {

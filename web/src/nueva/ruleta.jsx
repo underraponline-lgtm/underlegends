@@ -7,11 +7,12 @@ import { cobrarRacha } from '../racha.js';
 import camino from './camino.css?inline';
 import css from './ruleta.css?inline';
 import { RC, RD } from './ruleta_partes.js';
-import { Semana } from './semana.jsx';
 import { quieto } from '../anima.js';
+import { mudo } from '../sonidos.js';
 
 const pt = (a, q) => { const w = (a * Math.PI) / 180; return (128 + q * Math.sin(w)).toFixed(1) + ' ' + (128 - q * Math.cos(w)).toFixed(1); };
-const son = () => { try { return localStorage.getItem('lg:rul-son') !== '0'; } catch (e) { return true; } };
+// con «Sonidos» apagado en Ajustes no suena, y el botón de acá lo dice
+const son = () => { if (mudo()) return false; try { return localStorage.getItem('lg:rul-son') !== '0'; } catch (e) { return true; } };
 
 // ── el sonido: el tic de la aguja y el acorde de ganar, hechos aquí (nada que bajar) ──
 let AC = null;
@@ -34,7 +35,8 @@ function papelitos(w, x, y, n) {
   }
 }
 
-export function Ruleta({ liga, R, alCerrar }) {
+/** `alDrop(el)`: abrir los Drops, si le tocó uno */
+export function Ruleta({ liga, R, alCerrar, alDrop }) {
   usarCss('n-camino', camino);
   usarCss('n-ruleta', css);
   const d = useRef(null), disco = useRef(null), aguja = useRef(null), vivo = useRef(true);
@@ -72,7 +74,16 @@ export function Ruleta({ liga, R, alCerrar }) {
     requestAnimationFrame(paso);
   };
   const v = gi < 0 ? null : RD[gi], n = (R.racha && R.racha.actual) || 0, h = Math.min(n, 7), H = R.hito;
-  const sonido = () => { const x = !so; setSo(x); try { localStorage.setItem('lg:rul-son', x ? '1' : '0'); } catch (e) { /* vale para ahora */ } };
+  const sonido = () => {
+    const x = !so;
+    setSo(x);
+    try { localStorage.setItem('lg:rul-son', x ? '1' : '0'); } catch (e) { /* vale para ahora */ }
+    // prenderlo acá con todo en silencio en Ajustes: es lo que está pidiendo
+    if (x && mudo()) import('./paginas/cuenta_util.jsx').then((m) => m.guardarAjustes({ mudo: undefined })).catch(() => {});
+    if (x) { ac(); setTimeout(() => tic(0.6), 60); }
+  };
+  // terminado, el botón grande sirve para algo: abrir el Drop que tocó, o salir. Antes quedaba apagado en «Vuelve mañana»
+  const sigue = (e) => { if (!cobro) { gira(); return; } const el = v === 0 && alDrop ? e.currentTarget : null; cerrar(); if (el) alDrop(el); };
   return (
     <dialog className="gw cnv" ref={d} aria-label="La ruleta de hoy" onClose={alCerrar} onClick={(e) => { if (e.target === d.current) cerrar(); }}>
       {r2 ? <img className="gw-f" alt="" src={r2 + '/web/escena.webp'} /> : null}
@@ -101,11 +112,10 @@ export function Ruleta({ liga, R, alCerrar }) {
           <div className="gr-r" aria-live="polite">
             <h2>{girando ? 'Suena…' : cobro ? (v === null ? 'Ya giraste hoy' : v ? <>Te tocaron<em>{v}</em></> : <>Te tocó<em>un Drop</em></>) : 'Gira y gana'}</h2>
             <p>{girando ? 'A ver dónde cae la aguja.' : cobro ? (v ? 'Puntos de Tienda. Ya están contigo. ' : v === 0 ? 'Ya está con los tuyos. ' : '') + 'Mañana giras otra vez.' : 'Todas las partes son iguales y todas traen algo.'}</p>
-            <button type="button" className="gw-b" disabled={girando || cobro} onClick={gira}>{cobro ? 'Vuelve mañana' : 'Girar'}</button>
+            <button type="button" className="gw-b" disabled={girando} onClick={sigue}>{cobro ? (v === 0 && alDrop ? 'Abrir el Drop' : 'Listo') : 'Girar'}</button>
             {msg ? <p role="status">{msg}</p> : null}
             <ol className="gr-s" aria-label={n + ' días seguidos'}>{[1, 2, 3, 4, 5, 6, 7].map((k) => <li key={k} className={k <= h ? 'si' : k === h + 1 && !cobro ? 'hoy' : undefined}>{k}</li>)}</ol>
             <p style={{ fontSize: 17 }}>{n ? 'Llevas ' + n + (n === 1 ? ' día seguido.' : ' días seguidos.') : 'Hoy es tu primer día.'}{H ? ' A los ' + H[0] + ' te llevas ' + String(H[1]).replace(/\B(?=(\d{3})+$)/g, '.') + ' Puntos de golpe.' : ''}</p>
-            <Semana />
           </div>
         </div>
       </div>

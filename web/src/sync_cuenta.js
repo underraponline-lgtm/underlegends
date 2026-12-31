@@ -78,6 +78,24 @@ function unirTuto(a, b) {
   if ('pista' in A) o.pista = A.pista; else delete o.pista;
   return JSON.stringify(o);
 }
+// 📅 lo de hoy (`{dia, …}`): el día más nuevo; si es el mismo, lo de los dos (`{dia, k: [lo visto]}`, `{dia, que, cerrada}`)
+function deHoy(a, b) {
+  const A = js(a), B = js(b);
+  if (!esObj(A)) return b;
+  if (!esObj(B)) return a;
+  if (A.dia !== B.dia) return String(A.dia || '') > String(B.dia || '') ? a : b;
+  const o = Object.assign({}, B, A);
+  if (Array.isArray(A.k) && Array.isArray(B.k)) o.k = [...new Set(A.k.concat(B.k))].slice(0, 200);
+  if (A.cerrada || B.cerrada) o.cerrada = 1;
+  return JSON.stringify(o);
+}
+// 🆕 la versión que ya viste: la más nueva. «999.99» es la de quien entró por `/en` (no se le cuenta nada): no sale de ese navegador
+const sinFin = (s) => (/^"?999/.test(String(s)) ? '' : s);
+function versionNueva(a, b) {
+  if (!sinFin(a)) return b;
+  if (!sinFin(b)) return a;
+  return String(js(a) || '').localeCompare(String(js(b) || ''), 'es', { numeric: true }) >= 0 ? a : b;
+}
 // el aviso de la página que cerraste («texto|hasta»): el de fecha más nueva
 const hastaDe = (s) => Date.parse(String(s || '').split('|').pop()) || 0;
 
@@ -94,11 +112,87 @@ export const REGLAS = {
   'lg:db-pospuesto': unionObj,
   // 🎬 los «tu batalla ya tiene video» que ya te mostramos (web/src/tu_video.jsx, 25/11/2026): no te salen en otro dispositivo
   'lg:tuvideo-visto': unionReciente(300),
+  // 🪟 LAS VENTANAS Y AVISOS DE LA PÁGINA NUEVA QUE YA CERRASTE (31/12/2026, Dlx: «si le di X a un pop up, que ese mismo no
+  // aparezca cuando abra sesión en el mismo dispositivo o en otro»): lo que te pasó, la del día, lo cerrado para siempre
+  // (`cerrada()` de nueva/una_dia.js), la última hora, la versión contada, el aviso de prueba y las guías leídas
+  'lg:paso-visto': unionReciente(60),
+  'lg:lobby-sola': deHoy,
+  'lg:cerradas': unionObj,
+  'lg:lobby-uh': deHoy,
+  'lg:cambios': versionNueva,
+  'lg:prueba-no': (a) => a,
+  'lg:guia-vistas': unionLista(200),
+  'lg:db-chats': unionReciente(300),
   // 🎬 los reels y videos vistos (25/11/2026, Dlx: «lo visto, que no me aparezca», y a «¿que siga a tu cuenta?»: «Sí,
   // hazlo»). La última: si no entra todo en `UI_MAX`, es la primera que se recorta (ver `RECORTABLE`)
   'lg:reels-vistos': unionReciente(1500),
   'lg:db-logs': unionLista(400),
 };
+// 🎛️ LO QUE ELIGES (31/12/2026, Dlx: «que los botones cumplan su función y que guarden esas funciones: si guardo el idioma en inglés
+// y cierro la aplicación, que lo deje en inglés»): el idioma, los ajustes, el tema, el sonido, lo guardado. Acá «lo visto en
+// cualquiera queda visto» no sirve: prender y apagar valen lo mismo. Gana EL ÚLTIMO CAMBIO, y para saber cuál fue cada navegador
+// se acuerda de lo que había la última vez que se puso de acuerdo con la cuenta (`BASE`, clave por clave): lo que cambió acá
+// desde entonces sube; lo que cambió en otro dispositivo baja. La primera vez, lo que este navegador ya tenía elegido se queda.
+//   'v'  un valor  ·  'o'  un objeto, ajuste por ajuste  ·  'l'  una lista (lo que sumaste y lo que sacaste)
+export const ELIGE = {
+  'lg:lang': 'v', 'lg:ajustes': 'o', 'lg:ajx': 'o', 'lg:ulaya': 'v', 'lg:letra': 'v', 'lg:subtitulos': 'v', 'lg:oir': 'o',
+  'lg:rul-son': 'v', 'lg:drops-sonido': 'v', 'ra:vista': 'v', 'lg:ev-ver': 'v', 'ul:copa': 'v', 'lg:tienda-meta': 'v',
+  'lg:prob-cerro': 'v', 'lg:prob-chica': 'v', 'lg:camino-v': 'v', 'lg:plaza-vista': 'v', 'lg:sorteo-visto': 'v', 'lg:reels-menos': 'l', 'lg:reels-guardados': 'l', 'lg:reels-fuego': 'l',
+};
+// lo que es de este aparato y no tuyo: con qué internet está y a qué volumen suena
+const DE_AQUI = { 'lg:ajx': ['datos', 'solos', 'lado', 'vol'], 'lg:oir': ['vol'] };
+const BASE = 'lg:ui-base';
+const LISTA_MAX = 300;
+const leeBase = () => { try { const x = js(localStorage.getItem(BASE)); return esObj(x) ? x : {}; } catch (e) { return {}; } };
+const nada = (x) => x === undefined || x === null || x === '';
+
+/** Un valor: `[lo que queda acá, lo que va a la cuenta]`. `b`: `[lo de acá, lo de la cuenta]` de la última vez */
+function uno(a, c, b) {
+  const A = nada(a) ? '' : a, C = nada(c) ? '' : c;
+  // la cuenta no dice nada (nunca lo tuvo, o lo pisó una página vieja que no conoce esta clave): queda y sube lo de acá.
+  // Lo que se quitó viaja como `''`, que no es lo mismo
+  if (c === undefined) return [A, A];
+  if (!b) return A ? [A, C] : [C, C];
+  if (A !== (b[0] || '')) return [A, A];
+  return C !== (b[1] || '') ? [C, C] : [A, C];
+}
+function unaLista(a, c, b) {
+  const L = (x) => { const y = js(x); return Array.isArray(y) ? y : []; };
+  if (c === undefined) b = null;
+  const A = L(a), C = L(c), B = b ? L(b[0]) : [], hay = new Set(C);
+  const fuera = new Set(b ? B.filter((x) => !A.includes(x)) : []);
+  const out = C.filter((x) => !fuera.has(x)).concat(A.filter((x) => !hay.has(x) && (!b || !B.includes(x)))).slice(-LISTA_MAX);
+  const v = out.length ? JSON.stringify(out) : '';
+  return [v, v];
+}
+function unObjeto(k, a, c, b) {
+  const O = (x) => { const y = js(x); return esObj(y) ? y : {}; };
+  if (c === undefined) b = null;
+  const A = O(a), C = O(c), B0 = O(b && b[0]), B1 = O(b && b[1]), aqui = {}, alla = {}, fijas = DE_AQUI[k] || [];
+  const t = (x) => (x === undefined ? '' : JSON.stringify(x));
+  for (const s of new Set(Object.keys(A).concat(Object.keys(C), Object.keys(B0), Object.keys(B1)))) {
+    if (fijas.includes(s)) { if (s in A) aqui[s] = A[s]; continue; }
+    // la primera vez, el ajuste que la cuenta no tiene sube; después, que falte es que se quitó en otro dispositivo
+    const [x, y] = uno(t(A[s]), s in C ? t(C[s]) : b ? '' : undefined, b ? [t(B0[s]), t(B1[s])] : null);
+    if (x) aqui[s] = js(x);
+    if (y) alla[s] = js(y);
+  }
+  const f = (o) => (Object.keys(o).length ? JSON.stringify(o) : '');
+  return [f(aqui), f(alla)];
+}
+/** Lo que elegiste: `{aqui, sube, base}`. `''` es «lo quitó», y también viaja: si no, lo apagado volvería a prenderse */
+export function elegir(local, cuenta, base) {
+  const aqui = {}, sube = {}, nueva = {};
+  for (const k of Object.keys(ELIGE)) {
+    const a = local[k], c = cuenta && typeof cuenta[k] === 'string' ? cuenta[k] : undefined, b = Array.isArray(base[k]) ? base[k] : null;
+    if (nada(a) && c === undefined && !b) continue;
+    const [x, y] = ELIGE[k] === 'o' ? unObjeto(k, a, c, b) : ELIGE[k] === 'l' ? unaLista(a, c, b) : uno(a, c, b);
+    aqui[k] = x;
+    if (y || c !== undefined || b) sube[k] = y;
+    nueva[k] = [x, y];
+  }
+  return { aqui, sube, base: nueva };
+}
 const UI_MAX = 15500;
 // 🎬 las listas que, para entrar, suben sólo lo más nuevo (están en orden: lo más nuevo al final). Los vistos de Reels pueden
 // ser 1500 en el navegador (~21 mil letras) y no entrarían nunca enteros: suben los últimos que entren, hasta este tope
@@ -117,16 +211,16 @@ export function juntar(local, cuenta) {
 
 function leerLocal() {
   const out = {};
-  for (const k of Object.keys(REGLAS)) {
-    try { const v = localStorage.getItem(k); if (v != null) out[k] = v; } catch (e) { /* sin almacenamiento */ }
+  for (const k of Object.keys(REGLAS).concat(Object.keys(ELIGE))) {
+    try { const v = localStorage.getItem(k); if (v != null && !(k === 'lg:cambios' && !sinFin(v))) out[k] = v; } catch (e) { /* sin almacenamiento */ }
   }
   return out;
 }
-// lo que se sube: en el orden de `REGLAS`, mientras entre
+// lo que se sube: primero lo que elegiste (es poco), después el orden de `REGLAS`, mientras entre
 function paraSubir(ui) {
   const out = {};
   let largo = 2;
-  for (const k of Object.keys(REGLAS)) {
+  for (const k of Object.keys(ELIGE).concat(Object.keys(REGLAS))) {
     if (ui[k] == null) continue;
     let v = ui[k];
     const tam = (x) => JSON.stringify(k).length + JSON.stringify(x).length + 2;
@@ -149,18 +243,27 @@ function paraSubir(ui) {
 
 let leido = false;
 let subido = '';
+let CUENTA = {};   // lo último que se sabe que tiene la cuenta
+const guardaBase = (b) => { try { localStorage.setItem(BASE, JSON.stringify(b)); } catch (e) { /* la próxima vez se compara igual */ } };
+// quien mira la página como otra persona (Modo Mod) no cambia lo suyo
+const deVerdad = () => { try { return String((js(localStorage.getItem('lg:dc')) || {}).id || '') === String((W.DC || {}).id || ''); } catch (e) { return false; } };
 function subir(keepalive) {
-  if (!leido || !W.DC) return;
-  const ui = paraSubir(leerLocal());
+  if (!leido || !W.DC || !deVerdad()) return;
+  const local = leerLocal(), E = elegir(local, CUENTA, leeBase());
+  const ui = paraSubir(Object.assign({}, local, Object.fromEntries(Object.keys(ELIGE).map((k) => [k, E.sube[k]]))));
   const firma = JSON.stringify(ui);
   if (firma === subido || firma === '{}') return;
   subido = firma;
   try {
     fetch('/api/avisos/ui', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ui }), keepalive: !!keepalive })
-      .then((r) => { if (!r.ok) subido = ''; })
+      .then((r) => { if (!r.ok) { subido = ''; return; } CUENTA = Object.assign({}, CUENTA, ui); guardaBase(E.base); })
       .catch(() => { subido = ''; });
   } catch (e) { subido = ''; }
 }
+/** Elegiste algo: se sube enseguida */
+export const elegi = () => { try { W.dispatchEvent(new Event('lg:elegi')); } catch (e) { /* al minuto */ } };
+/** ¿Ya se sabe qué cerraste y qué elegiste en tus otros dispositivos? Sin cuenta, sí. Lo miran las ventanas que saltan solas */
+export const cuentaLeida = () => leido || !W.DC;
 
 // lo de la cuenta llegó (`usarMios()` de social.js): se junta, se escribe, se avisa y se sube si hace falta
 function llego(e) {
@@ -173,10 +276,24 @@ function llego(e) {
       try { localStorage.setItem(k, junto[k]); cambio = true; } catch (er) { /* sin almacenamiento */ }
     }
   }
-  // lo que ya está en la cuenta no se vuelve a subir
+  const E = elegir(local, cuenta, leeBase()), otras = [];
+  for (const k of Object.keys(E.aqui)) {
+    if (E.aqui[k] === (local[k] || '')) continue;
+    try { if (E.aqui[k]) localStorage.setItem(k, E.aqui[k]); else localStorage.removeItem(k); otras.push(k); } catch (er) { /* sin almacenamiento */ }
+  }
+  // lo que ya está en la cuenta no se vuelve a subir. Y lo que ésta no trae todavía se compara igual la próxima vez
+  CUENTA = cuenta;
+  if (Object.keys(E.sube).every((k) => E.sube[k] === (cuenta[k] || ''))) guardaBase(E.base);
   subido = JSON.stringify(paraSubir(cuenta || {}));
   leido = true;
-  if (cambio) { try { W.dispatchEvent(new Event('lg:ui')); } catch (er) { /* navegador viejo */ } }
+  if (otras.includes('lg:ajustes')) {
+    // `W.AJ` es de cuenta.js y lo leen por referencia: se le cambia lo de adentro
+    const aj = js(E.aqui['lg:ajustes'] || '{}') || {};
+    if (esObj(W.AJ)) { Object.keys(W.AJ).forEach((k) => { delete W.AJ[k]; }); Object.assign(W.AJ, aj); }
+    try { if (W.aplicarCalma) W.aplicarCalma(); if (W.repintarHoras) W.repintarHoras(); } catch (er) { /* al recargar */ }
+    try { W.dispatchEvent(new Event('lg:ajustes')); } catch (er) { /* navegador viejo */ }
+  }
+  if (cambio || otras.length) { try { W.dispatchEvent(new CustomEvent('lg:ui', { detail: otras })); } catch (er) { /* navegador viejo */ } }
   subir(false);
 }
 
@@ -185,7 +302,21 @@ if (W.addEventListener) {
   // ya había llegado antes de que esto cargara (`UI_CUENTA` de social.js)
   if (W.UI_CUENTA) llego({ detail: W.UI_CUENTA });
   // al salir de la cuenta, lo que sigue en este navegador ya no es de ella
-  W.addEventListener('lg:cuenta', () => { if (!W.DC) { leido = false; subido = ''; } });
+  W.addEventListener('lg:cuenta', () => { if (!W.DC) { leido = false; subido = ''; CUENTA = {}; try { localStorage.removeItem(BASE); } catch (e) { /* nada */ } } });
   setInterval(() => { if (!document.hidden) subir(false); }, 60000);
+  // ⏱️ lo que elegiste o cerraste, a los pocos segundos: quien deja la página abierta en la PC y toma el celular no espera el minuto. Lo
+  // que cambia todo el tiempo (los videos y las piezas vistas) sí espera: cada envío es una fila escrita
+  const LENTAS = ['lg:reels-vistos', 'lg:inv-visto', 'lg:lobby-uh', 'lg:tuto', 'lg:db-logs'];
+  const huella = () => { const x = leerLocal(), t = js(x['lg:tuto']) || {}; LENTAS.forEach((k) => { delete x[k]; }); return JSON.stringify([x, t.tour, t.tres]); };
+  let ant = '';
+  setInterval(() => {
+    if (document.hidden || !leido) return;
+    const h = huella();
+    if (h !== ant) { if (ant) subir(false); ant = h; }
+  }, 4000);
+  // lo elegido no espera el minuto: quien cierra la aplicación enseguida no lo pierde
+  let pronto = 0;
+  W.addEventListener('lg:elegi-ya', () => subir(true));
+  W.addEventListener('lg:elegi', () => { clearTimeout(pronto); pronto = setTimeout(() => subir(false), 2500); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) subir(true); });
 }

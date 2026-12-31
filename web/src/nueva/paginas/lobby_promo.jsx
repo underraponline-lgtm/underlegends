@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { cargaTapa } from '../../tapa.js';
 import { Boton, Cara, Escudo } from '../piezas.jsx';
-import { quiereCamino, unaPorDia } from '../una_dia.js';
+import { cerrada, cerrarLaDeHoy, cierra, quiereCamino, unaPorDia, useCuentaLeida } from '../una_dia.js';
 import { Ventana } from '../ventana.jsx';
 import { usePagadas } from '../historia_pago.jsx';
 
@@ -21,7 +21,7 @@ const dia = () => Math.floor((Date.now() - 5 * 3600000) / DIA);
 
 /** La promo de hoy, `{it, k, n, paga}` o `null` */
 export function promoDeHoy(liga, pagas, yo) {
-  const L = liga.muroLimpio().filter((it) => it.tipo === 'promo' && enlaceDe(it) && (it.vid || https(it.img)) && !(it.ks || []).includes(yo));
+  const L = liga.muroLimpio().filter((it) => it.tipo === 'promo' && !cerrada('promo:' + it.id) && enlaceDe(it) && (it.vid || https(it.img)) && !(it.ks || []).includes(yo));
   const de = (it, paga) => { const k = (it.ks || [])[0] || ''; return { it, k: k && liga.quienK(k) ? k : '', n: limpio((it.quien || [])[0] || it.de || ''), paga }; };
   const P = (pagas || []).filter((x) => x.q === 'tema').map((x) => L.find((it) => (it.ks || []).includes(x.k))).filter(Boolean), n = dia() + semilla(yo);
   if (P.length) return de(P[n % P.length], true);
@@ -68,7 +68,7 @@ export default function AlInicio({ liga, ir }) {
   const [que, setQue] = useState(''), [svs, setSvs] = useState(null), [abre, setAbre] = useState(false);
   // un día de cada tres, los servidores que buscan gente (a quien ya ayuda en uno, no)
   const toca = dia() % 3 === semilla(yo) % 3;
-  const lista = !!liga.muroListo, p = useMemo(() => (lista ? promoDeHoy(liga, pagas, yo) : null), [liga, lista, pagas, yo]);
+  const sabe = useCuentaLeida(), lista = !!liga.muroListo && sabe, p = useMemo(() => (lista ? promoDeHoy(liga, pagas, yo) : null), [liga, lista, pagas, yo]);
   useEffect(() => {
     if (!toca || !dc) { setSvs([]); return undefined; }
     let vivo = true;
@@ -82,7 +82,7 @@ export default function AlInicio({ liga, ir }) {
   }, [toca, liga]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (que || !lista || svs === null || quiereCamino()) return;
-    const x = toca && svs.length ? 'buscan' : p ? 'promo' : '';
+    const x = toca && svs.length && !cerrada('buscan:' + [...svs].sort().join()) ? 'buscan' : p ? 'promo' : '';
     if (x && unaPorDia(x)) setQue(x);
   }, [lista, svs, p, toca, que]);
   // detrás de la pantalla de carga no se abre, ni encima de otra ventana
@@ -95,6 +95,7 @@ export default function AlInicio({ liga, ir }) {
     return () => clearInterval(t);
   }, [que, abre]);
   if (!abre) return null;
-  const cerrar = () => { setAbre(false); setQue('ya'); };
+  // la ✕ vale para siempre, no por esta visita: volvía a salir cada vez que se abría la página ese día (31/12/2026)
+  const cerrar = () => { cierra(que === 'buscan' ? 'buscan:' + [...svs].sort().join() : 'promo:' + p.it.id); cerrarLaDeHoy(); setAbre(false); setQue('ya'); };
   return que === 'buscan' ? <Buscan liga={liga} ir={ir} L={svs} alCerrar={cerrar} /> : que === 'promo' && p ? <Promo liga={liga} ir={ir} p={p} alCerrar={cerrar} /> : null;
 }

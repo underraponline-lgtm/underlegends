@@ -73,7 +73,7 @@ export const abrirReal = (id, m) => (W.conCuenta ? W.conCuenta('/api/avisos/drop
 /** Varios en un pedido (hasta `DE_A_CUANTOS`): lo de cada uno, en su orden, o `null` si no se pudo */
 export const DE_A_CUANTOS = 20;
 export const abrirVarios = (ids) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { ids }) : Promise.resolve(null)).then((j) => (j && j.ok && Array.isArray(j.v) ? j.v : null));
-const refrescar = () => { E.va = false; pedirDrops(); };
+export const refrescar = () => { E.va = false; pedirDrops(); };
 
 // 🐣 LO DE LAS MISIONES PARA NUEVOS (17/11/2026, Dlx a la maqueta, «Tus elecciones»): los cofres de la pista se abren con
 // el mismo escenario, desde la pista misma, sin pasar por la ventana de los drops

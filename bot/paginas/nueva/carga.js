@@ -109,7 +109,7 @@
     // no lo pide: ahí manda su interruptor
     var mudoH = null, ses = function (t) { try { navigator.audioSession.type = t; } catch (e) { /* sin la API */ } };
     var fuerte = function () {
-      try { if (sessionStorage.getItem('ra:on') === '0') return; } catch (e) { /* sin guardar */ }
+      try { if (sessionStorage.getItem('ra:on') === '0' || (JSON.parse(localStorage.getItem('lg:ajx') || 'null') || {}).pausa) return; } catch (e) { /* sin guardar */ }
       if (navigator.audioSession) { ses('playback'); return; }
       if (mudoH || !/iP(hone|ad|od)/.test(navigator.userAgent)) return;
       try { mudoH = new Audio('/beats/silencio.wav'); mudoH.loop = true; mudoH.play().catch(function () { /* no deja */ }); } catch (e) { /* sin audio */ }

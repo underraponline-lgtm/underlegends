@@ -10,16 +10,15 @@ import { usarCss } from '../../css.js';
 import { quieto } from '../../anima.js';
 import { norm } from '../../liga.js';
 import { Cara, Tarjeta, useLiga } from '../piezas.jsx';
-import { alternar, largoDe, saltar, useAvance } from './eventos_grabaciones.jsx';
 import { conEscena, ladoTxt, mmss } from './eventos_util.jsx';
+import { Grande, Linea } from './mandos.jsx';
+import { agrandar, alternar, useAvance } from './sonando.js';
 import css from './eventos_escena.css?inline';
 
-const CADA = 5; // segundos de cada barrita de `calor`
-const POCAS = 10; // un adelanto de 30 segundos trae seis: son bloques, no dicen nada
 const YA = new Map();
 const claveDe = (y) => (y && y.det ? y.ev + '-' + y.k + '-' + y.nivel : '');
 /** El detalle de una grabación, una vez por visita. Los links vencen: por eso la clave no es el link */
-function useDetalle(y) {
+export function useDetalle(y) {
   const k = claveDe(y);
   const [d, set] = useState({ k: '', D: null });
   useEffect(() => {
@@ -48,7 +47,7 @@ const Lados = memo(({ liga, nombres, quien }) => {
     <div className={'eb-q' + (hay ? ' tu' : '') + (L.length > 2 ? ' mas' : '')}>
       {L.map((x) => Object.assign(x, { r: rotulo(x) })).map((x, i) => (
         <div className={'eb-g' + (hay && si(x) ? ' si' : '')} key={i}>
-          <span className="eb-t">{x.g.slice(0, cuantas).map((p, j) => { const q = liga.quien(p); return q && liga.cartaUrl(q.k, 'temporada') ? <Tarjeta key={j} k={q.k} chica lazy={false} /> : <Cara key={j} k={q ? q.k : ''} n={p} t={96} className="eb-k" />; })}</span>
+          <span className="eb-t">{x.g.slice(0, cuantas).map((p, j) => { const q = liga.quien(p); return q && liga.cartaUrl(q.k, 'temporada') ? <Tarjeta key={j + q.k} k={q.k} chica lazy={false} /> : <Cara key={j + p} k={q ? q.k : ''} n={p} t={96} className="eb-k" />; })}</span>
           <b className={x.r.length > 15 ? 'lar' : undefined}>{x.r}</b>
         </div>
       ))}
@@ -58,29 +57,28 @@ const Lados = memo(({ liga, nombres, quien }) => {
 });
 Lados.displayName = 'Lados';
 
-/** `y`: la batalla que suena. `on`: está sonando. `desde`: el segundo que pidió un link. `mudo`: hay otra barra para adelantar al lado */
-export function Escena({ sv, y, on, carga, desde = 0, mudo = false }) {
+/** `y`: la batalla que suena. `on`: está sonando. `desde`: el segundo que pidió un link. `mudo`: los mandos están al lado. `grande`: a toda la pantalla.
+ *  Tocar el escenario pausa y sigue; con dos toques se ve en grande */
+export function Escena({ sv, y, on, carga, desde = 0, mudo = false, grande = false }) {
   usarCss('n-escena', css);
   const liga = useLiga();
   const t = useAvance();
   const D = useDetalle(y);
   const [subs, setSubs] = useState(conSubs);
   const cambia = () => setSubs((v) => { try { localStorage.setItem(SUBS, v ? '0' : '1'); } catch (e) { /* sin almacenamiento */ } return !v; });
-  const turnos = (D && D.turnos) || [], letra = (D && D.letra) || [], calor = (D && D.calor) || [];
-  const iT = ultimo(turnos, t), iL = ultimo(letra, t), d = largoDe(y) || 1;
+  const turnos = (D && D.turnos) || [], letra = (D && D.letra) || [];
+  const iT = ultimo(turnos, t), iL = ultimo(letra, t);
   const quien = iT >= 0 ? norm(turnos[iT][1]) : '';
   // un renglón se va solo si después hay un rato sin letra
   const linea = subs && iL >= 0 && t - letra[iL][0] < 9 ? letra[iL][1] : '';
-  const barras = calor.slice(0, Math.max(1, Math.ceil(d / CADA))), tope = Math.max(4, ...barras), hayB = barras.length >= POCAS;
+  const toca = (e) => { if (!e.target.closest('button,input')) alternar(); };
   return (
-    <div className={'ev-esc' + (on && !quieto() ? ' va' : '')} style={conEscena(sv, 'linear-gradient(rgba(3,3,4,.5),rgba(3,3,4,.84)),')}>
+    // lo mismo está en los botones: tocar el escenario es sólo comodidad para el dedo y el ratón
+    <div className={'ev-esc' + (on && !quieto() ? ' va' : '') + (grande ? ' gra' : mudo ? ' mud' : '')} onClick={toca} onDoubleClick={() => { if (!grande) agrandar(true); }} style={conEscena(sv, 'linear-gradient(rgba(3,3,4,.5),rgba(3,3,4,.84)),')}>
       <Lados liga={liga} nombres={y.nombres || []} quien={quien} />
       <p className="eb-l" aria-hidden="true">{linea ? <span>{linea}</span> : null}</p>
-      {hayB || !mudo ? <div className="eb-c">
-        {hayB ? <span aria-hidden="true">{barras.map((c, i) => <i key={i} className={t >= i * CADA ? 'ya' : undefined} style={{ '--h': Math.round(14 + (c / tope) * 86) + '%' }} />)}</span> : <u style={{ '--p': Math.min(100, (t / d) * 100) + '%' }} />}
-        <input type="range" min="0" max={d} step=".5" value={Math.min(d, t)} aria-label="Ir a otro momento de la batalla" aria-hidden={mudo || undefined} tabIndex={mudo ? -1 : undefined}
-          title={hayB ? 'Las barras altas son donde más reaccionó la llamada' : undefined} onChange={(e) => saltar(Number(e.target.value))} />
-      </div> : null}
+      {mudo || grande ? null : <Linea y={y} calor={D && D.calor} />}
+      {grande ? null : <button type="button" className="eb-gr" aria-label="Verlo en grande" title="Verlo en grande" onClick={() => agrandar(true)}><Grande /></button>}
       {letra.length ? <button type="button" className="eb-cc" aria-pressed={subs} aria-label="Subtítulos automáticos" title="Subtítulos automáticos: pueden tener errores" onClick={cambia}>CC</button> : null}
       {on || carga ? null : <button type="button" className="eb-p" onClick={alternar}><span aria-hidden="true" />{desde && t < 1 ? 'Escuchar desde ' + mmss(desde) : t > 1 ? 'Seguir' : 'Escuchar'}</button>}
     </div>

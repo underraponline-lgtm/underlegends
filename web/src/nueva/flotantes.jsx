@@ -216,7 +216,9 @@ function Circulos({ liga, dc, ir, ruta, onRedes, lobby }) {
   // en la página de los Drops ya están todos a la vista: el círculo sobraba y tapaba uno
   if (nd && !(ruta && ruta.pagina === 'pase' && ruta.partes && ruta.partes[0] === 'drops')) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
   if (Cam) H.push({ id: 'dia', et: 'Tu camino', al: Cam.t + ', paso ' + Math.min(lleva + 1, Cam.P.length) + ' de ' + Cam.P.length, dib: <Chico C={Cam} />, n: Cam.P.some((x) => x.cobra) ? 1 : 0 });
-  else if (diaR) { const n = (Ra.racha && Ra.racha.actual) || 0; H.push({ id: 'dia', et: diaR[2] ? n + (n === 1 ? ' día' : ' días') : 'Gira', al: diaR[2] ? 'La ruleta de hoy: ya giraste' : 'La ruleta de hoy', dib: <RuletaChica />, n: diaR[2] ? 0 : 1 }); }
+  // 🎡 girada, se va hasta mañana (31/12/2026, Dlx: «una vez que la ruleta fue girada debería desaparecer, porque ya está reclamada»). Los días
+  // seguidos están en Tu cuenta
+  else if (diaR && !diaR[2]) H.push({ id: 'dia', et: 'Gira', al: 'La ruleta de hoy', dib: <RuletaChica />, n: 1 });
   const E = liga.pre ? null : ['x2', 'elegido', 'libre'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
@@ -276,7 +278,7 @@ function Circulos({ liga, dc, ir, ruta, onRedes, lobby }) {
       ) : null}
       {ven === 'sor' && So && So.sorteo ? <Sorteo liga={liga} S={So} entro={entro} alCerrar={() => setVen('')} /> : null}
       {ven === 'dia' && Cam ? <Camino liga={liga} dc={dc} C={Cam} ir={ir} onRedes={onRedes} alCerrar={() => setVen('')} /> : null}
-      {ven === 'dia' && !Cam && diaR ? <Ruleta liga={liga} R={Ra} alCerrar={() => setVen('')} /> : null}
+      {ven === 'dia' && !Cam && diaR ? <Ruleta liga={liga} R={Ra} alCerrar={() => setVen('')} alDrop={abrirPrimero} /> : null}
       {ven === 'enc' && enc ? <Encuesta liga={liga} E={enc} alCerrar={() => { setVen(''); setEnc(null); }} /> : null}
     </>
   );

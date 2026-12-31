@@ -5708,7 +5708,11 @@ export function creadaEn(id) {
 // 📱 LO VISTO O HECHO DE LA PÁGINA QUE SIGUE A TU CUENTA (23/11/2026): las claves de `localStorage` que se guardan por
 // cuenta (web/src/sync_cuenta.js tiene la misma lista y cómo se junta cada una) y el tope del total
 export const UI_CLAVES = ['lg:tuto', 'lg:pase-visto', 'lg:barra-pase', 'lg:inv-visto', 'lg:pub-visto', 'lg:ref_visto',
-  'lg:racha-fest', 'lg:aviso-cerrado', 'lg:db-logs', 'lg:db-pospuesto', 'lg:reels-vistos', 'lg:tuvideo-visto'];
+  'lg:racha-fest', 'lg:aviso-cerrado', 'lg:db-logs', 'lg:db-pospuesto', 'lg:reels-vistos', 'lg:tuvideo-visto',
+  // 🪟 las ventanas que cerraste y 🎛️ lo que elegiste (31/12/2026): el idioma, los ajustes, el sonido, lo guardado
+  'lg:paso-visto', 'lg:lobby-sola', 'lg:cerradas', 'lg:lobby-uh', 'lg:cambios', 'lg:prueba-no', 'lg:guia-vistas', 'lg:db-chats',
+  'lg:lang', 'lg:ajustes', 'lg:ajx', 'lg:ulaya', 'lg:letra', 'lg:subtitulos', 'lg:oir', 'lg:rul-son', 'lg:drops-sonido', 'ra:vista',
+  'lg:prob-cerro', 'lg:prob-chica', 'lg:ev-ver', 'ul:copa', 'lg:tienda-meta', 'lg:camino-v', 'lg:plaza-vista', 'lg:sorteo-visto', 'lg:reels-menos', 'lg:reels-guardados', 'lg:reels-fuego'];
 export const UI_MAX = 16000;
 /** `{clave: texto}` con claves de `UI_CLAVES` y textos: el JSON a guardar, o null */
 export function validarUi(ui) {
@@ -20537,10 +20541,16 @@ export class Avisos {
    */
   uiGuardar(d) {
     const quien = String(d.quien || '');
-    const v = validarUi(d.ui);
+    let v = validarUi(d.ui);
     if (!/^[0-9]{5,25}$/.test(quien) || !v) return { error: 'datos' };
     const ya = this.sql.exec('SELECT v FROM cuenta_ui WHERE quien = ?', quien).toArray()[0];
     if (ya && ya.v === v) return { ok: true, igual: true };
+    // 🪟 una pestaña vieja no conoce las claves nuevas y manda sin ellas: lo que no nombra se queda como estaba (31/12/2026)
+    if (ya) {
+      let junto = null;
+      try { junto = validarUi(Object.assign({}, JSON.parse(ya.v), JSON.parse(v))); } catch (e) { /* una fila rota se reemplaza */ }
+      if (junto) { if (junto === ya.v) return { ok: true, igual: true }; v = junto; }
+    }
     this.sql.exec('INSERT INTO cuenta_ui (quien, v, t) VALUES (?, ?, ?) ON CONFLICT(quien) DO UPDATE SET v = excluded.v, t = excluded.t',
       quien, v, Date.now());
     return { ok: true };

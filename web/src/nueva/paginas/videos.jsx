@@ -15,7 +15,7 @@ import { quienMira, siglaDe } from '../../liga.js';
 import { usarCss } from '../../css.js';
 import css from './videos.css?inline';
 import { Cara, Escudo, Foto, escena } from '../piezas.jsx';
-import { BarraSonando } from './eventos_grabaciones.jsx';
+import { BarraSonando } from './reproductor.jsx';
 import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, faltaCatalogo, fechaTxt, genteDe, llano, mil, partir, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
 import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, deFuente, nombreDe, videosDe } from './videos_piezas.jsx';
 import { usePantalla } from './videos_pantalla.js';

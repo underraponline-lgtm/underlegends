@@ -14,7 +14,7 @@ import css from './camino.css?inline';
 import flo from './flotantes.css?inline';
 import { Cara } from './piezas.jsx';
 import { faltan as faltanToques, pedirToques } from './toques.js';
-import { cerrarLaDeHoy, unaPorDia } from './una_dia.js';
+import { cerrarLaDeHoy, unaPorDia, useCuentaLeida } from './una_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const min = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -179,9 +179,9 @@ export function Camino({ liga, dc, C, ir, onRedes, alCerrar }) {
 
 /** Se abre sola en el Lobby la primera vez, y cada vez que avanzó una parada (una ventana por día: `unaPorDia()`) */
 export function useSeAbre(C, v, lobby, abrir) {
-  const hay = !!C;
+  const hay = !!C, sabe = useCuentaLeida();
   useEffect(() => {
-    if (!hay || !lobby) return undefined;
+    if (!hay || !lobby || !sabe) return undefined;
     // 🧭 primero los tres toques (`toques.jsx`), que terminan en «Ver mi camino»: las dos cosas seguidas serían ruido
     const pide = () => abrir();
     W.addEventListener('lg:camino', pide);
@@ -192,7 +192,7 @@ export function useSeAbre(C, v, lobby, abrir) {
     if (vio === String(v) || !unaPorDia('camino')) return quita;
     const t = setTimeout(() => { try { localStorage.setItem('lg:camino-v', String(v)); } catch (e) { /* sin almacenamiento */ } cerrarLaDeHoy(); abrir(); }, 1400);
     return () => { clearTimeout(t); quita(); };
-  }, [hay, v, lobby]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hay, v, lobby, sabe]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 /** Lo de quien mira: `[camino, cuántas lleva]`, o `[null, 0]` */
 export function useCamino(dc) {

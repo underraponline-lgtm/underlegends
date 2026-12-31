@@ -165,6 +165,11 @@ const REGLAS = [
   ['Ver entero: ' + X, (m) => 'Watch in full: ' + m[1]],
   ['Anotarme: ' + X, (m) => 'Sign me up: ' + m[1]],
   [X + ', ver el evento', (m) => cola(m[1]) + ', see the event'],
+  // 🛍️ las piezas de la Tienda: su nombre sale del diccionario (31/12/2026)
+  [X + ' ya es tuya', (m, tr) => tr(m[1]) + ' is yours now'],
+  [X + ', es tuya', (m, tr) => tr(m[1]) + ', yours'],
+  [X + ', (\\d+) por ciento menos, (\\S+) puntos', (m, tr) => tr(m[1]) + ', ' + m[2] + ' percent off, ' + numeroIngles(m[3]) + ' points'],
+  [X + ', (\\S+) puntos', (m, tr) => tr(m[1]) + ', ' + numeroIngles(m[2]) + ' points'],
 ];
 /** «Konan, Valen y 3 más» → «Konan, Valen and 3 more» */
 function cola(t) {
@@ -178,7 +183,9 @@ function conReglas(t, dic) {
   const que = mes && (dic[mes[1]] || (/^(DJ|Host|Crew|Promo|Showman|Staff)$/.test(mes[1]) ? mes[1] : ''));
   if (que) return que + ' of ' + MESES[mes[2]];
   hechas = hechas || REGLAS.map(([r, f]) => [new RegExp('^' + r + '$', 'u'), f]);
-  for (const [r, f] of hechas) { const m = r.exec(t); if (m) return f(m); }
+  // el pedazo que es un nombre de los nuestros («Lluvia», «País · Chile»), en inglés si está; si no, como vino
+  const tr = (x) => dic[x] || x.split(' · ').map((y) => dic[y] || PAISES[y] || y).join(' · ');
+  for (const [r, f] of hechas) { const m = r.exec(t); if (m) return f(m, tr); }
   return null;
 }
 

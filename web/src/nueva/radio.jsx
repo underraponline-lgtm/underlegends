@@ -8,7 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
 import { cargaTapa } from '../tapa.js';
-import { ajx } from './ajustes_nueva.js';
+import { ajx, ponAjx } from './ajustes_nueva.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CN = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
@@ -140,10 +140,12 @@ const bajo = () => !chico() && W.innerHeight < 820;
 /** `chica`: sólo el círculo, sin que el nombre salga solo (páginas de trabajo: tapaba los campos) */
 export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [R, setR] = useState(null);
-  const [cn, setCn] = useState(() => (S('cn') == null ? ajx().canal || 0 : Number(S('cn')) || 0));
-  const [on, setOn] = useState(() => S('on') !== '0' && !(ajx().callado && S('on') !== '1'));
+  // 💾 pausarla, el canal y el volumen se guardan en tus ajustes (`pausa`, `canal`, `vol` de ajustes_nueva.js): antes duraban la visita, y al
+  // volver a abrir la página sonaba otra vez (31/12/2026, Dlx: «que los botones guarden esas funciones»)
+  const [cn, setCn] = useState(() => ajx().canal || 0);
+  const [on, setOn] = useState(() => !ajx().pausa && !(ajx().callado && S('on') !== '1'));
   const [toco, setToco] = useState(false);
-  const [vo, setVo] = useState(() => Number(S('vol')) || ajx().vol || 30);
+  const [vo, setVo] = useState(() => ajx().vol || 30);
   const [ab, setAb] = useState(false);
   const [aj, setAj] = useState(false);
   const [vi, setVi] = useState(() => L('vista') || '');
@@ -153,6 +155,14 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [Y, setY] = useState({ y: 22, su: true });
   const [, setTic] = useState(0);
   const n = useRef(null), re = useRef(0), qui = useRef(false);
+  // la que apagaste o cambiaste en otro dispositivo llega con la cuenta, un segundo después de abrir: si acá no la tocaste, manda eso
+  const tocada = useRef(false);
+  tocada.current = toco;
+  useEffect(() => {
+    const f = (e) => { if (tocada.current || !Array.isArray(e.detail) || !e.detail.includes('lg:ajx')) return; const x = ajx(); setCn(x.canal || 0); setOn(!x.pausa && !(x.callado && S('on') !== '1')); };
+    W.addEventListener('lg:ui', f);
+    return () => W.removeEventListener('lg:ui', f);
+  }, []);
 
   useEffect(() => {
     let vivo = true;
@@ -270,9 +280,10 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const r2 = liga.d && liga.d.r2;
   const fila = !rima && canal.c === 'canciones' ? liga.fila(s.quien) : null;
   const perfil = () => { if (fila && fila.k) ir('r/' + encodeURIComponent(fila.k)); else if (yt) W.open(yt, '_blank', 'noopener'); };
-  const prende = () => { const v = toco ? !on : true; despierta(); setToco(true); setOn(v); S('on', v ? 1 : 0); };
-  const elige = (j) => { despierta(); setToco(true); setCn(j); S('cn', j); setOn(true); S('on', 1); };
-  const volumen = (v) => { setVo(v); S('vol', v); despierta(); setToco(true); setOn(true); S('on', 1); if (P.a && !P.a.paused) { clearInterval(P.t); pon(v / 100); } };
+  const prende = () => { const v = toco ? !on : true; despierta(); setToco(true); setOn(v); S('on', v ? 1 : 0); ponAjx({ pausa: v ? undefined : 1 }); };
+  const elige = (j) => { despierta(); setToco(true); setCn(j); setOn(true); S('on', 1); ponAjx({ canal: j || undefined, pausa: undefined }); };
+  // arrastrando se guarda al soltar, no en cada paso
+  const volumen = (v) => { setVo(v); clearTimeout(P.g); P.g = setTimeout(() => ponAjx({ vol: v === 30 ? undefined : v, pausa: undefined }), 400); despierta(); setToco(true); setOn(true); S('on', 1); if (P.a && !P.a.paused) { clearInterval(P.t); pon(v / 100); } };
   const b = (r, t, c, f) => <button type="button" className={'u-k ' + c} data-r={r} aria-label={t} title={t} onClick={f}><Sv d={I[r]} /></button>;
   return (
     <>

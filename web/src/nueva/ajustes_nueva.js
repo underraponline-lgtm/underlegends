@@ -1,7 +1,9 @@
-// ⚙️ LOS AJUSTES DE LA PÁGINA NUEVA QUE SÓLO VALEN EN ESTE DISPOSITIVO: cómo se lee y se toca, dónde va la radio, qué sale en
+// ⚙️ LOS AJUSTES DE LA PÁGINA NUEVA, que con cuenta van contigo a tus otros dispositivos (`ELIGE` de ../sync_cuenta.js): cómo se lee y se toca, dónde va la radio, qué sale en
 // el Lobby y los colores de quien la personaliza. Los de siempre (letra, contraste, movimiento, hora) siguen en `lg:ajustes`.
 // Se guardan en `lg:ajx`; quien los usa se entera por el aviso `lg:ajx`. Sin nada guardado, la página es la de todos.
 import { useEffect, useState } from 'react';
+
+import { elegi } from '../sync_cuenta.js';
 
 export { TEMAS } from './temas.js';
 
@@ -18,7 +20,10 @@ export function ponAjx(c) {
   Object.keys(AX).forEach((k) => { if (AX[k] === undefined || AX[k] === false || AX[k] === '') delete AX[k]; });
   try { if (Object.keys(AX).length) localStorage.setItem(LL, JSON.stringify(AX)); else localStorage.removeItem(LL); } catch (e) { /* vale para ahora */ }
   W.dispatchEvent(new Event(LL));
+  elegi();
 }
+// lo que cambiaste en otro dispositivo
+if (W.addEventListener) W.addEventListener('lg:ui', (e) => { if (Array.isArray(e.detail) && e.detail.includes(LL)) { AX = null; W.dispatchEvent(new Event(LL)); } });
 export function useAjx() {
   const [, pinta] = useState(0);
   useEffect(() => { const f = () => pinta((n) => n + 1); W.addEventListener(LL, f); return () => W.removeEventListener(LL, f); }, []);

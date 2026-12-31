@@ -8,6 +8,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import { pasePost } from '../../pase.js';
+import { elegi } from '../../sync_cuenta.js';
 
 export const W = typeof window !== 'undefined' ? window : {};
 export const leer = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -91,6 +92,7 @@ export function guardarAjustes(cambio) {
   try { if (W.aplicarCalma) W.aplicarCalma(); } catch (e) { /* nada */ }
   try { if (W.repintarHoras) W.repintarHoras(); } catch (e) { /* nada */ }
   W.dispatchEvent(new Event('lg:ajustes'));
+  elegi();
 }
 export const ajustes = () => W.AJ || leer('lg:ajustes', {}) || {};
 

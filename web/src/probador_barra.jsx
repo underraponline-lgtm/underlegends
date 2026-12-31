@@ -141,6 +141,8 @@ export function BarraProbador({ p, pag }) {
   const marca = p.e + (p.d || '') + (p.pub ? 'todos' : '');
   useEffect(() => { if (p.e === 'va' && pag) vio(p.id, pag); }, [p.e, p.id, pag]);
   const [cerro, setCerro] = useState(() => leer(CERRO) || '');
+  // cerrada en otro dispositivo: llega con la cuenta (sync_cuenta.js)
+  useEffect(() => { const f = () => setCerro(leer(CERRO) || ''); window.addEventListener('lg:ui', f); return () => window.removeEventListener('lg:ui', f); }, []);
   const [m, t] = cerro.split('|');
   if (p.e !== 'va' && m === marca && (p.e !== 'invitado' || Number(t) > Date.now())) return null;
   const hacer = async (op, datos) => {

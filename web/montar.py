@@ -811,7 +811,7 @@ def script():
       localStorage.setItem('lg:tuto', JSON.stringify(tEn));
       // y sin el aviso de «Nueva actualización»: es del changelog, en castellano y de adentro
       localStorage.setItem('lg:cambios', JSON.stringify('999.99'));
-    } else if (qEn) localStorage.removeItem('lg:lang');
+    } else if (qEn) localStorage.setItem('lg:lang', 'es');
     if (pEn === '/en' || qEn) {
       var sEn = location.search.replace(/[?&]lang=(en|es)\\b/, '').replace(/^&/, '?');
       history.replaceState(history.state, '', (pEn === '/en' ? PRE + (yaEn ? '' : '/entrada') : location.pathname) + sEn + location.hash);

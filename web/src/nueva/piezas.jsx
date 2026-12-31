@@ -103,7 +103,7 @@ export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', et
       aria-label={etiqueta || titulo || 'Ventana'}
       style={esImagen ? { '--nv-fondo': "url('" + fondo + "')" } : undefined}
       onClick={(e) => { if (e.target === ref.current) pide(); }}
-      onCancel={(e) => { e.preventDefault(); pide(); }}>
+      onCancel={(e) => { if (e.target === ref.current) { e.preventDefault(); pide(); } }}>
       {abierta ? (
         <>
           {lado === 'abajo' ? null : <button type="button" className="nv-cer" aria-label="Cerrar" onClick={pide}><Equis /></button>}

@@ -1,1 +1,0 @@
-function c(){try{const t=document.documentElement;if(!t.classList.contains("ini-nuevo")||t.classList.contains("lg-fuera"))return!1;const n=document.getElementById("lg-carga");if(!n)return!1;const e=getComputedStyle(n);return e.display!=="none"&&e.visibility!=="hidden"&&Number(e.opacity)>.05}catch{return!1}}export{c};

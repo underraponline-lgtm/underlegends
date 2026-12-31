@@ -5705,8 +5705,9 @@ const ok = (cond, que, det) => {
     // Por eso una clave nueva entra primero al objeto (`UI_CLAVES`, con su despliegue) y recién después a la página: mientras
     // tanto espera en `ESPERAN` (25/11/2026: `lg:tuvideo-visto`, hasta que se despliegue el Worker)
     const ESPERAN = [];
-    ok(Object.keys(SC.REGLAS).every((k) => A.UI_CLAVES.includes(k))
-      && A.UI_CLAVES.filter((k) => !(k in SC.REGLAS)).every((k) => ESPERAN.includes(k)),
+    const TODAS = Object.assign({}, SC.REGLAS, SC.ELIGE);
+    ok(Object.keys(TODAS).every((k) => A.UI_CLAVES.includes(k)) && !Object.keys(SC.ELIGE).some((k) => k in SC.REGLAS)
+      && A.UI_CLAVES.filter((k) => !(k in TODAS)).every((k) => ESPERAN.includes(k)),
       '📱 las claves que se juntan en la página (`REGLAS`) son las que acepta el objeto (`UI_CLAVES`), salvo las que esperan su despliegue',
       JSON.stringify([Object.keys(SC.REGLAS), A.UI_CLAVES]));
     const jt = SC.juntar({ 'lg:tuto': JSON.stringify({ t: 9e12, nuevo: true, tour: '', c: { a: 1 } }), 'lg:pub-visto': '100',
@@ -5717,6 +5718,50 @@ const ok = (cond, que, det) => {
     ok(jT.nuevo === false && jT.t === 5 && jT.tour === 'fin' && jT.caps.x && jT.c.a && !jT.c.b && jt['lg:pub-visto'] === '250'
       && JSON.parse(jt['lg:pase-visto']).n === 9 && jt['lg:inv-visto'] === '["k"]',
     '📱 juntar dos dispositivos no des-ve nada: el tutorial más avanzado y su primera visita más vieja, lo visto de los dos', JSON.stringify(jt));
+    // 🎛️ lo que eliges (31/12/2026): gana el último cambio, en el dispositivo que sea. Dos navegadores y una cuenta, de mentira
+    {
+      let nube = {};
+      const abre = (m) => { const E = SC.elegir(m.ls, nube, m.base); m.ls = Object.fromEntries(Object.entries(E.aqui).filter((x) => x[1])); m.base = E.base; nube = Object.assign({}, nube, E.sube); return m; };
+      const J = (x) => JSON.parse(x || '{}');
+      const pc = abre({ ls: { 'lg:lang': 'en', 'lg:ajustes': '{"letra":1,"mudo":true}', 'lg:ajx': '{"m":40,"datos":true}', 'lg:reels-guardados': '["a","b"]' }, base: {} });
+      const cel = abre({ ls: { 'lg:reels-guardados': '["c"]' }, base: {} });
+      const nuevo = cel.ls['lg:lang'] === 'en' && J(cel.ls['lg:ajustes']).letra === 1 && J(cel.ls['lg:ajx']).m === 40 && !('datos' in J(cel.ls['lg:ajx']));
+      const guard = J(cel.ls['lg:reels-guardados']).join() === 'a,b,c';
+      // en el celular vuelve al español, prende el sonido y saca un guardado; en la PC, sin haberse enterado, sube la letra
+      cel.ls['lg:lang'] = 'es'; cel.ls['lg:ajustes'] = '{"letra":1}'; cel.ls['lg:reels-guardados'] = '["b","c"]'; abre(cel);
+      pc.ls['lg:ajustes'] = '{"letra":2,"mudo":true}'; abre(pc); abre(cel);
+      ok(nuevo && guard && pc.ls['lg:lang'] === 'es' && J(pc.ls['lg:ajustes']).letra === 2 && !J(pc.ls['lg:ajustes']).mudo && J(cel.ls['lg:ajustes']).letra === 2
+        && J(pc.ls['lg:reels-guardados']).join() === 'b,c' && J(pc.ls['lg:ajx']).datos === true,
+      '🎛️ lo que eliges sigue a tu cuenta: el idioma, los ajustes uno por uno, lo que sacas también; y lo del aparato (los datos) se queda ahí', JSON.stringify([pc.ls, cel.ls, nube]));
+      // una pestaña vieja que no conoce las claves nuevas no borra nada: ni en la cuenta ni acá
+      const q9 = '900000000000000099';
+      o.uiGuardar({ quien: q9, ui: { 'lg:lang': 'en', 'lg:pub-visto': '5' } }); o.uiGuardar({ quien: q9, ui: { 'lg:pub-visto': '9' } });
+      const f9 = JSON.parse(o.sql.exec('SELECT v FROM cuenta_ui WHERE quien = ?', q9).toArray()[0].v);
+      const sin = SC.elegir({ 'lg:lang': 'en' }, {}, { 'lg:lang': ['en', 'en'] });
+      ok(f9['lg:lang'] === 'en' && f9['lg:pub-visto'] === '9' && sin.aqui['lg:lang'] === 'en' && sin.sube['lg:lang'] === 'en',
+        '🎛️ una pestaña vieja no pisa lo que elegiste', JSON.stringify([f9, sin]));
+      const jc = SC.juntar({ 'lg:lobby-sola': '{"dia":"2026-12-31","que":"promo"}', 'lg:cerradas': '{"premium":1}', 'lg:cambios': '"9.82"' },
+        { 'lg:lobby-sola': '{"dia":"2026-12-31","que":"promo","cerrada":1}', 'lg:cerradas': '{"promo:x":2}', 'lg:cambios': '"9.9"' });
+      ok(JSON.parse(jc['lg:lobby-sola']).cerrada === 1 && JSON.parse(jc['lg:cerradas']).premium && JSON.parse(jc['lg:cerradas'])['promo:x'] && jc['lg:cambios'] === '"9.82"',
+        '🪟 la ventana que cerraste en un dispositivo no vuelve en el otro', JSON.stringify(jc));
+      // 🔎 TODA MARCA QUE LA PÁGINA NUEVA GUARDA EN EL NAVEGADOR dice si sigue a la cuenta o es de este aparato, y por qué
+      const AQUI = { 'lg:dc': 'quién eres: la sesión', 'lg:yo': 'quién eres', 'lg:nueva': 'qué página', 'lg:borrador': 'lo que ibas escribiendo', 'lg:hv-subido': 'cañería de las historias',
+        'lg:historias2': 'las historias vistas tienen su propia ruta (`/api/avisos/historias`)', 'lg:de': 'de dónde llegó: medir', 'lg:secc': 'medir', 'lg:visita': 'medir', 'lg:visita_sem': 'medir',
+        'lg:ses-no': 'con la sesión cerrada no hay cuenta donde guardarlo', 'lg:ex-enc': 'lo que ibas contestando', 'lg:busco-t': 'una búsqueda abierta en este aparato', 'lg:ligavotos': 'el voto lo guarda el servidor',
+        'lg:plazas-gps': 'dónde está este aparato: nunca sale de acá', 'lg:mapas': 'qué aplicación de mapas tiene este teléfono', 'lg:oir-ibas': 'por dónde ibas oyendo', 'lg:db-errores': 'Dashboard',
+        'lg:tuto-s': 'medir', 'lg:ui-base': 'la de sync_cuenta.js' };
+      const fsx = await import('node:fs'), dirx = new URL('../web/src/nueva/', import.meta.url), sinDecir = {};
+      for (const f of fsx.readdirSync(dirx, { recursive: true })) {
+        if (!/\.jsx?$/.test(String(f))) continue;
+        const t = fsx.readFileSync(new URL(String(f).replace(/\\/g, '/'), dirx), 'utf8');
+        const cte = Object.fromEntries([...t.matchAll(/\b([A-Z][A-Z_a-z0-9]*) = '((?:lg|ra|ul):[a-z0-9_-]+)'/g)].map((m) => [m[1], m[2]]));
+        for (const m of t.matchAll(/localStorage\.setItem\((?:'([^']+)'|([A-Z][A-Z_a-z0-9]*))/g)) {
+          const k = m[1] || cte[m[2]];
+          if (k && /^(lg|ra|ul):./.test(k) && k !== 'lg:' && !(k in TODAS) && !(k in AQUI)) sinDecir[k] = String(f);
+        }
+      }
+      ok(!Object.keys(sinDecir).length, '🔎 toda marca nueva dice si sigue a tu cuenta (sync_cuenta.js) o es de este aparato (`AQUI`, con el porqué)', JSON.stringify(sinDecir));
+    }
     // 🎁 el Cajón de discos por votar todas las de un servidor en el mes (17/11/2026)
     const hastaM = new Date(Date.now() + 86400000).toISOString();
     const defsM = { lista: [

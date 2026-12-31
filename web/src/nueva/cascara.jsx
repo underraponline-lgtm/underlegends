@@ -19,6 +19,7 @@ import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
 import { cambiarIdioma, enIngles } from '../idioma.js';
+import { elegi } from '../sync_cuenta.js';
 import { burbuja } from './ulaya_burbuja.js';
 import SesionCerrada from './sesion.jsx';
 import VentanaTemas, { BarraTema, PieTema, TuTema } from './temas_piezas.jsx';
@@ -357,11 +358,13 @@ function useUlaya() {
   useEffect(() => {
     // desde el buscador llega con lo que se estaba escribiendo
     const f = (e) => { setPide(typeof e.detail === 'string' ? e.detail : ''); setAbierta(true); };
-    W.addEventListener('lg:ulaya', f);
-    return () => W.removeEventListener('lg:ulaya', f);
+    const u = () => { try { setOculta(localStorage.getItem('lg:ulaya') === 'no'); } catch (e) { /* como estaba */ } };
+    W.addEventListener('lg:ulaya', f); W.addEventListener('lg:ui', u);
+    return () => { W.removeEventListener('lg:ulaya', f); W.removeEventListener('lg:ui', u); };
   }, []);
   const esconder = useCallback((si) => {
     try { if (si) localStorage.setItem('lg:ulaya', 'no'); else localStorage.removeItem('lg:ulaya'); } catch (e) { /* hasta recargar */ }
+    elegi();
     setOculta(si);
   }, []);
   const cerro = useRef(0);

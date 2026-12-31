@@ -31,6 +31,7 @@ import Version from './version.jsx';
 import { Baja, Llega, sale } from './mueve.js';
 import cssMueve from './mueve.css?inline';
 import { usarCss } from '../css.js';
+import { useDeAntes } from './de_antes.js';
 import { faltan as faltanToques, pedido as pidenToques } from './toques.js';
 import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
 
@@ -298,6 +299,7 @@ export default function App() {
   const [toques, setToques] = useState(() => faltanToques() || pidenToques());
   useEffect(() => { const f = () => setToques(true); W.addEventListener('lg:toques', f); return () => W.removeEventListener('lg:toques', f); }, []);
   const sinToques = useCallback(() => setToques(false), []);
+  useDeAntes();
 
   // el título de la pestaña (un perfil pone el suyo)
   useEffect(() => { if (TITULOS[ruta.nombre]) document.title = TITULOS[ruta.nombre] === 'Under Legends' ? 'Under Legends' : TITULOS[ruta.nombre] + ' · Under Legends'; }, [ruta.nombre]);

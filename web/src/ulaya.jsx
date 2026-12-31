@@ -31,6 +31,8 @@ const falta = (t) => {
   const n = m < 60 ? [m, 'minuto'] : m < 1440 ? [Math.round(m / 60), 'hora'] : [Math.round(m / 1440), 'día'];
   return n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's');
 };
+// 📖 en qué parte de la Guía de la página nueva está cada tema (`TEMAS` de nueva/paginas/guia.jsx): antes caía siempre al principio
+const GUIA_NUEVA = { org: 'organizar', liga: 'empieza', palabras: 'rangos', preguntas: 'empieza', mw: 'busca' };
 const enPausa = () => ({ nose: true, t: 'Mi IA está en pausa contigo', x: 'Vuelve en ' + falta(PAUSA) + '. Mientras tanto te sigo contestando lo que está en la Guía.', b: ['Ver la Guía', '#/guia'], b2: ['Canal de dudas', DUDAS] });
 const afueraDelTema = (aviso) => ({ nose: true, t: 'Sólo contesto cosas de la Liga', x: 'Pregúntame por los eventos, los puntos, las tarjetas o la gente que compite.',
   y: aviso ? 'Si seguimos con otra cosa, mi IA se toma una pausa. La Guía te sigue contestando.' : '', ops: true });
@@ -103,7 +105,7 @@ function Respuesta({ r, sug, onIr, onTema, onNinguna }) {
       {r.y ? <p>{r.y}</p> : null}
       {r.ops && sug.length ? <div className="ulb-ops">{sug.map((id) => <button key={id} type="button" onClick={() => onTema(id, '')}><span>{POR_ID[id].t}</span><Ico n="flecha" t={16} /></button>)}</div> : null}
       {r.b || r.b2 ? <div className="ulb-acc"><Boton b={r.b} cls="btn verde chico" onIr={onIr} /><Boton b={r.b2} cls="ulb-l" onIr={onIr} /></div> : null}
-      {r.guia ? <a className="ulb-de" href={r.guia[0] === 'org' ? '#/guia/organizar' : '#/guia'} onClick={aGuia}><Ico n="guia" t={16} /><span>Verlo en la Guía</span><b>{r.guia[2]}</b></a>
+      {r.guia ? <a className="ulb-de" href={W.__lgCual === 'nueva' ? '#/guia/' + (GUIA_NUEVA[r.guia[0]] || r.guia[0]) : r.guia[0] === 'org' ? '#/guia/organizar' : '#/guia'} onClick={aGuia}><Ico n="guia" t={16} /><span>Verlo en la Guía</span><b>{r.guia[2]}</b></a>
         : r.de ? <p className="ulb-de"><span>Sale de</span><b>{r.de}</b></p> : null}
     </div>
   );
@@ -176,6 +178,7 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, esti
   const mandar = (e) => {
     e.preventDefault();
     const t = q.trim();
+    if (!t && campo.current) campo.current.focus(); // sin nada escrito, el botón te lleva a escribir
     if (!t || pensando) return;
     const r = contestar(t, liga);
     if (r.nose) aIA(t, t, r); else sumar(t, r);

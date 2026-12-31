@@ -15,9 +15,12 @@ import css from './eventos.css?inline';
 import { QUE as NOTAS, pedir as pedirNota } from '../../calificar.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
 import { VentanaReporte } from '../reportar.jsx';
-import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
-import { Escena } from './eventos_escena.jsx';
-import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, largoDe, mover, quienId, saltar, segundo, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
+import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto, vsTxt } from './eventos_util.jsx';
+import { Escena, useDetalle } from './eventos_escena.jsx';
+import { BajarAudio, FilaBatalla, enOrden, quienId } from './eventos_grabaciones.jsx';
+import { BotonJuega, Gustos, Linea, Pasos, Reloj } from './mandos.jsx';
+import { BarraSonando } from './reproductor.jsx';
+import { alternar, largoDe, segundo, tocar, useSonando } from './sonando.js';
 import { llano, miniatura, partir, useCatalogo } from './videos_datos.jsx';
 import { esDoble } from '../../arriba.jsx';
 import { useAltoDe } from '../alto.jsx';
@@ -133,21 +136,12 @@ function lineas(L, sg) {
 }
 
 function Controles({ ll, titulo, xs, S }) {
-  const t = useAvance();
-  const esta = String(S.ll) === String(ll);
-  const y = esta ? S.y : null;
-  const d = y ? (y.previa ? y.durp : y.dur) || 1 : 1;
+  const no = String(S.ll) !== String(ll) || !S.y, y = no ? xs[0] : S.y, D = useDetalle(no ? null : y);
   return (
     <div className="lv-ct">
-      <button type="button" aria-label="Batalla anterior" disabled={!esta || S.i <= 0} onClick={() => mover(-1)}>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h3v14H6zM20 5v14L9 12z" /></svg></button>
-      <button type="button" className={'lv-pl' + (esta && S.on ? ' so' : '')} aria-label={esta && S.on ? 'Pausar' : 'Escuchar'} onClick={() => (esta ? alternar() : tocar(ll, titulo, xs))}>
-        <span className="pl" aria-hidden="true" /></button>
-      <button type="button" aria-label="Batalla siguiente" disabled={!esta || S.i >= S.xs.length - 1} onClick={() => mover(1)}>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5l11 7L4 19z" /></svg></button>
-      <input type="range" id="lvrg" min="0" max={d} step=".1" value={y ? Math.min(d, t) : 0} disabled={!y} aria-label="Avanzar o volver en esta batalla"
-        style={{ '--p': (y ? Math.min(100, (t / d) * 100) : 0) + '%' }} onChange={(e) => saltar(Number(e.target.value))} />
-      <time id="lvti">{y ? mmss(t) + ' / ' + mmss(d) : mmss(0)}</time>
+      <div className="rp-t"><Linea y={y} quieta={no} calor={D && D.calor} /><Reloj y={y} quieta={no} /></div>
+      <Pasos S={S} quieta={no} medio={<BotonJuega S={S} quieta={no} alTocar={() => (no ? tocar(ll, titulo, xs) : alternar())} />} />
+      <span className="rp-hu" /><Gustos S={S} grande quieta={no} />
     </div>
   );
 }
@@ -647,7 +641,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
   }
   return (
     <dialog id="evv" ref={ref} className={sonandoAca ? 'ev-rad' : ''} tabIndex={-1} aria-label={ll ? nombreLl(liga, ll) : 'Evento'}
-      onCancel={(e) => { e.preventDefault(); cerrar(); }}>
+      onCancel={(e) => { if (e.target === ref.current) { e.preventDefault(); cerrar(); } }}>
       {cuerpo}
       {n != null ? <BarraSonando alTitulo={(x) => { if (String(x) !== String(n) && abrir) abrir(x); }} /> : null}
       {/* el lápiz de Mods, adentro: esta ventana tapa el de la página */}

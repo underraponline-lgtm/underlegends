@@ -12,8 +12,8 @@ import { abrirPrimero } from '../drops.jsx';
 import { cargaTapa } from '../tapa.js';
 import { accion } from '../piezas.jsx';
 import css from './toques.css?inline';
-import { estado, guarda, pedido } from './toques.js';
-import { unaPorDia } from './una_dia.js';
+import { estado, faltan, guarda, pedido } from './toques.js';
+import { unaPorDia, useCuentaLeida } from './una_dia.js';
 import { quieto as sinMover } from '../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -46,7 +46,7 @@ function dice(k, e, ya, dc, compite) {
 export default function Toques({ liga, dc, ir, alCerrar }) {
   usarCss('n-toques', css);
   // 'espera' (todavía no se ofrece) | 'ofrece' | 0, 1, 2 (el paso) | 'fin'
-  const [va, setVa] = useState('espera');
+  const [va, setVa] = useState('espera'), sabe = useCuentaLeida();
   const [L, setL] = useState([]);
   const [ya, setYa] = useState(false);
   const [caja, setCaja] = useState(null);
@@ -66,7 +66,9 @@ export default function Toques({ liga, dc, ir, alCerrar }) {
   }, [alCerrar]);
   // cuándo sale: con el Lobby a la vista (ni detrás de la carga ni debajo de una ventana), y una sola cosa sola por día
   useEffect(() => {
-    if (va !== 'espera') return undefined;
+    if (va !== 'espera' || !sabe) return undefined;
+    // en otro dispositivo ya lo hizo o lo cerró: acaba de llegar con la cuenta
+    if (!pedido() && !faltan()) { alCerrar(); return undefined; }
     const quiere = pedido(true);
     if (!quiere && !unaPorDia('toques')) { alCerrar(); return undefined; }
     let n = 0, m = 0;
@@ -88,7 +90,7 @@ export default function Toques({ liga, dc, ir, alCerrar }) {
       setL(hay); setVa('ofrece'); suma('franja');
     }, quiere ? 300 : 900);
     return () => clearInterval(t);
-  }, [va]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [va, sabe]); // eslint-disable-line react-hooks/exhaustive-deps
   // lo que flota le deja el lugar
   useEffect(() => {
     if (va === 'espera') return undefined;

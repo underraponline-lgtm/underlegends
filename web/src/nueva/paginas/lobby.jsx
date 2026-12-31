@@ -8,7 +8,7 @@
 import LETRA_MANO from '../letras/caveat-brush.woff2?url';
 import { abrirPremium, nombreLetra, useLetraMia, useYaPremium } from '../premium.jsx';
 import { cargarLetra } from '../letras/muestras.js';
-import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
+import { cerrada as yaCerrada, cerrarLaDeHoy, cierra, quiereCamino, unaPorDia, useCuentaLeida } from '../una_dia.js';
 import { LoQuePaso } from './lobby_paso.jsx';
 import { useAjx } from '../ajustes_nueva.js';
 import { ver } from '../../visto.js';
@@ -807,16 +807,16 @@ function Casetes({ F }) {
 
 // ── la ventana que salta sola: una por día, y se cierra donde se abrió ──
 function Sola({ ir, dc, P, espera }) {
-  const [cerrada, setCerrada] = useState(false);
+  const [cerrada, setCerrada] = useState(false), sabe = useCuentaLeida();
   const cual = useMemo(() => {
     // 👣 quien está en sus primeros pasos tiene su camino, que ya le dice que se verifique (`camino.jsx`)
     if (!dc || quiereCamino()) return null;
-    if (!dc.clave) return { que: 'verificar', t: 'Verifica tu cuenta', x: 'Con eso guardamos tu nombre, sale tu tarjeta de Servidor y puedes anotarte desde aquí.', b: 'Verificarme', ir: 'cuenta/verificar' };
+    if (!dc.clave) return yaCerrada('verificar') ? null : { que: 'verificar', t: 'Verifica tu cuenta', x: 'Con eso guardamos tu nombre, sale tu tarjeta de Servidor y puedes anotarte desde aquí.', b: 'Verificarme', ir: 'cuenta/verificar' };
     // el Drop por abrir ya tiene su círculo, siempre a la vista (`flotantes.jsx`)
     const e = P && P.listo ? P.prueba : null;
-    if (e && e.puede && !(P.premium && P.premium.prueba)) return { que: 'premium', t: '14 días gratis', x: 'Premium: tu AKA con su letra, más premios y todas las plazas.', b: 'Probar 14 días gratis', ir: 'pase' };
+    if (e && e.puede && !(P.premium && P.premium.prueba) && !yaCerrada('premium')) return { que: 'premium', t: '14 días gratis', x: 'Premium: tu AKA con su letra, más premios y todas las plazas.', b: 'Probar 14 días gratis', ir: 'pase' };
     return null;
-  }, [dc, P]);
+  }, [dc, P, sabe]);
   // se decide una vez por visita: si hoy ya saltó otra cosa, esta no sale
   const [sale, setSale] = useState(null);
   // y no tapa la portada: sale al bajar de ella y se esconde al volver arriba
@@ -833,9 +833,9 @@ function Sola({ ir, dc, P, espera }) {
     f(); W.addEventListener('scroll', f, { passive: true });
     return () => W.removeEventListener('scroll', f);
   }, [cual, cerrada]);
-  useEffect(() => { if (!espera && bajo && cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale, espera, bajo]);
+  useEffect(() => { if (!espera && sabe && bajo && cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale, espera, bajo, sabe]);
   if (!cual || cerrada || sale !== cual.que) return null;
-  const cerrar = () => { cerrarLaDeHoy(); setCerrada(true); };
+  const cerrar = () => { cerrarLaDeHoy(); cierra(cual.que); setCerrada(true); };
   return (
     <aside className="pop" aria-label="Aviso" style={arriba ? { visibility: 'hidden' } : undefined}>
       <button type="button" className="cer" aria-label="Cerrar" onClick={cerrar}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
