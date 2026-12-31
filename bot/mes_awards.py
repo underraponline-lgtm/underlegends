@@ -576,6 +576,31 @@ def cerrar(mes, m, votos, ahora, did_de=None):
     return m
 
 
+#: cada cuánto se le pide a Discord el staff de los veredictos y los nombres, cuando no hay nada que nominar (horas)
+STAFF_CADA_H = 6
+
+
+def toca_staff(leido, ahora, galas=None):
+    """⏱️ ¿Esta corrida lee el staff en Discord? (31/12/2026) Son ~220 pedidos —los miembros de cada servidor y los veredictos—
+    y 66 s de cada ciclo, y sólo deciden algo cuando se nomina. Lo leído se acumula en `vistas`, así que alcanza con una
+    vez cada `STAFF_CADA_H`. ⚠️ Los primeros 5 días del mes y mientras se nomina una gala, en TODAS: ahí el dato de esta
+    corrida es el que sale. Pura si se le pasan las `galas` (`[(nomina, abre), …]`)."""
+    et = ahora.astimezone(_et())
+    if et.day <= 5:
+        return True
+    if galas is None:
+        galas = []
+        for temp in _fechas():
+            try:
+                galas.append(tiempos_gala(temp)[:2])
+            except (KeyError, ValueError, TypeError):
+                continue
+    if any(a - dt.timedelta(days=1) <= ahora < b for a, b in galas):
+        return True
+    t = _de_iso(leido)
+    return t is None or ahora - t >= dt.timedelta(hours=STAFF_CADA_H)
+
+
 def correr(aplicar=False, ahora=None, datos=None, votos=None, ajustes=None, niv=None):
     """Una vuelta: «así va» el mes en curso, los nominados del que terminó (si es el día), lo que Dlx sacó, y el cierre.
     Devuelve lo que se guarda. `datos`, `votos`, `ajustes` y `niv` (los Tier) son para el self-check."""
@@ -586,9 +611,12 @@ def correr(aplicar=False, ahora=None, datos=None, votos=None, ajustes=None, niv=
     meses = dict(d.get('meses') or {})
     # 📣👏 lo contado de a poco para la Promo y la Publicación del mes (no en el self-check, que trae sus `datos`)
     vistas = d.get('vistas') or {}
+    leido = d.get('staff_leido')
     if datos is None:
+        red = not aplicar or toca_staff(leido, ahora)
         try:
-            vistas = MO.vistas(vistas, ahora, mes_de)
+            vistas = MO.vistas(vistas, ahora, mes_de, red=red)
+            leido = _iso(ahora) if red else leido
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ MES AWARDS: no pude contar promos y felicitaciones (%s)' % str(e)[:60])
         datos = _datos(vistas)
@@ -682,7 +710,8 @@ def correr(aplicar=False, ahora=None, datos=None, votos=None, ajustes=None, niv=
     out = {'_leeme': 'Los MES AWARDS: los nominados, los votos al cierre y los ganadores de cada mes. Los escribe '
                      'bot/mes_awards.py (paso 2b8d); los votos los guarda el objeto (bot/avisos.js). `vistas`: las promos '
                      'abiertas y las felicitaciones, contadas de a poco (bot/mes_otros.py).',
-           'meses': meses, 'vivo': vivo, 'vistas': vistas, 'galas': galas, 'hinchas': hinchas}
+           'meses': meses, 'vivo': vivo, 'vistas': vistas, 'galas': galas, 'hinchas': hinchas,
+           'staff_leido': leido}
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
@@ -1019,6 +1048,14 @@ def _self_check():
         print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + extra) if extra and not c else ''))
 
     utc = dt.timezone.utc
+    # ⏱️ el staff de Discord: cada 6 h; siempre los días 1 a 5 (hora del este), en la gala y si nunca se leyó
+    _t = lambda d, h=15, m=1: dt.datetime(2027, m, d, h, tzinfo=utc)
+    _g = [(_t(20), _t(20, 23))]
+    ok([toca_staff(x, a, g) for x, a, g in (
+        (_iso(_t(12, 10)), _t(12), []), (_iso(_t(12, 8)), _t(12), []), (None, _t(12), []), (_iso(_t(1, 14)), _t(1), []),
+        (_iso(_t(5, 14)), _t(5), []), (_iso(_t(1, 3)), _t(1, 4), []), (_iso(_t(20, 14)), _t(20), _g), (_iso(_t(19, 14)), _t(19), _g),
+        (_iso(_t(20, 22)), _t(20, 23), _g))] == [False, True, True, True, True, False, True, True, False],
+       'el staff se lee en Discord cada %d h, y en cada corrida cuando se nomina' % STAFF_CADA_H)
     ok(periodo('2026-10') == (dt.datetime(2026, 10, 1, 4, tzinfo=utc), dt.datetime(2026, 11, 1, 4, tzinfo=utc))
        and mes_de(dt.datetime(2026, 11, 1, 3, 59, tzinfo=utc)) == '2026-10' and siguiente('2026-12') == '2027-01'
        and anterior('2027-01') == '2026-12',

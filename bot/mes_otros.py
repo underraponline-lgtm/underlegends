@@ -468,7 +468,7 @@ def numeros(ini, fin, D, raperos=()):
 
 
 # ── lo contado de a poco: las promos abiertas y las publicaciones felicitadas ──────────────────────────────────────
-def vistas(viejas, ahora, mes_de, traer=None, promos=None, staff=None):
+def vistas(viejas, ahora, mes_de, traer=None, promos=None, staff=None, red=True):
     """`{mes: {'promo': {pid: [abiertas, quien, título, vid, img, t]}, 'pub': {id: [aplausos, quien, qué, t]}}}`, con lo
     de esta corrida sumado a lo de antes (se queda el máximo: el objeto borra lo de hace más de 30 días). Sólo lo
     publicado este mes y el anterior. `traer()` devuelve `(muro, promos abiertas, aplausos)` o `None` sin red; `promos`
@@ -483,7 +483,7 @@ def vistas(viejas, ahora, mes_de, traer=None, promos=None, staff=None):
     deje = {este, '%04d-%02d' % (y - (m == 1), 12 if m == 1 else m - 1)}
     # 🎧 el staff, de a poco: los anuncios que lo dicen (rotan en `datos/anuncios.json`) y quién publicó los veredictos.
     # Sólo en la corrida de verdad (`traer` lo pasa el self-check)
-    st = staff() if staff else (None if traer else _traer_staff(min(deje) + '-01T00:00:00'))
+    st = staff() if staff else (None if traer else _traer_staff(min(deje) + '-01T00:00:00', red))
     for a in (st or ([], []))[0] or []:
         mo = a.get('_mo') or _momento(a)
         ti = _de_iso(mo)
@@ -659,9 +659,10 @@ def _nombres_lista(s, guilds):
     return {k: next(iter(v)) for k, v in out.items() if len(v) == 1}
 
 
-def _traer_staff(desde):
+def _traer_staff(desde, red=True):
     """`(anuncios, publicaciones)`: los anuncios de `datos/anuncios.json` y quién publicó en cada canal de veredictos
-    desde `desde` —`(sv, cuándo, discord_id, nombre)`, sólo quien tiene un rol de staff en ese servidor—. `None` sin red."""
+    desde `desde` —`(sv, cuándo, discord_id, nombre)`, sólo quien tiene un rol de staff en ese servidor—. `None` sin red. Con `red=False`, sólo los anuncios, sin
+    pedirle nada a Discord (`mes_awards.toca_staff()`)."""
     import unicodedata
 
     def j(*p):
@@ -671,6 +672,8 @@ def _traer_staff(desde):
         except (OSError, ValueError):
             return None
     ann = (j('datos', 'anuncios.json') or {}).get('anuncios') or []
+    if not red:
+        return ann, []
     try:
         import anuncios as AN
         s = AN._sesion()
