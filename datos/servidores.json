@@ -1136,6 +1136,43 @@
      "1580656330845200434"
     ]
    }
+  },
+  "MMO": {
+   "nombre": "𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻",
+   "guild_id": "1556354416251240590",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "MMO",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "completa",
+    "aviso": "1585476401962942575",
+    "desde": "2026-12-31"
+   },
+   "invitacion": "https://discord.gg/CbVPj3RPBf",
+   "invitacion_liga": {
+    "codigo": "CbVPj3RPBf",
+    "canal": "👋・𝐛𝐢𝐞𝐧𝐯𝐞𝐧𝐢𝐝𝐚𝐬",
+    "canal_id": "1557045198352293908",
+    "creada": "2026-12-31"
+   },
+   "canales_setup": {
+    "an": "1556787979090141355",
+    "in": "1556788088242708572",
+    "ve": "1556788222930059346",
+    "ge": "1585476401962942575",
+    "ll": [
+     "1563989408158580837",
+     "1562979164661743739"
+    ],
+    "ev": [
+     "1556787979090141355",
+     "1556788088242708572",
+     "1556788222930059346"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

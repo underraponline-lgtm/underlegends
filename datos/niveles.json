@@ -18,6 +18,7 @@
   "FVS": 2,
   "KUR": 3,
   "LKR": 3,
+  "MMO": 3,
   "SGR": 3,
   "SR": 2,
   "UFLUC": 3,
@@ -195,6 +196,16 @@
    "duelos": true,
    "perfil": false
   },
+  "MMO": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
+   "perfil": false
+  },
   "SGR": {
    "pagina": true,
    "calendario": true,
@@ -265,6 +276,7 @@
   "FVS": "2026-10-12",
   "KUR": "2026-12-29",
   "LKR": "2026-10-21",
+  "MMO": "2026-12-31",
   "SGR": "2026-11-24",
   "SR": "2026-09-22",
   "UFLUC": "2026-11-23",
