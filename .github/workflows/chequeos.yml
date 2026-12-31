@@ -295,6 +295,8 @@ jobs:
           # 👣 el camino de cada uno (25/12/2026): el Drop del chat a toques y sus pasos en orden, con cuenta y sin, y qué lleva a qué
           node bot/pasos_prueba.mjs
           python herramientas/que_lleva_a_que.py --auto
+          # 🏁 el cierre de la temporada, ensayado: que cada pieza cambie a la misma medianoche (31/12/2026)
+          python herramientas/ensayo_cierre.py --auto
           # 🔖 los enlaces que publica Python dicen de qué mensaje salieron (`?de=dc-…`)
           python bot/origen.py --auto
           node bot/directiva_prueba.mjs
