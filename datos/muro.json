@@ -27,8 +27,8 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
+"panchok": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -36,8 +36,8 @@
 "temporada"
 ]
 },
-"panchok": {
-"rg": "S",
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -654,6 +654,10 @@
 "temporada"
 ]
 },
+"1200": {
+"rg": "E",
+"c": []
+},
 "leonart": {
 "rg": "C",
 "c": [
@@ -700,10 +704,6 @@
 },
 "mosquitrap": {
 "rg": "",
-"c": []
-},
-"1200": {
-"rg": "E",
 "c": []
 },
 "paria": {
@@ -874,6 +874,15 @@
 "rg": "D",
 "c": []
 },
+"kuni": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "trelok": {
 "rg": "B",
 "c": [
@@ -886,15 +895,6 @@
 "under": {
 "rg": "",
 "c": []
-},
-"kuni": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "kyss": {
 "rg": "D",
@@ -3088,15 +3088,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-09T23:39:33Z",
-"quien": [
-"Provenza"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-10T01:14:14Z",
@@ -6756,6 +6747,17 @@
 "t": "2026-12-31T18:09:51Z",
 "sv": "MMO",
 "tier": 3
+},
+{
+"tipo": "racha",
+"t": "2026-12-31T20:02:50Z",
+"quien": [
+"Panchok"
+],
+"ks": [
+"panchok"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -9023,8 +9025,8 @@
 "makmah",
 "oasis",
 "erian",
-"mco",
 "panchok",
+"mco",
 "pichulamc",
 "praiseriza",
 "snow",
@@ -9060,7 +9062,7 @@
 "six": 1,
 "verc": 1,
 "vandu": 0,
-"panchok": 4,
+"panchok": 5,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 2,
@@ -9126,7 +9128,7 @@
 "eidp": 0,
 "gocho": 3,
 "neo": 0,
-"onzass": 1,
+"onzass": 0,
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
@@ -9148,13 +9150,13 @@
 "mcnadie": 1,
 "mcarepa": 1,
 "richard": 0,
-"1200": 2,
+"1200": 3,
 "nemmiias": 0,
 "kyss": 1,
 "19fleivawack": 0,
 "artezzy": 0,
 "vallest": 0,
-"darnbless": 1,
+"darnbless": 0,
 "sultan": 0,
 "trelok": 0,
 "emizor": 0,

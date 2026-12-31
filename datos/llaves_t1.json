@@ -88821,7 +88821,7 @@
        "OKAM"
       ],
       "Jobaking, MCNadie",
-      "triple (3 bandas, pasan 2); también pasa: MCNADIE🇦🇷"
+      "triple (3 bandas, pasan 2); también pasa: MCNADIE 🇦🇷"
      ],
      [
       [
@@ -94838,6 +94838,137 @@
   ],
   "ver": {
    "min": 28348,
+   "v": 1
+  }
+ },
+ "869": {
+  "dia": "2026-12-30",
+  "escala": "8-15",
+  "fecha": "30/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1587875976614912094"
+  ],
+  "n": 869,
+  "nombre": "(sin titulo)",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Kuni",
+       "Ztiven"
+      ],
+      "Kuni",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "ONZASS"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "DarnBless"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "Rojax"
+      ],
+      "1200",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "finn 🏳️‍⚧"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Kuni"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "1200"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "1200",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Kuni",
+    "Semifinal",
+    3500
+   ],
+   [
+    "finn 🏳️‍⚧",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rojax",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ztiven",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 111,
    "v": 1
   }
  }

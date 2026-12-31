@@ -89899,5 +89899,144 @@
    ]
   ],
   "v": 2
+ },
+ "869": {
+  "antes": {
+   "1200": [
+    339,
+    89,
+    true
+   ],
+   "DarnBless": [
+    62,
+    74,
+    false
+   ],
+   "Kuni": [
+    90,
+    116,
+    false
+   ],
+   "ONZASS": [
+    70,
+    83,
+    false
+   ],
+   "Panchok": [
+    5,
+    5,
+    false
+   ],
+   "Rojax": [
+    281,
+    690,
+    false
+   ],
+   "Ztiven": [
+    216,
+    389,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Kuni",
+    "Ztiven",
+    "Kuni"
+   ],
+   [
+    "Fin",
+    "ONZASS",
+    "Fin"
+   ],
+   [
+    "Panchok",
+    "DarnBless",
+    "Panchok"
+   ],
+   [
+    "1200",
+    "Rojax",
+    "1200"
+   ],
+   [
+    "1200",
+    "finn 🏳️‍⚧",
+    "1200"
+   ],
+   [
+    "Panchok",
+    "Kuni",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "1200",
+    "Panchok"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 33,
+   "DarnBless": 56,
+   "Kuni": 13,
+   "ONZASS": 31,
+   "Panchok": 51,
+   "Rojax": 1,
+   "Ztiven": 1
+  },
+  "fecha": "30/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 869,
+  "participantes": 9,
+  "sello": {
+   "Panchok": "2d300efba535:7fd7c9fe956c"
+  },
+  "sv": "WOF",
+  "t": "2026-12-31T19:54:46Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "1200",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "finn 🏳️‍⚧",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Kuni",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Ztiven",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rojax",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
