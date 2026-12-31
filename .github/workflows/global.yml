@@ -52,6 +52,7 @@ jobs:
           python bot/global_ranking.py --auto
           for f in bot/global_fuente_*.py; do python "$f" --auto; done
           python bot/global_historia.py --auto
+          python bot/global_campeones.py --auto
       - name: la credencial de R2 (para las fotos)
         env:
           ENV_FILE: ${{ secrets.ENV_FILE }}
