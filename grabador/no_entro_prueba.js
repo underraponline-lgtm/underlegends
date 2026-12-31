@@ -64,5 +64,17 @@ ok(!e.recibir(msj('# GAEL VS HERNAN', 100)), 'una hora sin cruces: se empieza de
 e = new LlavesDelChat();
 ok(!e.recibir(msj('Boca vs River', 0, V, '💬・chat-general')) && !e.recibir(msj('Messi vs Cristiano', 1, V, '💬・chat-general')), 'en un chat general es charla');
 ok(!e.recibir(msj('# ANAVERA VS BETOV', 0)) && !e.recibir(msj('# CARITO VS DARIEL', 1, '920000000000000002')), 'en dos canales distintos no se suman');
+// 🔑 los formatos que se le escapaban (30/12/2026): el emoji que dice «versus», dos con bandera y un ❄️ en medio, y el «vs» solo en su renglón
+const V1 = '# •| COPA |•\n# 🪬 ••• CUARTOS ••• 🪬\n' + [['ANAVERA', 'BETOV'], ['CARITO', 'DARIEL'], ['ELIAN', 'FERMIN'], ['GAEL', 'HERNAN']]
+  .map(([x, y]) => `『${x}🇻🇪』<:versus_:1532963447556407317>『${y}🇵🇪』`).join('\n');
+ok(pareceLlave(V1), 'el emoji «versus_» de DDF');
+ok(pareceLlave('`[ CUARTOS DE FINAL ]`\n⌞Anavera🇦🇷⌝   ❄️   ⌞Betov🇨🇱⌝\n⌞Carito🇲🇽⌝   ❄️   ⌞Dariel🇦🇷⌝\n⌞Elian🇨🇴⌝   ❄️   ⌞Fermin🇦🇷⌝'), 'dos con bandera y un ❄️ en medio');
+ok(pareceLlave('🏆 CUARTOS DE FINAL\nBATALLA 1\nanavera\n   VS\nbetov\nBATALLA 2\ncarito\n   VS\ndariel\nBATALLA 3\nelian\nVS\nfermin'), 'el «VS» solo en su renglón');
+ok(!pareceLlave('INSCRITOS para los cuartos de final de hoy:\n1. Anavera 🇦🇷\n2. Betov 🇨🇱\n3. Carito 🇲🇽\n4. Dariel 🇦🇷\n5. Elian 🇨🇴'), 'la lista de inscritos no es una llave');
+ok(!pareceLlave('Mañana compiten todos los países de la comunidad:\nArgentina 🇦🇷 y Chile 🇨🇱\nMéxico 🇲🇽 y Perú 🇵🇪\nCuba 🇨🇺 y Panamá 🇵🇦'), 'sin una ronda, los pares de banderas tampoco');
+// 🛟 y sin vigía también se suman: con el bot caído es cuando más hacen falta (el 28/12 se perdió un evento así)
+const fsx = await import('node:fs');
+const cae = fsx.readFileSync(new URL('./index.js', import.meta.url), 'utf8').split("'⚠️ el vigía no contestó:'")[1].split('vigiaNoContesto()')[0];
+ok(/llavesChat\.sumar\(vivo\.g, vivo\.viva, vivo\.ed/.test(cae), 'cuando el vigía no contesta, valen las llaves del chat');
 console.log(mal ? `\n❌ ${mal} mal\n` : '\n✅ todo bien\n');
 process.exit(mal ? 1 : 0);
