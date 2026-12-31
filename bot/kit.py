@@ -621,11 +621,33 @@ def _sil_vs(n):
     return _SILS[i]
 
 
-def _carta_sin(y, d, clase, k=1.0):
+#: 👀 hacia dónde mira cada una de las cuatro figuras de `comun/sin_foto.py`, MIRADO y no medido (es la `MIRA_FIG` de «Lo mejor del
+#: mes», en el motor). Vive acá y no en `sin_foto.py` porque ese archivo entra en el sello de las tarjetas: tocarlo las redibuja a todas
+MIRA_FIG = ('izq', 'izq', 'der', 'izq')
+
+
+def _miran_casos():
+    """Para la prueba: los 16 cruces de las cuatro figuras, de a dos y en grupos, con cuántas hay que dar vuelta en cada uno"""
+    from comun import sin_foto as SF
+    de = {}
+    for i in range(400):
+        de.setdefault(SF.cual('mc%d' % i), 'mc%d' % i)
+    out = []
+    for i in range(4):
+        for j in range(4):
+            a, b, q = {'n': de[i]}, {'n': de[j]}, (MIRA_FIG[i] != 'der') + (MIRA_FIG[j] != 'izq')
+            out += [({'a': a, 'b': b}, q), ({'grupos': [[a], [b]]}, q)]
+    return out
+
+
+def _carta_sin(y, d, clase, k=1.0, mira=''):
     """🃏 LA CARTA DE QUIEN NO TIENE CARTA (Dlx, 04/11/2026: «we could improve that card»). Antes era una caja negra con una
     figura blanca: se leía como un error. Ahora es un retador misterioso con la forma de la carta de Servidor (`siluetas.PICO`):
     la figura negra a contraluz, los rayos y el marco del color del servidor, y abajo su nombre. Lleva su número sólo si lo tiene.
-    `k` escala la carta entera, así se ve igual en un mano a mano que en un 8 contra 1."""
+    `k` escala la carta entera, así se ve igual en un mano a mano que en un 8 contra 1.
+
+    👀 `mira` ('der' o 'izq'): hacia dónde tiene que mirar la figura, para que dos raperos se miren (Dlx, 14/12/2026). Se da vuelta SÓLO
+    la figura: ni el nombre, ni la bandera, ni el escudo."""
     from comun import siluetas as SIL
     from comun import sin_foto as SF
     n = str(y.get('n') or '¿?')
@@ -639,6 +661,8 @@ def _carta_sin(y, d, clase, k=1.0):
     stats = '<div class="sc-stats">%s</div>' % stats if stats else ''
     alto, hunde = SIL_ALTO.get(SF.cual(n), (222, 10))
     lugar = 'top:%dpx;height:%dpx' % (SIL_PANEL + hunde - alto, alto)
+    if mira and MIRA_FIG[SF.cual(n)] != mira:
+        lugar += ';transform:scaleX(-1)'
     forma = "clip-path:path('%s')" % SIL.PICO.d
     return ('<div class="%s" style="zoom:%.3f"><div class="sc-marco" style="%s"></div><div class="sc-in" style="%s">'
             '<i class="sc-rayos"></i><img class="sil" style="%s" src="%s" alt=""><div class="sc-pie"><b style="font-size:%dpx">%s%s</b>'
@@ -754,6 +778,10 @@ def html_vs_grupos(v, d):
         q = max(8, min(22, int((w - 12) / 6)))
         return '<div class="gt">%s</div>' % ''.join('<i class="%s" style="width:%dpx"></i>' % ('g' if c == 'G' else 'p', q) for c in forma)
 
+    def al_medio(x):
+        """👀 hacia el medio de la imagen; quien está justo en el medio queda como está"""
+        return '' if abs(x - 600) < 40 else 'der' if x < 600 else 'izq'
+
     def lado(gi, g, x0, W, yb=None):
         yb = y0 if yb is None else yb
         con_tira, (filas, c, h, w, paso) = medida(g, W)
@@ -776,7 +804,7 @@ def html_vs_grupos(v, d):
                 carta = '<img class="gc" style="height:%.1fpx" src="%s" alt="">' % (alto_carta, _e(y['carta']))
             else:
                 # 📐 la misma escala que la imagen de una carta de verdad en esta caja (`SC_ALTO`): así quedan del mismo tamaño
-                carta = '<div class="gh" style="height:%.1fpx">%s</div>' % (alto_carta, _carta_sin(y, d, 'gs', min(w / 300, alto_carta / SC_ALTO)))
+                carta = '<div class="gh" style="height:%.1fpx">%s</div>' % (alto_carta, _carta_sin(y, d, 'gs', min(w / 300, alto_carta / SC_ALTO), al_medio(left + w / 2)))
             out.append('<div class="gi%s" style="%s">%s%s</div>' % (perdio, caja, carta, tira(y, w) if con_tira else ''))
         return ''.join(out)
 
@@ -1264,7 +1292,7 @@ def html_vs(v, d):
                         '--dragon:%s;%s"%s>%s</div></div>' % (cls, perdio, w, w / r, _e(cu or u), _dragon(), _e(vfx), afx, capa))
             return '<div class="ld %s%s"><img class="carta" src="%s" alt=""></div>' % (cls, perdio, _e(y['carta']))
         # 📐 el alto de la carta de al lado (`.carta`, 456 px): con `SC_ALTO`, las dos miden lo mismo
-        return '<div class="ld %s%s">%s</div>' % (cls, perdio, _carta_sin(y, d, 'sin', 456 / SC_ALTO))
+        return '<div class="ld %s%s">%s</div>' % (cls, perdio, _carta_sin(y, d, 'sin', 456 / SC_ALTO, 'der' if cls == 'a' else 'izq'))
 
     def pie(y, cls):
         """🧾 debajo de cada carta: sus últimos 5 duelos —verde ganó, vacío perdió, del más viejo al más nuevo— y lo que
@@ -1823,6 +1851,8 @@ def _self_check():
         ('el vs: la tarjeta de uno, la silueta y el nombre del otro, el VS y el título',
          'snow/temporada.webp' in vs and 'Pepe &lt;i&gt;' in vs and '>VS<' in vs and 'EL CLÁSICO' in vs
          and 'class="sil"' in vs and '<b>X</b>' not in vs),
+        ('👀 dos sin tarjeta se miran: la figura de la izquierda a la derecha y al revés, en el mano a mano y en los otros formatos',
+         all(html_vs(x, d).count('scaleX(-1)') == q for x, q in _miran_casos())),
         ('la barra de quién gana: por Score si lo tienen los dos, si no por OVR, «??» si a uno le falta, nunca 0 ni 100',
          prob_vs({'ovr': 92, 'sc': 60}, {'ovr': 70, 'sc': 60})[:2] == (50, 50) and prob_vs({'ovr': 92}, {'ovr': 82})[2] == 'OVR'
          and prob_vs({'ovr': 92}, {'ovr': 0}) is None and prob_vs({'ovr': 99, 'sc': 95}, {'ovr': 40, 'sc': 5})[0] == 97
