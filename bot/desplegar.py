@@ -63,7 +63,7 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            # 🎨 los banners de DRA (14/12/2026): dinámicas, juegos de ULAYA, Drop y Vitrina
            'banners_dra.js',
            # 🔔 los recordatorios que cada uno pide por privado (14/12/2026): nuevos.js y worker.js los importan
-           'recordatorios.js',
+           'recordatorios.js', 'vence.js',
            # 🎤 las salas de cypher (14/12/2026): worker.js y avisos.js las importan
            'salas.js',
            # ⏰ la cuenta atrás de DRA (14/12/2026): la importa avisos.js

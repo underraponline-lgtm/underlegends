@@ -17,9 +17,9 @@ y se avisa.
 la anterior. La final queda sin ganador salvo que otro título del canal nombre al campeón («MARITHEA Y SU CAMINO AL
 TÍTULO»). Se devuelve igual: el ranking salta para los puntos lo que no tiene ganador.
 
-⚠️ SÓLO 1 VS 1. Tríos, duplas, cuartetos, batallones, muerte súbita, exhibiciones, compilados y clips se saltan y se
+⚠️ SÓLO 1 VS 1. Tríos, duplas, cuartetos, muerte súbita, exhibiciones, compilados y clips se saltan y se
 cuentan en los avisos. Una dupla no siempre lo dice: «EL BARTO BTI» son dos que ya batallaron solos en otro video, y
-eso también la delata.
+eso también la delata. «BATALLÓN» no es un formato: es un elogio («qué batallón»). Ver `_ELOGIO`.
 
 ⚠️ EN LA DUDA, DOS PERFILES (la regla de `global_ranking.py`): el id de cada rapero es su nombre, salvo que el mismo
 nombre aparezca con dos banderas distintas — «ABEL 🇪🇨» y «ABEL» de un nacional argentino son dos personas.
@@ -82,9 +82,21 @@ _NO_BATALLA = re.compile(r'\b(?:mejores rimas|mejores momentos|lo mejor de|rimas
                          r'recopilacion|resumen|reaccion\w*|reacciona\w*|highlights|full event|evento completo|'
                          r'previa|minutazo|minutos de presentacion|top \d+|entrevista|podcast|clip)\b'
                          r'|(?:^|\s)#shorts?\b')
-_FORMATO = re.compile(r'\b(?:batallon|muerte subita|exhibicion|exhibition|face to face|cara a cara|contra todos|'
+_FORMATO = re.compile(r'\b(?:muerte subita|exhibicion|exhibition|face to face|cara a cara|contra todos|'
                       r'royal rumble|cypher|5 vidas)\b')
-_EQUIPOS = re.compile(r'\b(?:duplas?|parejas?|equipos?|tag team|trios?|cuartetos?|[2-9] ?vs? ?[2-9])\b')
+# 🔥 lo que el canal opina de la batalla, no un formato ni un nombre: «(BATALLÓN 🤯)», «(LOCURA 😱)», «(PUREZA 💎)».
+# Hasta el 31/12/2026 «batallón» se tomaba por un formato de equipos y los demás por el nombre de una pareja: se
+# saltaban 95 batallas, justo las mejores («(BATALLON) SATIM vs. 99 - Final», «DANI VK VS DULANTO DLT (LOCURA 😱)»)
+_ELOGIO = re.compile(r'\b(?:batallon(?:es|azo)?|locura|pureza|epic[oa]|absolute cinema|wtf|brutal|historic[oa]|'
+                     r'legendari[oa]|tremend[oa]|resubido|beef)\b')
+_BATALLON = re.compile(r'\W*batallon(?:es|azo)?\b')
+_BATALLON_AL_FINAL = re.compile(r'\W+batallon(?:es|azo)?\W*$')   # «NAISTA vs COLD🔥BATALLON🔥»
+# la categoría de los que empiezan se rapea el mismo día y con el mismo nombre que la grande: ganarla no es ganar la
+# plaza. En plural y fuera de la batalla: «NOVATA» es una rapera de Perú
+_CATEGORIA = re.compile(r'\b(?:novat[oa]s|intermedi[oa]s|principiantes|debutantes)\b')
+_SOLO_1V1 = re.compile(r'\W*1 ?vs?\.? ?1\W*')     # «1vs1 | GW vs KNT | Semifinal»: el «1vs1» no es la batalla
+_LETRA_RARA = re.compile('[\U0001D400-\U0001D7FF]')  # «𝗥𝗼𝗺á𝗻🆚𝗧𝗲𝗻𝗼𝗿»: letras de adorno, que no se dejan buscar
+_EQUIPOS = re.compile(r'\b(?:duplas?|parejas?|equipos?|tag team|trios?|cuartetos?|[2-9] ?vs? ?\d|\d ?vs? ?[2-9])\b')
 _TERCER = re.compile(r'\W*(?:por (?:el )?)?(?:3\w*|tercer)\W*(?:(?:y|/)\W*(?:4\w*|cuarto)\W*)?(?:puesto|lugar)')
 _CAMPEON = re.compile(r'\b(?:campeon|campeona|bicampeon|bicampeona|tricampeon|tricampeona|camino al titulo|'
                       r'se corona|se consagra|gano|ganador|ganadora)\b')
@@ -196,8 +208,10 @@ def _partes_vs(s):
 
 def leer_titulo(t, canal=None):
     """Lo que dice un título: lados, ronda y evento. `motivo` dice por qué no cuenta, o None si es un 1 vs 1 con ronda."""
+    t = _LETRA_RARA.sub(lambda m: unicodedata.normalize('NFKC', m.group()), t)
     for a, b in ((canal or {}).get('renombra') or {}).items():
         t = re.sub(re.escape(a), b, t, flags=re.I)
+    t = re.sub(r'\([^()]*\)', lambda m: ' ' if _ELOGIO.search(_plano(m.group())) else m.group(), t)
     p = _plano(t)
     x = {'titulo': t, 'motivo': None, 'ronda': None, 'evento': '', 'banderas': [], 'lados': [], 'sueltos': [],
          'aparece': False}
@@ -205,11 +219,16 @@ def leer_titulo(t, canal=None):
         x['motivo'] = 'no_batalla'
         return x
     tr = _tramos(t)
-    i = next((k for k, (o, _) in enumerate(tr) if len(_partes_vs(o)) >= 2), None)
+    i = next((k for k, (o, pl) in enumerate(tr) if len(_partes_vs(o)) >= 2 and not _SOLO_1V1.fullmatch(pl)), None)
     if i is None:
         x['motivo'] = 'no_batalla'
         return x
-    pelea = re.sub(r'^\s*\([^)]*\)\s*', '', tr[i][0])  # «(BATALLÓN) A vs B»: el formato no es parte del nombre
+    pelea = re.sub(r'^\s*\([^)]*\)\s*', '', tr[i][0])  # «(PARTE 1) A vs B»: no es parte del nombre
+    m = _BATALLON.match(_plano(pelea))                 # «BATALLÓN DANU VS JC SNAKE»
+    pelea = pelea[m.end():].strip() if m else pelea
+    m = _BATALLON_AL_FINAL.search(_plano(pelea))
+    pelea = pelea[:m.start()].strip() if m else pelea
+    tr = [(o, pl) if k == i or not _BATALLON.match(pl) else ('', '') for k, (o, pl) in enumerate(tr)]
     ronda, j, resto = _que_ronda(tr, i)
     # el evento: lo que viene después de la batalla, más lo que sobra del tramo de la ronda («Regional Coquimbo»)
     partes = [o for k, (o, _) in enumerate(tr) if k > i and k != j] + ([resto] if resto.strip() else [])
@@ -226,6 +245,8 @@ def leer_titulo(t, canal=None):
     equipo = len(lados) < 2 or any(len(lado) > 1 for lado in lados) or bool(_UNA_BARRA.search(pelea))
     if _FORMATO.search(p):
         x['motivo'] = 'formato'
+    elif any(k != i and _CATEGORIA.search(pl) for k, (_, pl) in enumerate(tr)):
+        x['motivo'] = 'categoria'
     elif _EQUIPOS.search(p):
         x['motivo'] = 'equipos'
     elif n > 2:
@@ -405,6 +426,29 @@ def _punto(v):
     if v.get('ex'):
         return v['ex']
     return v['lo'] + (v['hi'] - v['lo']) // 2
+
+
+# los apodos que van pegados a un nombre. Un rapero anotado sólo como «LIL» o «MC» hacía que «LIL ICE», «GABO MC» y
+# «KUZKO MASTER» pasaran por parejas
+_DE_PILA = {'mc', 'lil', 'mr', 'dj', 'big', 'young', 'yung', 'baby', 'kid', 'master', 'team', 'crazy', 'don', 'el', 'la',
+            'los', 'las', 'de', 'del'}
+
+
+def _conocidos(leidos):
+    """`{país: los nombres que batallaron solos}`: con ellos se reconoce una dupla que no lo dice.
+
+    ⚠️ 31/12/2026: era una sola lista para todos los canales, y cada canal nuevo la empeoraba: por un «TONY» de otro país,
+    «FAT TONY» pasaba por pareja y se caía entero el regional que ganó. Una dupla junta a gente de la misma escena: vale
+    lo del mismo país y lo de los canales sin país (Red Bull, Funkó), que a su vez miran a todos."""
+    por = {}
+    for c, vs, _, _ in leidos:
+        suyos = por.setdefault(c.get('pais'), set())
+        for v in vs:
+            fs = (_fichas(n) for n in v['x']['sueltos'])
+            suyos |= {f for f in fs if f and not (len(f) == 1 and f[0] in _DE_PILA)}
+    todos = set().union(*por.values()) if por else set()
+    sin_pais = por.get(None, set())
+    return {p: todos if p is None else n | sin_pais for p, n in por.items()}
 
 
 def _partible(fs, conocidos):
@@ -757,16 +801,14 @@ def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None, fechas=N
             resumen[c['slug']].update(yt=caso.get('nombre_yt'), pags=0, videos=len(vs))
             leidos.append((c, vs, (lambda vid, rep=rep: rep.get(vid)), hoy))
 
-    # los nombres que batallaron solos, en todos los canales: con ellos se reconoce una dupla que no lo dice
-    conocidos = set()
     for c, vs, _, _ in leidos:
         for v in vs:
             v['x'] = leer_titulo(v['t'], c)
-            conocidos |= {_fichas(n) for n in v['x']['sueltos'] if _fichas(n)}
+    conocidos = _conocidos(leidos)
 
     batallas, finales, detalles, de_canal = [], [], [], {}
     for c, vs, exacta, hoy in leidos:
-        bs, r = _canal(c, vs, exacta, hoy, d0, d1, conocidos)
+        bs, r = _canal(c, vs, exacta, hoy, d0, d1, conocidos[c.get('pais')])
         resumen[c['slug']].update(r)
         for b in bs:
             de_canal[b['id']] = c['slug']
@@ -838,7 +880,8 @@ def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None, fechas=N
 
 
 _MOTIVO = {'no_batalla': 'no son batallas (clips, compilados, shorts)', 'equipos': 'de equipos',
-           'varios': 'de a tres o más', 'formato': 'batallón/muerte súbita/exhibición', 'sin_ronda': 'sin ronda',
+           'varios': 'de a tres o más', 'formato': 'muerte súbita/exhibición',
+           'categoria': 'de novatos o intermedios', 'sin_ronda': 'sin ronda',
            'sin_tipo': 'sin tipo', 'fuera': 'fuera de la ventana', 'repetida': 'repetidas'}
 
 
@@ -900,16 +943,35 @@ def _self_check():
                  ('XPLAIN vs ENMA 🇦🇷 vs JC SNAKE: 8vos: DEM Perú 🇵🇪 x LZ - Fecha 8', 'varios'),
                  ('SOPHIA PARKER vs ABEL PAL PISO | FINAL DEM DUPLAS 2026', 'equipos'),
                  ('ARI CARRILLO 🇲🇽 VS FLAMA 🇨🇴 - Muerte Súbita | Supremacía Mc Internacional 2026', 'formato'),
-                 ('(BATALLÓN) MZETA vs LETRAO: Semifinal - Liga Inmortal Cupo a @esurbanofree  🇨🇱', 'formato'),
+                 ('(BATALLÓN) MZETA vs LETRAO: Semifinal - Liga Inmortal Cupo a @esurbanofree  🇨🇱', None),
+                 ('RUFIÁN vs NAIT SANTO REFUGIO: FINAL 🏆 - KD 2026: Fecha VII - 2vs1 RANDOM', 'equipos'),
+                 ('TSADE🆚WILLY - FINAL NOVATOS [RSG🇻🇪 TRICAMPEONES FECHA 17 TEMP 2026]', 'categoria'),
+                 ('THALA vs NOVATA | Semifinales | Estrellas del Flow', None),
                  ('GAZIR vs ACZINO - GAZIR CONTRA TODOS | Red Bull Batalla', 'formato'),
                  ('LAS MEJORES RIMAS DE LAS REGIONALES CHILE 2026 | Red Bull Batalla', 'no_batalla'),
                  ('NECIA PAPICHA vs STICK KATACRIST: Semis: DEM Perú 🇵🇪 2vs2 Ayacucho x Raptablo', 'equipos'),
                  ('DONCKAN  🇧🇴 VS ARI CARRILLO 🇲🇽 - Prueba de cobardía | Supremacía Mc Internacional 2026', 'sin_ronda'),
                  ('Tenaz vs Kaitos - Exhibición - Golden Age', 'formato')):
         ok(leer_titulo(t)['motivo'] == m, '«%s» tendría que ser %s y es %s' % (t[:50], m, leer_titulo(t)['motivo']))
-    ok(leer_titulo('(BATALLÓN) MZETA vs LETRAO: Semifinal - Liga Inmortal')['aparece'], 'un batallón sigue el cuadro')
+    # lo que el canal opina de la batalla no es un formato ni parte de un nombre
+    for t, a, b, r, e in (
+            ('(BATALLON) SATIM vs. 99 - Final 🏆 | Titanes x @RedBullBatalla 🇨🇱', 'SATIM', '99', 'final', 'Titanes x RedBullBatalla'),
+            ('DANI VK VS DULANTO DLT (LOCURA 😱) | FINAL | FINAL LIGA PFB 2026', 'DANI VK', 'DULANTO DLT', 'final', 'FINAL LIGA PFB 2026'),
+            ('BATALLON!🔥|CAPITAN ESPAÑA VS EMBY | OCTAVOS | ESPECIAL 10 AÑOS', 'CAPITAN ESPAÑA', 'EMBY', 'octavos', 'ESPECIAL 10 AÑOS'),
+            ('KAITOS VS ANUBIS | BATALLÓN DE MÉTRICAS | Octavos, Fecha 4', 'KAITOS', 'ANUBIS', 'octavos', 'Fecha 4'),
+            ('BATALLÓN DANU VS JC SNAKE - SEMIFINALES PLAZA DE REYES', 'DANU', 'JC SNAKE', 'semifinal', 'PLAZA DE REYES'),
+            ('NAISTA vs COLD🔥BATALLON🔥 - 4tos - Último del Año', 'NAISTA', 'COLD', 'cuartos', 'Último del Año'),
+            ('1vs1 | GW vs KNT | Semifinal | 2026', 'GW', 'KNT', 'semifinal', '2026'),
+            ('𝗥𝗼𝗺á𝗻🆚𝗧𝗲𝗻𝗼𝗿 | 𝗚𝗿𝗮𝗻 𝗙𝗶𝗻𝗮𝗹 | 𝗠𝗮𝗿𝗮𝗰𝗮𝗶𝗯𝗼', 'Román', 'Tenor', 'final', 'Maracaibo')):
+        x = leer_titulo(t)
+        ok((x['motivo'], [l[0][0] for l in x['lados']], x['ronda'], x['evento']) == (None, [a, b], r, e), '«%s» → %r' % (t[:40], x))
     ok(_partible(('el', 'barto', 'bti'), {('el', 'barto'), ('bti',)}) and not _partible(('bti',), {('bti',)}),
        'una dupla que no lo dice')
+    # un «TONY» de otro país o un rapero anotado como «LIL» no vuelven pareja a «FAT TONY» ni a «LIL ICE»
+    con = _conocidos([({'pais': p}, [{'x': {'sueltos': ns}}], None, None) for p, ns in (
+        ('mx', ['FAT TONY', 'MILO']), ('cl', ['TONY', 'LIL', 'EL BARTO']), (None, ['KG']))])
+    ok(not _medio_conocido(('fat', 'tony'), con['mx']) and not _medio_conocido(('lil', 'ice'), con['cl'])
+       and ('el', 'barto') in con['cl'] and ('kg',) in con['mx'] and ('tony',) in con[None], 'los conocidos van por país: %r' % con)
     ok(_medio_conocido(('basek', 'raptor'), {('basek',)}) and not _medio_conocido(('g', 'dicht'), {('g',)}),
        'un nombre de una letra no es pista de dupla')
 

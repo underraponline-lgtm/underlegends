@@ -1535,6 +1535,12 @@ export function lbPuede(i, autor) {
   const staff = (perm & 8n) !== 0n || (perm & 32n) !== 0n || (perm & 8192n) !== 0n;
   return !!did && (did === String(autor) || did === DUENO || staff);
 }
+//: ⏳ cuánto sirven los botones de «¿Lo leí bien?»
+export const LB_VIVE = 14 * 86400000;
+/** ¿El mensaje se mandó hace más de `ms`? Sale de su id, que trae la hora. Sin poder saberlo, no. Pura. */
+export function msgViejo(m, ms, ahora = Date.now()) {
+  try { return ahora - (Number(BigInt(m.id) >> 22n) + 1420070400000) > ms; } catch (e) { return false; }
+}
 /** El mensaje de la pregunta ya contestado: sin sus dos botones (queda «La llave») y con lo que pasó, afuera del recuadro. */
 export function lbContestado(msg, linea) {
   const comps = ((msg && msg.components) || []).map((c) => (c.type === COMP.FILA
@@ -6818,6 +6824,13 @@ const EL_WORKER = {
         if (!p) return aviso('Ese botón ya no anda.');
         const [n, autor, ver] = p;
         if (!lbPuede(i, autor)) return lbNoEsTuyo(autor);
+        // ⏳ de hace más de dos semanas, ya no: la pregunta se queda sin botones (31/12/2026, Dlx: «hay botones de hace tiempazo que
+        // no deberían servir ya»; una queja más vieja que eso tampoco se guarda, `REPORTE_VIDA_DIAS`)
+        if (msgViejo(i.message, LB_VIVE)) {
+          return new Response(JSON.stringify({ type: RESPONDE.ACTUALIZAR, data: lbContestado(i.message,
+            '⏳ Esta pregunta venció: pasaron más de dos semanas. Si algo de la llave está mal, díselo a la Liga por un ticket en DRA.') }),
+          { headers: { 'content-type': 'application/json' } });
+        }
         // 🚫 «¿alguien no vino?»: el menú. Se puede cambiar las veces que haga falta: vale lo último
         if (quien === 'falta') {
           const nombres = ((i.data && i.data.values) || []).map((x) => String(x || '').slice(0, 100)).filter(Boolean).slice(0, 25);

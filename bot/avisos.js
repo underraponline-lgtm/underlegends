@@ -144,6 +144,7 @@ import * as TB from './turno_boton.js';
 // ⚔️ «tu cruce ahora mismo», para la página (27/12/2026). bot/mi_cruce.js
 import * as MC from './mi_cruce.js';
 import * as REC from './recordatorios.js';
+import * as VN from './vence.js';
 import * as MA from './mods_accion.js';
 // ⏰ «¿A qué hora empieza?», al organizador, cuando su anuncio sale sin hora (26/12/2026). Ver bot/hora.js
 import * as HR from './hora.js';
@@ -4629,6 +4630,8 @@ const RUTAS = {
   '/avisos/pedidos-prueba': 'POST',
   // 🤝 el puntaje de cada servidor para «Los tiers» del Dashboard (`bot/tiers.py`): lo manda el ciclo, con su clave
   '/avisos/tiers-ciclo': 'POST', '/avisos/ahorro-ciclo': 'POST',
+  // ⏳ un mensaje con botones que se apaga solo en su fecha, con la clave del ciclo. Ver bot/vence.js
+  '/avisos/vence-ciclo': 'POST',
   // 🔁 quién jugó una sola vez y quién se enfrió, con nombre (`bot/primerizos.py`, con su clave): sólo al Dashboard
   '/avisos/primerizos-ciclo': 'POST',
   // 🧊 los que se frenaron, con nombre (`bot/frenado.py`, con su clave), y «Ya le escribí» desde el Dashboard. Ver bot/frenado.js
@@ -8272,7 +8275,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🙋 PARA EL CICLO, CON SU CLAVE (traen Discord IDs): lo aprobado, cómo salió, y pasar lo de una cuenta a otra
   if (ruta === '/avisos/pedidos-ciclo' || ruta === '/avisos/pedidos-estados' || ruta === '/avisos/mudar-cuenta'
-      || ruta === '/avisos/pedidos-prueba' || ruta === '/avisos/tiers-ciclo' || ruta === '/avisos/ahorro-ciclo' || ruta === '/avisos/antiraid-dlx'
+      || ruta === '/avisos/pedidos-prueba' || ruta === '/avisos/tiers-ciclo' || ruta === '/avisos/ahorro-ciclo' || ruta === '/avisos/antiraid-dlx' || ruta === '/avisos/vence-ciclo'
       || ruta === '/avisos/pedidos-leer') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
@@ -13610,6 +13613,7 @@ export class Avisos {
       if (ruta === '/antiraid-vuelta') return json(await this.antiraidRonda());
       if (ruta === '/ligas-vuelta') return json(await this.ligasRonda());
       // 🤝 el puntaje de los servidores: sólo lo guarda, tal cual, para el Dashboard (nunca sale a la página)
+      if (ruta === '/vence-ciclo') { const r = VN.anotar(this, d); return json(r, r.error ? 400 : 200); }
       if (ruta === '/ahorro-ciclo') {
         const va = d && d.n ? { dia: String(d.dia), n: d.n, que: String(d.que || '').slice(0, 20), pct: Number(d.pct) || 0 } : null, ya = this.leer('ahorro');
         if (JSON.stringify(va) !== JSON.stringify(ya)) this.guardar('ahorro', va);
@@ -14355,6 +14359,8 @@ export class Avisos {
       try { await RC.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       // 🙋 y los que se presentaron sin estar verificados y ya lo están: su drop, solo
       try { PRS.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
+      // ⏳ y los mensajes que vencieron: sin botones (bot/vence.js)
+      try { await VN.revisar(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
       try { POS.limpiar(this, ahora); } catch (e) { /* las postulaciones de más de 90 días, en la próxima */ }
       try { TK.limpiar(this, ahora); } catch (e) { /* los tickets cerrados de más de 180 días, en la próxima */ }
       // 🎫 y los tickets: los de 3 días sin mensajes se cierran solos; los lunes, el resumen para el staff

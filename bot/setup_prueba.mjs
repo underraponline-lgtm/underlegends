@@ -575,5 +575,40 @@ if (!DatabaseSync) {
   globalThis.fetch = f0;
 }
 
+// ── 📨 EL RECORDATORIO A LOS DUEÑOS Y LOS MENSAJES QUE SE APAGAN SOLOS (31/12/2026) ────────────────────────
+{
+  const G = '1600000000000000001', AHORA = Date.now(), idEn = (ms) => String((BigInt(ms) - 1420070400000n) << 22n);
+  const r = SU.recordarSetup({ gid: G, nombre: '🛸 `Servidor` @everyone con un nombre larguísimo de verdad, de los que no entran en ninguna parte', icono: '' }, AHORA);
+  const pasos = SU.comoSeHace({ message: { id: idEn(AHORA - 13 * 86400000) } }, G, AHORA), tarde = SU.comoSeHace({ message: { id: idEn(AHORA - 15 * 86400000) } }, G, AHORA);
+  ok([r.msg, r.final, pasos, tarde].every((m) => SU.medir(m).cabe && (m.flags & 32768) && !m.content), 'el recordatorio, los pasos y el vencido entran en los topes');
+  ok(ids(r.msg).join() === 'su:v1:como:' + G && !textoDe(r.msg).includes('@everyone') && r.t - AHORA === SU.RECORDAR_VIVE && textoDe(r.msg).includes('Temporada 2'), 'un solo botón, con su servidor, y vence a los 14 días', textoDe(r.msg));
+  ok(textoDe(pasos).includes('channels/' + G) && textoDe(pasos).includes('Aplicar') && !ids(pasos).length && !ids(tarde).length && /venció/.test(textoDe(tarde)) && !ids(r.final).length,
+    'a los 13 días enseña los pasos; a los 15 dice que venció, y no queda ningún botón');
+  const h = { aviso: (t) => ({ aviso: t }), idDe: () => '1', frenado: () => 0, luego: () => { throw new Error('no tiene que leer nada'); } };
+  const resp = await SU.componente({ data: { custom_id: 'su:v1:como:' + G }, user: { id: '1' }, message: { id: idEn(AHORA) } }, {}, {}, h);
+  const jr = await resp.json();
+  ok(jr.type === 7 && textoDe(jr.data).includes('/setup'), 'por privado, sin servidor, el botón cambia el mismo mensaje por los pasos', JSON.stringify(jr).slice(0, 200));
+  let DB = null;
+  try { ({ DatabaseSync: DB } = await import('node:sqlite')); } catch (e) { DB = null; }
+  if (DB) {
+    const VN = await import('./vence.js');
+    const db = new DB(':memory:');
+    const o = { env: { DISCORD_TOKEN: 'x' }, sql: { exec: (q, ...a) => { const s = db.prepare(q); const f = /^\s*SELECT/i.test(q) ? s.all(...a) : (s.run(...a), []); return { toArray: () => f }; } } };
+    const fila = (msg, t) => ({ canal: '1700000000000000001', msg, t, final: r.final });
+    ok(VN.anotar(o, { mensajes: [] }).error && VN.anotar(o, { mensajes: [fila('../x', AHORA + 5)] }).error && VN.anotar(o, { mensajes: [fila('1700000000000000002', AHORA - 5)] }).error
+      && VN.anotar(o, { mensajes: [Object.assign(fila('1700000000000000002', AHORA + 5), { final: null })] }).error, 'sin datos buenos no se anota nada');
+    ok(VN.anotar(o, { mensajes: [fila('1700000000000000002', AHORA + 1000), fila('1700000000000000003', AHORA + 1000), fila('1700000000000000004', AHORA + 9e8)] }).n === 3, 'y con datos buenos, sí');
+    const f0 = globalThis.fetch, van = [];
+    let est = (u) => (u.endsWith('3') ? 503 : 200);
+    globalThis.fetch = async (u, op) => { van.push(op.method + ' ' + String(u).split('/v10')[1]); return new Response('{}', { status: est(String(u)) }); };
+    const antes = await VN.revisar(o, AHORA), a = await VN.revisar(o, AHORA + 2000);
+    est = () => 404;
+    const b2 = await VN.revisar(o, AHORA + 3000);
+    globalThis.fetch = f0;
+    ok(antes.editados === 0 && a.editados === 1 && b2.editados === 0 && van.length === 3 && van.every((x) => x.startsWith('PATCH /channels/')), 'antes de su fecha, nada; en su fecha se edita una vez; el que Discord no contestó, otra vez a la hora', van.join(' · '));
+    ok(o.sql.exec('SELECT msg FROM vence').toArray().map((x) => x.msg).join() === '1700000000000000004', 'uno borrado se va de la lista, y el que no venció se queda');
+  }
+}
+
 console.log(`\n  🧭 /setup: ${bien} bien${mal ? ' · ' + mal + ' mal' : ''}\n`);
 process.exit(mal ? 1 : 0);
