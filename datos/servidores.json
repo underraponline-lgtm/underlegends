@@ -1149,6 +1149,7 @@
    "sigla": "MOB",
    "tier": 3,
    "alta": "setup",
+   "suma_en": "t2",
    "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
    "setup": {
     "plantilla": "completa",

@@ -83,7 +83,7 @@
 | FMS | FMS Arena | `1576312192322773173` | **no** | no: sin bot | **no** | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | FRE | Freestyle Master | `1582837639525048483` | **no** | no: sin bot | **no** | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 | KUR | Kuraza freestyle | `1570132805663596675` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
-| MOB | 𝑴𝑶𝑩 ¦ 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻 | `1556354416251240590` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos, La invitación permanente de la Liga |
+| MOB | 𝑴𝑶𝑩 ¦ 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻 | `1556354416251240590` | sí | con llave o anuncio | sí | El cuadrado de su color en la ficha del VS, Su tema de colores en la página, Su silueta atrás de los títulos |
 
 ### Tier 4 (1)
 
@@ -134,4 +134,4 @@ Siguen anotados en `datos/servidores.json` por su historia; nada los trata como 
 | Su silueta atrás de los títulos | `web/src/piezas.jsx `SILUETAS`` | escrita, con su máscara en comun/logos_sv/ | arte | FDS, LKR, CH, DDS, CEU, CHZ, DW, WOF, UFLUC, SGR, FMS, FRE, KUR, MMO |
 | Dónde está el bot | `datos/bot_en.json` | la escribe el ciclo (servidores_de.py) | dato | — |
 | Su tier | `datos/niveles.json` | la escribe el ciclo (bot/tiers.py) | dato | — |
-| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | MMO |
+| La invitación permanente de la Liga | `datos/invitaciones.json` | la escribe el ciclo (bot/invitaciones.py) | dato | — |
