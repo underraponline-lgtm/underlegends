@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T03:57:16+00:00",
+ "cuando": "2026-12-31T04:26:35+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9080,6 +9080,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "FALTAN 6 PERSONAS PA LA FMS",
+   "tx": "",
+   "cuando": "2026-12-31T04:12:41",
+   "msg_id": "1588047219024593139",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1588047219024593139"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "🎤 MOB | MIC ON THE BEAT SV 🇸🇻",
+   "tx": "🔥 ¡Bienvenidos a MIC ON THE BEAT SV! Un espacio dedicado a la cultura del freestyle donde el ingenio, el flow y las punchlines son los protagonistas. Aquí se reúnen MCs de diferentes países para demostrar su talento sobr",
+   "cuando": "2026-12-31T04:12:28",
+   "msg_id": "1588047166193012808",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1588047166193012808"
+  },
+  {
    "servidor": "URBF",
    "canal": "⋆📢│Anuncios",
    "tit": "para salir de la tumba, la temporada actual de fmh se saltará debido a la inactividad de l",
@@ -9096,24 +9114,6 @@
    "cuando": "2026-12-30T17:02:33",
    "msg_id": "1587878576022093907",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587878576022093907"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "Pues no hablés mucho porque puede pasar lo contrario",
-   "tx": "",
-   "cuando": "2026-12-30T16:10:52",
-   "msg_id": "1587865568432750855",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865568432750855"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "No, pero a ti si te gano xd",
-   "tx": "",
-   "cuando": "2026-12-30T16:10:35",
-   "msg_id": "1587865495938277489",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865495938277489"
   },
   {
    "servidor": "CEU",
@@ -9351,6 +9351,41 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "432983360932020224",
+   "msg_id": "1588049351152762913",
+   "cuando": "2026-12-31T04:21:09"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "1554981136847872064",
+   "msg_id": "1588049019807072477",
+   "cuando": "2026-12-31T04:19:50"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1338567692239765617",
+   "msg_id": "1588047745468604610",
+   "cuando": "2026-12-31T04:14:47"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "1338567692239765617",
+   "msg_id": "1588045486282248336",
+   "cuando": "2026-12-31T04:05:48"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "942540846685909002",
+   "msg_id": "1588043544109514935",
+   "cuando": "2026-12-31T03:58:05"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37315,41 +37350,6 @@
    "discord_id": "625195606960504832",
    "msg_id": "1571264799017275415",
    "cuando": "2026-11-14T20:45:20"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1463712703658070171",
-   "msg_id": "1571264718276923406",
-   "cuando": "2026-11-14T20:45:01"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1571264612064567317",
-   "cuando": "2026-11-14T20:44:36"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1463712703658070171",
-   "msg_id": "1571264527935213701",
-   "cuando": "2026-11-14T20:44:16"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1513620494199558295",
-   "msg_id": "1571264398452850869",
-   "cuando": "2026-11-14T20:43:45"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1217564137383526470",
-   "msg_id": "1571264384981012495",
-   "cuando": "2026-11-14T20:43:42"
   }
  ]
 }
