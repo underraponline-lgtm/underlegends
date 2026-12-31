@@ -2777,7 +2777,7 @@
   "arc_pais": 100,
   "pos_sv": "1/8",
   "arc_sv": 100,
-  "pos_crew": "",
+  "pos_crew": "1/3",
   "tg_c": {
    "bestia": 5,
    "clasico": 5,
@@ -2807,7 +2807,7 @@
   "raw": "Lizeninn",
   "cc": "ar",
   "sv": "FFA",
-  "crew": "",
+  "crew": "Los Mentalistas",
   "discord_id": "1493416945037611140",
   "verificado": true,
   "ev": 66,
@@ -2840,6 +2840,7 @@
   "arc_pais": 85,
   "pos_sv": "27/187",
   "arc_sv": 86,
+  "pos_crew": "2/3",
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
@@ -5072,7 +5073,7 @@
   "arc_pais": 80,
   "pos_sv": "2/8",
   "arc_sv": 88,
-  "pos_crew": "1/6",
+  "pos_crew": "1/7",
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
@@ -10691,7 +10692,7 @@
   "arc_pais": 79,
   "pos_sv": "5/8",
   "arc_sv": 50,
-  "pos_crew": "",
+  "pos_crew": "3/3",
   "tg_c": {
    "bestia": 2,
    "clasico": 3,
@@ -15667,7 +15668,7 @@
   "arc_pais": 60,
   "pos_sv": "100/187",
   "arc_sv": 47,
-  "pos_crew": "2/6",
+  "pos_crew": "2/7",
   "tg_c": {
    "bestia": 1,
    "clasico": 2,
@@ -21637,7 +21638,7 @@
   "arc_pais": 43,
   "pos_sv": "119/187",
   "arc_sv": 37,
-  "pos_crew": "3/6",
+  "pos_crew": "3/7",
   "tg_c": {
    "clasico": 1,
    "riv": 7
@@ -23237,7 +23238,7 @@
   "arc_pais": 40,
   "pos_sv": "6/8",
   "arc_sv": 38,
-  "pos_crew": "4/6",
+  "pos_crew": "4/7",
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
@@ -26226,7 +26227,7 @@
   "arc_pais": 15,
   "pos_sv": "3/3",
   "arc_sv": 0,
-  "pos_crew": "5/6",
+  "pos_crew": "5/7",
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
@@ -33103,7 +33104,7 @@
   "raw": "PSIKO",
   "cc": "cl",
   "sv": "DRA",
-  "crew": "",
+  "crew": "METRICOS",
   "discord_id": "546856091942912001",
   "verificado": false,
   "ev": 1,
@@ -33136,6 +33137,7 @@
   "arc_pais": 24,
   "pos_sv": "1/3",
   "arc_sv": 0,
+  "pos_crew": "6/7",
   "nac": {
    "evn": 0,
    "evi": 1,
@@ -45588,7 +45590,7 @@
   "arc_pais": 17,
   "pos_sv": "186/187",
   "arc_sv": 1,
-  "pos_crew": "6/6",
+  "pos_crew": "7/7",
   "nac": {
    "evn": 0,
    "evi": 1,

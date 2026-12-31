@@ -247,6 +247,11 @@ def _fecha_ya(fecha):
     return bool(_FECHA_YA.match(f)) and not _FECHA_NO_YA.search(_sin_tildes(f))
 
 
+def _es_manana(fecha):
+    """¿La FECHA dice «mañana» y nada más? «Mañana ya» o «mañana confirmamos» no son un día."""
+    return re.sub(r'[^A-Z0-9]', '', _sin_tildes(fecha).upper()) == 'MANANA'
+
+
 def _fecha_numerica(texto):
     """`(día, mes, año o None)` de «06/11» o «30/8/2026», o `None`. Igual que `fechaNumerica()` de bot/avisos.js."""
     m = _FECHA_NUM.search(str(texto or ''))
@@ -354,6 +359,16 @@ def hora_bandera(horario, publicado, fecha=''):
         cand = _dt.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=z)
         return cand.astimezone(utc).replace(tzinfo=None).strftime('%Y-%m-%dT%H:%M:%S')
     dia = _dia_de(t)
+    # 🌅 «FECHA: Mañana», y nada más (EFS GOD LEVEL, 12/12/2026: «- Mañana» con «- 5pm🇲🇽»; quedaba sin hora): el día
+    # siguiente al del anuncio, en la zona de esa hora. ⚠️ De madrugada no se adivina: a la 1 AM «mañana» suele ser ese
+    # mismo día, después de dormir. Igual que `horaBandera()` de bot/avisos.js
+    if dia is None and _es_manana(f):
+        loc = pub.replace(tzinfo=_dt.timezone.utc).astimezone(z)
+        if loc.hour < 5:
+            return None
+        d = loc.date() + _dt.timedelta(days=1)
+        cand = _dt.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=z)
+        return cand.astimezone(_dt.timezone.utc).replace(tzinfo=None).strftime('%Y-%m-%dT%H:%M:%S')
     if dia is None and f:
         dia = _dia_de(f)
         if dia is None and not re.match(r'^hoy\b', f, re.I):
@@ -590,6 +605,11 @@ def _self_check():
        % momento(ds19))
     ok(hora_bandera('22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos') == '2026-09-26T22:30:00',
        '«FECHA: en 20 minutos», con su hora: 20 minutos después de publicarse')
+    # 🌅 «Mañana» a secas es el día siguiente, también en fin de año; de madrugada no se adivina
+    ok(momento({'horario': '- 5pm🇲🇽', 'fecha': '- Mañana', 'cuando': '2026-12-12T20:17:38'}) == '2026-12-13T23:00:00'
+       and momento({'horario': '21:00 🇦🇷', 'fecha': 'MAÑANA 🔥', 'cuando': '2026-12-31T20:00:00'}) == '2027-01-02T00:00:00'
+       and momento({'horario': '21:00 🇦🇷', 'fecha': 'mañana', 'cuando': '2026-12-31T04:30:00'}) is None,
+       '«Mañana» (EFS GOD LEVEL, 12/12) es el día siguiente al del anuncio')
     # 🔴 sólo si la FECHA EMPIEZA con eso (revisión del 20/11/2026): `desfase()` la encuentra en cualquier parte, y «EN 2
     # SEMANAS» daba las 15:02 del día de publicación. Estas no son la hora de publicación: sin hora, como antes
     _no_ya = ('EN 2 SEMANAS', 'en 3 dias', 'Arrancamos mañana', 'ya se anunciará', 'Mañana ya', 'EN VIVO por twitch')
