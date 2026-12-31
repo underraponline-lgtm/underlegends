@@ -11,7 +11,9 @@ on:
     inputs:
       id: {description: la firma corta del video, required: true, type: string}
       pagina: {description: la página que dibuja, required: true, default: d_plaza.html, type: string}
-      robots: {description: cuántos robots a la vez (hasta 16), required: false, default: '16', type: string}
+      # 12 y no más: GitHub da 20 a la vez para todo, y el ciclo de la Liga usa hasta 5 cada media hora
+      robots: {description: cuántos robots a la vez (hasta 16), required: false, default: '12', type: string}
+      navegadores: {description: cuántos por robot, required: false, default: '2', type: string}
       cuadros: {description: 'a-b, vacío = entero', required: false, type: string}
 
 concurrency:
@@ -29,9 +31,9 @@ jobs:
       tramos: ${{ steps.p.outputs.tramos }}
     steps:
       - id: p
-        env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', ROBOTS: '${{ inputs.robots }}', CUADROS: '${{ inputs.cuadros }}'}
+        env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', ROBOTS: '${{ inputs.robots }}', CUADROS: '${{ inputs.cuadros }}', NAV: '${{ inputs.navegadores }}'}
         run: |
-          [[ "$ID" =~ ^[0-9a-f]{12}$ && "$PAGINA" =~ ^[a-z0-9_]+\.html$ && "$ROBOTS" =~ ^[0-9]+$ && "$CUADROS" =~ ^([0-9]+-[0-9]+)?$ ]] || { echo "✗ pedido mal escrito"; exit 1; }
+          [[ "$ID" =~ ^[0-9a-f]{12}$ && "$PAGINA" =~ ^[a-z0-9_]+\.html$ && "$ROBOTS" =~ ^[0-9]+$ && "$NAV" =~ ^[1-8]$ && "$CUADROS" =~ ^([0-9]+-[0-9]+)?$ ]] || { echo "✗ pedido mal escrito"; exit 1; }
           python3 -c "import json; print('tramos=' + json.dumps(list(range(max(1, min(16, int('$ROBOTS')))))))" >> "$GITHUB_OUTPUT"
 
   tramo:
@@ -42,7 +44,7 @@ jobs:
       fail-fast: true
       matrix:
         t: ${{ fromJSON(needs.plan.outputs.tramos) }}
-    env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', CUADROS: '${{ inputs.cuadros }}', T: '${{ matrix.t }}', DE: '${{ strategy.job-total }}', PYTHONUTF8: '1'}
+    env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', CUADROS: '${{ inputs.cuadros }}', T: '${{ matrix.t }}', DE: '${{ strategy.job-total }}', NAVEGADORES: '${{ inputs.navegadores }}', PYTHONUTF8: '1'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparar
@@ -58,7 +60,7 @@ jobs:
         run: python herramientas/nube_r2.py baja paquete "$RUNNER_TEMP/p.tgz" && mkdir -p "$RUNNER_TEMP/v" && tar -xzf "$RUNNER_TEMP/p.tgz" -C "$RUNNER_TEMP/v"
       - name: dibujar
         run: |
-          cd "$RUNNER_TEMP/v/p/dos5d"; export PUB="$RUNNER_TEMP/v/pub" POSES="$RUNNER_TEMP/v/poses" ESTRICTO=1 NAVEGADORES=2
+          cd "$RUNNER_TEMP/v/p/dos5d"; export PUB="$RUNNER_TEMP/v/pub" POSES="$RUNNER_TEMP/v/poses" ESTRICTO=1
           python nube.py "$PAGINA" "$RUNNER_TEMP/v/b" "$RUNNER_TEMP/t.mp4" "$T/$DE/$CUADROS" 2>&1 | grep -aE "^(listo|🔴|· )" ; exit ${PIPESTATUS[0]}
       - name: guardar el tramo
         run: python herramientas/nube_r2.py sube "tramo$T" "$RUNNER_TEMP/t.mp4"
