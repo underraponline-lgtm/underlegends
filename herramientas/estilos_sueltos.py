@@ -12,6 +12,11 @@ va suelto si ese nombre tambien se usa en un `.jsx` que no es de esa pagina.
 Se arregla con el prefijo de la pagina (`.ev-g2`) o con `:where(main).tt`, que
 pesa lo mismo.
 
+Y otra que tampoco se ve: un `*` despues de `:has(...)`. El navegador no puede
+saber a quien le toca y rehace el estilo de TODA la pagina con cualquier cambio
+(31/12/2026: `.nv:has(.prb) .ulr *` costaba 600 ms por toque en un celular
+lento, y 45 sin el `*`). Ahi va el nombre de la pieza.
+
     python herramientas/estilos_sueltos.py          # la lista
     python herramientas/estilos_sueltos.py --auto   # corta si hay uno nuevo
 """
@@ -79,12 +84,47 @@ def buscar():
     return mal
 
 
+def partes(sel):
+    """Una lista de selectores por sus comas de afuera (las de `:is(a,b)` no cortan)."""
+    hondo = ini = 0
+    for i, c in enumerate(sel):
+        hondo += (c in '([') - (c in ')]')
+        if c == ',' and not hondo:
+            yield sel[ini:i]
+            ini = i + 1
+    yield sel[ini:]
+
+
+def tras_has(sel):
+    """Lo que sigue al primer `:has(...)` de un selector."""
+    i = sel.find(':has(')
+    if i < 0:
+        return ''
+    hondo = 0
+    for j in range(i + 4, len(sel)):
+        hondo += (sel[j] == '(') - (sel[j] == ')')
+        if not hondo:
+            return sel[j + 1:]
+    return ''
+
+
+def pesada(sel):
+    return [u.strip() for u in partes(sel) if re.search(r'[\s>+~,(]\*(?!=)', tras_has(u))]
+
+
+def pesadas():
+    return [(h.name, u) for h in RAIZ.rglob('*.css') for sel, _ in reglas(h.read_text(encoding='utf-8')) for u in pesada(sel)]
+
+
 def main():
-    mal = buscar()
+    assert pesada('.nv:has(.a) :is(.b,.b *)') and not pesada('.nv:has(.a) .b,.c *')
+    mal, caras = buscar(), pesadas()
+    for hoja, sel in caras:
+        print(f'  {hoja}: «{sel[:120]}» rehace el estilo de toda la pagina en cada cambio')
     for (hoja, clase), fuera in sorted(mal.items()):
         print(f'  .{clase} suelto en {hoja}, y tambien lo usa {", ".join(fuera[:5])}')
     print(f'{len(mal)} nombres sueltos que le pegan a otra pagina' if mal else 'ningun nombre suelto le pega a otra pagina')
-    if '--auto' in sys.argv and mal:
+    if '--auto' in sys.argv and (mal or caras):
         sys.exit(1)
 
 

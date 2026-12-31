@@ -29,7 +29,7 @@ import { Cara, Vacio } from '../piezas.jsx';
 import { abrirPremium } from '../premium.jsx';
 import { RedesPremio, useRedesPremio } from '../redes_premio.jsx';
 import { Saldo } from '../mueve.js';
-import { Catalogo, LC, LU, Llevan, Yo, cor, listaDe, mia1, pre, subDe } from './tienda_piezas.jsx';
+import { Catalogo, Llevan, Yo, cor, listaDe, pre } from './tienda_piezas.jsx';
 import { Colecciones, ConPremium, Preguntas, Ropa, SalHistorias, SeVan, Tambien } from './tienda_secciones.jsx';
 import { HojaAka, HojaCombo, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
 import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda, faltaTienda, useVista } from './tienda_util.jsx';
@@ -109,7 +109,6 @@ export default function Tienda({ liga, ruta, ir }) {
   const [conTag, setConTag] = useState(false);
   const [combo, setCombo] = useState({});    // tu combinación: { ranura: pieza }
   const [mg, setMg0] = useState(leeMeta);    // una colección o lo de alguien, de meta (de este dispositivo)
-  const [cat0, setCat0] = useState({ lug: 'carta', pri: 'temporada', ord: 'u', pag: 0 });
   const [baja, setBaja] = useState(false);
   const [gde, setGde] = useState(false);
   const [gsel, setGsel] = useState('');
@@ -145,8 +144,7 @@ export default function Tienda({ liga, ruta, ir }) {
   const listo = !!(lista && X);
   useEffect(() => {
     if (!listo || !S.cat.piezas[pide]) return undefined;
-    const p = S.cat.piezas[pide], lug = LC[p.c], pri = subDe(p), l = listaDe({ S, llevan, tengo }, lug, pri, 'u');
-    setCat0({ lug, pri, ord: 'u', pag: Math.floor(Math.max(0, l.indexOf(p.g || pide)) / (movil ? 6 : 12)) }); setSel(pide);
+    setSel(pide);                                      // el catálogo se abre solo donde está (`Catalogo`)
     const t = setTimeout(() => { const e = raiz.current && raiz.current.querySelector('#tdca'); if (e) e.scrollIntoView({ block: 'start' }); }, 80);
     return () => clearTimeout(t);
   }, [listo, pide]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -170,16 +168,12 @@ export default function Tienda({ liga, ruta, ir }) {
   Object.keys(G.ab).forEach((i) => { const o = G.ab[i]; if (o && o.p && o.precio != null && !o.usado && o.k !== 'gratis' && P[o.p] && !tengo.has(o.p)) ofertas[o.p] = { i: Number(i), precio: o.precio, dia: G.dia }; });
   const por = movil ? 6 : (W.innerWidth < 1000 ? 3 : 4) * 3;
   const setConf = (x) => { setConf0(x); setMal(null); };
-  const T = { S, X, liga, ir, movil, tengo, llevan, ofertas, pts: S.anon ? 0 : yo.saldo, conf, setConf, rec, va, mal, combo, mg, baja, gde, setGde, gsel, setGsel, brilla, por, cc: String((liga.yo && liga.yo.cc) || '').toLowerCase(), ...cat0 };
+  const T = { S, X, liga, ir, movil, tengo, llevan, ofertas, pts: S.anon ? 0 : yo.saldo, conf, setConf, rec, va, mal, combo, mg, baja, gde, setGde, gsel, setGsel, brilla, por, cc: String((liga.yo && liga.yo.cc) || '').toLowerCase() };
   // la primera pieza a la vista: la más llevada que hoy se vende y no es tuya
   const prim = listaDe(T, 'carta', 'temporada', 'u');
   T.sel = P[sel0] ? sel0 : prim.find((i) => seVende(S, i, ahora) && !tengo.has(i)) || prim[0] || '';
   T.elige = (id) => { setSel(id); setConf(''); };
   T.abajo = (id) => { if (!id || (baja && T.sel === id)) { setBaja(false); setConf(''); return; } setBaja(true); T.elige(id); };
-  T.setLug = (lug) => { const pri = (LU.find((x) => x[0] === lug)[2][0] || [''])[0]; setCat0((c) => ({ ...c, lug, pri, pag: 0 })); T.elige(mia1(T, listaDe(T, lug, pri, cat0.ord)[0] || T.sel)); };
-  T.setPri = (pri) => setCat0((c) => ({ ...c, pri, pag: 0 }));
-  T.setOrd = (ord) => setCat0((c) => ({ ...c, ord, pag: 0 }));
-  T.setPag = (pag) => setCat0((c) => ({ ...c, pag }));
   T.setMg = (m) => { setMg0(m); try { if (m) localStorage.setItem('lg:tienda-meta', JSON.stringify(m)); else localStorage.removeItem('lg:tienda-meta'); } catch (e) { /* sólo en esta visita */ } };
   T.dejar = (id) => {
     const r = ranuraDe(P[id]), ya = combo[r] === id;
@@ -298,7 +292,7 @@ export default function Tienda({ liga, ruta, ir }) {
       </div></div></section>
 
       <PorPartes primero={pide || aHist ? 99 : movil ? 0 : 1} alPoner={() => setPuestas((v) => v + 1)}>
-      <Catalogo T={T} />
+      <Catalogo T={T} pide={P[pide] ? pide : ''} />
       <Llevan T={T} pub={pub} armar={(q) => armarReal(liga, null, q, A.p, P)} />
       <Colecciones T={T} />
       <SeVan T={T} />

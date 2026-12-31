@@ -5271,6 +5271,18 @@ export function conTope(puntos, cobrado) {
   const lleno = Math.max(0, Math.min(puntos, DROP_TOPE - Math.max(0, cobrado)));
   return lleno + Math.floor(((puntos - lleno) * DROP_TOPE_PARTE) / 50) * 50;
 }
+//: 🎁 LAS PIEZAS DE LA TIENDA SALEN EN LOS DROPS (31/12/2026). Dlx abrió 27 de una vez y sólo le salieron Puntos: «pensé que me iban a dar muchísimas
+//: cosas más. Cosas para las tarjetas». No era mala suerte: hasta ese día un Drop sólo podía dar Puntos o uno de cinco títulos, y la página
+//: decía «cada uno trae algo de la Tienda». Lo había pedido el 25/12: «asegúrate que los drops puedan dar cualquier ítem de la tienda».
+//: De cada 100 de esa rareza, cuántos traen una pieza de esa rareza que todavía no tienes (`darAsegurada()` de bot/tienda.js). Si ya las
+//: tienes todas, paga un cuarto de su precio. Simulado con el catálogo de verdad: 27 Drops traen de 7 a 13 piezas; 100, unas 32 de las 131 que pueden salir
+export const DROP_PIEZA = [20, 45, 60, 75, 100, 100];
+//: y nunca van tantos seguidos sin una: el quinto la trae seguro
+export const DROP_PIEZA_SEGURA = 5;
+/** ¿Este drop trae una pieza? `r` en [0, 1) del azar, `sin` cuántos van sin una; un Star Dragon siempre. Pura. */
+export function tocaPieza(rareza, r, sin, tipo = 'drop') {
+  return tipo === 'star' || sin >= DROP_PIEZA_SEGURA - 1 || r * 100 < (DROP_PIEZA[rareza] || 0);
+}
 //: los pasos del día que dan un drop
 export const DROP_PASOS = [1, 3, 6];
 //: 🎁 el cofre de votar todas las encuestas de la semana: cuántos drops y desde qué rareza el primero (2 = Vinilo)
@@ -21557,6 +21569,22 @@ export class Avisos {
       (ult && ult.t) || 0).toArray()[0].n;
   }
 
+  /** 🎁 Cuántos de los últimos que abrió, seguidos, no trajeron una pieza de la Tienda (hasta `DROP_PIEZA_SEGURA`) */
+  dropSinPieza(quien) {
+    let n = 0;
+    for (const r of this.sql.exec('SELECT premio FROM drops WHERE quien = ? AND abierto = 1 AND rareza >= 0 ORDER BY t_abierto DESC, id DESC LIMIT ' +
+      DROP_PIEZA_SEGURA, String(quien)).toArray()) { if (String(r.premio || '').includes('"pieza"')) break; n += 1; }
+    return n;
+  }
+
+  /** 🎁 Le da una pieza de esa rareza: `{pieza}`, o `{puntos}` (un cuarto del precio) si ya las tiene todas. `null` con la Tienda cerrada: queda
+   *  el premio de siempre. Un Star Dragon trae primero efectos de tarjeta. De la rareza más alta no hay piezas: trae una Legendaria */
+  dropPieza(quien, rareza, azar, tipo) {
+    const r = Math.min(4, rareza);
+    const x = TI.darAsegurada(this, String(quien), { min: r, max: r, r, azar, origen: 'drop', antes: tipo === 'star' ? 'carta' : '', ajenas: false });
+    return x && !x.error ? x : null;
+  }
+
   /** 🐉 Lo tuyo (`/avisos/drops`): los cerrados, los últimos que abriste, la barra de hoy y la garantía */
   /** 🔒 ¿puede abrir drops? Miembro de DRA (o el dueño). Sin la lista de miembros todavía, sí */
   dropMiembro(quien) {
@@ -21575,14 +21603,15 @@ export class Avisos {
       try { pr = JSON.parse(r.premio) || {}; } catch (e) { pr = {}; }
       return { id: r.id, origen: r.origen, rareza: r.rareza, puntos: pr.puntos || 0,
         // un Nido trae varios premios: sus títulos van juntos (28/12/2026, la página decía «Una pieza»)
-        titulo: pr.titulo || (Array.isArray(pr.titulos) ? pr.titulos.join(' y ') : ''), t: r.t_abierto };
+        titulo: pr.titulo || (Array.isArray(pr.titulos) ? pr.titulos.join(' y ') : ''), t: r.t_abierto,
+        piezas: (pr.pieza ? [pr.pieza] : (pr.premios || []).map((p) => p && p.pieza).filter(Boolean)).map((p) => p.n) };
     });
     const hechos = this.sql.exec('SELECT que FROM dia_pasos WHERE quien = ? AND dia = ?', quien, dia).toArray().map((r) => r.que);
     return { ok: true, cerrados, abiertos, miembro: this.dropMiembro(quien), dia: { pasos: hechos.length, hechos, de: Object.keys(PASOS_QUE).length, drops: DROP_PASOS },
       sin: this.dropSin(quien), garantia: DROP_GARANTIA, rarezas: DROP_RAREZAS, que: PASOS_QUE,
       // 🏷️ los títulos que salen de un drop, por rareza, y cuáles ya tienes (27/11/2026): con todos los de una rareza ya
       // tuyos, esa rareza sólo da Puntos. Lo usa también el drop de prueba de Mods, que no inventa nombres
-      titulos: DROP_TITULOS, tus_titulos: this.titulosDrop(quien),
+      titulos: DROP_TITULOS, tus_titulos: this.titulosDrop(quien), pieza: DROP_PIEZA, pieza_segura: DROP_PIEZA_SEGURA, sin_pieza: this.dropSinPieza(quien),
       semana: { cobrado: this.dropSemana(quien), de: DROP_TOPE },
       rarezas_nido: NIDO_RAREZAS, partes: NIDO_PARTES, cofres: COFRES, sube: COFRE_SUBE };
   }
@@ -21635,7 +21664,7 @@ export class Avisos {
       let pr = {};
       try { pr = JSON.parse(f.premio) || {}; } catch (e) { pr = {}; }
       return { ok: true, ya: true, id, tipo, rareza: f.rareza, nombre: (DROP_RAREZAS[f.rareza] || [''])[0], puntos: pr.puntos || 0,
-        titulo: pr.titulo || '', repe: pr.repe || '', sin_tope: pr.sin_tope || 0, semana: { cobrado: this.dropSemana(quien), de: DROP_TOPE } };
+        titulo: pr.titulo || '', repe: pr.repe || '', pieza: pr.pieza || null, llena: pr.llena || 0, sin_tope: pr.sin_tope || 0, semana: { cobrado: this.dropSemana(quien), de: DROP_TOPE } };
     }
     const azar = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
     const rareza = rarezaDrop(azar(), f.min, this.dropSin(quien));
@@ -21647,7 +21676,12 @@ export class Avisos {
     // 🏷️ SI TE TOCÓ UN TÍTULO QUE YA ES TUYO, SE DICE (27/11/2026, Dlx: «a mí siempre me salen monedas»): con los títulos de
     // una rareza ya ganados, `premioDrop()` paga Puntos en su lugar y la animación mostraba monedas sin decir por qué.
     // `repe` es el título que habría salido; lo pagado no cambia
-    const repe = repeDrop(rareza, rp, tiene);
+    // 🎁 y si trae una pieza, va en lugar de los Puntos (un Legendario puede traer también su título). Un título solo ya es para tu tarjeta
+    if ((!pr.titulo || rareza >= 4) && tocaPieza(rareza, azar(), this.dropSinPieza(quien), tipo)) {
+      const x = this.dropPieza(quien, rareza, azar, tipo);
+      if (x && x.pieza) { pr.pieza = x.pieza; pr.puntos = 0; } else if (x) { pr.puntos = Math.max(pr.puntos, x.puntos); pr.llena = 1; }
+    }
+    const repe = pr.pieza || pr.llena ? '' : repeDrop(rareza, rp, tiene);
     if (!pr.titulo && repe) pr.repe = repe;
     const ahora = Date.now();
     // 🧢 el tope suave de la semana: lo que pasa de `DROP_TOPE`, a la mitad. `sin_tope` guarda lo que habría pagado. Lo que
@@ -21665,7 +21699,7 @@ export class Avisos {
       this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', (merito ? 'dropm:' : 'drop:') + id,
         quien, pr.puntos, ahora);
     }
-    return { ok: true, id, tipo, rareza, nombre: DROP_RAREZAS[rareza][0], puntos: pr.puntos, titulo: pr.titulo, repe: pr.repe || '',
+    return { ok: true, id, tipo, rareza, nombre: DROP_RAREZAS[rareza][0], puntos: pr.puntos, titulo: pr.titulo, repe: pr.repe || '', pieza: pr.pieza || null, llena: pr.llena || 0,
       sin_tope: pr.sin_tope || 0, semana: { cobrado: cobrado + (merito ? 0 : (pr.puntos || 0)), de: DROP_TOPE } };
   }
 
@@ -21680,13 +21714,18 @@ export class Avisos {
     const azar = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
     const rareza = rarezaNido(azar(), f.min), n = parteNido(azar());
     const tiene = new Set(this.titulosDrop(quien));
-    const premios = [];
+    const premios = [], sin = this.dropSinPieza(quien);
     for (let i = 0; i < n; i++) {
       const p = premioDrop(rareza, azar(), [...tiene]);
-      const repe = !p.titulo && (DROP_TITULOS[rareza] || []).length > 0 && (DROP_TITULOS[rareza] || []).every((t) => tiene.has(t));
+      // 🎁 cada huevo por su lado, y el último la trae seguro si ninguno la trajo
+      if ((!p.titulo || rareza >= 4) && tocaPieza(rareza, azar(), i === n - 1 && !premios.some((q) => q.pieza) ? DROP_PIEZA_SEGURA : i ? 0 : sin)) {
+        const x = this.dropPieza(quien, rareza, azar, 'nido');
+        if (x && x.pieza) { p.pieza = x.pieza; if (rareza < 5) p.puntos = 0; } else if (x) { p.puntos = Math.max(p.puntos, x.puntos); p.llena = 1; }
+      }
+      const repe = !p.titulo && !p.pieza && !p.llena && (DROP_TITULOS[rareza] || []).length > 0 && (DROP_TITULOS[rareza] || []).every((t) => tiene.has(t));
       if (repe && REPE[rareza]) p.puntos = Math.max(p.puntos, REPE[rareza]);
       if (p.titulo) tiene.add(p.titulo);
-      premios.push({ puntos: p.puntos, titulo: p.titulo, repe });
+      premios.push(Object.assign({ puntos: p.puntos, titulo: p.titulo, repe }, p.pieza ? { pieza: p.pieza } : {}, p.llena ? { llena: 1 } : {}));
     }
     const pr = { n, premios, titulos: premios.map((p) => p.titulo).filter(Boolean), puntos: premios.reduce((s, p) => s + p.puntos, 0) };
     const ahora = Date.now();

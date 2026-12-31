@@ -13,7 +13,11 @@ import { quieto } from '../../anima.js';
 export const DE_A = 10;
 const COL = ['#c3cad6', '#29B298', '#A976FF', '#FF5C9C', '#F5C542', '#BFF4FF'];
 const rz = (j) => Math.max(0, Math.min(5, Number(j.rareza) || 0));
+/** Los nombres de las piezas de la Tienda que trajo (un Nido puede traer varias) */
+const piezasDe = (j) => (j.pieza ? [j.pieza] : (j.premios || []).map((p) => p && p.pieza).filter(Boolean)).map((p) => p.n);
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const lista = (A) => (A.length > 1 ? A.slice(0, -1).join(', ') + ' y ' + A[A.length - 1] : A[0] || '');
 
 /** `lote`: los que se abren ahora. `hecho(id, j)`: cada uno que se abrió. */
 export default function VariosDrops({ liga, lote, hecho, alCerrar }) {
@@ -34,7 +38,7 @@ export default function VariosDrops({ liga, lote, hecho, alCerrar }) {
     })();
     return () => { vivo.current = false; };
   }, [lote]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pts = L.reduce((s, j) => s + (Number(j.puntos) || 0), 0), tit = L.flatMap((j) => (j.titulo ? [j.titulo] : (j.premios || []).map((p) => p.titulo).filter(Boolean)));
+  const pts = L.reduce((s, j) => s + (Number(j.puntos) || 0), 0), tit = L.flatMap((j) => (j.titulo ? [j.titulo] : (j.premios || []).map((p) => p.titulo).filter(Boolean))), pzs = L.flatMap(piezasDe);
   const mejor = L.reduce((m, j) => Math.max(m, rz(j)), 0);
   return (
     <Ventana abierta alCerrar={alCerrar} k="n" className="dvs" paso={fin ? 'fin' : 'va'}
@@ -44,8 +48,8 @@ export default function VariosDrops({ liga, lote, hecho, alCerrar }) {
       <ul className="dvs-l">{lote.map((x, i) => { const j = L[i]; return (
         <li key={x.id} className={j ? 'si' : i === L.length && !fin ? 'va' : ''} style={j ? { '--r': COL[rz(j)] } : undefined}>
           <span><img src={img(liga, j ? 'dr-r' + rz(j) : 'dr-' + x.tipo)} alt="" width="300" height="300" /></span>
-          <b>{j ? RAREZAS[rz(j)] : ''}</b><small>{j ? (j.titulo ? '«' + j.titulo + '»' : j.puntos ? '+' + num(j.puntos) : 'Una pieza') : ''}</small></li>); })}</ul>
-      <p role="status">{!fin ? '' : corto && !L.length ? 'No se pudo abrir. Siguen guardados: prueba otra vez.' : <><b>Te llevaste {[pts ? num(pts) + ' Puntos de Tienda' : '', tit.length === 1 ? 'un título' : tit.length ? tit.length + ' títulos' : ''].filter(Boolean).join(' y ') || 'piezas nuevas'}.</b>{corto ? ' Los demás siguen guardados.' : ''}</>}</p>
+          <b>{j ? RAREZAS[rz(j)] : ''}</b><small>{j ? (piezasDe(j).length ? piezasDe(j).join(' y ') : j.titulo ? '«' + j.titulo + '»' : j.puntos ? '+' + num(j.puntos) : 'Una pieza') : ''}</small></li>); })}</ul>
+      <p role="status">{!fin ? '' : corto && !L.length ? 'No se pudo abrir. Siguen guardados: prueba otra vez.' : <><b>Te llevaste {lista([pzs.length === 1 ? 'una pieza' : pzs.length ? pzs.length + ' piezas' : '', tit.length === 1 ? 'un título' : tit.length ? tit.length + ' títulos' : '', pts || !L.length ? num(pts) + ' Puntos de Tienda' : ''].filter(Boolean))}.</b>{corto ? ' Los demás siguen guardados.' : ''}</>}</p>
     </Ventana>
   );
 }

@@ -44,25 +44,37 @@ export function hay3D() {
 const deCofre = (n, sube) => { const la = /^(Caja|Funda)/.test(n); return (sube ? 'Subió a' + (la ? ' la ' : 'l ') : 'Venían en ' + (la ? 'la ' : 'el ')) + n; };
 
 /* ------------------------------------------------------------------ lo que ganaste, en fichas */
-const fTitulo = (r, t) => ({ id: 'T', r, n: es(t), k: 'Título para tu tarjeta', h: 0.77, img: fotoTitulo(r, t), tit: t });
+const fTitulo = (r, t) => ({ id: 'T', r, n: es(t), k: 'Título para tu tarjeta', kc: 'Título', h: 0.77, img: fotoTitulo(r, t), tit: t });
 const fPuntos = (r, n, k, m) => ({ id: 'P', r, n: n ? '+' + num(n) + ' Puntos' : 'Sólo de prueba', k: k || (n ? 'Para la Tienda' : 'No suma nada'), h: 0.77, img: fotoPuntos(r), pts: n, ...m });
 const fGuardados = (n, img, k) => ({ id: 'G', r: 0, n: unos(n, 'Drop', 'Drops'), k: k || 'Siguen guardados: ábrelos después', et: 'Guardado', h: 0.77, img });
-/** Un premio suelto: su título, sus Puntos o los dos */
+//: 🎁 cómo se dibuja una pieza de la Tienda, puesta en lo tuyo: `() => Promise<{ de(id), mide(li) } | null>` (piezas.js, por puente.jsx)
+let arteDe = null, arte = null, arteP = null;
+export const ponerArte = (f) => { arteDe = f; };
+function traeArte() {
+  if (!arteP && arteDe) arteP = Promise.resolve().then(arteDe).catch(() => null).then((a) => { arte = a; if (!a) arteP = null; return a; });
+  return arteP || Promise.resolve(null);
+}
+function fPieza(r, p) {
+  const a = arte && arte.de(p.id), z = p.r == null ? r : rz(p.r);
+  return { id: 'Z', r: z, n: es(p.n), k: es((a && a.donde) || 'De la Tienda'), h: 0.77, img: fotoTitulo(z, p.n), html: a ? a.html : '', tit: p.n, pz: p.id, kc: a ? es(a.corto) : '' };
+}
+/** Un premio suelto: su pieza de la Tienda, su título, sus Puntos o lo que venga junto */
 function deUno(r, p) {
   const L = [], n = pts(p.puntos), rep = typeof p.repe === 'string' && p.repe;
+  if (p.pieza) L.push(fPieza(r, p.pieza));
   if (p.titulo) L.push(fTitulo(r, p.titulo));
-  if (n || !L.length) L.push(fPuntos(r, n, p.titulo ? '' : rep ? 'El título «' + es(rep) + '» ya era tuyo' : p.repe ? 'Ese título ya era tuyo' : ''));
+  if (n || !L.length) L.push(fPuntos(r, n, p.titulo ? '' : p.llena ? 'Ya tienes todas las de este color' : rep ? 'El título «' + es(rep) + '» ya era tuyo' : p.repe ? 'Ese título ya era tuyo' : ''));
   return L;
 }
-/** Con muchas fichas, los Puntos de la misma rareza se suman; y si todavía sobran, todos juntos. Los títulos van primero */
+/** Con muchas fichas, los Puntos de la misma rareza se suman; y si todavía sobran, todos juntos. Las piezas y los títulos van primero */
 function junta(L, max) {
   if (L.length <= max) return L.sort((a, b) => b.r - a.r);
-  const T = L.filter((p) => p.id === 'T').sort((a, b) => b.r - a.r), G = L.filter((p) => p.id === 'G'), P = L.filter((p) => p.id === 'P' && p.pts);
+  const T = L.filter((p) => p.tit).sort((a, b) => b.r - a.r), G = L.filter((p) => p.id === 'G'), P = L.filter((p) => p.id === 'P' && p.pts);
   const suma = (X, k) => fPuntos(Math.max(...X.map((p) => p.r)), X.reduce((s, p) => s + p.pts, 0), k || (X.length > 1 ? 'De ' + X.length + ' premios' : ''));
   const R = [5, 4, 3, 2, 1, 0].map((r) => P.filter((p) => p.r === r)).filter((X) => X.length).map((X) => suma(X));
   if (T.length + G.length + R.length <= max) return [...T, ...R, ...G].sort((a, b) => b.r - a.r);
   const U = P.length ? [suma(P)] : [], q = max - U.length - G.length;
-  const M = T.length > q ? [...T.slice(0, q - 1), { ...T[q - 1], n: unos(T.length - q + 1, 'título', 'títulos') + ' más', k: 'En tu Inventario', img: fotoTitulo(T[q - 1].r, 'Títulos') }] : T;
+  const M = T.length > q ? [...T.slice(0, q - 1), { ...T[q - 1], n: 'Y ' + (T.length - q + 1) + ' más', k: 'En tu Inventario', kc: '', html: '', pz: '', img: fotoTitulo(T[q - 1].r, 'Y ' + (T.length - q + 1) + ' más') }] : T;
   return [...M, ...U, ...G];
 }
 
@@ -96,7 +108,11 @@ function cargar() {
   return espera;
 }
 /** Para tenerlo listo antes del primer toque (la página de los Drops, con alguno por abrir) */
-export const calentar = () => { if (hay3D()) cargar().catch(() => {}); };
+export const calentar = () => {
+  traeArte();
+  // el escenario se arma cuando la página ya no tiene nada que hacer: así, al tocar, sale enseguida
+  if (hay3D()) cargar().then(() => (W.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => { if (!dlg.open) M.Ab.base().catch(() => {}); }, { timeout: 6000 })).catch(() => {});
+};
 
 let hoy = () => null;
 /** De dónde sale el evento de hoy que se ofrece al final: `() => { logo, nombre, cuando, boton, abre }` o `null` */
@@ -112,6 +128,7 @@ export function mostrarDrops(host, cola0, op = {}) {
   if (D.open) return { cerrar: () => D.close() };
   (raiz.host ? raiz : document.body).appendChild(D);
   const cola = lista.slice(), abiertos = [];
+  traeArte();
   let total = 0, ido = false, mio = 0;
   const { abrir, varios, alCerrar, cofres } = op;
   const nCofre = (t) => (cofres && cofres[t] && cofres[t].n) || COFRES[t] || COFRES[0];
@@ -119,10 +136,13 @@ export function mostrarDrops(host, cola0, op = {}) {
 
   const pedir = (id) => { try { return Promise.resolve(typeof abrir === 'function' ? abrir(id, { todo: true }) : null).catch(() => null); } catch (e) { return Promise.resolve(null); } };
   const anota = (j) => { abiertos.push(j); return j; };
+  //: si salió una pieza y su dibujo todavía viene, se lo espera un momento; después va con el nombre
+  const conArte = (L) => (arte || !L.some((j) => /"pieza":\{/.test(JSON.stringify(j))) ? null : Promise.race([traeArte(), new Promise((r) => setTimeout(r, 1500))]));
   /** Las fichas de una respuesta del servidor. Un cofre abre también lo que trae */
   async function fichas(x, j) {
     const t = tipoDe(x), r = rz(j.rareza);
     if (t !== 'cofre') {
+      await conArte([j]);
       const P = t === 'nido' && Array.isArray(j.premios) && j.premios.length ? j.premios : [j], L = P.flatMap((p) => deUno(r, p || {}));
       total += j.puntos != null ? pts(j.puntos) : L.reduce((s, p) => s + (p.pts || 0), 0);
       if (j.sin_tope && pts(j.sin_tope) > pts(j.puntos)) { const c = L.find((p) => p.id === 'P'); if (c) c.nota = 'Van a la mitad: ya pasaste los ' + num((j.semana && j.semana.de) || 10000) + ' de la semana'; }
@@ -143,18 +163,27 @@ export function mostrarDrops(host, cola0, op = {}) {
     return L;
   }
   //: con tres fichas o más, el renglón amarillo va corto
-  const corta = (L) => { if (L.length > 2) L.forEach((p) => { if (p.nota) p.nota = 'A la mitad'; }); return L; };
+  const corta = (L) => { if (L.length > 2) L.forEach((p) => { if (p.nota) p.nota = 'A la mitad'; if (p.kc) p.k = p.kc; if (L.length > 8 && p.id === 'P' && p.pts) { p.n = '+' + num(p.pts); p.k = 'Puntos'; } }); return L; };
   const mejor = (L) => Math.max(...L.map((p) => p.r));
   const conTitulo = (L) => L.some((p) => p.tit);
 
   /* los botones del final: el que sigue, todos los que faltan o tu Inventario */
+  let pone = null, vaA = '';                           // la pieza que se puede poner desde aquí, y a qué parte del Inventario lleva
   const botones = (L) => {
-    const n = cola.length;
-    return { t1: n ? 'Abrir otro (' + n + ')' : conTitulo(L) ? 'Ver en mi Inventario' : '', tm: n >= MUCHOS ? 'Abrir los ' + n : '', t2: 'Listo' };
+    const n = cola.length, Z = L.filter((p) => p.pz), a = Z.length === 1 && arte && arte.de(Z[0].pz);
+    pone = n < MUCHOS && a ? a.poner : null; vaA = Z.length || !conTitulo(L) ? '#/inventario' : '#/inventario/temporada/coleccion';
+    return { t1: n ? 'Abrir otro (' + n + ')' : conTitulo(L) ? 'Ver en mi Inventario' : '', tm: n >= MUCHOS ? 'Abrir los ' + n : pone ? 'Ponérmela' : '', t2: 'Listo' };
   };
-  const sigue = () => { if (cola.length) paso(); else { D.close(); location.hash = '#/inventario/temporada/coleccion'; } };
+  const sigue = () => { if (cola.length) paso(); else { D.close(); location.hash = vaA; } };
+  const medio = () => {
+    if (!pone) { abreTodos(); return; }
+    const b = q('.ap-m'), f = pone;
+    pone = null; b.disabled = true; b.textContent = 'Poniéndola';
+    const no = () => { b.textContent = 'No se pudo'; };
+    f().then((j) => { if (j && j.ok) b.textContent = 'Ya la llevas'; else no(); }, no);
+  };
   const mal = (j) => (j && j.error === 'vincula' ? { h: 'Falta verificarte', p: 'Lo ganaste compitiendo: se abre cuando verifiques tu cuenta. Queda guardado.' } : null);
-  const abre = (o) => { quitaHoy(); espera1(o.tipo); const O = { empieza: () => D.classList.remove('baja'), quieto: quieto(), guion: prueba(), sigue, todos: abreTodos, cerrar: fin, listo: ponHoy, ...o };
+  const abre = (o) => { quitaHoy(); espera1(o.tipo); q('.ap-m').disabled = false; const O = { empieza: () => D.classList.remove('baja'), quieto: quieto(), guion: prueba(), sigue, todos: medio, pinta: (li) => { if (arte) arte.mide(li); }, cerrar: fin, listo: ponHoy, ...o };
     // si la escena no se pudo armar, lo que ganaste se ve igual; y si todavía no se había pedido nada, se cierra
     Promise.resolve(M.Ab.abre(O)).catch((e) => { console.error(e); if (ido) return; D.classList.remove('baja'); if (O.ps) Promise.resolve(M.Ab.E.premio(O.ps)).catch(() => D.close()); else D.close(); });
   };
@@ -188,7 +217,7 @@ export function mostrarDrops(host, cola0, op = {}) {
       /* eslint-enable no-await-in-loop */
       if (!L.length) return null;
       if (hechos < n) L.push(fGuardados(n - hechos, huevo));
-      const F = corta(junta(L, 8));
+      const F = corta(junta(L, 12));
       return { r: mejor(F), n: F.length, ps: F, ...botones(F) };
     } });
   }
@@ -236,7 +265,7 @@ export function mostrarDrops(host, cola0, op = {}) {
   D.showModal(); D.focus({ preventScroll: true });
   document.documentElement.style.overflow = 'hidden';
   // el 3D se arma ANTES de abrir nada en el servidor: un teléfono sin memoria puede negarlo aunque un rato antes lo diera
-  const listo = cargar().then(() => { M.Ab.base(); M.Ab.suena(!apagado); M.SON.listo(); });
+  const listo = cargar().then(() => { M.Ab.suena(!apagado); M.SON.listo(); return M.Ab.base(); });
   const cae = () => { if (!ido) { ido = true; D.removeEventListener('close', sinArmar); D.close(); document.documentElement.style.overflow = ''; D.classList.remove('baja', 'elige'); delete D.dataset.suena; D.remove(); puede = false; viejo(); } };
   const sale = (que) => { q('.ap-q').hidden = true; D.classList.remove('elige'); q('.ap-t').innerHTML = '<p class="ap-h gr">Ya viene</p>'; listo.then(() => { if (!ido) que(); }, cae); };
   if (op.todos && cola.length > 1) sale(abreTodos);

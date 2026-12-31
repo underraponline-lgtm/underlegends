@@ -934,6 +934,8 @@ function ponerUna(o, quien, cat, id, ahora) {
   if (pz && pz.g && pz.t.includes('inc')) o.sql.exec('UPDATE tienda_inv SET usada = 1 WHERE quien = ? AND pieza = ?', quien, pz.g);
 }
 
+//: lo que un Drop no da: las variantes de un país o de un servidor («País · Chile», «Servidor · SNK»), porque la de otro no sirve, y las de campeón
+const NO_EN_DROP = /^(País|Servidor) · |^Campeón del /;
 // ── 🎁 UNA PIEZA ASEGURADA (27/12/2026, bot/redes_premio.js) ─────────────────────────────────────────────────────────
 /**
  * Qué pieza le toca a alguien que tiene asegurada una de rareza `min` a `max` y le salió `r`. Siempre una que no tiene y que hoy se puede tener
@@ -941,25 +943,27 @@ function ponerUna(o, quien, cat, id, ahora) {
  * lo tiene). Si de `r` no le falta ninguna, otra de las aseguradas; si las tiene todas, '' (nunca sale de `min`–`max`). Las variantes de una misma pieza
  * (`g`: la bandera de cada país) cuentan como UNA al elegir: si no, saldrían casi siempre banderas. Pura.
  */
-export function elegirAsegurada(cat, tiene, min, max, r, azar, ahora = Date.now()) {
+export function elegirAsegurada(cat, tiene, min, max, r, azar, ahora = Date.now(), { antes = '', ajenas = true } = {}) {
   const orden = [];
   for (let x = r; x <= max; x++) orden.push(x);
   for (let x = r - 1; x >= min; x--) orden.push(x);
   for (const rz of orden) {
     const grupos = {};
     for (const id of Object.keys(cat.piezas).sort()) {
-      if (cat.piezas[id].r === rz && regalable(cat, id, tiene, false, ahora)) (grupos[cat.piezas[id].g || id] = grupos[cat.piezas[id].g || id] || []).push(id);
+      if (cat.piezas[id].r === rz && regalable(cat, id, tiene, false, ahora) && (ajenas || !NO_EN_DROP.test(cat.piezas[id].n))) (grupos[cat.piezas[id].g || id] = grupos[cat.piezas[id].g || id] || []).push(id);
     }
-    const gs = Object.values(grupos);
+    let gs = Object.values(grupos);
+    // `antes`: si queda alguna de esa clase, sale de ahí (el Star Dragon trae efectos de tarjeta)
+    if (antes && gs.some((g) => cat.piezas[g[0]].c === antes)) gs = gs.filter((g) => cat.piezas[g[0]].c === antes);
     if (gs.length) { const g = gs[Math.floor(azar() * gs.length)]; return g[Math.floor(azar() * g.length)]; }
   }
   return '';
 }
 /** La da: `{pieza: {id, n, r, c}, colecciones}`; `{puntos}`, un cuarto del precio de `min`, si ya las tiene todas (los paga quien llama); o `{error: 'todavia'}` con la Tienda cerrada. Va adentro de una transacción */
-export function darAsegurada(o, quien, { min, max, r, azar, origen }, ahora = Date.now()) {
+export function darAsegurada(o, quien, { min, max, r, azar, origen, antes, ajenas }, ahora = Date.now()) {
   const cat = catalogo(o, ahora);
   if (!cat || !cat.abierta) return { error: 'todavia' };
-  const id = elegirAsegurada(cat, tieneSet(o, quien), min, max, r, azar, ahora);
+  const id = elegirAsegurada(cat, tieneSet(o, quien), min, max, r, azar, ahora, { antes, ajenas });
   if (!id) return { puntos: Math.round(cat.precios[min] / 4) };
   dar(o, quien, id, origen, 0, ahora);
   o.sql.exec('DELETE FROM tienda_deseo WHERE quien = ? AND pieza = ?', quien, id);

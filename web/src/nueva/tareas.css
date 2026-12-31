@@ -32,7 +32,8 @@
 /* mientras está abierta, la oferta del tutorial espera; con el tutorial andando, esperan las tareas */
 .nv:has(.prb) .tq.sin:not(.ex-f){display:none}
 .nv:has(.tq:not(.sin)) .prb,.nv:has(dialog[open]) .prb{visibility:hidden}
-@media(max-width:1240px){.nv-hoy .prb{width:calc(100vw - 48px);min-width:0}.nv-hoy .prb.chica{max-width:calc(100vw - 320px)}.nv:has(.prb:not(.chica)) .nv-fl :is(.cir,.flo,.flo-p,.ulr,.ulr *),.nv:has(.prb:not(.chica)) :is(.ula,.ula *){visibility:hidden}}
+/* ⚠️ Nunca un `*` después de `.nv:has(…)`: el navegador rehace el estilo de TODA la página con cualquier cambio (31/12/2026: 600 ms contra 45). Lo vigila estilos_sueltos.py */
+@media(max-width:1240px){.nv-hoy .prb{width:calc(100vw - 48px);min-width:0}.nv-hoy .prb.chica{max-width:calc(100vw - 320px)}.nv:has(.prb:not(.chica)) .nv-fl :is(.cir,.flo,.flo-p,.ulr,.ulr-c),.nv:has(.prb:not(.chica)) .ula{visibility:hidden}}
 @media(max-width:740px){
 .nv-hoy .prb{left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));translate:none;width:auto;gap:9px;padding:13px 14px 24px 16px;filter:none;box-shadow:0 -14px 26px rgba(0,0,0,.5)}
 .nv-hoy .prb:before{clip-path:none}

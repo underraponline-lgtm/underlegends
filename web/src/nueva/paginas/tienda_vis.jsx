@@ -57,6 +57,12 @@ export function Vis({ X, S, id, g }) {
   if (p.c === 'carta') return <VCarta X={X} id={id} />;
   return <span className="mz"><Html h={real(X, vista(X, id))} /></span>;
 }
+/** Lo mismo, en texto: la apertura de un Drop (../aperturas/) no es de React. La clase dice qué forma tiene */
+export function piezaHtml(X, S, id) {
+  const p = S.cat.piezas[id], c = p.c;
+  const [k, h] = c === 'aro' ? ['f', avatar(X, id, null)] : c === 'deco' ? ['f', avatar(X, null, id)] : c === 'nom' ? ['n', nombre(X, id)] : c === 'carta' ? ['c', vista(X, id)] : ['e', real(X, vista(X, id))];
+  return '<span class="ap-pz pz-' + k + '" aria-hidden="true"><span>' + h + '</span></span>';
+}
 /** El fondo de una pieza, si tiene (para detrás del probador) */
 export const conFondo = (X, id) => (X && (X.p[id] || {}).fondo ? arteFondo(X, id) : '');
 
@@ -79,22 +85,48 @@ const FZ = { 'ta-barrido': 0.12, 'ta-barridoC': 0.12, 'ta-glitch1': 0.2, 'ta-gli
   'ta-flow': 0.11, 'ta-luz': 1, 'ta-ojo': 0.5, 'ta-platino': 0.1, 'ta-reflector': 0.13 };
 const PUL = /barrido|reflector|gl[iC]|aura|flash|rayo|haz|platino|corrienteVe/;
 const QUIETAS = '#tdgd .tpz,.td-nl .tpz,#tdrl button,#tdov button,#tdge .cjx.el';
-function fija(b, viva, movil) {
-  if (!b.getAnimations) return;
-  if (movil) viva = false;
-  const L = b.getAnimations({ subtree: true }).filter((a) => /^ta-/.test(a.animationName || ''));
-  const t = viva || (!movil && !L.some((a) => PUL.test(a.animationName)));
-  L.forEach((a) => {
-    if (t) { if (a.playState === 'paused') a.play(); return; }
-    const x = a.effect.getComputedTiming(), q = FZ[a.animationName];
-    if (typeof x.duration !== 'number' || !x.duration) return;
-    a.currentTime = (+x.delay || 0) + x.duration * (q == null ? (((-x.delay / x.duration) % 1) + 1) % 1 || 0.4 : q);
-    a.pause();
+// ⚠️ UNA SOLA PREGUNTA PARA TODAS, Y SÓLO POR LAS QUE CAMBIARON (31/12/2026, Dlx: «fui a la siguiente página y se me dio un lagueo… mi computadora
+// es buena, imagínate un celular»). `getAnimations()` obliga a rehacer los estilos de la página, y se pedía pieza por pieza, en toda la Tienda y en
+// cada toque: más de la mitad del tirón. `HECHAS` recuerda cómo quedó cada dibujo
+const HECHAS = new WeakMap();
+function fijas(raiz, B, movil) {
+  if (!raiz || !raiz.getAnimations) return;
+  const M = new Map();
+  B.forEach(([b, v]) => {
+    const n = b.querySelector('.ta-raiz') || b, viva = v && !movil;
+    if (HECHAS.get(n) === viva) return;
+    HECHAS.set(n, viva); M.set(b, { viva, L: [] });
+  });
+  if (!M.size) return;
+  raiz.getAnimations({ subtree: true }).forEach((a) => {
+    const n = a.effect && a.effect.target, b = n && /^ta-/.test(a.animationName || '') && n.closest(QUIETAS), m = b && M.get(b);
+    if (m) m.L.push([a, a.effect.getComputedTiming()]);
+  });
+  M.forEach(({ viva, L }) => {
+    const t = viva || (!movil && !L.some(([a]) => PUL.test(a.animationName)));
+    L.forEach(([a, x]) => {
+      if (t) { if (a.playState === 'paused') a.play(); return; }
+      const q = FZ[a.animationName];
+      if (typeof x.duration !== 'number' || !x.duration) return;
+      a.currentTime = (+x.delay || 0) + x.duration * (q == null ? (((-x.delay / x.duration) % 1) + 1) % 1 || 0.4 : q);
+      a.pause();
+    });
   });
 }
-/** Mide y congela después de cada dibujo, y al cambiar el ancho */
-export function useTiendaViva(raiz, movil) {
+const puesta = (b) => b.getAttribute('aria-pressed') === 'true';
+/** Mide y congela después de cada dibujo. El catálogo lo usa solo para lo suyo: pasar de página no toca el resto de la Tienda */
+export function useDibujos(raiz, movil) {
   useLayoutEffect(() => trasAcomodar(raiz.current, () => mide(raiz.current)));
+  useEffect(() => {
+    const h = raiz.current;
+    if (!h || quieto()) return undefined;
+    const r = requestAnimationFrame(() => fijas(h, [...h.querySelectorAll(QUIETAS)].map((b) => [b, puesta(b)]), movil));
+    return () => cancelAnimationFrame(r);
+  });
+}
+/** Lo mismo para toda la Tienda, y además al cambiar el ancho y al pasar el ratón por una pieza */
+export function useTiendaViva(raiz, movil) {
+  useDibujos(raiz, movil);
   useEffect(() => {
     const F = document.fonts, f = () => mide(raiz.current);
     if (!F || !F.addEventListener) return undefined;
@@ -103,18 +135,12 @@ export function useTiendaViva(raiz, movil) {
   }, [raiz]);
   useEffect(() => {
     const h = raiz.current;
-    if (!h || quieto()) return undefined;
-    const r = requestAnimationFrame(() => h.querySelectorAll(QUIETAS).forEach((b) => fija(b, b.getAttribute('aria-pressed') === 'true', movil)));
-    return () => cancelAnimationFrame(r);
-  });
-  useEffect(() => {
-    const h = raiz.current;
     if (!h) return undefined;
     const sobre = (e) => {
       const b = e.pointerType === 'mouse' && e.target.closest && e.target.closest(QUIETAS);
       if (!b || b.contains(e.relatedTarget)) return;
-      fija(b, true, movil);
-      b.addEventListener('pointerleave', () => fija(b, b.getAttribute('aria-pressed') === 'true', movil), { once: true });
+      fijas(b, [[b, true]], movil);
+      b.addEventListener('pointerleave', () => fijas(b, [[b, puesta(b)]], movil), { once: true });
     };
     const m = () => mide(h);
     h.addEventListener('pointerover', sobre);

@@ -83,3 +83,9 @@
 .tt.tt .td-dt .td-pu>p{flex:1 1 100%;max-width:none;text-align:left}
 .tt.tt .td-dt .lk{justify-self:auto}
 }
+/* un filtro con pocas piezas (la Competitiva tiene seis): menos columnas y fichas más altas, para llenar el mismo alto que doce */
+.tt .td-gd:is(.po2,.po3){grid-auto-rows:1fr}.tt .td-gd.po3{grid-template-columns:repeat(3,minmax(0,1fr))}.tt .td-gd.po2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tt .td-gd:is(.po2,.po3) .tpz{align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr) auto auto}.tt .td-gd:is(.po2,.po3) .pv{aspect-ratio:auto;min-height:170px}
+.tt .l-carta.po3 .pv{place-items:center;padding:0}.tt .l-carta.po3 .vc{width:72%}
+/* cada ficha se acomoda sola: cambiar doce no hace medir el resto de la Tienda (de 200 a 60 ms por página, 31/12/2026) */
+.tt .tpz{contain:layout style}.tt .tpz .pv{contain:layout paint style}

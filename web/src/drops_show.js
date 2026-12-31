@@ -936,6 +936,8 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     const de = nPts(r.semana && r.semana.de) || TOPE;
     return `Esta semana ya pasaste los ${fmt.format(de)} Puntos: ${cosa} va a la mitad (eran ${fmt.format(sin)}).`;
   }
+  // 🎁 una pieza de la Tienda va primero, como un título con su nombre (31/12/2026)
+  const conPieza = (p, x) => (p && p.pieza ? [{ puntos: 0, titulo: String(p.pieza.n || ''), pz: 1, repe: '', r: x.r }].concat(x.titulo || x.puntos ? [x] : []) : [x]);
   async function romper() {
     fase('abriendo'); escEl.classList.remove('dsw-listo'); brasas(false); pista('');
     Son.abrirCarga();
@@ -944,8 +946,8 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     if (S.v === 'cofre') { await abrirCofre(); return; }
     const r = S.res, rr = S.fin;
     const premios = S.osc && Array.isArray(r.premios) && r.premios.length
-      ? r.premios.map((p) => ({ puntos: nPts(p && p.puntos), titulo: p && !p.repe ? p.titulo || '' : '', repe: (p && p.repe) || '', r: rr }))
-      : [{ puntos: nPts(r.puntos), titulo: r.titulo || '', repe: (!r.titulo && typeof r.repe === 'string' && r.repe) || '', r: rr }];
+      ? r.premios.flatMap((p) => conPieza(p, { puntos: nPts(p && p.puntos), titulo: p && !p.repe ? p.titulo || '' : '', repe: (p && p.repe) || '', r: rr }))
+      : conPieza(r, { puntos: nPts(r.puntos), titulo: r.titulo || '', repe: (!r.titulo && typeof r.repe === 'string' && r.repe) || '', r: rr });
     const total = r.puntos != null ? nPts(r.puntos) : premios.reduce((s, p) => s + p.puntos, 0);
     S.puntos += total; puntosTodos += total;
     const nota = notaTope(r, S.osc ? 'este Nido' : 'este drop');
@@ -1022,7 +1024,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     num.textContent = ''; num.classList.remove('dsw-chico'); nom.textContent = ''; pista('');
     const rel0 = () => rel(ico.getBoundingClientRect());
     if (p.titulo) {
-      $('.dsw-pr-et').textContent = 'Título exclusivo';
+      $('.dsw-pr-et').textContent = p.pz ? 'Pieza de la Tienda' : 'Título exclusivo';
       ico.innerHTML = '<i class="dsw-pr-rayos"></i>' + cintaHTML(p.titulo, R);
       ico.classList.add('dsw-silueta'); nom.textContent = '¿Qué será?';
       ico.animate([{ transform: 'scale(.3) rotate(-20deg)', opacity: 0 }, { transform: 'scale(1.08) rotate(3deg)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: T(420), easing: 'cubic-bezier(.2,.9,.3,1.2)' });
@@ -1065,7 +1067,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     premioEl.hidden = true; rsEl.hidden = false; verEscena(false);
     const items = [];
     if (S.extra && S.extra.titulo) items.push({ txt: `Título «${S.extra.titulo}»`, R: { c: CF[S.extra.c].c, n: 'Ya está en tu Inventario' } });
-    S.acum.forEach((p) => { if (p.titulo) items.push({ txt: `Título «${p.titulo}»`, p, R: RZ[p.r] }); });
+    S.acum.forEach((p) => { if (p.titulo) items.push({ txt: p.pz ? p.titulo : `Título «${p.titulo}»`, p, R: RZ[p.r] }); });
     ((S.extra && S.extra.ya) || []).forEach((t) => items.push({ txt: t, R: { c: '#5CC8FF', n: 'Ya los abriste' } }));
     const mejor = S.acum.reduce((m, p) => Math.max(m, p.r), 0);
     const de = S.acum.filter((p) => p.puntos).length + (S.extra && S.extra.puntos ? 1 : 0);
@@ -1079,7 +1081,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     listaEl.classList.toggle('dsw-muchos', items.length > 4);
     listaEl.innerHTML = items.map((it) => `<li class="dsw-rs-i" style="--c:${it.R.prisma ? '#C9B8FF' : it.R.c}"><span class="dsw-ic">${it.puntos != null ? svgMoneda(1) : ICO_TITULO(it.R)}</span><span><b>${esc(it.txt)}</b><small>${it.de > 1 ? `de ${it.de} premios` : esc(it.R.n)}</small></span></li>`).join('');
     const quedan = lista.length - ic;
-    const conTitulo = items.some((it) => /^Título/.test(it.txt));
+    const conTitulo = items.some((it) => /^Título/.test(it.txt) || (it.p && it.p.pz));
     const bot = $('.dsw-rs-bot');
     bot.innerHTML = (quedan > 0 ? `<button type="button" class="dsw-b dsw-b-blanco dsw-otro">Abrir otro (${quedan})</button>` : '')
       + `<button type="button" class="dsw-b ${quedan > 0 ? 'dsw-b-negro' : 'dsw-b-blanco'} dsw-listo-b">Listo</button>`

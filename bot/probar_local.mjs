@@ -2306,6 +2306,11 @@ console.log('\n🛍️🐉 LA TIENDA Y LOS DROPS EN DISCORD (tanda 1)\n');
     const tRep = D.textoPremioDrop({ nombre: 'Micrófono de Oro', rareza: 4, puntos: 10000, titulo: '', repe: 'Corona de Escamas' }, 'drop', 0, '700957');
     ok('🏷️ el título de un Drop dice que está en tu Inventario; uno repetido, que ya era tuyo y va en Puntos',
        /Inventario.*Títulos/.test(TX(tx)) && /«Corona de Escamas», que ya es tuyo: va en Puntos/.test(TX(tRep)) && !/Inventario/.test(TX(t1q)), TX(tRep));
+    // 🎁 (31/12/2026) una pieza de la Tienda dice su nombre, y al mostrarla en el canal también
+    const tPz = D.textoPremioDrop({ nombre: 'Vinilo', rareza: 2, puntos: 0, pieza: { id: 'F1', n: 'Marco: fuego', r: 2, c: 'carta' } }, 'drop', 0, '700957');
+    const dmP = PZ(tPz, 2).find((b) => /^dm:/.test(b.custom_id || ''));
+    ok('🎁 un Drop con una pieza de la Tienda dice cuál y no dice «+0 Puntos», y se puede mostrar en el canal',
+       /«Marco: fuego»/.test(TX(tPz)) && !/\+0/.test(TX(tPz)) && dmP && dmP.custom_id.length <= 100 && /«Marco: fuego»/.test(TX(D.mostrarDrop(dmP.custom_id, '700957', '1'))), TX(tPz));
     // 📣 «Mostrarlo en el canal» (Dlx, 20/11/2026, «6C»): sólo desde Vinilo, y lo que sale es público y sin que suene nadie
     const mostrar = (p) => PZ(p, 2).find((b) => /^dm:/.test(b.custom_id || ''));
     ok('📣 una Maqueta no trae «Mostrarlo en el canal»; un Disco de Oro, sí (y es gris: el azul es «Abrir otro»)',

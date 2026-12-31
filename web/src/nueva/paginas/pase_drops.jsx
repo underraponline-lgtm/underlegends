@@ -75,7 +75,7 @@ export function Drops({ liga, dc, M, ir, bajar }) {
   // con más de diez, también todos de una. `lote`: los mismos, en la ventana de siempre, para el aparato que no dibuja en 3D
   const [lote, setLote] = useState(null);
   const todos = cer.filter((x) => !traba(x));
-  const abrirTodos = () => abre('todos', todos, pideUno, (R) => { if (R && R.puntos) setUlt({ puntos: R.puntos }); },
+  const abrirTodos = () => abre('todos', todos, pideUno, (R) => { const n = ((R && R.abiertos) || []).reduce((a, j) => a + [j].concat(j.premios || []).filter((p) => p && (p.pieza || p.titulo)).length, 0); if (R && (n || R.puntos)) setUlt({ puntos: R.puntos, cosas: n }); },
     { todos: true, varios, sin3D: () => { va.current = false; setOcup(''); setLote(todos.filter((x) => x.tipo !== 'cofre')); } });
   const abrirHoy = () => {
     if (!dia || hoyYa) return;
@@ -92,7 +92,7 @@ export function Drops({ liga, dc, M, ir, bajar }) {
   })();
   const pesos = { drop: con && D.rarezas ? D.rarezas.map((x) => x[1]) : BASE.drop, nido: con && D.rarezas_nido ? D.rarezas_nido.map((x) => x[1]) : BASE.nido };
   // qué trae cada uno: los otros dos van escondidos y sin dibujos, para guardar el alto del más largo
-  const DICE = { drop: 'El de todos los días. Puede traer cualquier cosa hasta el Legendario.', star: 'Nunca trae menos que un Épico.', nido: 'El 30 % de las veces se parte en dos, cuatro u ocho, todos iguales.' };
+  const DICE = { drop: 'El de todos los días. Como mucho en cinco te sale una pieza o un título.', star: 'Nunca trae menos que un Épico, y siempre una pieza o un título.', nido: 'El 30 % de las veces se parte en dos, cuatro u ocho. Al menos uno trae una pieza o un título.' };
   const tabla = (k, hueco) => { const PR = k === 'star' ? porc(pesos.drop, 2) : porc(pesos[k]); return RAREZAS.map((r, i) => <li key={r} className={PR[i] ? '' : 'no'} style={{ '--r': COL[i] }}><span>{hueco ? null : <Ve liga={liga} k={'r' + i} />}</span><b className="gr">{PR[i] ? String(PR[i]).replace('.', ',') + ' %' : 'No sale'}</b><h3>{r}</h3><p>Repetido: {mil(REP[i])} Puntos</p></li>); };
   const gar = (con && D.garantia) || 120, sin = (con && D.sin) || 0;
   const cf = (i) => { const q = con && (D.cofres || [])[i]; return { n: (q && q.n) || COFRES[i], p: (q && q.puntos) || [0, 1000, 2000, 5000, 10000][i] }; };
@@ -118,7 +118,7 @@ export function Drops({ liga, dc, M, ir, bajar }) {
           <div className="ps-ac">{!dc ? <Boton onClick={entrar}>Entrar y abrir uno</Boton> : c ? <Boton cargando={ocup === 'uno'} onClick={abrir}>{c === 1 ? 'Abrir mi drop' : c > DE_A ? 'Abrir uno' : 'Abrir mis ' + c}</Boton> : hoyYa ? <Boton tono="v" onClick={() => bajar('psdg')}>{pasos > 5 ? 'Ver cuándo hay más' : 'Ganar otro hoy'}</Boton> : null}
             {todos.length > DE_A ? <Boton tono="b" cargando={ocup === 'todos'} onClick={abrirTodos}>Abrir los {todos.length}</Boton> : null}
             {dc && !hoyYa ? deMi('v') : null}
-            <p role="status">{msg ? <b>{msg}</b> : ult ? <><b>Te llevaste {ult.titulo ? 'el título «' + ult.titulo + '»' : ult.puntos ? mil(ult.puntos) + ' Puntos' : 'un premio'}.</b> {ult.titulo || !ult.puntos ? 'Ya está en tu Inventario.' : ''}</> : !dc ? 'Entrar es gratis.' : c ? 'El color del huevo dice qué tan raro es.' : dia && !hoyYa ? 'Entras y es tuyo. Mañana hay otro.' : 'Mañana hay otro del día.'}</p></div>
+            <p role="status">{msg ? <b>{msg}</b> : ult ? <><b>Te llevaste {ult.cosas > 1 ? ult.cosas + ' cosas nuevas' : ult.pieza ? '«' + ult.pieza.n + '»' : ult.titulo ? 'el título «' + ult.titulo + '»' : ult.puntos ? mil(ult.puntos) + ' Puntos' : 'un premio'}.</b> {ult.cosas || ult.pieza || ult.titulo || !ult.puntos ? 'Ya está en tu Inventario.' : ''}</> : !dc ? 'Entrar es gratis.' : c ? 'El color del huevo dice qué tan raro es.' : dia && !hoyYa ? 'Entras y es tuyo. Mañana hay otro.' : 'Mañana hay otro del día.'}</p></div>
         </div>
         <div className={'ps-dv dn' + Math.max(1, Math.min(5, grupos.length))} aria-hidden="true">{grupos.length ? grupos.map(([x, t]) => <span key={x.id}><Ve liga={liga} k={dib(x)} /><b>{t}</b></span>) : <span className={con && ab.length ? 'va0' : ''}><Ve liga={liga} k="drop" /><b>&nbsp;</b></span>}</div></div>
       </div></section>
@@ -140,7 +140,7 @@ export function Drops({ liga, dc, M, ir, bajar }) {
         <div style={{ display: 'grid' }}>{RAROS.map((x, i) => <div key={x[3]} className="ps-cv" style={{ gridArea: '1/1', visibility: i === ra ? 'visible' : 'hidden' }} aria-hidden={i !== ra}><span className="ps-cd"><Ve liga={liga} k={x[3]} /></span><div><h3 className="gr">{x[0]}</h3><p className="ps-cx">{x[1]}</p><p>{x[2]}</p></div></div>)}</div>
       </div></section>
       <section className="ps-ul" aria-labelledby="psd5"><div className="an">
-        <div className="ps-u1"><h2 className="gr" id="psd5">Tus últimos drops</h2>{ab.length ? <ul>{ab.slice(0, 4).map((x) => <li key={x.id} style={{ '--r': COL[x.rareza] }}><span><Ve liga={liga} k={'r' + Math.max(0, Math.min(5, x.rareza))} /></span><b>{RAREZAS[x.rareza] || ''}</b><span className="gr">{x.titulo || (x.puntos ? '+' + mil(x.puntos) + ' Puntos' : 'Una pieza')}</span></li>)}</ul>
+        <div className="ps-u1"><h2 className="gr" id="psd5">Tus últimos drops</h2>{ab.length ? <ul>{ab.slice(0, 4).map((x) => <li key={x.id} style={{ '--r': COL[x.rareza] }}><span><Ve liga={liga} k={'r' + Math.max(0, Math.min(5, x.rareza))} /></span><b>{RAREZAS[x.rareza] || ''}</b><span className="gr">{[].concat(x.piezas || [], x.titulo || []).join(' y ') || (x.puntos ? '+' + mil(x.puntos) + ' Puntos' : 'Una pieza')}</span></li>)}</ul>
           : <p>{dc ? 'Cuando abras el primero, aquí queda lo que te tocó.' : 'Entra y aquí queda todo lo que te toca.'}</p>}</div>
         <div className="ps-u2"><h3 className="gr">Si ya lo tenías</h3><b className="gr">Te paga</b><span className="ps-qb" aria-hidden="true"><i style={{ width: (100 * lleva) / tope + '%' }} /></span><p>{lleva >= tope ? 'Llegaste a ' + mil(tope) + ' Puntos. Hasta el lunes los drops pagan la mitad.' : 'Hasta ' + mil(tope) + ' Puntos por semana los drops pagan completo. Después, la mitad.' + (con && lleva ? ' Llevas ' + mil(lleva) + '.' : '')}</p></div>
         <div className="ps-u3"><h3 className="gr">Cinco títulos que sólo salen aquí</h3><ul>{titL.map(([t, r]) => <li key={t} style={{ '--r': COL[r] }}><b>«{t}»</b><span>{RAREZAS[r]}</span></li>)}</ul></div>

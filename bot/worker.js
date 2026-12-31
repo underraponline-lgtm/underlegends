@@ -1755,12 +1755,14 @@ async function premioDropChat(env, did, e) {
 //: 🌟 desde Vinilo un Drop se puede mostrar en el canal (Dlx, 20/11/2026: «6C»)
 const DROP_MOSTRAR = 2;
 /** Lo que te llevaste, en una frase. */
-const premioDe = (r) => (r.titulo ? 'el título **«' + r.titulo + '»**' + (r.puntos ? ' y **+' + milesChat(r.puntos) + '** Puntos de Tienda' : '')
-  : '**+' + milesChat(r.puntos) + '** Puntos de Tienda');
-/** El botón «Mostrarlo en el canal»: `dm:<d|s>:<rareza>:<puntos>:<título>` (el título, por su lugar en `DROP_TITULOS`) */
+const premioDe = (r) => {
+  const L = [r.pieza ? '**«' + r.pieza.n + '»**, una pieza de la Tienda' : '', r.titulo ? 'el título **«' + r.titulo + '»**' : '', r.puntos || !(r.pieza || r.titulo) ? '**+' + milesChat(r.puntos) + '** Puntos de Tienda' : ''].filter(Boolean);
+  return L.join(r.pieza && L.length > 1 ? ', y ' : ' y ');
+};
+/** El botón «Mostrarlo en el canal»: `dm:<d|s>:<rareza>:<puntos>:<título>[:<pieza>]` (el título, por su lugar en `DROP_TITULOS`; la pieza, con su nombre) */
 const idMostrar = (r, tipo) => {
   const t = r.titulo ? (DROP_TITULOS[r.rareza] || []).indexOf(r.titulo) : -1;
-  return ['dm', tipo === 'star' ? 's' : 'd', Number(r.rareza) || 0, Math.max(0, Math.round(Number(r.puntos) || 0)), t >= 0 ? t : '-'].join(':');
+  return ['dm', tipo === 'star' ? 's' : 'd', Number(r.rareza) || 0, Math.max(0, Math.round(Number(r.puntos) || 0)), t >= 0 ? t : '-'].concat(r.pieza ? [String(r.pieza.n).slice(0, 60)] : []).join(':');
 };
 /** Lo que te salió (efímero): la apertura arriba, lo que te llevas abajo, y los botones afuera (abrir otro, mostrarlo en el
  *  canal si es bueno, la página). `quedan`: los que siguen cerrados; `gif`: la apertura (sin él, sólo el texto) */
@@ -1780,6 +1782,8 @@ export function textoPremioDrop(r, tipo, quedan, did, gif, sinVerificar = false)
         // 🏷️ dónde quedó el título, y por qué no salió uno si ya lo tenías (27/11/2026: «me salieron TAGs y en Inventario no
         // aparece ninguno» · «a mí siempre me salen monedas»)
         + (r.titulo ? '\n-# Ya está en tu Inventario de la página, en Colección → Títulos: se pone como el TAG de su carta.' : '')
+        + (r.pieza ? '\n-# Ya está en tu Inventario de la página: ahí te la pones.' : '')
+        + (r.llena ? '\n-# Ya tienes todas las piezas de este color: va en Puntos.' : '')
         + (!r.titulo && r.repe ? '\n-# Te tocó «' + String(r.repe).slice(0, 40) + '», que ya es tuyo: va en Puntos.' : '')
         + (r.sin_tope ? '\n-# Esta semana ya pasaste el tope: lo de arriba de 10.000 va a la mitad.' : '')
         + (sinVerificar ? '\n**Es tuyo, y se usa con tu cuenta verificada.** Verificarte toma menos de un minuto.' : '')
@@ -1789,12 +1793,12 @@ export function textoPremioDrop(r, tipo, quedan, did, gif, sinVerificar = false)
 /** 📣 «Mostrarlo en el canal»: lo mismo, público y sin que suene nadie (la mención dice quién, no avisa). Todo sale del
  *  botón: no hay nada que leer, así que contesta al toque. `null` si el botón no se entiende */
 export function mostrarDrop(cid, did, marca = '') {
-  const m = /^dm:([ds]):([0-4]):(\d{1,9}):(\d|-)$/.exec(String(cid || ''));
+  const m = /^dm:([ds]):([0-4]):(\d{1,9}):(\d|-)(?::([^\n]{1,60}))?$/.exec(String(cid || ''));
   if (!m || !/^\d{5,25}$/.test(String(did || ''))) return null;
   const star = m[1] === 's', rz = Number(m[2]);
   if (rz < DROP_MOSTRAR) return null;
   const titulo = m[4] === '-' ? '' : ((DROP_TITULOS[rz] || [])[Number(m[4])] || '');
-  const r = { rareza: rz, puntos: Number(m[3]), titulo };
+  const r = { rareza: rz, puntos: Number(m[3]), titulo, pieza: m[5] ? { n: m[5] } : null };
   const anim = star ? 'star' : 'drop';
   const que = star ? 'un Star Dragon' : 'un Dragón Drop';
   return V.mensaje({ color: DROP_COLOR[rz], efimero: false, menciones: { parse: [] },

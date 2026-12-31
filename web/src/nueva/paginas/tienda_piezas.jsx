@@ -2,13 +2,14 @@
 // la maqueta. `T` es lo que comparten todas las partes: lo arma tienda.jsx.
 // ⚠️ Comprar pide confirmar en el mismo botón («Comprar» → «Sí, la quiero») y dice cuántos Puntos te quedan.
 // ⚠️ Lo que ya es tuyo no se vende: el botón te lo pone.
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { quieto } from '../../anima.js';
 import { limpio } from '../../liga.js';
 import { ranuraDe } from '../../puesto.js';
+import { useNoBaja } from '../alto.jsx';
 import { Bandera, Cara } from '../piezas.jsx';
 import { RAREZAS, colorRz, compraDe, esGratis, fueraNav, precioIt, pts, quedan, sePone, seVende, tiene } from './tienda_util.jsx';
-import { Bt, Html, Lk, Mon, VCarta, VFoto, VNom, Vis, conFondo } from './tienda_vis.jsx';
+import { Bt, Html, Lk, Mon, VCarta, VFoto, VNom, Vis, conFondo, useDibujos } from './tienda_vis.jsx';
 
 export const LU = [['carta', 'Tu tarjeta', [['temporada', 'Temporada'], ['competitivo', 'Competitiva'], ['servidor', 'Servidor'], ['pais', 'País']]], ['nom', 'Tu nombre', []], ['foto', 'Tu foto', [['aro', 'Aros'], ['deco', 'Gorras y más']]],
   ['perfil', 'Tu perfil', [['fp', 'Portadas'], ['perfil', 'Entradas y stickers'], ['ff', 'Ficha']]], ['bat', 'Tus batallas', [['fv', 'El versus'], ['fe', 'El escenario']]], ['fila', 'Ranking y chat', [['fr', 'Tu fila'], ['fd', 'La foto que mandas']]]];
@@ -104,33 +105,44 @@ export function Tile({ T, id, z, toca }) {
   );
 }
 
-/** Lo que sale en el catálogo de un lugar: primero la parte elegida, y adentro por el orden */
+/** Lo que sale en el catálogo: sólo lo de ese lugar y esa parte (Dlx, 31/12/2026: «si pongo competitivo, solo será competitivo»), por el orden */
 export function listaDe(T, lug, pri, ord) {
   const { S, llevan } = T, P = S.cat.piezas, t = Date.now(), u = (i) => (llevan[i] || []).length + Object.keys(P).reduce((s, x) => s + (P[x].g === i ? (llevan[x] || []).length : 0), 0);
-  const l = Object.keys(P).filter((i) => LC[P[i].c] === lug && P[i].c !== 'serv' && !P[i].g && !['inc', 'rot', 'col'].some((x) => tiene(P[i], x)) && !fueraNav(S.cat, i, t) && !(tiene(P[i], 'num') && cerrada(S, i) && !T.tengo.has(i)));
+  const l = Object.keys(P).filter((i) => LC[P[i].c] === lug && (!pri || subDe(P[i]) === pri) && P[i].c !== 'serv' && !P[i].g && !['inc', 'rot', 'col'].some((x) => tiene(P[i], x)) && !fueraNav(S.cat, i, t) && !(tiene(P[i], 'num') && cerrada(S, i) && !T.tengo.has(i)));
   return l.sort((a, b) => {
-    const x = (subDe(P[a]) === pri ? 0 : 1) - (subDe(P[b]) === pri ? 0 : 1);
-    if (pri && x) return x;
     if (ord === 'b') return base(S, a) - base(S, b);
     if (ord === 'r') return base(S, b) - base(S, a);
     return u(b) - u(a) || base(S, a) - base(S, b);
   });
 }
 const FL = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={d} /></svg>;
-/** «Toca y te lo pones» */
-export function Catalogo({ T }) {
-  const { S, lug, pri, ord, pag, setPag, por } = T;
-  const l = listaDe(T, lug, pri, ord), N = Math.max(1, Math.ceil(l.length / por)), pg = Math.min(pag, N - 1), i0 = Math.min(pg * por, Math.max(0, l.length - por)), L = LU.find((x) => x[0] === lug);
+//: cuántas columnas con pocas piezas: así llenan el mismo alto que las doce, sin dejar un hueco abajo
+const columnas = (n, por, pri) => (por < 9 || n > 9 ? 0 : n < 7 && /^f[rdvep]$/.test(pri) ? 2 : 3);
+/** «Toca y te lo pones». Lo que se elige acá (el lugar, la parte, el orden y la página) es suyo: pasar de página no dibuja la Tienda entera */
+export function Catalogo({ T, pide }) {
+  const { S, por } = T;
+  const [{ lug, pri, ord, pag }, setC] = useState({ lug: 'carta', pri: 'temporada', ord: 'u', pag: 0 });
+  const pon = (x) => setC((c) => ({ ...c, pag: 0, ...x })), setPag = (p) => pon({ pag: p });
+  const setLug = (k) => { const q = (LU.find((x) => x[0] === k)[2][0] || [''])[0]; pon({ lug: k, pri: q }); T.elige(mia1(T, listaDe(T, k, q, ord)[0] || T.sel)); };
+  // `#/tienda/<pieza>`: abierto en ella
+  useEffect(() => {
+    const p = pide && S.cat.piezas[pide];
+    if (p) setC({ lug: LC[p.c], pri: subDe(p), ord: 'u', pag: Math.floor(Math.max(0, listaDe(T, LC[p.c], subDe(p), 'u').indexOf(p.g || pide)) / por) });
+  }, [pide]); // eslint-disable-line react-hooks/exhaustive-deps
+  const caja = useRef(null), gr = useRef(null);
+  useDibujos(caja, T.movil);
+  useNoBaja(gr, lug + pri + ord + pag);
+  const l = listaDe(T, lug, pri, ord), nc = columnas(l.length, por, pri), N = Math.max(1, Math.ceil(l.length / por)), pg = Math.min(pag, N - 1), i0 = Math.min(pg * por, Math.max(0, l.length - por)), L = LU.find((x) => x[0] === lug);
   const P = S.cat.piezas, t = Date.now();
   const c = Object.keys(P).filter((i) => !P[i].g && !T.tengo.has(i) && P[i].c !== 'serv' && (seVende(S, i, t) || (tiene(P[i], 'prem') && S.yo.prem && !tiene(P[i], 'pronto') && !fueraNav(S.cat, i, t))) && pre(T, i) <= T.pts).length;
   return (
-    <section className="td-ca" id="tdca" aria-labelledby="tdc1"><div className="an">
+    <section className="td-ca" id="tdca" aria-labelledby="tdc1" ref={caja}><div className="an">
       <div className="td-cc"><h2 className="gr" id="tdc1">Toca y te lo pones</h2><p id="tdcn">{S.anon ? 'Aquí se ve en una tarjeta de ejemplo. Al entrar, en la tuya.' : !c ? 'Probar es gratis. Guarda la que quieras y ve por ella.' : <>Probar es gratis. Ya puedes comprar <b>{c}</b> piezas.</>}</p></div>
-      <div className="td-lu" id="tdlu" role="group" aria-label="Dónde se ve">{LU.map(([k, n]) => <button type="button" className="gr" key={k} aria-pressed={k === lug} onClick={() => T.setLug(k)}>{n}</button>)}</div>
-      <div className="td-cg"><Yo T={T} k="c" /><div className="td-iz"><div className="td-su"><div id="tdsu" role="group" aria-label="Qué va primero">{L[2].map(([k, n]) => <button type="button" key={k} aria-pressed={k === pri} onClick={() => T.setPri(k)}>{n}</button>)}</div>
-        <label><span>Orden</span><select id="tdor" value={ord} onChange={(e) => T.setOrd(e.target.value)}><option value="u">Lo más llevado</option><option value="b">Lo más barato</option><option value="r">Lo más raro</option></select></label></div>
-        <div className={'td-gd l-' + lug} id="tdgd">{l.slice(i0, i0 + por).map((i) => <Tile key={i} T={T} id={i} toca={T.elige} />)}</div>
-        <div className="td-pg"><button type="button" id="tdpa" aria-label="Piezas anteriores" disabled={!pg} onClick={() => setPag(pg - 1)}><FL d="M15 4l-8 8 8 8" /></button><span id="tdpn" role="status">{l.length ? i0 + 1 : 0} a {Math.min(l.length, i0 + por)} de {l.length}</span>
+      <div className="td-lu" id="tdlu" role="group" aria-label="Dónde se ve">{LU.map(([k, n]) => <button type="button" className="gr" key={k} aria-pressed={k === lug} onClick={() => setLug(k)}>{n}</button>)}</div>
+      <div className="td-cg"><Yo T={T} k="c" /><div className="td-iz"><div className="td-su"><div id="tdsu" role="group" aria-label="Qué parte">{L[2].map(([k, n]) => <button type="button" key={k} aria-pressed={k === pri} onClick={() => pon({ pri: k })}>{n}</button>)}</div>
+        <label><span>Orden</span><select id="tdor" value={ord} onChange={(e) => pon({ ord: e.target.value })}><option value="u">Lo más llevado</option><option value="b">Lo más barato</option><option value="r">Lo más raro</option></select></label></div>
+        <div className={'td-gd l-' + lug + (nc ? ' po' + nc : '')} id="tdgd" ref={gr}>{l.slice(i0, i0 + por).map((i) => <Tile key={i} T={T} id={i} toca={T.elige} />)}</div>
+        <div className="td-pg" style={N > 1 ? undefined : { visibility: 'hidden' }}><button type="button" id="tdpa" aria-label="Piezas anteriores" disabled={!pg} onClick={() => setPag(pg - 1)}><FL d="M15 4l-8 8 8 8" /></button><span id="tdpn" role="status">{l.length ? i0 + 1 : 0} a {Math.min(l.length, i0 + por)} de {l.length}</span>
           <button type="button" id="tdps" aria-label="Más piezas" disabled={pg >= N - 1} onClick={() => setPag(pg + 1)}><FL d="M9 4l8 8-8 8" /></button></div></div></div>
     </div></section>
   );
