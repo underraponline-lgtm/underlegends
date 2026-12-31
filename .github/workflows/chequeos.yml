@@ -25,6 +25,8 @@
 name: chequeos
 
 on:
+  # 🌿 y a mano sobre una rama, antes de juntarla (31/12/2026): `gh workflow run chequeos.yml --ref <rama>`
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
