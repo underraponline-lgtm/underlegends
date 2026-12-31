@@ -297,6 +297,8 @@ jobs:
           python herramientas/que_lleva_a_que.py --auto
           # 🏁 el cierre de la temporada, ensayado: que cada pieza cambie a la misma medianoche (31/12/2026)
           python herramientas/ensayo_cierre.py --auto
+          # 🕰️ las pruebas con el reloj adelantado (reloj.yml, el 27 de cada mes): que el reloj falso ande (31/12/2026)
+          python herramientas/reloj_adelantado.py --auto
           # 🔖 los enlaces que publica Python dicen de qué mensaje salieron (`?de=dc-…`)
           python bot/origen.py --auto
           node bot/directiva_prueba.mjs
