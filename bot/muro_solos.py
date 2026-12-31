@@ -222,6 +222,14 @@ def _par(sem, sv):
     return ''
 
 
+def _sin_temporada(sem):
+    """🌙 ¿La semana empezó en pretemporada? No suma puntos: ni ×N, ni meta, ni guerra (31/12/2026: el lunes 4/1 el muro
+    iba a anunciar 19 servidores con su multiplicador y su guerra). La semana en que cierra la temporada sí es de verdad."""
+    from comun import temporada as T
+    ini = _de_iso((sem or {}).get('inicio'))
+    return bool(ini and T.descanso(ini))
+
+
 def de_semanas(mult, regs, instantes, svs, ahora, pausa=None):
     """🗓️ el lunes de cada servidor (`svlunes`) y el cierre de cada semana que ya terminó (`svsemana`). `pausa(sv, t)`: si
     ese servidor estaba en Tier 4 en ese momento (`tiers.en_pausa()`); de esas semanas no se publica nada."""
@@ -236,6 +244,8 @@ def de_semanas(mult, regs, instantes, svs, ahora, pausa=None):
         sorteo = _de_iso(sem.get('sorteado')) or ini
         mults, metas, va = sem.get('sv') or {}, sem.get('metas') or {}, sem.get('meta_va') or {}
         dorado = sem.get('dorado') or {}
+        if _sin_temporada(sem):
+            mults, metas, sem = {}, {}, dict(sem, guerra=None)
         for sv, x in mults.items():
             if (liga and sv not in liga) or pausa(sv, _iso(sorteo)):
                 continue
@@ -354,7 +364,7 @@ def anotar(extra, p, mult, ahora):
     sem = _sem_actual(mult, ahora)
     if sem:
         metas, va = sem.get('metas') or {}, sem.get('meta_va') or {}
-        hechas = sorted(sv for sv, m in metas.items() if m and (va.get(sv) or 0) >= m)
+        hechas = [] if _sin_temporada(sem) else sorted(sv for sv, m in metas.items() if m and (va.get(sv) or 0) >= m)
         antes = extra.get('meta')
         if isinstance(antes, list) and len(antes) == 2 and antes[0] == sem.get('id'):
             for sv in hechas:
@@ -458,6 +468,19 @@ def _self_check():
     ok(len(sem) == 1 and sem[0]['eventos'] == 5 and sem[0]['part'] == 76 and sem[0]['meta'] == [56, 40] and sem[0]['guerra'] is True
        and sem[0]['camps'][0] == ['COPA', ['Ana', 'Dani']] and len(sem[0]['camps']) == SEMANA_CAMPS,
        'el cierre: sólo la semana terminada, con eventos, gente, meta, guerra y los últimos campeones')
+
+    # 🌙 pretemporada: la semana que cierra la T1 sale entera; la que empieza el 4/1, sin ×N, meta ni guerra
+    base = {'sv': {'FFA': 2, 'SR': 1}, 'metas': {'FFA': 1}, 'meta_va': {'FFA': 5}, 'guerra': {'pares': [['FFA', 'SR']]}, 'premios': {'FFA': ['guerra']}}
+    pre = {'semanas': [dict(base, id='2026-12-28', inicio='2026-12-28T16:00:00Z', fin='2027-01-04T16:00:00Z'),
+                       dict(base, id='2027-01-04', inicio='2027-01-04T16:00:00Z', fin='2027-01-11T16:00:00Z')]}
+    rp = {'1': L('2027-01-02', 'FFA', 12, [['Ana', 'Campeón']]), '2': L('2027-01-08', 'FFA', 12, [['Ana', 'Campeón']])}
+    en = dt.datetime(2027, 1, 12, 20, tzinfo=U)
+    sp = [(x['tipo'], x['sem'], x['sv'], 'meta' in x, 'contra' in x, 'guerra' in x) for x in de_semanas(pre, rp, {}, ['FFA', 'SR'], en)]
+    ok(sp == [('svlunes', '2026-12-28', 'FFA', True, True, False), ('svlunes', '2026-12-28', 'SR', False, True, False),
+              ('svsemana', '2026-12-28', 'FFA', True, True, True), ('svsemana', '2027-01-04', 'FFA', False, False, False)],
+       'en pretemporada el muro no promete ×N, meta ni guerra; los eventos sí se cuentan  %s' % sp)
+    ok(not [x for x in anotar({'meta': ['2026-12-28', []], 'top': {}, 'tier': {}}, {'tabla': [], 'svs': []}, pre, en - dt.timedelta(days=5))[0]
+            if x['tipo'] == 'svmeta'], 'ni felicita por una meta que no existe')
 
     cv = {'crews': [{'id': 'X', 'nombre': 'Equis', 'sigla': 'EQ', 'creada': 1000, 'oficial': False,
                      'gente': [['ana', 'lider', 1000], ['bea', 'miembro', 1000 + 5 * 60 * 1000], ['nadie', 'miembro', 9e9]]},

@@ -258,7 +258,9 @@ def cabezas(hoy, precios=None, mw=None, ahora=None, clave=None):
     # 🏹 a quién cazaste en estos dos días
     cazas = [(x.get('cabeza'), x.get('ev') or {}, [(p[0], p[1]) for p in x.get('por') or [] if len(p) > 1], 'Puntos de Tienda')
              for x in list(precios.get('precios') or []) + list(ra.get('cobradas') or []) if x.get('e', 'cazado') == 'cazado']
-    for x in act.get('buscados') or []:
+    # 🏁 y las de la lista que acaba de cerrar: la caza del último domingo se lee cuando esa lista ya es historia (31/12/2026)
+    ult = (mw.get('historial') or [{}])[-1] or {}
+    for x in list(act.get('buscados') or []) + (list(ult.get('buscados') or []) if ult.get('id') != act.get('id') else []):
         c = x.get('caza') or {}
         if x.get('estado') == 'cazado':
             cazas.append((x.get('n'), {'n': c.get('n'), 'nombre': c.get('evento'), 't': c.get('t')},
@@ -958,6 +960,12 @@ def _self_check():
     ok(cabezas(g, pr, mw, ah, clave=lambda n: n.lower())[0]['id'] == xs[0]['id'] and 'por ganarle en COPA' in xs[2]['cuerpo']
        and cabezas({}, pr, mw, ah, clave=str.lower) == [] and cabezas(g, {}, {}, ah, clave=str.lower) == [],
        'el mismo monto, el mismo aviso; sin datos o sin cuenta, nada')
+    # 🏁 la caza de la última noche, leída cuando la lista ya cerró
+    fin_ = {'actual': {'descanso': True}, 'historial': [{'id': 'v', 'buscados': []}, {'id': '2026-12-28', 'buscados': [
+        {'n': 'Zeta', 'estado': 'cazado', 'caza': {'n': 9, 'evento': 'COPA', 't': '2027-01-04T03:30:00Z', 'por': [{'n': 'Cami', 'cobra': 800}]}}]}]}
+    a4 = _dt.datetime(2027, 1, 4, 15, tzinfo=_dt.timezone.utc)
+    ok([x['titulo'] for x in cabezas(g, {}, fin_, a4, clave=str.lower)] == ['🏹 Cazaste a Zeta']
+       and cabezas(g, {}, fin_, a4 + _dt.timedelta(days=4), clave=str.lower) == [], 'la caza de la última noche avisa, una vez y a tiempo')
     # 🏁 tu resultado y 📊 tu semana
     lun = _dt.datetime(2026, 12, 14, 17, tzinfo=_dt.timezone.utc)        # lunes 14/12, 12 PM ET
     gg = {'1': {'k': 'ana', 'pos': 7}, '2': {'k': 'bea'}}
