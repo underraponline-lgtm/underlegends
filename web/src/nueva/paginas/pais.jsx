@@ -116,7 +116,7 @@ export default function Pais({ liga, cc, ir }) {
         <div className="an">
           <div><h1 className={'gr' + (nom.length > 10 ? ' la' : '')} id="pat">{nom}</h1>
             {manda ? (
-              <div className="pa-n">{p ? <span><b className="gr">{i + 1}º</b>entre los países</span> : null}<span><b className="gr">{corto(p ? p.pts : gente.reduce((a, f) => a + (f.pts || 0), 0))}</b>puntos de su gente</span><span><b className="gr">{limpio(manda.n)}</b>es quien manda</span></div>
+              <div className="pa-n">{p ? <span><b className="gr">{i + 1 + 'º'}</b>entre los países</span> : null}<span><b className="gr">{corto(p ? p.pts : gente.reduce((a, f) => a + (f.pts || 0), 0))}</b>puntos de su gente</span><span><b className="gr">{limpio(manda.n)}</b>es quien manda</span></div>
             ) : <p>{p ? 'Tiene gente compitiendo, pero todavía nadie entre los 200 mejores. ' : ''}Ese lugar está libre.</p>}
             <div className="ax-b">{manda ? <button type="button" className="bt" onClick={comparte}>{ok || 'Compartir'}</button> : <button type="button" className="bt" onClick={() => ir('eventos')}>Ver los eventos de hoy</button>}
               <button type="button" className="lk" onClick={() => ir('plazas')}>Plazas de {nom}</button></div></div>
@@ -140,8 +140,8 @@ export default function Pais({ liga, cc, ir }) {
       ) : null}
       {pel || movs.length ? (
         <section className="su-n su-s"><div className="an pa-2" style={pel && movs.length ? undefined : { gridTemplateColumns: 'minmax(0,1fr)' }}>
-          {pel ? <div><h2 className="gr">La pelea más cerrada</h2><ul className="pa-u" style={movs.length || angosto() ? undefined : { gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>{pel.slice(0, 2).map(([f, j]) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{j}º de {nom}, con {f.ovr} de OVR y {num(f.pts || 0)} puntos</span></li>)}</ul><p className="pa-pe" style={{ marginTop: 18, fontSize: 19, fontWeight: 700 }}>{pel[2] ? 'Los separan ' + pel[2] + ' de OVR.' : pel[3] ? 'Tienen el mismo OVR: los separan ' + num(pel[3]) + ' puntos.' : 'Van iguales en todo.'}</p></div> : null}
-          {movs.length ? <div><h2 className="gr">Se movieron</h2><ul className="pa-u">{movs.map((f) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{f.mv > 0 ? 'Subió ' : 'Bajó '}{Math.abs(f.mv)} {Math.abs(f.mv) === 1 ? 'puesto' : 'puestos'} desde el lunes. Va {f.pos}º</span></li>)}</ul></div> : null}</div></section>
+          {pel ? <div><h2 className="gr">La pelea más cerrada</h2><ul className="pa-u" style={movs.length || angosto() ? undefined : { gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>{pel.slice(0, 2).map(([f, j]) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{j + 'º'} de {nom}, con {f.ovr} de OVR y {num(f.pts || 0)} puntos</span></li>)}</ul><p className="pa-pe" style={{ marginTop: 18, fontSize: 19, fontWeight: 700 }}>{pel[2] ? 'Los separan ' + pel[2] + ' de OVR.' : pel[3] ? 'Tienen el mismo OVR: los separan ' + num(pel[3]) + ' puntos.' : 'Van iguales en todo.'}</p></div> : null}
+          {movs.length ? <div><h2 className="gr">Se movieron</h2><ul className="pa-u">{movs.map((f) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{f.mv > 0 ? 'Subió ' : 'Bajó '}{Math.abs(f.mv)} {Math.abs(f.mv) === 1 ? 'puesto' : 'puestos'} desde el lunes. Va {f.pos + 'º'}</span></li>)}</ul></div> : null}</div></section>
       ) : null}
       {crews.length ? (
         <section className="su-vd su-s"><div className="an"><div className="su-tt"><h2 className="gr">Sus crews</h2><button type="button" className="lk" onClick={() => ir('crews')}>Ver todas</button></div>

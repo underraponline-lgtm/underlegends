@@ -12,7 +12,8 @@ Una página FALLA si:
     · la página tiró un error
     · se puede correr de costado (algo más ancho que la pantalla)
 
-Corre en web.yml después de cada despliegue. `/en` va al revés: tiene que seguir abriendo la vista en inglés.
+Corre en web.yml después de cada despliegue. `/en` abre la misma página, en inglés: además de todo lo de arriba, el menú tiene que
+salir traducido (si el diccionario no baja, la página abre igual pero en español, y nada más lo diría).
 
 🔗 Y lo que está escrito en videos ya publicados y en las respuestas automáticas de las redes tiene que abrir siempre: una llave
 (`llave/<n>`, que es una ventana: se comprueba que se abra) y los links cortos `/ig`, `/fb`, `/yt`, que llevan a la página de los links.
@@ -30,10 +31,11 @@ LLAVE = 'llave/854'
 CORTOS = ['/ig', '/fb', '/yt']
 MIRA = """() => { const e = document.getElementById('inicio-nuevo'), R = e && e.shadowRoot, d = document.documentElement;
   return {cual: window.__lgCual, n: R ? (R.querySelector('#nv-pagina') || R).textContent.length : 0, mal: d.classList.contains('sin-pagina'),
+    en: d.lang === 'en' && !!R && /Events/.test(R.textContent) && !/Eventos/.test((R.querySelector('nav') || R).textContent),
     ventana: !!(R && R.querySelector('dialog[open]')), ancho: Math.max(d.scrollWidth, document.body.scrollWidth) - innerWidth}; }"""
 
 
-def fallas(m, errores, cual='nueva', ventana=False):
+def fallas(m, errores, cual='nueva', ventana=False, en=False):
     """Lo que está mal en una página abierta (lista vacía: bien). Pura"""
     out = []
     if m.get('mal'):
@@ -44,12 +46,14 @@ def fallas(m, errores, cual='nueva', ventana=False):
         out.append('casi vacía (%d letras)' % m.get('n', 0))
     if ventana and not m.get('ventana'):
         out.append('no abrió la llave')
+    if en and not m.get('en'):
+        out.append('no salió en inglés')
     if m.get('ancho', 0) > 2:
         out.append('se corre %d px de costado' % m['ancho'])
     return out + ['error: ' + e for e in errores[:3]]
 
 
-def abrir(ctx, ruta, cual, ventana=False):
+def abrir(ctx, ruta, cual, ventana=False, en=False):
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
@@ -62,7 +66,7 @@ def abrir(ctx, ruta, cual, ventana=False):
             if (m['n'] > POCO * 2 and (m['ventana'] or not ventana)) or m['mal']:
                 break
         pg.wait_for_timeout(900)
-        return fallas(pg.evaluate(MIRA), errs, cual, ventana)
+        return fallas(pg.evaluate(MIRA), errs, cual, ventana, en)
     except Exception as e:   # noqa: BLE001 — lo que sea que no dejó abrirla es la falla
         return ['no abrió: ' + str(e)[:140]]
     finally:
@@ -87,7 +91,9 @@ def correr():
             ctx.close()
         ctx = br.new_context(viewport={'width': 1366, 'height': 768})
         total += 1
-        f = abrir(ctx, '/en', 'inicio')
+        f = abrir(ctx, '/en', 'nueva', en=True)
+        if f:
+            f = abrir(ctx, '/en', 'nueva', en=True)
         if f:
             malos.append((1366, 'en', f))
         for c in CORTOS:
@@ -104,6 +110,7 @@ def _self_check():
     assert fallas(ok, []) == []
     assert fallas(dict(ok, cual='inicio'), []) and fallas(dict(ok, n=10), []) and fallas(dict(ok, mal=True), [])
     assert fallas(ok, [], ventana=True) and fallas(dict(ok, ventana=True), [], ventana=True) == []
+    assert fallas(ok, [], en=True) == ['no salió en inglés'] and fallas(dict(ok, en=True), [], en=True) == []
     assert fallas(dict(ok, ancho=30), []) and fallas(ok, ['x is not defined']) and fallas(dict(ok, cual='inicio'), [], 'inicio') == []
 
 

@@ -8,6 +8,7 @@ import { cssBase } from '../css.js';
 import { ruedaDeCostado } from '../costado.js';
 import { vigilar } from '../ancha.js';
 import { pausarLoLejos } from './pausas.js';
+import { enIngles } from '../idioma.js';
 
 // 🕓 LAS HORAS, COMO EN LA MAQUETA: «4 PM», «8:30 PM». La de hoy las escribe con el reloj del idioma, y en español el
 // navegador pone «16:00» a todo el mundo. Se cambia acá, una vez, porque TODA la página pregunta la hora por
@@ -35,7 +36,9 @@ if (host && !host.shadowRoot) {
   vigilar(sombra);
   const raiz = document.createElement('div');
   sombra.appendChild(raiz);
-  createRoot(raiz).render(<Respaldo><App /></Respaldo>);
+  const dibujar = () => createRoot(raiz).render(<Respaldo><App /></Respaldo>);
+  // 🇬🇧 en inglés, el traductor va antes que la página: así nada sale primero en castellano. Si no baja, sale en castellano
+  if (enIngles()) import('../ingles.js').then((m) => m.ingles(sombra)).catch(() => {}).then(dibujar); else dibujar();
   // la rueda mueve las filas de costado en la computadora
   ruedaDeCostado();
   // lo que queda fuera de la pantalla no se mueve

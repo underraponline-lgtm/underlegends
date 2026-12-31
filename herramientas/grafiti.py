@@ -7,7 +7,7 @@ guarda en `bot/paginas/graf/<pieza>.webp`: UN archivo con sus capas una debajo d
     fila 2  lo que va relleno de color         -> `--g2`
     fila 3  la raya de brocha                  -> `--v`
 
-    python -X utf8 herramientas/grafiti.py            # todas
+    python -X utf8 herramientas/grafiti.py            # todas (o sólo las que se nombran: `grafiti.py en-t2`)
     python -X utf8 herramientas/grafiti.py --medidas  # y dice las medidas que usa web/src/nueva/grafiti.jsx
 
 ⚠️ Las medidas (`MEDIDAS` de grafiti.jsx) salen de acá: si se cambia una pieza, se copian de nuevo.
@@ -60,6 +60,16 @@ def piezas():
                    rocio(200, 430, 150, 380, 110, .5), '', '', '')
     tx = ''.join('<text x="%d" y="292" text-anchor="middle" class="d">%s</text>' % (i * CELDA + CELDA // 2, c) for i, c in enumerate(CIFRAS))
     P['cifras'] = (CELDA * len(CIFRAS), ALTO, tx, ''.join(rocio(34, i * CELDA + CELDA // 2, 190, 104, 130, .5) for i in range(len(CIFRAS))), '', '', '')
+    # 🌎 las tres que llevan palabras, para la página en inglés (`Graf` elige sola). Al final: el rocío sale del mismo azar, y así las de arriba no cambian
+    P['en-t2'] = (840, 600, '<g transform="rotate(-7 410 280)"><text x="30" y="240" class="t" style="font-size:226px">Season</text><text x="500" y="486" class="d">2</text>'
+                  '<text x="82" y="432" class="e">in February</text><path d="M92 468 C190 450 300 460 430 442 C340 466 260 466 180 486" class="u"/></g>',
+                  rocio(320, 370, 220, 380, 170, .55), rocio(120, 560, 380, 170, 150, .4),
+                  gotas([(150, 238, 90, 8), (330, 232, 56, 7), (560, 190, 70, 8)]), gotas([(566, 446, 84, 9)]))
+    P['en-t2-tira'] = (1370, 372, '<g transform="rotate(-3 685 165)"><text x="44" y="206" class="t" style="font-size:226px">Season</text><text x="760" y="262" class="d">2</text>'
+                       '<text x="955" y="196" class="e">in February</text><path d="M955 226 C1060 210 1180 222 1300 206 C1220 226 1150 226 1050 242" class="u"/></g>',
+                       rocio(260, 380, 170, 390, 130, .55), rocio(90, 830, 170, 130, 130, .4), gotas([(136, 206, 72, 7), (556, 190, 74, 7)]), '')
+    P['en-puesto'] = (860, 330, '<g transform="rotate(4 430 165)"><text x="430" y="196" text-anchor="middle" class="t">Your place</text></g>',
+                      rocio(200, 430, 150, 380, 110, .5), '', '', '')
     return P
 
 
@@ -90,11 +100,14 @@ def main():
     cab = ('<style>@font-face{font-family:S;src:url(data:font/woff2;base64,%s)}@font-face{font-family:R;src:url(data:font/woff2;base64,%s)}%s</style>'
            % (_letra('sedgwick-ave-display.woff2'), _letra('rubik-wet-paint.woff2'), CSS))
     # a cuántos píxeles de ancho se guarda cada una: el doble de lo más grande que se ve
-    guarda = {'t2': 620, 't2-tira': 1040, 'puesto': 520, 'cifras': int(CELDA * len(CIFRAS) * .62)}
+    guarda = {'t2': 620, 't2-tira': 1040, 'puesto': 520, 'en-t2': 620, 'en-t2-tira': 1040, 'en-puesto': 520, 'cifras': int(CELDA * len(CIFRAS) * .62)}
     med = {}
     with sync_playwright() as p:
         b = p.chromium.launch()
+        solo = [x for x in sys.argv[1:] if not x.startswith('-')]
         for n, (w, h, T, rm, ra, gb, ga) in piezas().items():
+            if solo and n not in solo:
+                continue
             g = b.new_page(viewport={'width': w, 'height': h})
             fs = []
             for c in range(4):

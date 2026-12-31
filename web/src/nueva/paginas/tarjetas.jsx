@@ -206,11 +206,11 @@ function Todas({ liga, tip, setTip, por, abrir }) {
           <button type="button" className="bt n k" onClick={() => pon(() => { setFil('todas'); setSv(''); setBus(''); })}>Quitar los filtros</button></div>
       ) : (
         <div className="tj-gg">
-          <button type="button" className="tj-1" onClick={() => abrir(hoja, 0)}><em className="gr">{a[1]}º</em><img className={'su-c ' + CL[tip]} src={liga.cartaUrl(a[0].k, tip)} alt="" /><b className="gr">{limpio(a[0].n)}</b>
+          <button type="button" className="tj-1" onClick={() => abrir(hoja, 0)}><em className="gr">{a[1] + 'º'}</em><img className={'su-c ' + CL[tip]} src={liga.cartaUrl(a[0].k, tip)} alt="" /><b className="gr">{limpio(a[0].n)}</b>
             <span><Pais cc={a[0].cc} />{PAIS[a[0].cc] || ''}</span><span>{numero(a[0], tip)} {KI[tip][3]}</span></button>
           <div>
             <div className="tj-2">{R.length ? R.map(([f, i], j) => (
-              <button key={f.k} type="button" onClick={() => abrir(hoja, j + 1)}><img className={'su-c ' + CL[tip]} src={liga.cartaUrl(f.k, tip, true)} alt="" loading="lazy" /><b>{limpio(f.n)}</b><span><Pais cc={f.cc} />{i}º, con {numero(f, tip)}</span></button>
+              <button key={f.k} type="button" onClick={() => abrir(hoja, j + 1)}><img className={'su-c ' + CL[tip]} src={liga.cartaUrl(f.k, tip, true)} alt="" loading="lazy" /><b>{limpio(f.n)}</b><span><Pais cc={f.cc} />{i + 'º'}, con {numero(f, tip)}</span></button>
             )) : <p>Es la única con esos filtros.</p>}</div>
             <div className="tj-pi">{L.length > n ? <button type="button" className="bt n k" onClick={() => setN(n + (n < 18 ? 9 : 18))}>Ver más tarjetas</button> : null}<p>Faltan dos tarjetas: Prime e Histórica. Llegan con la próxima temporada.</p></div>
           </div>

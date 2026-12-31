@@ -1077,7 +1077,9 @@ function responderRegalo(o, d, cat, ahora) {
 export function catalogoGuardar(o, d) {
   const nuevo = catalogoValido(d && d.catalogo);
   if (nuevo.error) return nuevo;
-  const viejo = catalogo(o);
+  // el GUARDADO, no el de `catalogo()`: con `rota: 'dia'` ése trae la vitrina de hoy, que nunca es la del archivo, y cada subida parecía
+  // un cambio de vitrina (30/12/2026: al mover una fecha salieron avisos de la lista de deseos que no tocaban)
+  const viejo = o.leer('tienda_cat') || null;
   const ahora = Date.now();
   const sube = [], baja = [];
   if (viejo) {

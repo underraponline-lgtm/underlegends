@@ -3,15 +3,17 @@
 // letra blanca con su borde va tal cual, y el contorno, el relleno y la raya toman los colores del tema que tengas puesto.
 import CSS from './grafiti.css?inline';
 import { usarCss } from '../css.js';
+import { enIngles } from '../idioma.js';
 
 //: ancho, alto de cada fila y cuántas filas. Las dice `grafiti.py --medidas`
-const M = { t2: [620, 401, 4], 't2-tira': [1040, 260, 4], puesto: [520, 224, 4], cifras: [1705, 200, 3] };
+const M = { t2: [620, 401, 4], 't2-tira': [1040, 260, 4], puesto: [520, 224, 4], cifras: [1705, 200, 3], 'en-t2': [620, 456, 4], 'en-t2-tira': [1040, 265, 4], 'en-puesto': [520, 208, 4] };
 const CIFRAS = '0123456789#', ANCHO = [194, 152, 190, 190, 198, 186, 186, 169, 194, 186, 181];
 const capas = (n) => Array.from({ length: n }, (_, i) => <i key={i} className={'g' + i} style={{ '--gy': (i / (n - 1)) * 100 + '%', '--gn': n * 100 + '%' }} />);
 
-/** Una pieza entera. `tx`: lo que dice, para quien no la ve; sin él, es adorno */
-export function Graf({ p, tx, className = '' }) {
+/** Una pieza entera. `tx`: lo que dice, para quien no la ve; sin él, es adorno. Las palabras están pintadas: en inglés va la pieza `en-` */
+export function Graf({ p: es, tx, className = '' }) {
   usarCss('n-grafiti', CSS);
+  const p = enIngles() && M['en-' + es] ? 'en-' + es : es;
   return <span className={'gf ' + className} role={tx ? 'img' : undefined} aria-label={tx} aria-hidden={tx ? undefined : true} style={{ '--gi': 'url(/graf/' + p + '.webp)', aspectRatio: M[p][0] + '/' + M[p][1] }}>{capas(M[p][2])}</span>;
 }
 

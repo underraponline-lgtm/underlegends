@@ -423,7 +423,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
   let tu = null;
   if (yo) {
     // con la Temporada cerrada la lista es la que quedó: ya no hay a quién alcanzar
-    if (liga.pre) tu = i >= 0 ? <><b>Terminaste {i + 1}.º.</b> Compites.</> : null;
+    if (liga.pre) tu = i >= 0 ? <><b>{'Terminaste ' + (i + 1) + '.º.'}</b> Compites.</> : null;
     else if (i >= 0) tu = <><b>Vas {i + 1}.º.</b> Si la Temporada terminara hoy, compites.</>;
     else if (yo.fc) tu = <><b>Hoy compites fuera de concurso.</b> Para entrar tienes que verificarte.</>;
     else if (comp && !yo.rg) tu = <><b>Todavía no tienes rango.</b> El Competitivo pide 10 eventos en la Temporada.</>;
@@ -453,7 +453,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
             <ol>{PARES.map((p) => (
               <li key={p[0]}>
                 {p.map((n, x) => (
-                  <span key={n} style={{ order: x * 2 }}><Car k={top[n].k} n={top[n].n} z={76} /><b>{limpio(top[n].n)}</b><small>{n + 1}.º, {D.dato(top[n])}</small></span>
+                  <span key={n} style={{ order: x * 2 }}><Car k={top[n].k} n={top[n].n} z={76} /><b>{limpio(top[n].n)}</b><small>{n + 1 + '.º'}, {D.dato(top[n])}</small></span>
                 ))}
                 <i className="gr" style={{ order: 1 }}>contra</i>
               </li>
@@ -465,7 +465,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
           <div className="an">
             <h2 className="gr">{liga.pre ? 'Entran estos' : 'Si cerrara hoy, entrarían estos'}</h2>
             <p>Por su {comp ? 'Score' : 'puesto'}. Quien compite fuera de concurso no cuenta.</p>
-            <ol>{top.map((f, n) => <li key={f.k}><span><Car k={f.k} n={f.n} z={76} /><b>{limpio(f.n)}</b><small>{n + 1}.º, {D.dato(f)}</small></span></li>)}</ol>
+            <ol>{top.map((f, n) => <li key={f.k}><span><Car k={f.k} n={f.n} z={76} /><b>{limpio(f.n)}</b><small>{n + 1 + '.º'}, {D.dato(f)}</small></span></li>)}</ol>
           </div>
         </section>
       ) : null}

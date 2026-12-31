@@ -6277,6 +6277,17 @@ const ok = (cond, que, det) => {
     TI.catalogoGuardar(o, { catalogo: Object.assign({}, cat, { abierta: true }) });
     ok(mia(ANA, 'ana').abierta && acc(ANA, '', { accion: 'comprar', pieza: 'X1' }).error === 'verificate',
       'abierta: sin perfil verificado no se compra');
+    // 🔔 con la vitrina que rota cada día, volver a subir el mismo catálogo no avisa a nadie ni reinicia la pelea
+    {
+      const rota = Object.assign({}, cat, { abierta: true, vitrina: Object.assign({}, cat.vitrina, { rota: 'dia' }) });
+      o.sql.exec('INSERT OR IGNORE INTO tienda_deseo (quien, pieza, t) VALUES (?, ?, ?)', ANA, cat.vitrina.ids[0], ahora);
+      TI.catalogoGuardar(o, { catalogo: rota });
+      o.guardar('tienda_vit_desde', 5);
+      const otra = TI.catalogoGuardar(o, { catalogo: rota });
+      ok(otra.ok && !otra.avisos && Number(o.leer('tienda_vit_desde')) === 5, 'subir el mismo catálogo no avisa ni reinicia la vitrina', JSON.stringify(otra));
+      o.sql.exec('DELETE FROM tienda_deseo WHERE quien = ?', ANA);
+      TI.catalogoGuardar(o, { catalogo: Object.assign({}, cat, { abierta: true }) });
+    }
 
     // comprar y deshacer
     let r = acc(ANA, 'ana', { accion: 'comprar', pieza: 'X1' });

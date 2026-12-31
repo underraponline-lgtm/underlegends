@@ -31,6 +31,7 @@ import { EJEMPLOS, buscador } from './cuenta_buscar.js';
 import { gpsGuardado, guardarGps, hoyET, sin } from './plazas_util.jsx';
 import { AvisosPorTipo, BajarDatos, Bloqueados, Dispositivos, QuienComenta, RetosYDuplas, cuantos, resReta, useAnotado, useGustos } from './cuenta_gustos.jsx';
 import cssHoy from './cuenta_hoy.css?inline';
+import { cambiarIdioma, enIngles } from '../../idioma.js';
 import { Hoy, W, ajustes, guardarAjustes, leer, llano, salir, useCuentaEst } from './cuenta_util.jsx';
 
 const CSS_HOY = ['n-cuenta-hoy', cssHoy];
@@ -301,7 +302,7 @@ function IdiomaYHora() {
   const aj = ajustes(), zonas = W.ZONAS || [];
   const [ver, setVer] = useState(!!aj.tz);
   return (
-    <><Op t="Idioma" v="es" alCambiar={(x) => { if (x === 'en') location.href = '/en'; }} ops={[['es', 'Español'], ['en', 'English']]} />
+    <><Op t="Idioma" v={enIngles() ? 'en' : 'es'} alCambiar={(x) => { if ((x === 'en') !== enIngles()) cambiarIdioma(x); }} ops={[['es', 'Español'], ['en', 'English']]} />
       <Op t="Reloj" v={aj.h12 === false ? 24 : 12} alCambiar={(x) => guardarAjustes({ h12: x === 12 ? undefined : false })} ops={[[12, '12 horas'], [24, '24 horas']]} />
       {zonas.length ? (ver ? <div className="ct-sel"><label htmlFor="ct-zona">Zona de las horas</label><select id="ct-zona" value={aj.tz || ''} onChange={(e) => guardarAjustes({ tz: e.target.value || undefined })}>{zonas.map(([val, n]) => <option key={n} value={val}>{n}</option>)}</select></div>
         : <Ir t="Elegir otra zona" d="Tomamos la de tu teléfono o computadora" onClick={() => setVer(true)} />) : null}</>

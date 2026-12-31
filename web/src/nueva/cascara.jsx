@@ -18,6 +18,7 @@ import { useYendo } from './mueve.js';
 import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
+import { cambiarIdioma, enIngles } from '../idioma.js';
 import { burbuja } from './ulaya_burbuja.js';
 import SesionCerrada from './sesion.jsx';
 import VentanaTemas, { BarraTema, PieTema, TuTema } from './temas_piezas.jsx';
@@ -341,7 +342,7 @@ function Pie({ liga, ir, onRedes, ruta, quieta }) {
           </div>{onRedes ? <button type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null}</nav>
         ) : null}
         <nav className="leg" aria-label="La Liga"><h2 className="gr">La Liga</h2>{bo('guia', 'Guía')}{bo('postula', 'Postulaciones')}{bo('colabora', 'Colabora')}{bo('cambios', 'Changelog')}</nav>
-        <nav className="leg" aria-label="Ayuda"><h2 className="gr">Ayuda</h2>{bo('soporte', 'Soporte')}<a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a></nav>
+        <nav className="leg" aria-label="Ayuda"><h2 className="gr">Ayuda</h2>{bo('soporte', 'Soporte')}<a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><button type="button" lang={enIngles() ? 'es' : 'en'} translate="no" onClick={() => cambiarIdioma(enIngles() ? 'es' : 'en')}>{enIngles() ? 'Español' : 'English'}</button></nav>
       </div>
     </div></footer>
   );

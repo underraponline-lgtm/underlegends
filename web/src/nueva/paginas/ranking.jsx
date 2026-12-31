@@ -577,7 +577,7 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila, co
     // a quién mirar si no se te ocurre nadie: el primero y los dos que más subieron
     const s = tabla.filter((f) => f.pos > 10 && f.mv > 0).sort((a, b) => b.mv - a.mv);
     const su = [tabla[0], s[0], s[1]].filter(Boolean).sort((a, b) => a.pos - b.pos);
-    const fi = (f) => <button key={f.k} type="button" onClick={() => ponMira(f.k)}><Quien f={Object.assign({ nn: limpio(f.n) }, f)} t={44} /><span>{limpio(f.n)}</span><b>{f.pos}.º</b></button>;
+    const fi = (f) => <button key={f.k} type="button" onClick={() => ponMira(f.k)}><Quien f={Object.assign({ nn: limpio(f.n) }, f)} t={44} /><span>{limpio(f.n)}</span><b>{f.pos + '.º'}</b></button>;
     return (
       <div className="kpe">
         <h2>¿Ya competiste? Búscate</h2>

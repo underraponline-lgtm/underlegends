@@ -8,7 +8,7 @@
 (function () {
   var W = window, h = document.documentElement, el = document.getElementById('lg-carga');
   var entro = function () { if (W.__lgEntro) return; W.__lgEntro = true; if (W.__lgApp) W.__lgApp(); };
-  if (!el || h.classList.contains('lg-en')) { entro(); return; }
+  if (!el) { entro(); return; }
   try {
     var lee = function (k, v) { try { return localStorage.getItem(k) || v; } catch (e) { return v; } };
     var guarda = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin guardar */ } };
@@ -16,18 +16,27 @@
     // de quién es cada fondo: la línea de encima del título
     var QUIEN = { afiches: 'La gente de la Liga', competitivo: 'El primero del Competitivo', pared: 'Los que más compiten', batalla: 'Lo mejor del Competitivo y del ELO',
       llave: 'Un rapero por servidor', disco: 'El número uno de la temporada', crews: 'Los mejores de la temporada', calle: '21 países, un rapero de cada uno' };
-    var CONSEJOS = ['Prende la campana: te avisa al minuto', 'Toca un nombre y mira su perfil', 'Compara dos tarjetas, número a número', 'Un solo rango en todas tus tarjetas',
+    // 🇬🇧 en inglés (30/12/2026): lo que dice la carga no pasa por el traductor de la página, que todavía no llegó
+    var EN = h.classList.contains('lg-en');
+    var CONSEJOS = EN ? ['Turn on the bell and get notified within a minute', 'Tap a name to see their profile', 'Compare two cards, number by number', 'One rank across all your cards',
+      'Tap a bracket and go round by round', 'Congratulate a win: they get notified', 'A crew adds up what everyone scores', 'Every event shows in your time', 'Try on everything in the Store for free',
+      'Verify yourself and get your first card', 'You have 24 hours to undo a purchase', 'You start with 5,000 Store Points'] : ['Prende la campana: te avisa al minuto', 'Toca un nombre y mira su perfil', 'Compara dos tarjetas, número a número', 'Un solo rango en todas tus tarjetas',
       'Toca una llave y mírala por rondas', 'Felicita un logro: le llega el aviso', 'Una crew suma lo de toda su gente', 'Cada evento sale en tu hora', /Android/.test(navigator.userAgent) ? 'Instálala como app: el sonido entra solo' : 'Instala la página como app',
       'Pruébate todo gratis en la Tienda', 'Verifícate y sale tu primera tarjeta', 'Tienes 24 horas para deshacer', 'Empiezas con 5.000 Puntos de Tienda'];
+    if (EN) QUIEN = { afiches: 'The people of the League', competitivo: 'Number one in Competitive', pared: 'The ones who compete the most', batalla: 'The best of Competitive and ELO',
+      llave: 'One rapper per server', disco: 'Number one of the season', crews: 'The best of the season', calle: '21 countries, one rapper from each' };
     h.classList.add('lg-carga-js');
     el.innerHTML = '<i class="lg-capa v"></i><i class="lg-capa m"></i><i class="lg-capa n"><b class="lg-foto"><b class="lg-img"></b><b class="lg-velo"></b><svg class="lg-grano"><filter id="lg-gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#lg-gr)"/></svg></b></i><i class="lg-flash"></i><div class="lg-c t-corta"><span class="lg-marca"><img src="/ul-blanco.png" alt="" width="160" height="130"><b class="lg-liga">Liga Global<br>de freestyle</b></span><div class="lg-pie"><div class="lg-fila"><span class="lg-sello">Temporada 2 en febrero</span></div><div class="lg-tt"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span><div class="lg-mv am" data-m=".035"><div class="lg-qu" data-m=".035"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div><div class="lg-mv"><div class="lg-qu"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div></div><div class="lg-ult"><span class="lg-papel lg-con"></span><b class="lg-pct"><span class="lg-cifras">0%</span></b></div></div></div>';
     var Q = function (s) { return el.querySelector(s); }, QQ = function (s) { return [].slice.call(el.querySelectorAll(s)); };
     var az = function (L) { return L[Math.floor(Math.random() * L.length)]; };
     // ⏳ hasta que cierra la Temporada 1 el cartel es el de ella; desde ese minuto, «Pretemporada 2» (30/12/2026: la página se abrió antes)
     if (Date.now() < +'1799038800000') {
-      QQ('.lg-t1').forEach(function (e) { e.textContent = 'Temporada'; });
+      QQ('.lg-t1').forEach(function (e) { e.textContent = EN ? 'Season' : 'Temporada'; });
       QQ('.lg-t2 b').forEach(function (e) { e.textContent = '1'; });
-      Q('.lg-sello').textContent = 'Termina el domingo 3 de enero';
+      Q('.lg-sello').textContent = EN ? 'Ends Sunday, January 3' : 'Termina el domingo 3 de enero';
+    } else if (EN) {
+      QQ('.lg-t1').forEach(function (e) { e.textContent = 'Preseason'; });
+      Q('.lg-sello').textContent = 'Season 2 in February';
     }
     var t0 = Date.now(), quieto = false, primera = true;
     try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no se sabe */ }
@@ -87,7 +96,7 @@
       if (listo) { solo(); return false; }
       if (!son) {
         son = document.createElement('div'); son.className = 'lg-lis';
-        son.innerHTML = '<b>¿Estás listo?</b><button type="button">Sí</button>';
+        son.innerHTML = EN ? '<b>Are you ready?</b><button type="button">Yes</button>' : '<b>¿Estás listo?</b><button type="button">Sí</button>';
         el.appendChild(son);
         // la carga no se lee en voz alta; la pregunta sí
         el.removeAttribute('aria-hidden'); Q('.lg-c').setAttribute('aria-hidden', 'true');
@@ -199,7 +208,7 @@
       var alFin = function () {
         if (lleno) return;
         lleno = true;
-        el.classList.add('lleno'); dice('Listo');
+        el.classList.add('lleno'); dice((EN ? 'Ready' : 'Listo'));
         var sale = function () {
           h.classList.add('lg-sale');
           if (sono) toca('sale', 0.7);

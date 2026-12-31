@@ -2,7 +2,7 @@
 // intro, sin permisos de admin, y si todo o casi todo pudiera estar en inglés desde ese link». El link es
 // `underlegends.pages.dev/en` (o `?lang=en` en cualquier dirección; `?lang=es` lo apaga): el script del principio
 // (web/montar.py) deja `lg:lang`, salta la pantalla de carga, la bienvenida y el tutorial, y main.jsx baja ESTE módulo,
-// que nadie más baja.
+// que nadie más baja. 🌐 Desde el 30/12/2026 es de la página NUEVA, y se prende también a mano (web/src/idioma.js).
 //
 // 🔁 CÓMO: la página sigue escrita en castellano y esto la traduce mientras se dibuja. Mira el shadow root entero con un
 // MutationObserver y cambia cada texto (y los `placeholder`, `title` y `aria-label`) por el de `ingles.json`, buscado por
@@ -12,7 +12,7 @@
 // ⚠️ React no relee el texto del DOM: si vuelve a escribir uno (un número que cambia), el observador lo traduce de nuevo.
 // 🔧 Los textos que faltan los junta herramientas/textos_ingles.py, recorriendo la página publicada.
 import DIC from './ingles.json';
-import { nombresDe, normalizar, numeroIngles, rellenar, rxHuecos } from './ingles_base.js';
+import { buscar as enDic, nombresDe, numeroIngles, rxHuecos } from './ingles_base.js';
 
 const ATRIBUTOS = ['placeholder', 'title', 'aria-label'];
 const LETRA = /\p{L}/u;
@@ -23,11 +23,7 @@ export function ingles(sombra) {
   // lo que se escribió en cada nodo: si el observador ve justo eso, es el eco de este mismo cambio
   const puesto = new WeakMap();
 
-  const buscar = (t) => {
-    const { k, h } = normalizar(t, rx);
-    const v = DIC[k];
-    return v == null ? null : rellenar(v, h);
-  };
+  const buscar = (t) => enDic(DIC, t, rx);
   /** El texto traducido, o `null` si no hay traducción. Se respetan los espacios de los bordes */
   const traducir = (crudo) => {
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(crudo);
@@ -50,7 +46,7 @@ export function ingles(sombra) {
   const texto = (n) => {
     if (puesto.get(n) === n.nodeValue) return;
     const p = n.parentNode;
-    if (!p || p.nodeName === 'STYLE' || p.nodeName === 'SCRIPT') return;
+    if (!p || p.nodeName === 'STYLE' || p.nodeName === 'SCRIPT' || p.translate === false) return;
     const v = traducir(n.nodeValue);
     if (v != null && v !== n.nodeValue) { n.nodeValue = v; puesto.set(n, v); }
   };

@@ -47,7 +47,6 @@ html.calma{scroll-behavior:auto}
 body{background:#030304;color:#EDEDF2;overflow-x:hidden;font:17px/1.55 Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #inicio-nuevo{display:block;position:relative;z-index:4}
 html.sin-pagina #inicio-nuevo,html.sin-pagina #lg-carga{display:none!important}
-html.lg-en #lg-carga{display:none!important}
 #sin-pagina{display:none}
 html.sin-pagina #sin-pagina{display:grid;min-height:100vh;min-height:100dvh;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #sin-pagina img{width:72px;height:72px}
@@ -299,9 +298,6 @@ SELECTOR = """(function () {
         }
       }
       if (sessionStorage.getItem('lg:nueva-no')) return 'inicio';
-      // 🇬🇧 la vista en inglés es de la de hoy. `/en` y `?lang=` se guardan más abajo, después de esto: se miran acá también
-      var lg = /[?&]lang=(en|es)\\b/.exec(location.search);
-      if (/^\\/en\\/?$/i.test(location.pathname) || (lg ? lg[1] === 'en' : document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en')) return 'inicio';
       var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');
       var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null');
       if (N.todos) return vuelve || N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
@@ -509,8 +505,10 @@ def html_carga():
     window.__lgEntro = true;
     if (window.__lgApp) window.__lgApp();
   };
-  // 🇬🇧 en la vista en inglés no hay pantalla de carga: sus consejos están en castellano y es la «intro» que no se quiere
-  if (!el || !h.classList.contains('ini-nuevo') || h.classList.contains('lg-en')) { entro(); return; }
+  // 🇬🇧 la de antes no tiene carga en inglés: sus consejos están en castellano (la nueva sí: web/src/nueva/carga)
+  var sinCarga = h.classList.contains('lg-en') && window.__lgCual !== 'nueva';
+  if (sinCarga) h.classList.add('lg-fuera');
+  if (!el || !h.classList.contains('ini-nuevo') || sinCarga) { entro(); return; }
   // 🤫 ni en las páginas quietas de la nueva: la página sale directo, y las demás se precargan cuando ya se ve
   if (window.__lgQuieta) {
     h.classList.add('lg-fuera');
@@ -797,14 +795,15 @@ def script():
   window.urlLG = urlLG;
   // 🇬🇧 LA VISTA EN INGLÉS (18/11/2026, Dlx: un empleador quiere ver la página «sin la intro, sin permisos de admin, y en
   // inglés»): `/en` o `?lang=en` la prende y `?lang=es` la apaga. Este navegador queda como el de alguien que ya vino —sin
-  // la pantalla de carga larga, sin la bienvenida, sin el tutorial ni la franja de «la página cambió mucho»— y main.jsx baja el traductor (web/src/ingles.js). Sin
-  // cuenta no hay nada de admin: es la página de cualquiera
+  // la bienvenida, sin el tutorial ni la franja de «la página cambió mucho»— y main.jsx baja el traductor (web/src/ingles.js). Sin
+  // cuenta no hay nada de admin: es la página de cualquiera. 🎬 Desde el 30/12/2026 la carga sale también acá, en inglés (Dlx: «sí, debería haber un
+  // intro»), y quien llega por `/en` sin haber venido nunca empieza en la Entrada, como en castellano
+  // 🌐 Y A MANO (30/12/2026): el botón del pie y Ajustes → Idioma (web/src/idioma.js) sólo guardan `lg:lang`, con todo lo demás igual
   try {
     var pEn = (location.pathname || '').toLowerCase().replace(/\\/+$/, ''), qEn = /[?&]lang=(en|es)\\b/.exec(location.search);
     if (pEn === '/en' || (qEn && qEn[1] === 'en')) {
-      var ahEn = Date.now(), tEn = {};
+      var ahEn = Date.now(), tEn = {}, yaEn = !!(localStorage.getItem('lg:visita') || localStorage.getItem('lg:dc'));
       localStorage.setItem('lg:lang', 'en');
-      localStorage.setItem('lg:carga', String(ahEn));
       if (!localStorage.getItem('lg:visita')) localStorage.setItem('lg:visita', String(ahEn));
       try { tEn = JSON.parse(localStorage.getItem('lg:tuto') || '{}') || {}; } catch (e) { tEn = {}; }
       tEn.t = tEn.t || ahEn - 90 * 864e5; tEn.nuevo = false; tEn.tour = tEn.tour || 'fin'; tEn.pasos = 'fin'; tEn.bienv = true; tEn.aviso_tuto = 1;
@@ -815,7 +814,7 @@ def script():
     } else if (qEn) localStorage.removeItem('lg:lang');
     if (pEn === '/en' || qEn) {
       var sEn = location.search.replace(/[?&]lang=(en|es)\\b/, '').replace(/^&/, '?');
-      history.replaceState(history.state, '', (pEn === '/en' ? PRE : location.pathname) + sEn + location.hash);
+      history.replaceState(history.state, '', (pEn === '/en' ? PRE + (yaEn ? '' : '/entrada') : location.pathname) + sEn + location.hash);
     }
     if (localStorage.getItem('lg:lang') === 'en') { document.documentElement.lang = 'en'; document.documentElement.classList.add('lg-en'); }
   } catch (e) { /* sin almacenamiento, en castellano */ }
@@ -918,7 +917,11 @@ def script():
   // llaman el plan B de acá abajo, nucleo.js si `/api/lobby` no contesta y la app si se rompe entera (`Respaldo`)
   window.__sinPagina = function (por) {
     var p = document.getElementById('sin-pagina-por');
-    if (p && por) p.textContent = por + ' Prueba de nuevo en un rato.';
+    if (p && c.contains('lg-en')) {   // en inglés no se dice cuál de los motivos fue: llegan escritos en español
+      p.textContent = 'The page isn’t answering. Try again in a while.';
+      p.parentNode.querySelector('h1').textContent = 'I couldn’t load the data';
+      document.getElementById('sin-pagina-otra').textContent = 'Try again';
+    } else if (p && por) p.textContent = por + ' Prueba de nuevo en un rato.';
     c.add('sin-pagina');
   };
   // si la app no llegó a montarse (un navegador viejo, o se rompió)

@@ -203,7 +203,7 @@ function Famoso({ liga, id, ir }) {
         <div className="an px-gg">
           <div className={'px-rec ' + (g.fr ? '' : 'no')}>{g.fr ? <Img src={g.fr} alt={'Foto de ' + n} width="396" height="520" sino={<Sil />} /> : g.ft ? <span className="px-si2"><Img src={g.ft} alt={'Foto de ' + n} sino={<Sil />} /></span> : <Sil />}</div>
           <div className="px-gi">
-            {g.pos ? <p className="px-tag">{num(g.pos)}.º de {num(X.tot)} raperos en español</p> : null}
+            {g.pos ? <p className="px-tag">{num(g.pos) + '.º'} de {num(X.tot)} raperos en español</p> : null}
             <Nomb n={n} />
             <p className="px-ch">
               {g.cc ? <button type="button" onClick={() => ir('pais/' + g.cc)}><Ban cc={g.cc} />{nombrePais(g.cc)}</button> : null}

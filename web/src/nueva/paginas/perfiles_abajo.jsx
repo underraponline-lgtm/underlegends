@@ -130,7 +130,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
             <span className="pf-zl0" style={{ background: '#17313a' }}>
               {cv.c.logo || (liga.crewDe(f) || {}).logo ? <EscudoCrew logo={cv.c.logo || (liga.crewDe(f) || {}).logo} nombre={cv.c.nombre} sigla={cv.c.sigla} className="pf-zcwi pf-zl3" />
                 : <b className="pf-gr pf-zl1">{cv.c.sigla || limpio(cv.c.nombre).charAt(0)}</b>}
-              {rk.cr && rk.cr[1] > 0 ? <b className="pf-gr pf-zl4">{rk.cr[1]}.º</b> : null}
+              {rk.cr && rk.cr[1] > 0 ? <b className="pf-gr pf-zl4">{rk.cr[1] + '.º'}</b> : null}
             </span>
             <b>{limpio(cv.c.nombre)}</b>{conQuien(liga, cv, k)}
           </button>

@@ -33,6 +33,7 @@ export function nombresDe(L) {
   for (const c of L.calendario || []) add(c && c.n);
   for (const x of [].concat(L.pasados || [], L.proximos || [])) add(x && x.nombre);
   for (const r of L.records || []) add(r && r.n);
+  for (const x of Object.keys(PAISES)) add(x);
   return [...s];
 }
 
@@ -74,6 +75,142 @@ export function normalizar(t, rx) {
   return { k, h };
 }
 
+// 📅 LAS FECHAS TAMBIÉN SON HUECOS (30/12/2026, con la página nueva). «Termina el domingo 3 de enero» sería una clave por cada día del año: la clave
+// es «Termina el {f}», y `{f}` llega ya escrita en inglés («Sunday, January 3»). Un día suelto es `{d}` («el viernes» → «el {d}»). Primero se
+// busca la clave con la fecha puesta, como siempre: las que ya estaban en el diccionario siguen valiendo
+const DIAS = { lunes: 'Monday', martes: 'Tuesday', miércoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sábado: 'Saturday', domingo: 'Sunday' };
+const MESES = { enero: 'January', febrero: 'February', marzo: 'March', abril: 'April', mayo: 'May', junio: 'June', julio: 'July', agosto: 'August',
+  septiembre: 'September', octubre: 'October', noviembre: 'November', diciembre: 'December' };
+const CORTOS = { ene: 'Jan', feb: 'Feb', mar: 'Mar', abr: 'Apr', may: 'May', jun: 'Jun', jul: 'Jul', ago: 'Aug', sep: 'Sep', sept: 'Sep', oct: 'Oct', nov: 'Nov', dic: 'Dec' };
+const DCORTOS = { lun: 'Mon', mar: 'Tue', mié: 'Wed', jue: 'Thu', vie: 'Fri', sáb: 'Sat', dom: 'Sun' };
+const une = (o) => Object.keys(o).sort((a, b) => b.length - a.length).join('|');
+const FIN = '(?![\\p{L}\\p{N}])', ANTES = '(^|[^\\p{L}\\p{N}])';
+const RX_LARGA = new RegExp(ANTES + '(?:(' + une(DIAS) + '),? )?(\\d{1,2}) de (' + une(MESES) + ')(?: (?:de|del) (\\d{4}))?' + FIN, 'giu');
+const RX_CORTA = new RegExp(ANTES + '(?:(' + une(DCORTOS) + ')\\.?,? )?(\\d{1,2}) (?:de )?(' + une(CORTOS) + ')' + FIN, 'giu');
+const RX_DIA = new RegExp(ANTES + '(' + une(DIAS) + ')' + FIN, 'giu');
+// «Sáb 2, 9 PM»: el día corto con su número y sin el mes. Con la mayúscula: «mar 5» suelto podría ser otra cosa
+const RX_DIA_CORTO = /(^|[^\p{L}\p{N}])(Lun|Mar|Mié|Jue|Vie|Sáb|Dom)(?= \d{1,2}(?!\d|[.,:]\d))/gu;
+// «mañana 5 PM», entero: va donde iría una fecha
+const CERCA = { hoy: 'today', mañana: 'tomorrow', ayer: 'yesterday' };
+const RX_CERCA = new RegExp(ANTES + '(hoy|mañana|ayer)( \\d{1,2}(?::\\d\\d)? [AP]M)' + FIN, 'giu');
+// y «sábado 2/1 · 5 PM», como la escribe liga.dia(): en inglés «2/1» sería el 1 de febrero, así que va con el mes escrito
+const RX_BARRA = new RegExp(ANTES + '(' + une(DIAS) + ') (\\d{1,2})/(\\d{1,2})(?=(?: ·|,) \\d{1,2}(?::\\d\\d)? [AP]M)', 'giu');
+/** `{t, f, d}`: el texto con sus fechas en `{f}` y sus días sueltos en `{d}`, y cada uno en inglés. `null` si no tiene ninguna */
+export function conFechas(crudo) {
+  const f = [], d = [];
+  const grita = (m, x) => (m === m.toUpperCase() && m !== m.toLowerCase() ? x.toUpperCase() : x);
+  let t = String(crudo).replace(RX_LARGA, (m, a, dia, n, mes, anio) => {
+    f.push(grita(m, (dia ? DIAS[dia.toLowerCase()] + ', ' : '') + MESES[mes.toLowerCase()] + ' ' + n + (anio ? ', ' + anio : '')));
+    return a + '{f}';
+  });
+  // las cortas, sólo si no había largas: así el orden de los huecos es el del texto
+  if (!f.length) t = t.replace(RX_CORTA, (m, a, dia, n, mes) => { f.push(grita(m, (dia ? DCORTOS[dia.toLowerCase()] + ', ' : '') + CORTOS[mes.toLowerCase()] + ' ' + n)); return a + '{f}'; });
+  if (!f.length) {
+    t = t.replace(RX_BARRA, (m, a, dia, n, mes) => { f.push(grita(m, DIAS[dia.toLowerCase()].slice(0, 3) + ', ' + (MESES_EN[mes - 1] || mes) + ' ' + n)); return a + '{f}'; });
+    t = t.replace(RX_CERCA, (m, a, q, h) => {
+      const x = CERCA[q.toLowerCase()];
+      f.push(q === q.toUpperCase() ? x.toUpperCase() + h : (q[0] === q[0].toUpperCase() ? x[0].toUpperCase() + x.slice(1) : x) + h);
+      return a + '{f}';
+    });
+  }
+  t = t.replace(RX_DIA, (m, a, dia) => { d.push(grita(m, DIAS[dia.toLowerCase()])); return a + '{d}'; });
+  if (!d.length) t = t.replace(RX_DIA_CORTO, (m, a, dia) => { d.push(DCORTOS[dia.toLowerCase()]); return a + '{d}'; });
+  return f.length || d.length ? { t, f, d } : null;
+}
+
+//: los países, como nombres: «para pasar a España» es la clave «para pasar a {p}», y el hueco se rellena con el nombre en inglés
+export const PAISES = { Argentina: '', Chile: '', Colombia: '', Venezuela: '', Ecuador: '', Bolivia: '', Paraguay: '', Uruguay: '', Guatemala: '', Honduras: '',
+  Nicaragua: '', 'El Salvador': '', 'Costa Rica': '', Cuba: '', 'Puerto Rico': '', España: 'Spain', México: 'Mexico', Perú: 'Peru', Panamá: 'Panama', Brasil: 'Brazil',
+  'Estados Unidos': 'United States', 'Rep. Dominicana': 'Dominican Rep.', 'República Dominicana': 'Dominican Republic' };
+const LETRAS = /\p{L}/u;
+const MESES_EN = Object.values(MESES).map((m) => m.slice(0, 3));
+
+// 🏷️ LAS FRASES CON EL NOMBRE DE UN EVENTO (o de alguien que no está en el lobby): ese nombre no es un hueco, porque nadie lo sabe de antemano.
+// Son pocas formas y siempre las mismas, así que van escritas. Se prueban al final, y `X` tiene que empezar como un nombre: con mayúscula,
+// número o comillas («en lo que falta» no es un evento)
+const X = '([\\p{Lu}\\d«¿¡#].{0,80}?)';
+const PUESTOS = { Campeón: 'Champion', Subcampeón: 'Runner-up', Tercero: 'Third', Cuarto: 'Fourth', Semifinal: 'Semifinal', Cuartos: 'Quarterfinals', Octavos: 'Round of 16',
+  Dieciseisavos: 'Round of 32' };
+const P = '(' + Object.keys(PUESTOS).join('|') + ')';
+const FECHA_EN = '((?:[A-Z][a-z]+, )?[A-Z][a-z]+ \\d+)';
+const REGLAS = [
+  [P + ' en ' + X, (m) => PUESTOS[m[1]] + ' at ' + m[2]],
+  [X + ': ' + P, (m) => m[1] + ': ' + PUESTOS[m[2]]],
+  ['en ' + X + ', ' + FECHA_EN, (m) => 'at ' + m[1] + ', ' + m[2]],
+  [FECHA_EN + ', en ' + X, (m) => m[1] + ', at ' + m[2]],
+  ['Era ' + X + '\\. En ' + X, (m) => 'They were ' + m[1] + '. At ' + m[2]],
+  ['El (\\d+) de la Temporada, en ' + X, (m) => 'Number ' + m[1] + ' in the Season, at ' + m[2]],
+  ['Gané ' + X, (m) => { const [e, ...g] = m[1].split(/ con (?=[\p{Lu}\d])/u); return 'I won ' + e + (g.length ? ' with ' + cola(g.join(' con ')) : ''); }],
+  ['Cacé a ' + X + ' y (?:cobramos|cobré) (\\S+)', (m) => 'I took down ' + cola(m[1]) + (m[0].includes('cobramos') ? ' and we collected ' : ' and collected ') + numeroIngles(m[2])],
+  ['Hice mi primer podio en ' + X, (m) => 'I got my first podium at ' + m[1]],
+  ['Ganaron ' + X, (m) => cola(m[1]) + ' won'],
+  ['Ganó ' + X, (m) => m[1] + ' won'],
+  [X + ' ganó ' + X, (m) => m[1] + ' won ' + m[2]],
+  [X + ' se llevó ' + X, (m) => m[1] + ' took ' + m[2]],
+  [X + ', jornada (\\d+)(\\.?)', (m) => m[1] + ', round ' + m[2] + m[3]],
+  [X + ', (\\d+) raperos', (m) => m[1] + ', ' + m[2] + ' rappers'],
+  [X + ', ((?:today|tomorrow|yesterday|[A-Z][a-z][a-z], [A-Z][a-z][a-z] \\d+[ ,]).*[AP]M)', (m) => m[1] + ', ' + m[2]],
+  ['raperos en ' + X, (m) => 'rappers at ' + m[1]],
+  [X + ' es el campeón', (m) => m[1] + ' is the champion'],
+  [X + ' le saca (\\S+) a ' + X, (m) => m[1] + ' leads ' + m[3] + ' by ' + numeroIngles(m[2])],
+  ['Va primero ' + X, (m) => m[1] + ' is in first place'],
+  ['Le ganas a ' + X, (m) => 'You beat ' + m[1]],
+  [X + ' va igual que tú\\.', (m) => m[1] + ' is tied with you.'],
+  [X + ' va justo arriba', (m) => m[1] + ' is right above'],
+  [X + ' empieza en (\\d+) minutos', (m) => m[1] + ' starts in ' + m[2] + ' minutes'],
+  ['Avísame cuando organice ' + X, (m) => 'Notify me when ' + m[1] + ' hosts'],
+  ['(?:El )?[Pp]erfil de ' + X, (m) => m[1] + '’s profile'],
+  ['Historias de ' + X, (m) => m[1] + '’s stories'],
+  ['Ver las historias de ' + X, (m) => 'See ' + m[1] + '’s stories'],
+  ['Ver entero: ' + X, (m) => 'Watch in full: ' + m[1]],
+  ['Anotarme: ' + X, (m) => 'Sign me up: ' + m[1]],
+  [X + ', ver el evento', (m) => cola(m[1]) + ', see the event'],
+];
+/** «Konan, Valen y 3 más» → «Konan, Valen and 3 more» */
+function cola(t) {
+  return t.replace(/ con (?=[\p{Lu}\d])/u, ' with ').replace(/ y (\d+) más$/, ' and $1 more').replace(/ y (?=[^ ]+(?: [^ ]+){0,3}$)/, ' and ');
+}
+let hechas = null;
+function conReglas(t, dic) {
+  if (t.length > 170) return null;
+  // «Rapero de octubre»: la categoría sale del diccionario
+  const mes = /^(\p{Lu}.{1,30}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/u.exec(t);
+  const que = mes && (dic[mes[1]] || (/^(DJ|Host|Crew|Promo|Showman|Staff)$/.test(mes[1]) ? mes[1] : ''));
+  if (que) return que + ' of ' + MESES[mes[2]];
+  hechas = hechas || REGLAS.map(([r, f]) => [new RegExp('^' + r + '$', 'u'), f]);
+  for (const [r, f] of hechas) { const m = r.exec(t); if (m) return f(m); }
+  return null;
+}
+
+/**
+ * La traducción de un texto (sin espacios en los bordes), o `null`. Prueba la clave de siempre y después la que lleva las fechas como
+ * huecos. 🧑 Un nombre de la Liga puede ser también una palabra de la frase («Tier», «DRA»): si la clave con todos los huecos no está, se
+ * prueba con cada nombre puesto de nuevo (hasta cuatro nombres, dieciséis búsquedas)
+ */
+export function buscar(dic, t, rx) {
+  const una = (texto, extra) => {
+    const { k, h } = normalizar(texto, rx);
+    // sólo fechas, números y nombres: no hace falta que esté en el diccionario
+    if (extra && !LETRAS.test(k.replace(/\{[npfd]\}/g, '').replace(/\b[AP]M\b/g, ''))) return rellenar(k, { ...h, ...extra });
+    const m = Math.min(h.p.length, 4);
+    for (let b = 0; b < 1 << m; b++) {
+      let i = -1;
+      const quedan = [];
+      const kk = b ? k.replace(/\{p\}/g, () => { i++; if (i < m && b & (1 << i)) return h.p[i]; quedan.push(h.p[i]); return '{p}'; }) : k;
+      if (dic[kk] != null) return rellenar(dic[kk], { ...h, p: (b ? quedan : h.p).map((x) => PAISES[x] || x), ...extra });
+    }
+    return null;
+  };
+  const v = una(t);
+  if (v != null) return v;
+  const c = conFechas(t);
+  const w = c ? una(c.t, { f: c.f, d: c.d }) : null;
+  if (w != null) return w;
+  if (!c) return conReglas(t, dic);
+  const f = [...c.f], d = [...c.d];
+  return conReglas(c.t.replace(/\{([fd])\}/g, (m, q) => (q === 'f' ? f : d).shift()), dic);
+}
+
 /** Un número como se escribe en inglés: 21.000 → 21,000 y 6,7 → 6.7 (las horas y las fechas, como vienen) */
 export function numeroIngles(x) {
   if (/^\d{1,3}(\.\d{3})+$/.test(x)) return x.replace(/\./g, ',');
@@ -83,8 +220,12 @@ export function numeroIngles(x) {
 
 /** La traducción con sus huecos rellenos, en orden por tipo. `null` si no tiene los mismos huecos que la clave */
 export function rellenar(v, h) {
-  const n = [...h.n], p = [...h.p];
+  const n = [...h.n], p = [...h.p], f = [...(h.f || [])], d = [...(h.d || [])];
   const cuenta = (re) => (v.match(re) || []).length;
-  if (cuenta(/\{n\}/g) !== n.length || cuenta(/\{p\}/g) !== p.length) return null;
-  return v.replace(/\{([np])\}/g, (m, t) => (t === 'n' ? numeroIngles(n.shift()) : p.shift()));
+  if (cuenta(/\{n\}/g) !== n.length || cuenta(/\{p\}/g) !== p.length || cuenta(/\{f\}/g) !== f.length || cuenta(/\{d\}/g) !== d.length) return null;
+  return v.replace(/\{([npfd])\}/g, (m, t) => (t === 'n' ? numeroIngles(n.shift()) : t === 'p' ? p.shift() : t === 'f' ? f.shift() : d.shift()))
+    // «1th», «22th»: el puesto se escribe según su número
+    .replace(/(\d+)th\b/g, (m, x) => x + (/1[123]$/.test(x) ? 'th' : ['th', 'st', 'nd', 'rd'][+x.slice(-1)] || 'th'))
+    // «Monday 4/1» sería el 1 de abril: el mes, con su nombre
+    .replace(/\b((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?|week of) (\d{1,2})\/(\d{1,2})\b/gi, (m, q, x, mes) => (MESES_EN[mes - 1] ? q + (/day$/i.test(q) ? ', ' : ' ') + MESES_EN[mes - 1] + ' ' + x : m));
 }
