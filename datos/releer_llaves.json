@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1155
+   "vistas": 1156
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1782
+   "vistas": 1783
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -73,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 1013
+   "vistas": 1014
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -100,23 +100,58 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 1020
-  },
-  "1579676424992985130": {
-   "canal": "1500675902042931280",
-   "desde": "2026-12-31T07:51:11+00:00",
-   "evento": "GG SANGRERAP 8",
-   "fecha": "07/12",
-   "sv": "FDS",
-   "vistas": -80
+   "vistas": 1021
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
    "desde": "2026-12-31T07:51:11+00:00",
    "evento": "RANDOM BATTLES 2 LLAVES",
    "fecha": "11/12",
+   "pares": [
+    [
+     "caliz",
+     "fin"
+    ],
+    [
+     "chimpansini",
+     "ganadordelaotraprevia"
+    ],
+    [
+     "chimpansini",
+     "panchok"
+    ],
+    [
+     "chimpansini",
+     "tmx"
+    ],
+    [
+     "compare",
+     "lambroggini"
+    ],
+    [
+     "compareb1",
+     "fin"
+    ],
+    [
+     "dios",
+     "jota"
+    ],
+    [
+     "dios",
+     "panchok"
+    ],
+    [
+     "ganadordelarondaprevia",
+     "onzas"
+    ],
+    [
+     "julda",
+     "playerganadoredicionpasada"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": -80
+   "vistas": -79
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -143,23 +178,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 581
-  },
-  "1583214791063900303": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-31T07:51:11+00:00",
-   "evento": "everyone",
-   "fecha": "17/12",
-   "sv": "WOF",
-   "vistas": -80
-  },
-  "1584740570725752984": {
-   "canal": "1500675902042931280",
-   "desde": "2026-12-31T07:51:11+00:00",
-   "evento": "GG SANGRERAP 10",
-   "fecha": "21/12",
-   "sv": "FDS",
-   "vistas": -80
+   "vistas": 582
   }
  }
 }
