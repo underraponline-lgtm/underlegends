@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-31T19:01:04Z",
+ "t": "2026-12-31T19:32:40Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -322,14 +322,14 @@
    },
    "df": [],
    "flyer": {
-    "id": "1588270220886278144",
-    "t": "2026-12-31T18:58:49Z",
+    "id": "1588272704711032913",
+    "t": "2026-12-31T19:08:41Z",
     "tit": "FMH ALBICELESTE ESTA DE VUELTA",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-albiceleste/1588270220886278144.webp",
-    "w": 1121,
-    "h": 1403
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-albiceleste/1588272704711032913.webp",
+    "w": 1122,
+    "h": 1402
    },
-   "anu": "2026-12-31T18:58:49Z",
+   "anu": "2026-12-31T19:08:41Z",
    "ptb": {
     "1543036820764360775": [
      23.0,
@@ -421,6 +421,14 @@
     ]
    },
    "flyers": [
+    {
+     "id": "1588272704711032913",
+     "t": "2026-12-31T19:08:41Z",
+     "tit": "FMH ALBICELESTE ESTA DE VUELTA",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-albiceleste/1588272704711032913.webp",
+     "w": 1122,
+     "h": 1402
+    },
     {
      "id": "1588270220886278144",
      "t": "2026-12-31T18:58:49Z",
@@ -514,15 +522,6 @@
      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-albiceleste/1558278392300703857.webp",
      "w": 720,
      "h": 908
-    },
-    {
-     "id": "1558277212942106694",
-     "msg": "1558277212942106694",
-     "t": "2026-10-10T00:37:18Z",
-     "tit": "BENJIXO vs EPIK",
-     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-albiceleste/1558277212942106694.webp",
-     "w": 720,
-     "h": 895
     }
    ],
    "staff": [
@@ -580,7 +579,7 @@
      "dxg",
      1,
      0,
-     "2026-12-31T18:58:49Z"
+     "2026-12-31T19:08:41Z"
     ],
     [
      "1055474244089286706",
@@ -2560,14 +2559,14 @@
     ]
    ],
    "flyer": {
-    "id": "1584372639017734164",
-    "t": "2026-12-21T00:51:13Z",
-    "tit": "MATHIAS vs CATARSIS",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1584372639017734164.webp",
-    "w": 1200,
-    "h": 799
+    "id": "1588276119659089960",
+    "t": "2026-12-31T19:22:15Z",
+    "tit": "UN NUEVO CAPITULO PARA FMH TRICOLOR",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1588276119659089960.webp",
+    "w": 1122,
+    "h": 1402
    },
-   "anu": "2026-12-21T00:51:13Z",
+   "anu": "2026-12-31T19:22:15Z",
    "ptb": {
     "1545890174498635897": [
      94.5,
@@ -2639,6 +2638,14 @@
     ]
    },
    "flyers": [
+    {
+     "id": "1588276119659089960",
+     "t": "2026-12-31T19:22:15Z",
+     "tit": "UN NUEVO CAPITULO PARA FMH TRICOLOR",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1588276119659089960.webp",
+     "w": 1122,
+     "h": 1402
+    },
     {
      "id": "1584372639017734164",
      "t": "2026-12-21T00:51:13Z",
@@ -2727,15 +2734,6 @@
      "t": "2026-10-31T03:05:45Z",
      "tit": "INSTINTO vs PROSU",
      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1565924716617662575.webp",
-     "w": 720,
-     "h": 900
-    },
-    {
-     "id": "1565924120405741649",
-     "msg": "1565924120405741649",
-     "t": "2026-10-31T03:03:23Z",
-     "tit": "BLOODY vs VARGAS",
-     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1565924120405741649.webp",
      "w": 720,
      "h": 900
     }
@@ -3521,7 +3519,11 @@
      "t": "2026-09-09T14:33:08Z",
      "msg": "1547253533047259216"
     }
-   ]
+   ],
+   "cerrada": {
+    "t": "2026-12-31T19:32:40Z",
+    "fuente": "canales"
+   }
   },
   "fmh-espana": {
    "n": "FMH España",
@@ -12689,7 +12691,7 @@
      "TROT",
      9,
      9,
-     690
+     693
     ],
     [
      "MARCOS",
@@ -12944,6 +12946,13 @@
      "2026-11-28T19:15:20Z",
      3,
      "ADRIANEX",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
      3
     ],
     [
@@ -18821,7 +18830,7 @@
     ],
     [
      "1542693407275614271",
-     "Panchok 🧗",
+     "K-oz",
      2,
      2,
      "2026-12-29T23:09:56Z"
@@ -19484,17 +19493,6 @@
    "voz": "1512168042359164968"
   },
   {
-   "id": "fmh-under",
-   "n": "FMH Under",
-   "sv": "URBF",
-   "g": "1467763447117778989",
-   "fam": "U",
-   "ver": "1527565480003637268",
-   "vis": "1527565454535823444",
-   "beat": "1527565503407718570",
-   "voz": "1527565535590744064"
-  },
-  {
    "id": "fmh-espana",
    "n": "FMH España",
    "sv": "URBF",
@@ -19661,14 +19659,6 @@
    "tabla": "1511972739215261917"
   },
   {
-   "n": "FMH Under",
-   "sv": "URBF",
-   "g": "1467763447117778989",
-   "ver": "1527565480003637268",
-   "an": "1527564677641404487",
-   "tabla": "1527565426622726236"
-  },
-  {
    "n": "FMH España",
    "sv": "URBF",
    "g": "1467763447117778989",
@@ -19822,6 +19812,11 @@
   }
  ],
  "faltan": {
+  "fmh-under": [
+   "ver",
+   "an",
+   "tabla"
+  ],
   "fms-titans": [
    "ver",
    "an",

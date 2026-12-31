@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "8deb8f7a71904896",
+ "info_h": "b14d6ef3d8b73b33",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -273,13 +273,13 @@
    "titulo": "[FDS] FDS Perú"
   },
   "fmh-albiceleste": {
-   "firma": "9720131b5ff9c3f7",
+   "firma": "2bb5d4a98a10d2a6",
    "hilo": "1576364570082021447",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-c751e3931f.png",
-   "img_h": "c751e3931f",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-9aae0db509.png",
+   "img_h": "9aae0db509",
    "mas": [],
    "msg": "1576364570082021447",
-   "t": "2026-12-26T05:16:55Z",
+   "t": "2026-12-31T19:36:28Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -321,13 +321,13 @@
    "titulo": "[URB] FMH Carimex"
   },
   "fmh-tricolor": {
-   "firma": "de6f55172cc89b0c",
+   "firma": "afea4d33ec643836",
    "hilo": "1576364614826991770",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-16de281a32.png",
-   "img_h": "16de281a32",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-223a7994f3.png",
+   "img_h": "223a7994f3",
    "mas": [],
    "msg": "1576364614826991770",
-   "t": "2026-12-26T04:07:48Z",
+   "t": "2026-12-31T19:36:23Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -790,17 +790,17 @@
    "titulo": "[LKR] LATÍN KING RAP"
   },
   "MMO": {
-   "firma": "0108ba650d8eea8f",
+   "firma": "80cb2d793746ff7f",
    "hilo": "1588264405081268284",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/mmo-415f6d9e5b.png",
-   "img_h": "415f6d9e5b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/mmo-1eb16c07e0.png",
+   "img_h": "1eb16c07e0",
    "mas": [],
    "msg": "1588264405081268284",
-   "t": "2026-12-31T18:35:43Z",
+   "t": "2026-12-31T19:36:34Z",
    "tags": [
     "1501024646202523679"
    ],
-   "titulo": "[MMO] 𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻"
+   "titulo": "[MOB] 𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻"
   },
   "SGR": {
    "firma": "f506d551f75d96a9",
@@ -870,18 +870,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "0a66161095b92541",
+   "firma": "5aaaade5226e46ed",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-31T18:35:12Z",
+   "t": "2026-12-31T19:36:30Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-31T18:35:44Z"
+ "t": "2026-12-31T19:36:35Z"
 }
