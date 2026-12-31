@@ -38207,6 +38207,13 @@
      0,
      0
     ],
+    "Assuan": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "BNA": [
      0,
      1,
@@ -38284,6 +38291,13 @@
      0,
      0
     ],
+    "El Retiro 🇨🇴": [
+     0,
+     1,
+     2,
+     0,
+     0
+    ],
     "Erian": [
      0,
      0,
@@ -38333,6 +38347,13 @@
      0,
      0
     ],
+    "KEIDERREALIDADALTERADA🇧🇴": [
+     0,
+     1,
+     8,
+     0,
+     0
+    ],
     "Konan": [
      1,
      1,
@@ -38364,6 +38385,13 @@
     "LEY FONTANA 🌐 / PRODIGY 🇦🇷": [
      0,
      1,
+     4,
+     0,
+     0
+    ],
+    "Lalox": [
+     0,
+     0,
      4,
      0,
      0
@@ -38410,6 +38438,13 @@
      0,
      0
     ],
+    "Masino": [
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
     "Miniboy": [
      0,
      0,
@@ -38421,6 +38456,13 @@
      2,
      0,
      1,
+     0,
+     0
+    ],
+    "NC": [
+     0,
+     0,
+     4,
      0,
      0
     ],
@@ -38611,18 +38653,21 @@
     "Dcet": 600,
     "Deuxs": 600,
     "EIDP": 900,
+    "El Retiro 🇨🇴": 1600,
     "Erian": 1000,
     "Gocho": 1000,
     "Guess": 1300,
     "Hassan": 1000,
     "Jaber": 1000,
     "Jupiter": 300,
+    "KEIDERREALIDADALTERADA🇧🇴": 600,
     "Konan": 900,
     "LEY FONTANA 🌐 / PRODIGY 🇦🇷": 600,
     "Leyenda": 300,
     "Llave 1 k-oz 🇨🇱": 600,
     "MCNadie": 2900,
     "Makmah": 1300,
+    "Masino": 1300,
     "Motera": 1300,
     "Oasis": 1600,
     "Over": 1000,
@@ -38761,6 +38806,7 @@
   "Eber": 900,
   "Eclipsito": 4200,
   "Efimero": 600,
+  "El Retiro 🇨🇴": 1600,
   "El Wachin": 600,
   "Elias": 300,
   "Eliot": 2900,
@@ -38847,6 +38893,7 @@
   "Julix🇧🇴": 1000,
   "Jult": 900,
   "Jupiter": 2500,
+  "KEIDERREALIDADALTERADA🇧🇴": 600,
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
   "KZAONE": 300,
@@ -38923,7 +38970,7 @@
   "Mark98": 1600,
   "Marley🇦🇷": 300,
   "Marto AR": 3500,
-  "Masino": 3800,
+  "Masino": 5100,
   "Mathhias": 5600,
   "Matias": 300,
   "Mato": 300,

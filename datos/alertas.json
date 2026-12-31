@@ -1,4 +1,8 @@
 {
+ "acceso:CH": {
+  "t": "2026-12-31T20:48:54.026139+00:00",
+  "texto": "sin acceso a CH"
+ },
  "acceso:CHZ": {
   "t": "2026-12-20T16:55:40.853048+00:00",
   "texto": "sin acceso a CHZ"
@@ -20,6 +24,7 @@
   "DDS",
   "DRA",
   "DW",
+  "EFS",
   "FDS",
   "FFA",
   "FFS",

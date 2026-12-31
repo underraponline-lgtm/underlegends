@@ -26950,7 +26950,7 @@
    "Teo": 17
   },
   "fecha": "27/10",
-  "firma": "4e88f176941425df",
+  "firma": "08ee64586408e76f",
   "msg": "1564804334967980113",
   "nombre": "PRADERAP VOL.2",
   "num": 535,
@@ -39513,7 +39513,7 @@
    "Sin Limites": 47
   },
   "fecha": "08/11",
-  "firma": "4040619fbe7b22a4",
+  "firma": "f4dadea91998d7ef",
   "msg": "1569082568027017278",
   "nombre": "EL ULTIMO DIA DE DDF",
   "num": 589,
@@ -90033,6 +90033,139 @@
    ],
    [
     "Rojax",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "870": {
+  "antes": {
+   "Assuan": [
+    338,
+    86,
+    true
+   ],
+   "Bloody": [
+    25,
+    27,
+    false
+   ],
+   "Brix": [
+    184,
+    300,
+    false
+   ],
+   "Lalox": [
+    121,
+    158,
+    false
+   ],
+   "Masino": [
+    66,
+    79,
+    false
+   ],
+   "NC": [
+    28,
+    30,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "NC",
+    "Brix",
+    "NC"
+   ],
+   [
+    "El Retiro 🇨🇴",
+    "Bloody",
+    "El Retiro 🇨🇴"
+   ],
+   [
+    "Lalox",
+    "KEIDERREALIDADALTERADA🇧🇴",
+    "Lalox"
+   ],
+   [
+    "Masino",
+    "Assuan",
+    "Masino"
+   ],
+   [
+    "El Retiro 🇨🇴",
+    "NC",
+    "El Retiro 🇨🇴"
+   ],
+   [
+    "Masino",
+    "Lalox",
+    "Masino"
+   ],
+   [
+    "Masino",
+    "El Retiro 🇨🇴",
+    "Masino"
+   ]
+  ],
+  "ev_antes": {
+   "Assuan": 17,
+   "Bloody": 44,
+   "Brix": 6,
+   "Lalox": 9,
+   "Masino": 20,
+   "NC": 75
+  },
+  "fecha": "31/12",
+  "noche": true,
+  "nombre": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+  "num": 870,
+  "participantes": 8,
+  "sello": {
+   "Masino": "1c872f2e8b3f:7fd7c9fe956c"
+  },
+  "sv": "FFA",
+  "t": "2026-12-31T20:47:28Z",
+  "tabla": [
+   [
+    "Masino",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Retiro 🇨🇴",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "NC",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Lalox",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Bloody",
+    "Cuartos",
+    2000
+   ],
+   [
+    "KEIDERREALIDADALTERADA🇧🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Assuan",
     "Cuartos",
     2000
    ]

@@ -159,10 +159,22 @@
     "o": 31,
     "sv": "FFA",
     "cc": "co",
-    "estado": "suelto",
-    "ev": 1,
+    "estado": "cazado",
+    "ev": 2,
     "fase": "Campeón",
-    "valor": 7250
+    "valor": 7250,
+    "caza": {
+     "n": 870,
+     "evento": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+     "sv": "FFA",
+     "t": "2026-12-31T19:46:50Z",
+     "por": [
+      {
+       "n": "El Retiro",
+       "cobra": 14500
+      }
+     ]
+    }
    },
    {
     "n": "alvarz",

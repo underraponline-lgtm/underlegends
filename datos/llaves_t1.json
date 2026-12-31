@@ -94971,5 +94971,136 @@
    "min": 111,
    "v": 1
   }
+ },
+ "870": {
+  "dia": "2026-12-31",
+  "escala": "8-15",
+  "fecha": "31/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1588282307335426160"
+  ],
+  "n": 870,
+  "nombre": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "NC",
+       "Brix"
+      ],
+      "NC",
+      ""
+     ],
+     [
+      [
+       "El Retiro 🇨🇴",
+       "Bloody"
+      ],
+      "El Retiro 🇨🇴",
+      ""
+     ],
+     [
+      [
+       "Lalox",
+       "KEIDERREALIDADALTERADA🇧🇴"
+      ],
+      "Lalox",
+      ""
+     ],
+     [
+      [
+       "Masino",
+       "Assuan"
+      ],
+      "Masino",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "El Retiro 🇨🇴",
+       "NC"
+      ],
+      "El Retiro 🇨🇴",
+      ""
+     ],
+     [
+      [
+       "Masino",
+       "Lalox"
+      ],
+      "Masino",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Masino",
+       "El Retiro 🇨🇴"
+      ],
+      "Masino",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Masino",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Retiro 🇨🇴",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Lalox",
+    "Semifinal",
+    3500
+   ],
+   [
+    "NC",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Bloody",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ],
+   [
+    "KEIDERREALIDADALTERADA🇧🇴",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 56,
+   "v": 1
+  }
  }
 }

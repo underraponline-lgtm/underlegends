@@ -7401,6 +7401,25 @@
    ]
   }
  },
+ "elretiro": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798750880723
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1798750880723
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798750880723
+   ]
+  }
+ },
  "elsoolar": {
   "servidor": {
    "📆 HABITUÉ": [
@@ -11552,6 +11571,13 @@
   }
  },
  "lalox": {
+  "competitivo": {
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798750880723
+   ]
+  },
   "servidor": {
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -11569,6 +11595,11 @@
     "📈 EN ASCENSO",
     "t1",
     1796057783163
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1798750880723
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -14403,7 +14434,7 @@
     1798254704960
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -16702,6 +16733,11 @@
     "KILÓMETROS",
     "t1",
     1793149367177
+   ],
+   "REY DEL DERBI": [
+    "REY DEL DERBI",
+    "t1",
+    1798750880723
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",

@@ -72,6 +72,112 @@
    ]
   ]
  },
+ "102267220": {
+  "dia": "2026-12-27",
+  "escala": "8-15",
+  "fecha": "27/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1586909965602267220"
+  ],
+  "n": 102267220,
+  "nombre": "EL UNDERGROUND SIEMPRE VIVE VOL.6",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Flama",
+       "CIRH🇲🇽"
+      ],
+      "Flama",
+      ""
+     ],
+     [
+      [
+       "melomaniaco",
+       "Julda"
+      ],
+      "melomaniaco",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "Brix"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
+       "Yunque la Ataraxia",
+       "hvnzo"
+      ],
+      "Yunque la Ataraxia",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "melomaniaco",
+       "Flama"
+      ],
+      "melomaniaco",
+      ""
+     ],
+     [
+      [
+       "Yunque la Ataraxia",
+       "Sin Limites"
+      ],
+      "Yunque la Ataraxia",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Flama",
+    "Semifinal",
+    0
+   ],
+   [
+    "Sin Limites",
+    "Semifinal",
+    0
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    0
+   ],
+   [
+    "CIRH🇲🇽",
+    "Cuartos",
+    0
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    0
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "106793002": {
   "dia": "2026-10-11",
   "escala": "8-15",
@@ -327,6 +433,147 @@
    ],
    [
     "Liam",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
+ "107559229": {
+  "dia": "2026-12-31",
+  "escala": "8-15",
+  "fecha": "31/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588059130407559229"
+  ],
+  "n": 107559229,
+  "nombre": "EL UNDERGROUND SIEMPRE VIVE VOL.7",
+  "ns": 1,
+  "participantes": 11,
+  "personas": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "Tier"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Mochi DG",
+       "Julda"
+      ],
+      "Mochi DG",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Catarsis",
+       "Brix"
+      ],
+      "Makmah",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Erian",
+       "MaYeuTyK",
+       "FRANCISCOPRR🇦🇷"
+      ],
+      "Erian",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "Mochi DG"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Erian",
+       "Makmah"
+      ],
+      "Erian",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Erian",
+       "MTZ"
+      ],
+      "Erian",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Erian",
+    "Campeón",
+    0
+   ],
+   [
+    "MTZ",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    0
+   ],
+   [
+    "Mochi DG",
+    "Semifinal",
+    0
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    0
+   ],
+   [
+    "Catarsis",
+    "Cuartos",
+    0
+   ],
+   [
+    "FRANCISCOPRR🇦🇷",
+    "Cuartos",
+    0
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    0
+   ],
+   [
+    "Tier",
     "Cuartos",
     0
    ]
@@ -809,6 +1056,109 @@
    [
     "Marcos",
     "Cuarto",
+    0
+   ]
+  ]
+ },
+ "114664284": {
+  "dia": "2026-12-12",
+  "escala": "8-15",
+  "fecha": "12/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1581518387014664284"
+  ],
+  "n": 114664284,
+  "nombre": "EL UNDERGROUND VIVE VOL.4",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Mochi DG",
+       "Karma"
+      ],
+      "Mochi DG",
+      ""
+     ],
+     [
+      [
+       "Crk",
+       "Sylver"
+      ],
+      "Crk",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Erian",
+       "Player"
+      ],
+      "Erian",
+      ""
+     ],
+     [
+      [
+       "Mochi DG",
+       "Crk"
+      ],
+      "Mochi DG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Erian",
+       "Mochi DG"
+      ],
+      "Erian",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Erian",
+    "Campeón",
+    0
+   ],
+   [
+    "Mochi DG",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Crk",
+    "Semifinal",
+    0
+   ],
+   [
+    "Player",
+    "Semifinal",
+    0
+   ],
+   [
+    "Karma",
+    "Cuartos",
+    0
+   ],
+   [
+    "Sylver",
+    "Cuartos",
     0
    ]
   ]
@@ -2860,6 +3210,347 @@
    ]
   ]
  },
+ "127514966": {
+  "dia": "2026-12-07",
+  "escala": "8-15",
+  "fecha": "07/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1579691860027514966"
+  ],
+  "n": 127514966,
+  "nombre": "FELICES 500 MIEMBROS",
+  "ns": 1,
+  "participantes": 11,
+  "personas": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Yeyox",
+       "Dynoco"
+      ],
+      "Yeyox",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Dominick"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "SNE",
+       "Senticide"
+      ],
+      "Cinexfilo",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Melonmaniaco🍈🇦🇷",
+       "Agus",
+       "Joshema"
+      ],
+      "Melonmaniaco🍈🇦🇷",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Yeyox",
+       "TøKīØ🦠🧠"
+      ],
+      "Yeyox",
+      ""
+     ],
+     [
+      [
+       "Melonmaniaco🍈🇦🇷",
+       "Cinexfilo"
+      ],
+      "Melonmaniaco🍈🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "melomaniaco",
+       "Yeyox"
+      ],
+      "melomaniaco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "melomaniaco",
+    "Campeón",
+    0
+   ],
+   [
+    "Yeyox",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Cinexfilo",
+    "Semifinal",
+    0
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Semifinal",
+    0
+   ],
+   [
+    "Agus",
+    "Cuartos",
+    0
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    0
+   ],
+   [
+    "Dynoco",
+    "Cuartos",
+    0
+   ],
+   [
+    "Joshema",
+    "Cuartos",
+    0
+   ],
+   [
+    "SNE",
+    "Cuartos",
+    0
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
+ "129759816": {
+  "dia": "2026-12-11",
+  "escala": "8-15",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1581136967129759816"
+  ],
+  "n": 129759816,
+  "nombre": "EL UNDEGROUND VIVE VOL.3",
+  "ns": 1,
+  "participantes": 14,
+  "personas": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Senticide",
+       "VR",
+       "Sin Limites"
+      ],
+      "Senticide",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "ALRIGHT🇦🇷",
+       "S.I🇦🇷",
+       "Dominick"
+      ],
+      "ALRIGHT🇦🇷",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Player",
+       "Dynoco",
+       "Cinexfilo"
+      ],
+      "Player, Dynoco",
+      "triple (3 bandas, pasan 2); también pasa: DYNOCO🇦🇷"
+     ],
+     [
+      [
+       "ALEFH",
+       "Lizeninn",
+       "CIRH🇲🇽"
+      ],
+      "ALEFH, Lizeninn",
+      "triple (3 bandas, pasan 2); también pasa: LIZENINN🇦🇷"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lizeninn",
+       "Senticide"
+      ],
+      "Lizeninn",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "Vargas"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "ALEFH",
+       "Player"
+      ],
+      "ALEFH",
+      ""
+     ],
+     [
+      [
+       "Alex🇵🇪",
+       "ALRIGHT🇦🇷"
+      ],
+      "Alex🇵🇪",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Lizeninn"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "ALEFH",
+       "Alex🇵🇪"
+      ],
+      "ALEFH",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "ALEFH"
+      ],
+      "Dynoco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Dynoco",
+    "Campeón",
+    0
+   ],
+   [
+    "ALEFH",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Alex🇵🇪",
+    "Semifinal",
+    0
+   ],
+   [
+    "Lizeninn",
+    "Semifinal",
+    0
+   ],
+   [
+    "ALRIGHT🇦🇷",
+    "Cuartos",
+    0
+   ],
+   [
+    "Player",
+    "Cuartos",
+    0
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    0
+   ],
+   [
+    "Vargas",
+    "Cuartos",
+    0
+   ],
+   [
+    "CIRH🇲🇽",
+    "R32",
+    0
+   ],
+   [
+    "Cinexfilo",
+    "R32",
+    0
+   ],
+   [
+    "Dominick",
+    "R32",
+    0
+   ],
+   [
+    "S.I🇦🇷",
+    "R32",
+    0
+   ],
+   [
+    "Sin Limites",
+    "R32",
+    0
+   ],
+   [
+    "VR",
+    "R32",
+    0
+   ]
+  ]
+ },
  "132682066": {
   "dia": "2026-11-19",
   "escala": "8-15",
@@ -3228,6 +3919,196 @@
    [
     "Marcos",
     "Cuartos",
+    0
+   ]
+  ]
+ },
+ "135157299": {
+  "dia": "2026-12-09",
+  "escala": "8-15",
+  "fecha": "09/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1580412748335157299"
+  ],
+  "n": 135157299,
+  "nombre": "El Undeground vive",
+  "ns": 1,
+  "participantes": 12,
+  "personas": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Cinexfilo",
+       "Player",
+       "Crk"
+      ],
+      "Cinexfilo, Player",
+      "triple (3 bandas, pasan 2); también pasa: Player🇻🇪"
+     ],
+     [
+      [
+       "MCO",
+       "Dios",
+       "Sosa"
+      ],
+      "MCO, Dios",
+      "triple (3 bandas, pasan 2); también pasa: Dios🇲🇽"
+     ],
+     [
+      [
+       "Sin Limites",
+       "Flama",
+       "ALEFH"
+      ],
+      "Sin Limites, Flama",
+      "triple (3 bandas, pasan 2); también pasa: Flama🇦🇷"
+     ],
+     [
+      [
+       "Agus",
+       "Dynoco",
+       "Cirh🇲🇽"
+      ],
+      "Agus, Dynoco",
+      "triple (3 bandas, pasan 2); también pasa: Dynoco🇦🇷"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Cinexfilo"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "MCO"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Agus"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Flama",
+       "Sin Limites"
+      ],
+      "Flama",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Player"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "Flama",
+       "Dios"
+      ],
+      "Flama",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Flama"
+      ],
+      "Dynoco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Dynoco",
+    "Campeón",
+    0
+   ],
+   [
+    "Flama",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    0
+   ],
+   [
+    "Player",
+    "Semifinal",
+    0
+   ],
+   [
+    "Agus",
+    "Cuartos",
+    0
+   ],
+   [
+    "Cinexfilo",
+    "Cuartos",
+    0
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    0
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    0
+   ],
+   [
+    "ALEFH",
+    "R32",
+    0
+   ],
+   [
+    "Cirh🇲🇽",
+    "R32",
+    0
+   ],
+   [
+    "Crk",
+    "R32",
+    0
+   ],
+   [
+    "Sosa",
+    "R32",
     0
    ]
   ]
@@ -5555,6 +6436,109 @@
    ]
   ]
  },
+ "148866937": {
+  "dia": "2026-12-10",
+  "escala": "8-15",
+  "fecha": "10/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1580768095448866937"
+  ],
+  "n": 148866937,
+  "nombre": "El Undeground vive Vol.2",
+  "ns": 1,
+  "participantes": 11,
+  "personas": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Cirh🇲🇽",
+       "Joshking🇭🇳"
+      ],
+      "Cirh🇲🇽",
+      ""
+     ],
+     [
+      [
+       "Sankabel",
+       "Julda"
+      ],
+      "Sankabel",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Alright🇦🇷"
+      ],
+      "Cinexfilo",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sankabel",
+       "Cirh🇲🇽"
+      ],
+      "Sankabel",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mochi DG",
+       "Sankabel"
+      ],
+      "Mochi DG",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Mochi DG",
+    "Campeón",
+    0
+   ],
+   [
+    "Sankabel",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Cirh🇲🇽",
+    "Semifinal",
+    0
+   ],
+   [
+    "Alright🇦🇷",
+    "Cuartos",
+    0
+   ],
+   [
+    "Joshking🇭🇳",
+    "Cuartos",
+    0
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "149162653": {
   "dia": "2026-12-30",
   "escala": "8-15",
@@ -6918,6 +7902,107 @@
    [
     "OKAM",
     "Cuartos",
+    0
+   ]
+  ]
+ },
+ "155669696": {
+  "dia": "2026-12-26",
+  "escala": "4-7",
+  "fecha": "26/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1586252089355669696"
+  ],
+  "n": 155669696,
+  "nombre": "EL UNDERGROUND SIEMPRE VIVE VOL.5",
+  "ns": 1,
+  "participantes": 7,
+  "personas": 7,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Drakm",
+       "Cirh🇲🇽"
+      ],
+      "",
+      "triple (3 bandas, pasan 0)"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Scot",
+       "Brix"
+      ],
+      "Scot",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Paup"
+      ],
+      "Cinexfilo",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Cinexfilo",
+       "Scot"
+      ],
+      "Cinexfilo",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Cinexfilo",
+    "Campeón",
+    0
+   ],
+   [
+    "Scot",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Brix",
+    "Semifinal",
+    0
+   ],
+   [
+    "Paup",
+    "Semifinal",
+    0
+   ],
+   [
+    "Cirh🇲🇽",
+    "R32",
+    0
+   ],
+   [
+    "Dios",
+    "R32",
+    0
+   ],
+   [
+    "Drakm",
+    "R32",
     0
    ]
   ]
@@ -9336,6 +10421,135 @@
    ],
    [
     "Teo",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
+ "170826086": {
+  "dia": "2026-12-26",
+  "escala": "8-15",
+  "fecha": "26/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1586458839270826086"
+  ],
+  "n": 170826086,
+  "nombre": "Compe de Yunque",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Player"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Brix",
+       "Crk"
+      ],
+      "Brix",
+      ""
+     ],
+     [
+      [
+       "Garxzii",
+       "Paup"
+      ],
+      "Garxzii",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Dizzel🇲🇽"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Brix"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Garxzii"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Dios"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    0
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Brix",
+    "Semifinal",
+    0
+   ],
+   [
+    "Garxzii",
+    "Semifinal",
+    0
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    0
+   ],
+   [
+    "Dizzel🇲🇽",
+    "Cuartos",
+    0
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    0
+   ],
+   [
+    "Player",
     "Cuartos",
     0
    ]

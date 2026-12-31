@@ -239,8 +239,8 @@
 "temporada"
 ]
 },
-"molusco": {
-"rg": "C",
+"nc": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -248,8 +248,8 @@
 "temporada"
 ]
 },
-"nc": {
-"rg": "D",
+"molusco": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -581,6 +581,14 @@
 "temporada"
 ]
 },
+"masino": {
+"rg": "A",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "neo": {
 "rg": "B",
 "c": []
@@ -628,14 +636,6 @@
 "19fleivawack": {
 "rg": "A",
 "c": []
-},
-"masino": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "juasmio": {
 "rg": "",
@@ -953,6 +953,14 @@
 "rg": "",
 "c": []
 },
+"lalox": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "martoar": {
 "rg": "E",
 "c": []
@@ -1187,13 +1195,6 @@
 "rg": "",
 "c": [
 "pais",
-"servidor",
-"temporada"
-]
-},
-"lalox": {
-"rg": "",
-"c": [
 "servidor",
 "temporada"
 ]
@@ -3088,32 +3089,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-11T05:38:21Z",
-"quien": [
-"Adriagner"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-11-11T05:38:21Z",
-"quien": [
-"Evangeline"
-],
-"rg": "E",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-11T05:38:21Z",
-"quien": [
-"Evangeline"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-11-12T03:15:31Z",
@@ -6756,6 +6731,32 @@
 "t": "2026-12-31T20:33:15Z",
 "sv": "EFS",
 "tier": 3
+},
+{
+"tipo": "rango",
+"t": "2026-12-31T20:59:54Z",
+"quien": [
+"Masino"
+],
+"rg": "A",
+"primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-31T20:59:54Z",
+"quien": [
+"Lalox"
+],
+"rg": "D",
+"primero": true
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-31T20:59:54Z",
+"quien": [
+"Lalox"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -7840,104 +7841,6 @@
 }
 },
 "noches": {
-"2026-12-17": {
-"tipo": "resnoche",
-"t": "2026-12-18T08:00:00Z",
-"dia": "2026-12-17",
-"eventos": 3,
-"part": 25,
-"campeones": [
-{
-"ev": "LIGA FENIX",
-"sv": "UFLUC",
-"ll": 806,
-"quien": [
-[
-"Thaniel",
-"thaniel"
-]
-]
-},
-{
-"ev": "REGIONAL LA HABANA CARIMEX T2",
-"sv": "UFLUC",
-"ll": 804,
-"quien": [
-[
-"ForceGP",
-""
-]
-]
-},
-{
-"ev": "- RED BULL SUDAMÉRICA -",
-"sv": "FRZ",
-"ll": 805,
-"quien": [
-[
-"Céim",
-"ceim"
-]
-]
-}
-],
-"suman": [
-{
-"n": "> Force 🇲🇽",
-"k": "",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Céim",
-"k": "ceim",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Thaniel",
-"k": "thaniel",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Howlz",
-"k": "",
-"de": 229,
-"a": 160
-},
-{
-"n": "> Force 🇲🇽",
-"k": "",
-"de": 450,
-"a": 390
-},
-{
-"n": "Céim",
-"k": "ceim",
-"de": 356,
-"a": 337
-}
-],
-"sorpresas": [
-{
-"n": "Thaniel",
-"k": "thaniel",
-"que": "primer",
-"ev": "LIGA FENIX",
-"desde": 314
-},
-{
-"n": "Céim",
-"k": "ceim",
-"que": "primer",
-"ev": "- RED BULL SUDAMÉRICA -",
-"desde": 356
-}
-]
-},
 "2026-12-18": {
 "tipo": "resnoche",
 "t": "2026-12-19T08:00:00Z",
@@ -8970,6 +8873,61 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-31": {
+"tipo": "resnoche",
+"t": "2027-01-01T08:00:00Z",
+"dia": "2026-12-31",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+"sv": "FFA",
+"ll": 870,
+"quien": [
+[
+"Masino",
+"masino"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Masino",
+"k": "masino",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "El Retiro 🇨🇴",
+"k": "",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Lalox",
+"k": "lalox",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Lalox",
+"k": "lalox",
+"de": 121,
+"a": 97
+},
+{
+"n": "Brix",
+"k": "",
+"de": 184,
+"a": 164
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -9088,7 +9046,7 @@
 "sinlimites": 0,
 "majiztral": 1,
 "criszj": 0,
-"bloody": 2,
+"bloody": 0,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -9115,7 +9073,7 @@
 "bna": 0,
 "paria": 0,
 "last": 0,
-"masino": 0,
+"masino": 1,
 "teito": 0,
 "keider": 0,
 "andres": 0,
@@ -9263,7 +9221,7 @@
 "rodrilp": 3,
 "flash": 3,
 "julda": 0,
-"lalox": 1,
+"lalox": 0,
 "beneroo": 0,
 "yeyox": 0,
 "magic": 0,

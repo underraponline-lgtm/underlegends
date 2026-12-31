@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T20:32:11Z",
+ "t": "2026-12-31T20:58:39Z",
  "sv": {
   "SR": {
    "filas": [
@@ -825,6 +825,13 @@
      "Mau KC"
     ],
     [
+     "masino",
+     "cl",
+     935,
+     100,
+     "Masino"
+    ],
+    [
      "BLITZ",
      "il",
      935,
@@ -893,13 +900,6 @@
      850,
      450,
      "Julda"
-    ],
-    [
-     "masino",
-     "cl",
-     835,
-     0,
-     "Masino"
     ],
     [
      "Dyzz",
@@ -1042,6 +1042,13 @@
      "Lizeninn"
     ],
     [
+     "NC",
+     "ar",
+     540,
+     540,
+     "NC"
+    ],
+    [
      "Miniboy",
      "cl",
      510,
@@ -1082,13 +1089,6 @@
      480,
      90,
      "Gus"
-    ],
-    [
-     "NC",
-     "ar",
-     480,
-     480,
-     "NC"
     ],
     [
      "Majiztral",
@@ -1413,6 +1413,13 @@
      "Cinexfilo"
     ],
     [
+     "Lalox",
+     "cr",
+     210,
+     210,
+     "Lalox"
+    ],
+    [
      "Reyes",
      "ve",
      200,
@@ -1530,13 +1537,6 @@
      150,
      150,
      "HatshepsuT"
-    ],
-    [
-     "Lalox",
-     "cr",
-     150,
-     150,
-     "Lalox"
     ],
     [
      "Roda",
@@ -1761,6 +1761,13 @@
      75,
      75,
      "Konan"
+    ],
+    [
+     "Walton El Retiro",
+     "",
+     75,
+     75,
+     ""
     ]
    ],
    "sumado": [
@@ -2496,6 +2503,35 @@
       ]
      ],
      "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "La Regeneracion de la Poblacion de los Canallas del Fin del",
+     "dia": "2026-12-31",
+     "rango": "bronce i",
+     "puntos": [
+      [
+       "Masino",
+       "Campeón",
+       100
+      ],
+      [
+       "Walton El Retiro",
+       "Subcampeón",
+       75
+      ],
+      [
+       "Lalox",
+       "Tercero",
+       60
+      ],
+      [
+       "NC",
+       "Tercero",
+       60
+      ]
+     ],
+     "fuera": []
     }
    ],
    "pendiente": [],
@@ -2533,6 +2569,7 @@
   "1271260378654969947": "Lrs la sustancia💫",
   "1523082259870257315": "Nc",
   "1573638520981954641": "Kuni",
-  "789533985172619305": "Ellocoesedeahi"
+  "789533985172619305": "Ellocoesedeahi",
+  "700600739965435935": "Walton El Retiro"
  }
 }

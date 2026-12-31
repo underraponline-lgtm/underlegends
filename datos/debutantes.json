@@ -1607,6 +1607,18 @@
    "vence": "2026-11-19T19:09:35+00:00",
    "vencido": true
   },
+  "El Retiro": {
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T19:46:50+00:00",
+   "did": "",
+   "evento": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+   "n": 870,
+   "sv": "FFA",
+   "vence": "2027-01-07T19:46:50+00:00",
+   "vencido": false
+  },
   "El felpudo": {
    "avisado": "2026-11-17",
    "chat": "2026-11-18",
@@ -2737,6 +2749,18 @@
    "sv": "ACAD",
    "vence": "2026-11-20T21:44:06+00:00",
    "vencido": true
+  },
+  "KEIDERREALIDADALTERADA": {
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T19:46:50+00:00",
+   "did": "",
+   "evento": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
+   "n": 870,
+   "sv": "FFA",
+   "vence": "2027-01-07T19:46:50+00:00",
+   "vencido": false
   },
   "KILLO": {
    "con": null,
