@@ -485,6 +485,16 @@ def _orgs_de(a, R=None):
     return (R or NB.reconocer()).de_anuncio(a)
 
 
+def _link_de(x):
+    """El link del mensaje de un anuncio, o `''`. ⚠️ `llaves_web.cruzar()` lo necesita: la llave que el lector nombró con su
+    anuncio sólo se la lleva el anuncio que muestre ese link. Sin él (hasta el 31/12/2026) quedaban fuera 64 llaves —las
+    que no traían nombre—, y su organizador no sumaba para el Organizador de la semana ni su evento el +10 % por avisar."""
+    if x.get('link'):
+        return x['link']
+    return 'https://discord.com/channels/%s/%s/%s' % (x['guild_id'], x['canal_id'], x['msg_id']) if (
+        x.get('msg_id') and x.get('guild_id') and x.get('canal_id')) else ''
+
+
 def organizados(regs=None, anuncios=None):
     """`{n: organizador}`: quién organizó cada llave, por el «Organiza: X» del anuncio.
 
@@ -502,7 +512,7 @@ def organizados(regs=None, anuncios=None):
         except (OSError, ValueError):
             anuncios = []
     pas = [{'nombre': x.get('nombre'), 'sv': x.get('servidor') or '',
-            'cuando': CU.momento(x) or x.get('cuando'), 'org': _orgs_de(x)}
+            'cuando': CU.momento(x) or x.get('cuando'), 'org': _orgs_de(x), 'link': _link_de(x)}
            for x in anuncios if x.get('nombre')]
     pas = [p for p in pas if p['org']]
     LW.cruzar(pas, regs)
@@ -539,7 +549,7 @@ def con_tiempo(regs=None, anuncios=None):
         except ValueError:
             continue
         if antes >= DESTACADO_H * 3600:
-            pas.append({'nombre': x.get('nombre'), 'sv': x.get('servidor') or '', 'cuando': ini})
+            pas.append({'nombre': x.get('nombre'), 'sv': x.get('servidor') or '', 'cuando': ini, 'link': _link_de(x)})
     LW.cruzar(pas, regs)
     return {int(p['llave']) for p in pas if str(p.get('llave') or '').isdigit()}
 
@@ -1424,6 +1434,10 @@ def _self_check():
     ok(sum(x[1] for x in _rk2) == 2 * sum(x[1] for x in rk) if any(e[2] >= _de_iso(ANTICIPO_DESDE) for e in evo) else True,
        'el evento anunciado con tiempo le cuenta doble a su organizador')
     _f = factor_de({'semanas': []}, anticipados={77})
+    # 🔗 la llave que el lector nombró con su anuncio sólo se cruza con el link: las dos funciones lo pasan (31/12/2026)
+    _an = {'nombre': 'X', 'guild_id': '1', 'canal_id': '2', 'msg_id': '3'}
+    ok(_link_de(_an) == 'https://discord.com/channels/1/2/3' and _link_de({'nombre': 'X'}) == '' and _link_de({'link': 'L'}) == 'L',
+       'el link de un anuncio sale de su mensaje')
     ok(abs(_f('FFA', en(10, 14, 20), 77) - ANTICIPO_X) < 1e-9 and _f('FFA', en(10, 14, 20), 78) == 1
        and _f('FFA', en(10, 10, 20), 77) == 1,
        'y quienes lo juegan suman ×1,1, desde el 13/10 (lo de antes no cambia)')

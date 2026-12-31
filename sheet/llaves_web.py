@@ -78,6 +78,8 @@ ETIQUETA = {
 #: cuánto tiene que parecerse el nombre del anuncio al de la llave, cuando
 #: no son iguales. CARABOBO NUNCA/NO da 0.889.
 PARECIDO = 0.8
+#: …o que uno esté entero adentro del otro, si tiene al menos estas letras y números (ver `_elegir_con()`)
+CONTENIDO_MIN = 10
 
 #: la llave se publica el mismo día del anuncio o hasta dos después
 #: (un evento de las 11 PM termina pasada la medianoche)
@@ -977,6 +979,11 @@ def _elegir_con(p, regs):
             continue
         else:
             puntaje = difflib.SequenceMatcher(None, a, b).ratio()
+            # 📎 UN NOMBRE ENTERO ADENTRO DEL OTRO (31/12/2026): «DISCORD STYLE 17» y «LLAVES PARA LA DISCORD STYLE 17» se
+            # parecen un 70 %, y «SHONEN VERSE BATTLES» y su llave con adornos escritos, menos. Con lo justo, como el
+            # circuito, y desde `CONTENIDO_MIN` letras: «CHILL» está adentro de demasiadas cosas
+            if puntaje < PARECIDO and min(len(a), len(b)) >= CONTENIDO_MIN and (a in b or b in a):
+                puntaje = PARECIDO
             # 🏆 «HOY ES LA NACIONAL DE VENEC» y «Red Bull Crew VENEC» (`CIRCUITOS`): pasa con lo justo, así un nombre
             # que se parece de verdad le gana
             if puntaje < PARECIDO and _mismo_circuito(p.get('sv') or '', p.get('nombre'), r.get('nombre')):
@@ -1196,6 +1203,11 @@ def _self_check():
               {'rapero': 'Ana', 'puntos': 10000, 'posicion': 'Campeón'},
           ]}
     r = armar(ev, ['https://discord.com/channels/1/2/3'])
+    # 📎 el nombre entero adentro del otro (DDS, #580 y #584; FFA, #840): sólo si es largo y los números no chocan
+    _rg = {'1': {'sv': 'DDS', 'dia': '2026-10-23', 'nombre': 'LLAVES PARA LA DISCORD STYLE 17'}}
+    _cz = lambda nom: _elegir_con({'nombre': nom, 'sv': 'DDS', 'cuando': '2026-10-24T00:00:00'}, _rg)
+    ok(_cz('DISCORD STYLE 17') and not _cz('DISCORD STYLE 18') and not _cz('STYLE') and not _cz('LA DISCOR'),
+       'un nombre de 10 letras o más, entero adentro del otro, es el mismo evento; con otro número o corto, no')
     ok([x['r'] for x in r['rondas']] == ['Filtros', 'Octavos', 'Semifinales', 'Final'],
        'las rondas, de la primera a la final  %s' % [x['r'] for x in r['rondas']])
     ok(len(r['rondas'][2]['b']) == 2,
@@ -1412,7 +1424,10 @@ def _self_check():
        'la llave que su anuncio nombró es de ése, aunque el nombre ya no se parezca  %s' % [x.get('llave') for x in q])
     q = [dict(x) for x in q]
     cruzar(q, pf, de_anuncio={})
-    ok(q[1].get('llave') is None, 'sin ese dato, por nombre no se cruzan (por eso hace falta)')
+    ok([x.get('llave') for x in q] == [402, 412], 'y sin ese dato también, desde que cuenta el nombre entero adentro del otro')
+    pf2 = dict(pf, **{'412': dict(pf['412'], nombre='CLASIFICATORIA 3')})
+    cruzar(q, pf2, de_anuncio={})
+    ok(q[1].get('llave') is None, 'con un nombre que no se parece en nada, sin ese dato no se cruzan (por eso hace falta)')
     # el anuncio siguiente de la serie cierra la ventana: la llave con el
     # número mal escrito es del que se anunció justo antes de publicarla
     a20 = {'nombre': 'TOKYO VOL 20', 'sv': 'FFA', 'cuando': '2026-10-01T00:00:00', 'mod': '1v1'}
