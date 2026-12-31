@@ -825,7 +825,7 @@ def datos(vistas_guardadas=None):
         dueno = VE.DUENO
     except Exception:                                    # noqa: BLE001
         dueno = ''
-    ids = {str(x[0]) for v in (hinchas or {}).values() for x in v[:10]}
+    ids = _ids_hinchas(hinchas, (j('datos', 'mes_awards.json') or {}).get('hinchas'))
     for did in ids:
         if did in did_raw:
             nombre_did[did] = did_raw[did]
@@ -876,6 +876,21 @@ def _ligas_afuera(d):
     except Exception:                                    # noqa: BLE001
         pass
     return {lid: x for lid, x in ((d or {}).get('ligas') or {}).items() if not x.get('_rec')}
+
+
+def _ids_hinchas(vivos, guardados):
+    """De quiénes hace falta el nombre: los 10 primeros de cada mes y, para la gala, los 12 que más suman en toda la
+    temporada. ⚠️ El objeto sólo recuerda 65 días (31/12/2026): quien participó sobre todo en octubre no está en `vivos`, y sin
+    su nombre se caía de la Hincha de la temporada sin aviso (hoy, el 6.º)."""
+    ids = {str(x[0]) for v in (vivos or {}).values() for x in v[:10]}
+    suma = {}
+    for m in set(vivos or {}) | set(guardados or {}):
+        de = {}
+        for x in list((guardados or {}).get(m) or []) + list((vivos or {}).get(m) or []):
+            de[str(x[0])] = max(de.get(str(x[0]), 0), int(x[1] or 0))
+        for k, v in de.items():
+            suma[k] = suma.get(k, 0) + v
+    return ids | {k for k, _v in sorted(suma.items(), key=lambda x: -x[1])[:12]}
 
 
 def _hinchas():
@@ -975,6 +990,11 @@ def _self_check():
     muchos = [{'op': 'R%02d' % i, 'pts': 10} for i in range(12)] + [{'op': 'Fu', 'pts': 9}]
     az1, az2 = numeros(ini, fin, D, muchos), numeros(ini, fin, D, list(reversed(muchos)))
     nov = numeros(fin, fin + dt.timedelta(days=30), D, muchos)
+    # 🙌 la Hincha de la temporada: también el nombre de quien participó hace más de 65 días
+    ok(_ids_hinchas({'2026-12': [['1', 9]]}, {'2026-10': [['7', 90]], '2026-12': [['1', 5], ['8', 1]]}) == {'1', '7', '8'}
+       and _ids_hinchas({}, None) == set()
+       and '99' not in _ids_hinchas({}, {'2026-10': [[str(n), 100 - n] for n in range(30)] + [['99', 1]]}),
+       'la gala busca el nombre de los que más suman en la temporada, aunque el objeto ya no los recuerde')
     ok(az1['villano'] == az2['villano'] and az1['showman'] == az2['showman'] and az1['momento'] == az2['momento']
        and len(az1['villano']) == 12 and 'Fu' not in [x['n'] for x in az1['villano']]
        and [x['n'] for x in nov['villano']] != [x['n'] for x in az1['villano']],

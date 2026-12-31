@@ -445,6 +445,15 @@
 "temporada"
 ]
 },
+"prosu": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "hassan": {
 "rg": "A",
 "c": []
@@ -490,15 +499,6 @@
 },
 "trot": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"prosu": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",

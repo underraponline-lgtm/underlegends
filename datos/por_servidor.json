@@ -9609,12 +9609,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 12050,
-    "racha": "1/1"
+    "pts": 16550,
+    "racha": "0/1"
    }
   },
   "K1NGT0": {
@@ -10951,20 +10951,6 @@
     }
    }
   },
-  "LEY FONTANA 🌐 / PRODIGY 🇦🇷": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 6560,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "LGBD": {
    "FFA": {
     "duelos": "",
@@ -12028,20 +12014,6 @@
     "pod": 0,
     "pts": 4125,
     "racha": "0/0"
-   }
-  },
-  "Llave 1 k-oz 🇨🇱": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "Lobatn": {
@@ -17159,11 +17131,11 @@
   "Prodigy": {
    "FFA": {
     "duelos": "1/2",
-    "ev": 5,
+    "ev": 6,
     "oro": 0,
     "ovr": 46,
     "pod": 0,
-    "pts": 32650,
+    "pts": 39210,
     "racha": "0/0"
    }
   },

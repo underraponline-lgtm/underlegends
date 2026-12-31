@@ -63,6 +63,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
@@ -331,6 +332,82 @@ def nominados(nums, sacar=()):
     return {c: [x for x in nums.get(c) or [] if '%s:%s' % (c, x['op']) not in sacar][:NOMINADOS] for c, _n, _d in TODAS}
 
 
+#: 🎬 nuestro canal figura como de DRA en `datos/canales.json`, pero ahí salen los shorts de TODOS los servidores
+CANAL_LIGA = 'DRA'
+#: hasta cuántos días después de rapearse sale el short de una batalla
+DIAS_SHORT = 21
+
+
+def _persona(nombre, alias):
+    """La clave de un nombre de un título o de una llave, con sus alias (`datos/akas.json`)."""
+    from comun.claves import clave
+    k = clave(nombre)
+    return clave(alias[k]) if k in alias else k
+
+
+def _lados(titulo):
+    """Los nombres de «LO QUE DIJO 🔥 | Six y Paria vs Luzzano y Agus #batallasderap» o de «Refran vs Campoy · Semifinal ·
+    EL TORNEO»: `(texto, [nombres])`, o `('', [])` si no dice quién contra quién."""
+    for p in reversed(re.split(r'\s*\|\s*', re.sub(r'\s#\S.*$', '', str(titulo or '')))):
+        p = p.split(' · ')[0].strip()
+        ls = re.split(r'(?i)\s+(?:vs\.?|v\.s\.?)\s+', p)
+        if len(ls) > 1:
+            return p, [n.strip() for x in ls for n in re.split(r'\s*(?:,|\+)\s*|\s+y\s+', x) if n.strip()]
+    return '', []
+
+
+def donde_se_rapeo(videos, regs, clave, archivo=(), canal=CANAL_LIGA):
+    """🎬 LA BATALLA ES DEL SERVIDOR DONDE SE RAPEÓ, no del canal que la subió (31/12/2026). Dlx, 18/10/2026: «cada Tier 1 con los
+    suyos… con lo que se jugó ahí». Nuestro canal sube shorts de todos, y figura como de DRA: el ensayo de los de
+    diciembre nominaba «de DRA» batallas de FFA y de Cypherhood, y animados de batallas de otros años.
+
+    `videos` como los pide `numeros()`; `regs` las llaves (`llaves_web.leer()`); `clave`: nombre -> persona; `archivo`, el del
+    robot de los shorts (`reels/archivo.json`: `nombres`, `dia`, `ll`), que dice de qué llave salió cada uno pero sólo
+    guarda 30 días. Sólo toca los de `canal`: primero el archivo y, si no está, la llave de los `DIAS_SHORT` días anteriores
+    donde esos nombres se cruzaron. ⚠️ Si se cruzaron en dos servidores no se elige, y si no hay ninguna tampoco: ese video
+    no se nomina (los animados de batallas viejas no son de un evento del mes)."""
+    def gente(lados):
+        return {clave(n) for x in lados for n in re.split(r'\s*(?:,|\+)\s*|\s+y\s+', str(x or '')) if n.strip()}
+    cruces = []
+    for r in (regs or {}).values():
+        if not r.get('dia') or not r.get('sv'):
+            continue
+        for ronda in r.get('rondas') or []:
+            for b in ronda.get('b') or []:
+                g = {clave(n) for lado in (b[0] or []) for n in re.split(r'\s*,\s*', str(lado or '')) if n}
+                if len(g) > 1:
+                    cruces.append((r['dia'], g, r))
+    cruces.sort(key=lambda x: x[0], reverse=True)
+    del_robot = sorted(((str(a.get('dia') or ''), gente(a.get('nombres') or []), (regs or {}).get(str(a.get('ll'))))
+                        for a in archivo or [] if isinstance(a, dict)), key=lambda x: x[0], reverse=True)
+    out = {}
+    for vid, x in (videos or {}).items():
+        if x[1] != canal:
+            out[vid] = x
+            continue
+        texto, ns = _lados(x[0])
+        ks = {clave(n) for n in ns}
+        try:
+            pub = _de_iso(x[3])
+        except (TypeError, ValueError):
+            continue
+        if len(ks) < 2:
+            continue
+        # el día de la llave es en hora del este y el del video en UTC: un día de más no deja afuera a nadie
+        desde, hasta = (pub - dt.timedelta(days=DIAS_SHORT)).strftime('%Y-%m-%d'), pub.strftime('%Y-%m-%d')
+        r = next((r for dia, g, r in del_robot if r and r.get('sv') and desde <= dia <= hasta and ks == g), None)
+        if not r:
+            # el cruce justo de esos nombres; si no hay, uno que los tenga (a un título le puede faltar el tercero)
+            cerca = [(g, r) for dia, g, r in cruces if desde <= dia <= hasta and ks <= g]
+            rs = [r for g, r in cerca if g == ks] or [r for _g, r in cerca]
+            r = rs[0] if rs and len({y['sv'] for y in rs}) == 1 else None
+        if r:
+            ev = str(r.get('nombre') or '').strip(' -·')
+            ev = '' if ev.lower().strip('()') in ('sin titulo', 'sin título') else ev
+            out[vid] = [(texto + ' · ' + ev).strip(' ·'), r['sv']] + list(x[2:])
+    return out
+
+
 def _datos(vistas=None):
     """Lo que piden los números, de `datos/`. `vistas` es lo contado de a poco (`mes_otros.vistas()`)."""
     import multiplicadores as MU
@@ -357,6 +434,16 @@ def _datos(vistas=None):
                 videos[vid] = [x[0], x[1], x[2], m[0], m[1]]
     except (OSError, ValueError):
         pass
+    try:
+        import llaves_web as LW
+        with io.open(os.path.join(BASE, 'datos', 'akas.json'), encoding='utf-8') as f:
+            alias = (json.load(f) or {}).get('alias') or {}
+        import muro as MR
+        videos = donde_se_rapeo(videos, LW.leer(), lambda n: _persona(n, alias), MR._shorts_r2() or [])
+    except Exception as e:                               # noqa: BLE001
+        # sin las llaves no se sabe de quién es cada short: los de nuestro canal no se nominan, los demás siguen
+        print('   ⚠️ MES AWARDS sin saber dónde se rapeó cada batalla (%s)' % str(e)[:80])
+        videos = {k: v for k, v in videos.items() if v[1] != CANAL_LIGA}
     svs = {}
     try:
         with io.open(os.path.join(BASE, 'datos', 'servidores.json'), encoding='utf-8') as f:
@@ -1051,6 +1138,23 @@ def _self_check():
     # ⏱️ el staff de Discord: cada 6 h; siempre los días 1 a 5 (hora del este), en la gala y si nunca se leyó
     _t = lambda d, h=15, m=1: dt.datetime(2027, m, d, h, tzinfo=utc)
     _g = [(_t(20), _t(20, 23))]
+    # 🎬 la batalla es del servidor donde se rapeó, no de nuestro canal (31/12/2026)
+    _k = lambda n: re.sub(r'[^a-z0-9]', '', str(n).lower())                       # noqa: E731
+    _rg = {'1': {'dia': '2026-12-10', 'sv': 'FFA', 'nombre': '- COPA -', 'rondas': [{'b': [[['Ana', 'Bea'], 'Ana', '']]}]},
+           '2': {'dia': '2026-12-12', 'sv': 'CH', 'nombre': '(sin titulo)', 'rondas': [{'b': [[['Ana, Cid', 'Bea, Dan'], '', '']]}]},
+           '3': {'dia': '2026-12-11', 'sv': 'CH', 'nombre': 'OTRA', 'rondas': [{'b': [[['Bea', 'Eva'], '', '']]}]},
+           '4': {'dia': '2026-12-12', 'sv': 'FFA', 'nombre': 'MÁS', 'rondas': [{'b': [[['Eva', 'Bea'], '', '']]}]}}
+    _vs = {'a': ['¿QUÉ DIJO? 🔥 | Ana vs Bea #rap #freestyle', 'DRA', ['Ana'], '2026-12-13T03:00:00Z', 9],
+           'b': ['Ana y Cid vs Bea y Dan · Final · COPA #rap', 'DRA', [], '2026-12-13T03:00:00Z', 8],
+           'c': ['ANIMADO | Viejo vs Otro #rap', 'DRA', [], '2026-12-13T03:00:00Z', 99],
+           'd': ['Eva vs Bea', 'DRA', [], '2026-12-13T03:00:00Z', 7], 'e': ['X vs Y - Final | Liga', 'FRZ', [], '2026-12-13T03:00:00Z', 7],
+           'f': ['Ana vs Bea', 'DRA', [], '2026-12-09T03:00:00Z', 7]}
+    _o = donde_se_rapeo(_vs, _rg, _k)
+    ok(_o['a'][:2] == ['Ana vs Bea · COPA', 'FFA'] and _o['a'][2:] == _vs['a'][2:] and _o['b'][:2] == ['Ana y Cid vs Bea y Dan', 'CH']
+       and _o['e'] == _vs['e'], 'un short de nuestro canal es del servidor donde se rapeó; los de los socios no se tocan')
+    ok(sorted(_o) == ['a', 'b', 'e'], 'sin llave donde se cruzaron (un animado viejo, un video anterior al evento) o con dos servidores posibles, no se nomina')
+    ok(donde_se_rapeo(_vs, _rg, _k, [{'nombres': ['Bea', 'Eva'], 'dia': '2026-12-11', 'll': 3}])['d'][1] == 'CH',
+       'y si el archivo del robot dice de qué llave salió, es de ésa')
     ok([toca_staff(x, a, g) for x, a, g in (
         (_iso(_t(12, 10)), _t(12), []), (_iso(_t(12, 8)), _t(12), []), (None, _t(12), []), (_iso(_t(1, 14)), _t(1), []),
         (_iso(_t(5, 14)), _t(5), []), (_iso(_t(1, 3)), _t(1, 4), []), (_iso(_t(20, 14)), _t(20), _g), (_iso(_t(19, 14)), _t(19), _g),

@@ -37070,7 +37070,7 @@
      "K-Oz",
      "escena",
      null,
-     0
+     1
     ],
     "Jobaking": [
      "Juasmio",
@@ -38368,6 +38368,13 @@
      0,
      0
     ],
+    "K-Oz": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "KEIDERREALIDADALTERADA🇧🇴": [
      0,
      1,
@@ -38403,13 +38410,6 @@
      0,
      0
     ],
-    "LEY FONTANA 🌐 / PRODIGY 🇦🇷": [
-     0,
-     1,
-     4,
-     0,
-     0
-    ],
     "Lalox": [
      0,
      0,
@@ -38427,13 +38427,6 @@
     "Lilñaño": [
      0,
      0,
-     8,
-     0,
-     0
-    ],
-    "Llave 1 k-oz 🇨🇱": [
-     0,
-     1,
      8,
      0,
      0
@@ -38540,6 +38533,13 @@
      0,
      0,
      16,
+     0,
+     0
+    ],
+    "Prodigy": [
+     0,
+     0,
+     4,
      0,
      0
     ],
@@ -38703,13 +38703,11 @@
     "Gocho": 1000,
     "Guess": 1300,
     "Hassan": 1000,
-    "Jaber": 1000,
+    "Jaber": 1600,
     "Jupiter": 300,
     "KEIDERREALIDADALTERADA🇧🇴": 600,
     "Konan": 900,
-    "LEY FONTANA 🌐 / PRODIGY 🇦🇷": 600,
     "Leyenda": 300,
-    "Llave 1 k-oz 🇨🇱": 600,
     "MCNadie": 2900,
     "Makmah": 1300,
     "Masino": 1900,
@@ -38930,7 +38928,7 @@
   "JORDYN": 600,
   "JOSHU": 3200,
   "JUANFER 🇦🇷": 300,
-  "Jaber": 1300,
+  "Jaber": 1900,
   "Jobaking": 1200,
   "Jose": 600,
   "Joshema": 300,
@@ -38973,7 +38971,6 @@
   "LEITAN": 1000,
   "LEOZ": 300,
   "LEWITO": 1600,
-  "LEY FONTANA 🌐 / PRODIGY 🇦🇷": 600,
   "LKS 🇨🇱": 300,
   "LRS": 5500,
   "LSO": 600,
@@ -38990,7 +38987,6 @@
   "Lilñaño": 3000,
   "LitKunai": 900,
   "Lizeninn": 10900,
-  "Llave 1 k-oz 🇨🇱": 600,
   "Lobatn": 300,
   "Lord Viruzz": 5300,
   "Lucky": 900,

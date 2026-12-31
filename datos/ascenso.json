@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T22:31:18Z",
+ "t": "2026-12-31T22:54:41Z",
  "sv": {
   "SR": {
    "filas": [
@@ -1774,7 +1774,7 @@
     {
      "n": null,
      "evento": "Desgracias en Tokyo Vol. 33 Pandillas",
-     "dia": "2026-11-22",
+     "dia": "2026-11-21",
      "rango": "plata ii",
      "puntos": [
       [
@@ -1985,7 +1985,7 @@
     {
      "n": null,
      "evento": "Puristas del Hip Hop",
-     "dia": "2026-11-24",
+     "dia": "2026-11-23",
      "rango": "bronce iii",
      "puntos": [
       [
@@ -2067,7 +2067,7 @@
     {
      "n": null,
      "evento": "Backtime",
-     "dia": "2026-11-26",
+     "dia": "2026-11-25",
      "rango": "plata ii",
      "puntos": [
       [
@@ -2395,7 +2395,7 @@
     {
      "n": null,
      "evento": "Heineken Free",
-     "dia": "2026-12-26",
+     "dia": "2026-12-25",
      "rango": "plata iii",
      "puntos": [
       [
@@ -2453,7 +2453,7 @@
     {
      "n": null,
      "evento": "mesi",
-     "dia": "2026-12-31",
+     "dia": "2026-12-30",
      "rango": "plata i",
      "puntos": [
       [

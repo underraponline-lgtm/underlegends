@@ -3139,19 +3139,6 @@
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
   },
-  "LEY FONTANA 🌐 / PRODIGY": {
-   "avisado": "2026-12-31",
-   "chat": "2026-12-31",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-31T03:52:22+00:00",
-   "did": "",
-   "evento": "mesi",
-   "n": 863,
-   "sv": "FFA",
-   "vence": "2027-01-07T03:52:22+00:00",
-   "vencido": false
-  },
   "LGBD": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
@@ -3376,19 +3363,6 @@
    "n": 590,
    "sv": "URBF",
    "vence": "2026-11-15T19:50:21+00:00",
-   "vencido": false
-  },
-  "Llave 1 k-oz": {
-   "avisado": "2026-12-29",
-   "chat": "2026-12-29",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-29T21:41:25+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 853,
-   "sv": "WOF",
-   "vence": "2027-01-05T21:41:25+00:00",
    "vencido": false
   },
   "Lobatn": {

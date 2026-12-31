@@ -15,6 +15,13 @@ servidor, una sola vez. Acá se decide QUIÉN y DÓNDE:
 - DÓNDE, el servidor donde más jugó (`sv` del pool de la Temporada) si sigue ahí; si no, uno donde está
   (`datos/servidores_de.json`); sin ninguno, el objeto lo menciona en DRA, que es donde se verifica.
 
+🔀 QUIEN CAMBIÓ DE NOMBRE NO ESTÁ «SIN VERIFICAR» (31/12/2026). La fila de la crew guarda la clave del nombre, y al
+renombrar cambia la clave: la vieja ya no estaba en el padrón, así que se marcaba, le pasaba la crew a otro si era Líder y
+a los 7 días salía. Pasó dos veces el 22/12. `renombres()` los encuentra por su alias (datos/akas.json) y el objeto mueve
+todo lo suyo ANTES de marcar a nadie (`crewRenombrar()` de bot/crews.js). A quien ya había salido por eso se lo devuelve:
+
+    python bot/crews_verificar.py --volver <clave vieja> <clave nueva>
+
 ⚠️ EL LOG DEL CICLO ES PÚBLICO: acá se imprimen cuántos y de qué crews, nunca un Discord ID.
 
 🔴 DOS SEGUROS, los dos para el mismo error: un padrón o unos verificados a medias marcarían a todos. Si
@@ -51,19 +58,46 @@ def donde(sv_pool, svs):
     return svs[0] if svs else ''
 
 
-def lista(vivas, padron, verif, pool, servidores_de):
-    """`[{k, id, sv, n}]`: los de las crews que no pasan el portón. Pura."""
-    import verificados as VERIF
+def _por_clave(padron):
     from comun.claves import clave
-    por_clave = {}
+    out = {}
     for p in padron or []:
         if p.get('raw'):
-            por_clave.setdefault(clave(p['raw']), p)
+            out.setdefault(clave(p['raw']), p)
+    return out
+
+
+def renombres(vivas, padron, alias):
+    """`{clave vieja: (clave nueva, Discord ID)}`: los de las crews que ya no están en el padrón con esa clave y sí con la de
+    su alias. Pura. ⚠️ Quien con el nombre nuevo ya está en una crew no entra: no se le saca ni se le junta nada."""
+    from comun.claves import clave
+    por_clave = _por_clave(padron)
+    alias = {clave(k): v for k, v in (alias or {}).items() if k and v}
+    estan = {g[0] for c in (vivas or {}).get('crews') or [] for g in c.get('gente') or []}
+    out, tomadas = {}, set()
+    for k in sorted(estan):
+        n = k
+        for _ in range(4):                              # un renombre arriba de otro
+            if n in por_clave or n not in alias:
+                break
+            n = clave(alias[n])
+        if n != k and n in por_clave and n not in estan and n not in tomadas:
+            tomadas.add(n)
+            out[k] = (n, str(por_clave[n].get('discord_id') or ''))
+    return out
+
+
+def lista(vivas, padron, verif, pool, servidores_de, nuevos=None):
+    """`[{k, id, sv, n}]`: los de las crews que no pasan el portón. `nuevos`: lo de `renombres()` —van con la clave nueva, que
+    es la que el objeto tiene cuando los mira—. Pura."""
+    import verificados as VERIF
+    from comun.claves import clave
+    por_clave = _por_clave(padron)
     sv_de = {clave(p['raw']): p.get('sv') or '' for p in pool or [] if p.get('raw')}
     out = []
     for c in (vivas or {}).get('crews') or []:
         for g in c.get('gente') or []:
-            k = g[0]
+            k = (nuevos or {}).get(g[0], (g[0],))[0]
             p = por_clave.get(k)
             if p and VERIF.pasa(p, verif):
                 continue
@@ -71,6 +105,38 @@ def lista(vivas, padron, verif, pool, servidores_de):
             out.append({'k': k, 'id': did, 'n': (p or {}).get('raw') or k, 'crew': c.get('id') or '',
                         'sv': donde(sv_de.get(k, ''), (servidores_de or {}).get(did) if did else [])})
     return out
+
+
+def _mandar(cuerpo):
+    """El pedido al objeto: `(respuesta, json)`, o `(None, None)` si no se pudo (y ya lo dijo)."""
+    import requests
+    import clave_ciclo as CC
+    import fotos as F
+    tok = F.env('DISCORD_TOKEN', obligatorio=False)
+    if not tok:
+        print('   ⚠️ sin DISCORD_TOKEN: no mando nada')
+        return None, None
+    try:
+        r = requests.post(WORKER + '/avisos/crews-verificar', data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'),
+                          headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'}, timeout=60)
+        return r, r.json()  # ⚠️ `r.json()` y no `json.loads(r.text)`: sin charset, `requests` adivina (CLAUDE.md)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude mandarlo (%s): queda para la corrida siguiente' % str(e)[:80])
+        return None, None
+
+
+def volver(vieja, nueva):
+    """↩️ A quien salió de su crew por cambiarse el nombre, su lugar de vuelta. A mano: el ciclo no lo hace solo."""
+    p = _por_clave(_json('padron.json', [])).get(nueva)
+    if not p:
+        print('   🔴 «%s» no está en el padrón' % nueva)
+        return 1
+    r, j = _mandar({'volver': [[vieja, nueva, str(p.get('discord_id') or '')]]})
+    if r is None or not r.ok:
+        print('   🔴 no se pudo: %s' % json.dumps(j, ensure_ascii=False)[:160])
+        return 1
+    print('   %s' % ('✅ volvió a %s' % ', '.join(j['volvieron']) if j.get('volvieron') else '⚠️ no volvió: ya está en una crew, la suya se cerró o está llena, o no salió así'))
+    return 0
 
 
 def correr(mandar=True):
@@ -84,13 +150,18 @@ def correr(mandar=True):
         print('   🔴 datos/verificados.json trae %s IDs (menos de %d): no marco a nadie'
               % ('—' if verif is None else len(verif), MIN_VERIF))
         return 0
-    sin = lista(vivas, _json('padron.json', []), verif, _json('temporada_pool.json', []), _json('servidores_de.json', {}))
+    padron = _json('padron.json', [])
+    nuevos = renombres(vivas, padron, (_json('akas.json', {}) or {}).get('alias'))
+    sin = lista(vivas, padron, verif, _json('temporada_pool.json', []), _json('servidores_de.json', {}), nuevos)
     total = sum(len(c.get('gente') or []) for c in vivas.get('crews') or [])
     crews = {}
     for x in sin:
         crews[x['crew']] = crews.get(x['crew'], 0) + 1
     con_id = sum(1 for x in sin if x['id'])
     print('   🪪 %d de %d sin verificar (%d con cuenta de Discord) en %d crews' % (len(sin), total, con_id, len(crews)))
+    if nuevos:
+        print('   🔀 %d cambió de nombre: su lugar en la crew lo sigue' % len(nuevos) if len(nuevos) == 1
+              else '   🔀 %d cambiaron de nombre: su lugar en la crew los sigue' % len(nuevos))
     if total and len(sin) > total * TOPE:
         print('   🔴 son más del %d %%: algo anda mal con el padrón o los verificados. No mando nada' % int(TOPE * 100))
         return 0
@@ -98,20 +169,9 @@ def correr(mandar=True):
         for c, n in sorted(crews.items(), key=lambda x: -x[1]):
             print('      %-28s %d' % (c[:28], n))
         return 0
-    import requests
-    import clave_ciclo as CC
-    import fotos as F
-    tok = F.env('DISCORD_TOKEN', obligatorio=False)
-    if not tok:
-        print('   ⚠️ sin DISCORD_TOKEN: no mando nada')
-        return 0
-    cuerpo = {'sin': [{k: x[k] for k in ('k', 'id', 'sv', 'n')} for x in sin]}
-    try:
-        r = requests.post(WORKER + '/avisos/crews-verificar', data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'),
-                          headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'}, timeout=60)
-        j = r.json()  # ⚠️ `r.json()` y no `json.loads(r.text)`: sin charset, `requests` adivina (CLAUDE.md)
-    except Exception as e:                               # noqa: BLE001
-        print('   ⚠️ no pude mandarlo (%s): queda para la corrida siguiente' % str(e)[:80])
+    r, j = _mandar({'sin': [{k: x[k] for k in ('k', 'id', 'sv', 'n')} for x in sin],
+                    'mudan': [[v, n, did] for v, (n, did) in sorted(nuevos.items())]})
+    if r is None:
         return 0
     if not r.ok:
         print('   ⚠️ el objeto dijo %s: %s' % (r.status_code, json.dumps(j, ensure_ascii=False)[:160]))
@@ -139,6 +199,15 @@ def _auto():
     ok(l[0]['id'] == '22222' and l[0]['sv'] == 'FFA' and l[0]['crew'] == 'KS' and l[0]['n'] == 'Zig',
        'con su cuenta, su servidor y su crew')
     ok(l[1]['id'] == '' and l[1]['sv'] == '' and l[1]['n'] == 'nadie', 'sin padrón: sin cuenta, por su clave')
+    # 🔀 los que cambiaron de nombre (31/12/2026): dos salieron de su crew así, y una era la Líder
+    v2 = {'crews': [{'id': 'KS', 'gente': [['viejo', 'lider', 1], ['zig', 'miembro', 2], ['otra', 'miembro', 3]]}, {'id': 'B', 'gente': [['yaesta', 'lider', 4], ['doble', 'miembro', 5]]}]}
+    p2 = padron + [{'raw': 'Nuevo', 'discord_id': '33333', 'pais': 'Chile'}, {'raw': 'Ya Está', 'discord_id': '44444', 'pais': 'Chile'}]
+    al = {'viejo': 'Medio', 'medio': 'Nuevo', 'doble': 'Ya Está', 'zig': 'Abyssus', 'otra': 'Nadie Más'}
+    nv = renombres(v2, p2, al)
+    ok(nv == {'viejo': ('nuevo', '33333')}, 'renombres: por su alias, también uno arriba de otro; no quien ya está con el nombre nuevo, ni quien sigue en el padrón, ni un alias a nadie')
+    ok([x['k'] for x in lista(v2, p2, {'11111', '22222', '33333', '44444'}, [], {}, nv)] == ['otra', 'doble'],
+       'y quien se renombró y está verificado no va en la lista de los que faltan')
+    ok([(x['k'], x['id']) for x in lista(v2, p2, {'22222', '44444'}, [], {}, nv)][0] == ('nuevo', '33333'), 'si no está verificado va, con su clave nueva')
     print('   %s' % ('🔴 %d mal' % len(mal) if mal else 'todo bien'))
     return 1 if mal else 0
 
@@ -146,4 +215,7 @@ def _auto():
 if __name__ == '__main__':
     if '--auto' in sys.argv:
         sys.exit(_auto())
+    if '--volver' in sys.argv:
+        _i = sys.argv.index('--volver')
+        sys.exit(volver(sys.argv[_i + 1], sys.argv[_i + 2]))
     sys.exit(correr(mandar='--ver' not in sys.argv))
