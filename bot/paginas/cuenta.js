@@ -219,7 +219,9 @@ function urlLogin(modo) {
   // 🪟 y en el navegador, por si Discord vuelve en OTRA pestaña (26/12/2026, un ticket de DRA: «ya le di 1000 veces»): ver `selloDelViaje()`
   guardarLS('lg:estado-v', { st: st, t: Date.now() });
   // 'n' anotarte a un evento (27/12/2026, ver `anotarmeA()`): pide entrar a servidores y vuelve a donde estabas
-  if (modo === 's' || modo === 'n') {
+  // 'e' votar y 'p' felicitar también vuelven ahí (31/12/2026): el voto de los MES AWARDS terminaba en el Lobby, con las
+  // otras categorías sin votar
+  if (modo === 's' || modo === 'n' || modo === 'e' || modo === 'p') {
     try { sessionStorage.setItem('lg:vuelta-s', window.rutaLG ? window.rutaLG() : ''); } catch (e) { /* vuelve a Mi cuenta */ }
   }
   return 'https://discord.com/oauth2/authorize?client_id=' + DC_APP + '&response_type=token' +
@@ -523,8 +525,8 @@ function volverDeDiscord() {
   var aCuenta = nuevaCuenta() && (modo0 === 'i' || modo0 === 'f' || modo0 === 'r');
   // 🔒 y quien vino a su Dashboard vuelve al Dashboard, sin la ventana vieja de Mi cuenta encima (revisión del 05/10/2026)
   var destino = '#/' + (aCuenta ? (modo0 === 'i' ? 'cuenta' : 'cuenta/perfil') : modo0 === 'o' ? 'dashboard' : modo0 === 'a' ? 'socio'
-    : modo0 === 's' || modo0 === 'n' ? (vs !== null ? vs : 'cuenta') : modo0 === 'v' ? 'avisos'
-    : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? (vu || 'socios') : modo0 === 'p' ? 'publicaciones' : modo0 === 't'
+    : modo0 === 's' || modo0 === 'n' ? (vs !== null ? vs : 'cuenta') : modo0 === 'e' && vs !== null ? vs : modo0 === 'v' ? 'avisos'
+    : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? (vu || 'socios') : modo0 === 'p' ? (vs !== null ? vs : 'publicaciones') : modo0 === 't'
     ? String((pp && pp.volver) || 'tienda').replace(/^#?\/?/, '') : '');
   try { history.replaceState(null, '', urlDe(destino)); } catch (e) { location.hash = destino; }
   var st = selloDelViaje(String(q.state || ''));

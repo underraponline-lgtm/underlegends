@@ -10,6 +10,7 @@ import { limpio, quienMira } from '../liga.js';
 import { cargaTapa } from '../tapa.js';
 import { ajx, ponAjx } from './ajustes_nueva.js';
 import { contarMinutos } from './medir.js';
+import { entrar } from './entrar.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CN = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
@@ -387,7 +388,7 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
           <div className="u-r3">
             {IOS ? <button type="button" className="u-ma" data-clic="suma la tuya" onClick={() => setSuma(true)}><Sv d={I.ma} />Suma la tuya</button> : (
               <><div className="u-vo"><Sv d={I.so} /><input type="range" min="0" max="100" step="5" aria-label="Volumen" value={vo} onChange={(e) => volumen(Number(e.target.value))} /></div>
-                {b('ma', 'Suma la tuya', 'u-ma', () => { if (!quienMira().dc && W.urlLogin) { location.href = W.urlLogin(); return; } setSuma(true); })}</>
+                {b('ma', 'Suma la tuya', 'u-ma', () => { if (!quienMira().dc) { entrar(); return; } setSuma(true); })}</>
             )}
             <button type="button" className="u-pu" aria-label="Cómo la ves" title="Cómo la ves" aria-expanded={aj} aria-controls="ulr-vi" onClick={() => setAj((v) => !v)}><Sv d={I.aj} /></button>
           </div>

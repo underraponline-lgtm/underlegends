@@ -151,7 +151,7 @@ export const accion = {
   // Tu cuenta es una página (desde el 02/10/2026; hasta la tanda 4 se llegaba tocando el botón escondido de app.js)
   cuenta: () => { location.hash = '#/cuenta'; },
   // lo que pasa por Discord: entrar, la foto y las redes (`urlLogin()` de cuenta.js; al volver, a `#/cuenta`)
-  entrar: () => { if (window.urlLogin) location.href = window.urlLogin(); },
+  entrar: () => { if (window.urlLogin) location.href = window.urlLogin('s'); },
   foto: () => { if (window.urlLogin) location.href = window.urlLogin('f'); },
   redes: () => { if (window.urlLogin) location.href = window.urlLogin(true); },
   salir: () => luego(() => { if (window.cuentaSalir) window.cuentaSalir(); }),

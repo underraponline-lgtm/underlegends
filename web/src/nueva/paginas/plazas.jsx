@@ -18,6 +18,7 @@ import { quienMira } from '../../liga.js';
 import { escena } from '../piezas.jsx';
 import { Mapa } from './plazas_mapa.jsx';
 import { Cartel, DelMes, Falta, Gente, LoQueViene, Pros } from './plazas_abajo.jsx';
+import { entrar } from '../entrar.js';
 import { Afiche, APPS, Ba, Bt, Cabe, Dia, Logo, TIPO, W, actividad, agendar, appGuardada, armar, calidad, cercaTx, compartir, gpsGuardado, guardarApp, guardarGps,
   horaDe, hoyET, igUrl, km, kmTx, mayus, nomPais, plural, quieto, seguidores, sin, urlMapa } from './plazas_util.jsx';
 
@@ -167,7 +168,7 @@ function useVoy({ R, cuenta, dice }) {
     voy: va,
     quien: (e) => { const n = otros(e); return <span>{va(e) ? (n ? 'Vas tú y ' + (n === 1 ? 'uno más' : n + ' más') + '.' : 'Vas tú.') : n ? (n === 1 ? 'Va uno.' : 'Van ' + n + '.') : 'Todavía nadie avisó. Di que vas y otros se animan.'}</span>; },
     toca: async (e) => {
-      if (!cuenta || !cuenta.id) { if (W.urlLogin) location.href = W.urlLogin(); return; }
+      if (!cuenta || !cuenta.id) { entrar(); return; }
       const si = !va(e);
       setYo((x) => Object.assign({}, x, { [e.id]: si }));
       const j = await fetch('/api/plazas/voy', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: e.id, si }) }).then((r) => r.json()).catch(() => null);

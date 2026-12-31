@@ -14,6 +14,7 @@ import css from './eventos.css?inline';
 import { Bandera, Boton, Cara, Escudo, Hoja } from '../piezas.jsx';
 import { mandar, pedirAnotar, pedirEstado, pendiente, yaVolvio } from './anotarse_estado.js';
 import { W, aDonde, conEscena, formatoTxt, https, idMsg, nombreSv, tituloDe, useFocoPrincipal } from './eventos_util.jsx';
+import { entrar } from '../entrar.js';
 
 export const usarCssAnotar = () => usarCss('n-eventos', css);
 
@@ -122,7 +123,6 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
   const url = (p.r && https(p.r.url)) || https(c.link) || (aDonde(liga, c, vivo) || {}).url || '';
   const inv = https(((liga.svs || {})[c.sv] || {}).invita);
   const cerrar = () => { if (alCerrar) alCerrar(); };
-  const entrar = () => { if (W.urlLogin) location.href = W.urlLogin(); };
   // un toque: pide el permiso, entra al servidor y anota (sale de la página y vuelve a esta misma ruta)
   const unToque = typeof W.anotarmeA === 'function' && !!id;
   const sinSesion = !dentro || !!A.entrar;

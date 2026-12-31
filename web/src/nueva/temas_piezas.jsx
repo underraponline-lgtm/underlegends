@@ -10,6 +10,7 @@ import { Boton, Escudo } from './piezas.jsx';
 import { PRECIO_TEMA, TEMAS, esDeLiga, varsTema } from './temas.js';
 import { Ventana } from './ventana.jsx';
 import { riega } from './mueve.js';
+import { entrar } from './entrar.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const IDS = [''].concat(Object.keys(TEMAS));
@@ -59,7 +60,7 @@ export default function VentanaTemas({ liga, dc, ir }) {
   }
   const id = ver === 'liga' ? '' : ver, mio = esMio(liga, E, id), on = temaPuesto() === id && !probando(), f = saldo == null ? null : saldo - PRECIO_TEMA, dev = E && (E.temas || []).some((t) => t.id === id && t.dev);
   const hace = (c, bien) => { setVa(true); setMsg(''); extra(c).then((j) => { setVa(false); if (j && j.ok) bien(); else setMsg(errExtra(j)); }); };
-  const comprar = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin(true); return; } hace({ tema: id }, () => { ponerTema(id); setHecho(true); }); };
+  const comprar = () => { if (!dc) { entrar(); return; } hace({ tema: id }, () => { ponerTema(id); setHecho(true); }); };
   const devolver = () => hace({ devolver: id }, () => { if (temaPuesto() === id) ponerTema(''); setHecho(false); setMsg('Devuelto. Te volvieron ' + num(PRECIO_TEMA) + ' Puntos.'); });
   const otros = <button type="button" className="lk" onClick={() => setVer('todos')}>Ver los demás</button>;
   return (

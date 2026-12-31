@@ -26,6 +26,7 @@ import { CANAL_DRA, GUILD_DRA } from '../../../../bot/postulaciones.js';
 import { Bandera, Boton, Escudo, Hora, escena } from '../piezas.jsx';
 import { misSvs } from '../mis_svs.js';
 import { quieto } from '../../anima.js';
+import { entrar } from '../entrar.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
@@ -167,7 +168,6 @@ export default function Postula({ liga, ruta, ir }) {
   const va = (x) => (e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(x); };
   const bajar = () => { const x = caja.current; if (x) x.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); };
   const elegir = (x, baja) => { setK(x); setMal({}); setMsg(''); if (baja) setTimeout(bajar, 30); };
-  const entrar = () => { if (W.urlLogin) location.href = W.urlLogin(); };
 
   const mandar = (ev) => {
     ev.preventDefault();

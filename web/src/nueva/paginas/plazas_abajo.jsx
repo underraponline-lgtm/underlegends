@@ -10,6 +10,7 @@ import { PAIS, limpio } from '../../liga.js';
 import { Cara, Foto, escena, useLiga } from '../piezas.jsx';
 import { Afiche, Ba, Bt, Cabe, Dia, Logo, TIPO, W, agendar, cercaTx, compartir, horaDe, igUrl, km, mayus, nomPais, plural, quieto, seguidores, urlMapa } from './plazas_util.jsx';
 import { trasLetras } from '../medida.js';
+import { entrar } from '../entrar.js';
 
 const Flecha = ({ izq }) => <i className={'pl-fle' + (izq ? ' iz' : '')} />;
 
@@ -322,7 +323,7 @@ export function Falta({ M, cuenta, pre, geo, ir }) {
       if (!/instagram\.com\/(p|reel)\/[\w-]+/.test(f.link)) return mal('Pega el enlace de la publicación, instagram.com/p/…', 'link');
       cuerpo = { tipo: 'fecha', ig: f.plaza, link: f.link };
     }
-    if (!con) { if (W.urlLogin) location.href = W.urlLogin(); return undefined; }
+    if (!con) { entrar(); return undefined; }
     setOcupado(true); setMsg('');
     return pedir('enviar', cuerpo).then((d) => {
       setOcupado(false);

@@ -17,6 +17,7 @@ import css from './colabora.css?inline';
 import { limpio, num, quienMira, siglaDe } from '../../liga.js';
 import { Boton, Cara, Escudo } from '../piezas.jsx';
 import { quieto } from '../../anima.js';
+import { entrar } from '../entrar.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
@@ -110,7 +111,7 @@ export default function Colabora({ liga, ruta, ir }) {
     setMal(falta);
     const primero = falta.t ? 'cot' : falta.idea ? 'coi' : '';
     if (primero) { const x = form.current && form.current.querySelector('#' + primero); if (x) x.focus(); return; }
-    if (!con) { if (W.urlLogin) location.href = W.urlLogin(); return; }
+    if (!con) { entrar(); return; }
     const texto = [r.t.trim() ? c[6][0] + ' ' + r.t.trim() : '', idea.trim()].filter(Boolean).join('. ').slice(0, 400);
     setOcupado(true); setMsg('');
     fetch('/api/avisos/pedido', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },

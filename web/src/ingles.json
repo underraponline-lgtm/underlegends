@@ -13922,5 +13922,9 @@
 "Sólo cuentan los eventos de servidores Tier {n} y {n}. Hasta los {n} eventos el número sale un poco más bajo, porque todavía son pocos.": "Only events from Tier {n} and {n} servers count. Until {n} events your number comes out a bit lower, because that’s still too few.",
 "Suma puntos en varios servidores, no sólo en uno: si todo sale del mismo, da {n}.": "Score points in several servers, not just one: if they all come from the same one, it’s {n}.",
 "¿Quieres subir en el Competitivo? Toca": "Want to move up in Competitive? Tap",
-"en el Ranking o en tu perfil: te dice cuál de tus cinco números te deja más por ganar, y qué hacer.": "in the Ranking or on your profile: it tells you which of your five numbers has the most left to gain, and what to do."
+"en el Ranking o en tu perfil: te dice cuál de tus cinco números te deja más por ganar, y qué hacer.": "in the Ranking or on your profile: it tells you which of your five numbers has the most left to gain, and what to do.",
+"Entra con tu cuenta y tu voto queda.": "Log in with your account and your vote counts.",
+"Entra con tu cuenta y tu voto queda. Es uno por persona.": "Log in with your account and your vote counts. It’s one per person.",
+"Entras y sigues donde estabas.": "Log in and keep going where you were.",
+"Si votas, felicitas o buscas rival sin haber entrado, vuelves a la misma página. En las ligas y en los videos, tu voto ya queda puesto.": "If you vote, congratulate someone or look for a rival without being logged in, you come back to the same page. In leagues and videos, your vote is already in."
 }

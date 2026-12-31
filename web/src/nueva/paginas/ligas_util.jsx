@@ -10,6 +10,7 @@ import { DIAS, MESES, hora, limpio, utc } from '../../liga.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { Boton, Cara, Escudo, useLiga } from '../piezas.jsx';
 import { TagsCtx } from '../tags.js';
+import { entrar, guardaPend, sacaPend } from '../entrar.js';
 import { errExtra, extra, useExtras } from '../extras.js';
 import { quieto } from '../../anima.js';
 export { quieto };
@@ -253,6 +254,7 @@ function pedirVotos(forzar) {
     .catch(() => { /* sin los votos se ve igual */ });
 }
 const cuentaDe = (id) => { const p = VOTOS.post[id]; return p && p.t >= VOTOS.t ? p.cuenta : (VOTOS.votos[id] || {}); };
+const PEND = 'lg:pend-liga';
 const ERR_VOTO = 'No pude guardar tu voto. Prueba de nuevo en un rato.';
 /** `{ abierta, cuenta, tot, mio, va, err, votar }` de una liga. `err === 'entrar'`: hay que entrar con la cuenta */
 export function useVotoLiga(liga, L) {
@@ -271,11 +273,20 @@ export function useVotoLiga(liga, L) {
     return () => { VOTOS.oyentes.delete(f); W.removeEventListener('lg:ligavotos', m); clearInterval(t); };
   }, []);
   useEffect(() => { setErr(''); }, [id]);
+  // el voto que se tocó antes de entrar con la cuenta: sale solo al volver a la liga
+  const sale = useRef(null), quiso = useRef('');
+  useEffect(() => {
+    const f = () => { const op = id && W.DC && W.conCuenta ? sacaPend(PEND, id) : ''; if (op) sale.current(op); };
+    f();
+    W.addEventListener('lg:cuenta', f);
+    return () => W.removeEventListener('lg:cuenta', f);
+  }, [id]);
   const abierta = !!(L && L.vota && utc(L.vota) > liga.ahora);
   const cuenta = id ? cuentaDe(id) : {};
   const tot = L ? (L.tabla || []).reduce((s, f) => s + (Number(cuenta[f[0]]) || 0), 0) : 0;
   const votar = (op) => {
     if (!abierta || va) return;
+    quiso.current = op;
     if (!W.conCuenta) { setErr(ERR_VOTO); return; }
     setVa(op);
     setErr('');
@@ -295,7 +306,8 @@ export function useVotoLiga(liga, L) {
         : e === 'opcion' ? 'La tabla cambió: recarga la página y vota de nuevo.' : ERR_VOTO);
     }).catch(() => { setVa(''); setErr(ERR_VOTO); });
   };
-  return { abierta, cuenta, tot, mio: mios[id] || '', va, err, votar };
+  sale.current = votar;
+  return { abierta, cuenta, tot, mio: mios[id] || '', va, err, votar, entra: () => { guardaPend(PEND, id, quiso.current); entrar(); } };
 }
 
 // ── seguir una liga: la campana avisa cuando hay resultados o una fecha nueva ──
@@ -307,7 +319,7 @@ function pedirMias() {
     if (j && j.ok) { MIAS.ligas = j.ligas || []; MIAS.oyentes.forEach((f) => f()); } else MIAS.pedido = false;
   }).catch(() => { MIAS.pedido = false; });
 }
-/** El botón «Avísame de la próxima». `clase`: `bt` o `lk`. Sin cuenta, dice que hay que entrar */
+/** El botón «Avísame de la próxima». `clase`: `bt` o `lk`. Sin cuenta, lleva a entrar y vuelve a la liga */
 export function Avisame({ id, texto = 'Avísame de la próxima', clase = 'lk', className = '' }) {
   const [, setN] = useState(0);
   const [va, setVa] = useState(false);
@@ -321,7 +333,7 @@ export function Avisame({ id, texto = 'Avísame de la próxima', clase = 'lk', c
   const sigo = !!(MIAS.ligas && MIAS.ligas.includes(id));
   const tocar = () => {
     if (va) return;
-    if (!W.DC) { setMsj('Entra con tu cuenta para que te avisemos.'); return; }
+    if (!W.DC) { entrar(); return; }
     if (!W.conCuenta) { setMsj('No pude. Prueba de nuevo en un rato.'); return; }
     setVa(true);
     setMsj('');
@@ -349,7 +361,7 @@ export function Avisame({ id, texto = 'Avísame de la próxima', clase = 'lk', c
 /** «Avísame cuando abra» (los MES AWARDS) y «cuando salgan» (la gala): `que` es `mes` o `gala` (bot/extras.js) */
 export function AvisameDe({ que, texto, tono }) {
   const dc = W.DC, E = useExtras(dc), si = !!(E && (E.quiere || []).includes(que)), [m, setM] = useState('');
-  const toca = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin('l'); return; } extra({ quiere: que, si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  const toca = () => { if (!dc) { entrar(); return; } extra({ quiere: que, si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
   return <><Boton tono={tono} aria-pressed={si} onClick={toca}>{si ? 'Te vamos a avisar' : texto}</Boton>{m ? <small className="lg-msj" role="status">{m}</small> : null}</>;
 }
 

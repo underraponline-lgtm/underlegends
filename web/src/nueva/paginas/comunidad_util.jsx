@@ -11,8 +11,7 @@ export { quieto };
 export const W = typeof window !== 'undefined' ? window : {};
 export const HUB = 'https://underlegends.pages.dev';
 export const cls = (...xs) => xs.filter(Boolean).join(' ');
-/** Entrar con tu cuenta (`urlLogin` es de bot/paginas/cuenta.js: vuelve a esta misma dirección) */
-export function entrar(modo) { if (W.urlLogin) location.href = W.urlLogin(modo); }
+export { entrar } from '../entrar.js';
 /** «carta» es la palabra de antes: en la página se dice «tarjeta» */
 export const aTarjeta = (s) => String(s || '').replace(/\bCARTAS\b/g, 'TARJETAS').replace(/\bCARTA\b/g, 'TARJETA')
   .replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta').replace(/\bCartas\b/g, 'Tarjetas').replace(/\bCarta\b/g, 'Tarjeta');

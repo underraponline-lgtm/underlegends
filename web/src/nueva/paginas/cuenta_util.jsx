@@ -13,8 +13,7 @@ import { elegi } from '../../sync_cuenta.js';
 export const W = typeof window !== 'undefined' ? window : {};
 export const leer = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 
-/** Entrar con tu cuenta: se va a confirmar quién eres y vuelve. `modo`: `'f'` para la foto, como hoy */
-export function entrar(modo) { if (W.urlLogin) location.href = W.urlLogin(modo); }
+export { entrar } from '../entrar.js';
 /** Salir de tu cuenta en este dispositivo (`cuentaSalir()` de la cañería) */
 export function salir() { setTimeout(() => { if (W.cuentaSalir) W.cuentaSalir(); }, 0); }
 

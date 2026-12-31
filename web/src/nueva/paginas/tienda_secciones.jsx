@@ -14,6 +14,7 @@ import { DS, Fila, Tile, abreLuego, accion, base, cor, donde, edDe, horaEste, pr
 import { promosMias, recompensas } from './tienda_hojas.jsx';
 import { W, fueraNav, hastaDia, menos, pl, precioCol, precioIt, pts, quedan, tiene } from './tienda_util.jsx';
 import { Bt, Html, Lk, Mon, Vis, conFondo, mide } from './tienda_vis.jsx';
+import { entrar } from '../entrar.js';
 
 const CDE = { J1: 'El dragón, en oro, en los seis lugares donde te ven.', J2: 'Neón rosa y verde, de la portada a tu fila.', J3: 'Ladrillo, aerosol y trama de afiche.', J4: 'Tu bandera: cinco efectos para tu tarjeta de País y los stickers.',
   J5: 'Los colores y el escudo de tu servidor, en su tarjeta.', J6: 'El metal de tu escudo, del color de tu rango.', J7: 'Para tu tarjeta de Temporada. Se quedan en la primera.' };
@@ -153,7 +154,7 @@ export function Tambien({ T, dc, abrir, vhi, setVhi }) {
 /** «Avísame cuando salga»: queda en tu cuenta y te llega a la campana y al celular */
 function Gorra({ dc, corto }) {
   const E = useExtras(dc), si = !!(E && E.quiere.includes('gorra')), [m, setM] = useState('');
-  const toca = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin('t'); return; } extra({ quiere: 'gorra', si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  const toca = () => { if (!dc) { entrar(); return; } extra({ quiere: 'gorra', si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
   return <button type="button" className="lk" aria-pressed={si} onClick={toca}>{m || (si ? (corto ? 'Te avisamos' : 'Te avisamos cuando salga') : corto ? 'Avísame' : 'Avísame cuando salga')}</button>;
 }
 const HS = { carta: ['Tu tarjeta', 'Mira mi tarjeta'], tema: ['Tu tema', 'Escucha mi tema'], rival: ['Busco rival', '¿Quién se anima?'] };
@@ -173,7 +174,7 @@ export function SalHistorias({ T, dc, vhi, ini }) {
         {svs.filter((s) => (liga.svs || {})[s]).map((s) => <li key={s}><span><img src={liga.logo(s)} alt="" /></span><b>{siglaDe(s)}</b></li>)}</ul>
         <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. {q === 'tema' ? 'Y tu tema sale en la ventana del inicio.' : 'Tú eliges qué muestra.'}</p>
         <div className="hq" role="group" aria-label="Qué muestra tu historia">{Object.keys(HS).map((x) => <button type="button" key={x} aria-pressed={x === q} onClick={() => { setQ(x); setSeguro(false); }}>{HS[x][0]}</button>)}</div>
-        <div className="hp"><Mon liga={liga} n="4.000" />{!dc ? <Bt t="v" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('t'); }}>Entra para salir</Bt> : E && E.historia ? <b className="hok">Ya estás en las historias</b>
+        <div className="hp"><Mon liga={liga} n="4.000" />{!dc ? <Bt t="v" onClick={() => entrar()}>Entra para salir</Bt> : E && E.historia ? <b className="hok">Ya estás en las historias</b>
           : f > 0 ? <Bt t="k2" hecho={enMeta} aria-pressed={enMeta} onClick={() => T.setMg(enMeta ? null : { k: 'h', n: 'Salir en las historias' })}>{enMeta ? 'Es tu meta' : 'Ponla de meta'}</Bt> : <Bt t={seguro ? 'v' : ''} onClick={sale} disabled={!E}>{seguro ? 'Sí, quiero salir' : 'Quiero salir'}</Bt>}
           <span role="status">{m || (!dc ? 'Al entrar arrancas con 5.000 puntos.' : E && E.historia ? 'Hasta ' + new Date(E.historia.hasta).toLocaleString('es', { weekday: 'long', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\.$/, '') + '.' : f == null ? '' : f > 0 ? 'Te faltan ' + pts(f) + '.' : 'Te quedarían ' + pts(-f) + '.')}</span></div></div>
     </div></section>

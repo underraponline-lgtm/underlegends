@@ -27,8 +27,8 @@ export const rzTexto = (r) => 'Rareza ' + rareza(r) + ', ' + ((r || 0) + 1) + ' 
 export const pts = (n) => num(Math.max(0, Math.round(Number(n) || 0)));
 export const pl = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios || uno + 's');
 
-/** Entrar con tu cuenta y volver a la Tienda (`urlLogin()` de la cañería) */
-export function entrar() { if (W.urlLogin) location.href = W.urlLogin('t'); }
+// ⚠️ También lo usan el Pase, los Drops y el Inventario: hasta el 31/12/2026 pedía la «t» y los tres te devolvían a la Tienda
+export { entrar } from '../entrar.js';
 
 // ── las piezas ──
 const FONDOS = ['fp', 'fv', 'fe', 'fd', 'ff', 'fr'];

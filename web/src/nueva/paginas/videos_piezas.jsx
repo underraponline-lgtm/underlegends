@@ -13,7 +13,7 @@ import { ajx } from '../ajustes_nueva.js';
 import { ponBarraEn } from '../barra.jsx';
 import { Cara, Escudo, Hoja, useLiga } from '../piezas.jsx';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
-import { entrar } from './cuenta_util.jsx';
+import { entrar, guardaPend, sacaPend } from '../entrar.js';
 import { anotaIbas, callar, ibasEn } from './sonando.js';
 import { RONDAS, alternarFuego, alternarGuardado, alternarMenos, dur, enYoutube, eventoDe, fechaTxt, junta, marcarVisto, miniatura, nivel, partir, subDe, useAngosta } from './videos_datos.jsx';
 
@@ -275,13 +275,18 @@ function QuienGano({ x }) {
   const [mio, setMio] = useState('');
   const [est, setEst] = useState('');   // '' | 'va' | 'mal' | 'entrar'
   const [ult, setUlt] = useState('');
+  const sale = useRef(null);
   useEffect(() => {
     let vivo = true;
     setV(null); setMio(''); setEst(''); setUlt('');
     fetch('/api/avisos/reels-votos?v=' + encodeURIComponent(vid), { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j) setV(j); }).catch(() => {});
     misVotos(vid).then((k) => { if (vivo && k) setMio((m) => m || k); });
-    return () => { vivo = false; };
+    // el voto que se tocó antes de entrar con la cuenta
+    const f = () => { const k = quienMira().dc ? sacaPend('lg:pend-video', vid) : ''; if (vivo && k) sale.current(k); };
+    f();
+    window.addEventListener('lg:cuenta', f);
+    return () => { vivo = false; window.removeEventListener('lg:cuenta', f); };
   }, [vid]);
   const votar = async (k) => {
     if (est === 'va') return;
@@ -298,9 +303,16 @@ function QuienGano({ x }) {
     setV({ n: j.n, r: j.r });
     setEst('');
   };
+  sale.current = votar;
+  // el video abierto no está en la dirección: se pone antes de irse, así al volver es el mismo
+  const irse = () => {
+    guardaPend('lg:pend-video', vid, ult);
+    try { history.replaceState(null, '', window.urlLG('#/videos/' + encodeURIComponent(vid))); } catch (e) { /* vuelve a Videos */ }
+    entrar();
+  };
   const n = (V && V.n) || 0;
   const res = mio && V && V.r ? V.r : null;
-  const dice = est === 'entrar' ? 'Para votar entra con tu cuenta. Es un voto por persona.'
+  const dice = est === 'entrar' ? 'Entra con tu cuenta y tu voto queda. Es uno por persona.'
     : est === 'mal' ? 'No se pudo guardar tu voto. Todavía no cuenta.'
       : est === 'va' ? 'Guardando tu voto'
         : mio ? (res ? 'Tu voto quedó. Así van los ' + n + ' votos.' : 'Tu voto quedó. Cómo van los votos se ve cuando haya 20.')
@@ -323,7 +335,7 @@ function QuienGano({ x }) {
         })}
       </ul>
       <div className="vd-qp">
-        {est === 'entrar' ? <button type="button" className="lk" onClick={() => entrar()}>Entrar</button> : null}
+        {est === 'entrar' ? <button type="button" className="lk" onClick={irse}>Entrar</button> : null}
         {est === 'mal' ? <button type="button" className="lk" onClick={() => votar(ult)}>Probar de nuevo</button> : null}
       </div>
     </section>

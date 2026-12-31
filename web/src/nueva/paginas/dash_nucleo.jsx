@@ -127,7 +127,7 @@ export function Barras({ L }) {
   return <ul className="sf-br">{L.map((x, i) => <li key={x[0] + i} className={i ? undefined : 'o'}><span>{x[0]}</span><b>{mil(x[1])}</b><i style={{ '--w': x[1] / m }} /></li>)}</ul>;
 }
 export const Cargando = ({ t = 'Cargando' }) => <p className="sf-carg" role="status">{t}</p>;
-export const entrar = () => { if (W.urlLogin) location.href = W.urlLogin(); };
+export { entrar } from '../entrar.js';
 export { useLiga };
 
 /** Los servidores, como los nombra la gente */

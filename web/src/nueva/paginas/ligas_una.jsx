@@ -112,7 +112,7 @@ function Vota({ liga, L, h }) {
     <section className="lg-vo">
       <div className="an">
         <h2 className="gr">¿Quién la gana?</h2>
-        <p aria-live="polite">{V.err === 'entrar' ? 'Entra con tu cuenta para votar.' : V.err ? V.err
+        <p aria-live="polite">{V.err === 'entrar' ? <>Entra con tu cuenta y tu voto queda. <button type="button" className="lk" onClick={V.entra}>Entrar</button></> : V.err ? V.err
           : V.mio ? 'Votaste a ' + h.ak(V.mio) + '. Puedes cambiarlo hasta que termine.' : 'Toca a uno. Se puede cambiar hasta que termine.'}</p>
         <ul className={'n' + T.length}>
           {T.map((f) => {
