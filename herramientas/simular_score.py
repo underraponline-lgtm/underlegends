@@ -5,6 +5,7 @@
     python herramientas/simular_score.py --pre      sobre las 138 de la pre-temporada
     python herramientas/simular_score.py --pesos    sólo G1
     python herramientas/simular_score.py --escala   sólo A7
+    python herramientas/simular_score.py --topes    📏 los topes fijos del Score contra lo que hizo la gente en la T1
     python herramientas/simular_score.py --auto     el self-check, sin datos
 
 Quedan dos puntos del rework del 23/09/2026 que **no son implementación**:
@@ -37,6 +38,7 @@ misma pasada o no se toca.
 """
 import io
 import json
+import math
 import os
 import subprocess
 import sys
@@ -278,6 +280,64 @@ def escala(filas):
     return len(mueven)
 
 
+# ══════════════════════════════════════════════
+#  📏 los topes (31/12/2026)
+# ══════════════════════════════════════════════
+
+#: lo que se prueba: cada tope corto subido al mejor de la temporada, solo y todos juntos
+def topes_probados(cr, anclas, minimo=10):
+    """`{dimensión: tope nuevo}` de los que alguien con `minimo` eventos pasó. Redondeado para arriba, que el 100 siga siendo una meta. Pura."""
+    paso = {'E': 100.0, 'C': .01, 'Dm': .01, 'T': 1.0}
+    out = {}
+    for k, a in anclas.items():
+        v = [x[k] for x in cr.values() if x['ev'] >= minimo]
+        if a and v and max(v) > a:
+            out[k] = round(math.ceil(max(v) / paso[k] - 1e-9) * paso[k], 2)
+    return out
+
+
+def cambios_de_letra(antes, ahora, minimo=10):
+    """`[(quien, score antes, score ahora, letra antes, letra ahora)]` de los que tienen letra y la cambian. Pura."""
+    out = [(q, v['score'], ahora[q]['score'], rango_de(v['score']), rango_de(ahora[q]['score']))
+           for q, v in antes.items() if v['ev'] >= minimo and q in ahora]
+    return sorted((x for x in out if x[3] != x[4]), key=lambda x: -x[1])
+
+
+def topes():
+    """📏 Los topes de `competitivo.ANCLAS` contra lo que hizo la gente: quién los pasó y qué letras cambiarían si se subieran. El de la
+    Racha está escrito como provisorio «hasta saber cuánto dura la T1»: con la temporada cerrada, esto es lo que se le muestra a
+    Dlx. No cambia nada."""
+    import competitivo as C
+    import espejo_t1 as EJ
+    cr = C.crudo(EJ.fuente('Resultados', 'simular topes', temporada=True))
+    import rankings as RK
+    es_troll = RK._trolls()
+    cr = {q: v for q, v in cr.items() if not es_troll(q)}
+    con = {q: v for q, v in cr.items() if v['ev'] >= 10}
+    print('\n══ 📏 LOS TOPES DEL SCORE ══\n\n   %d persona(s) con letra (10 eventos o más) de %d\n' % (len(con), len(cr)))
+    if not con:
+        return 0
+    for k in DIMS:
+        a = C.ANCLAS[k]
+        v = sorted(con.items(), key=lambda x: -x[1][k])[:4]
+        print('   %-16s tope %-7s %s' % (NOMBRE[k], a or '—', ' · '.join('%s %.6g' % (q[:14], round(x[k], 2)) for q, x in v)))
+        if a:
+            print('   %-16s lo pasan %d' % ('', sum(1 for x in con.values() if x[k] > a)))
+    nuevos = topes_probados(cr, C.ANCLAS)
+    antes = C.normalizar(cr)
+    juegos = [({k: x}, '%s a %g' % (NOMBRE[k], x)) for k, x in nuevos.items()]
+    if len(nuevos) > 1:
+        juegos.append((nuevos, 'todos juntos'))
+    for g, n in juegos:
+        ch = cambios_de_letra(antes, C.normalizar(cr, dict(C.ANCLAS, **g)))
+        print('\n   %s: cambian de letra %d' % (n, len(ch)))
+        for q, x, y, ra, rb in ch[:15]:
+            print('      %-16s %5.1f → %5.1f   %s → %s' % (q[:16], x, y, ra, rb))
+    if not nuevos:
+        print('\n   nadie pasó un tope: quedan como están')
+    return 0
+
+
 def _self_check():
     print('\n  simular_score.py — self-check\n')
     mal = 0
@@ -314,6 +374,14 @@ def _self_check():
        'A7 dejaría %d umbral(es) por debajo de 40: %s'
        % (len(bajo), ' '.join(bajo)))
 
+    # 📏 los topes: sólo se prueba el que alguien con letra pasó, y sólo se lista a quien la cambia
+    cr = {'ana': {'ev': 12, 'E': 5000.0, 'C': .5, 'Dm': .62, 'T': 13.0, 'V': .5}, 'beto': {'ev': 3, 'E': 9000.0, 'C': 1.0, 'Dm': 1.0, 'T': 3.0, 'V': 0}}
+    ok(topes_probados(cr, {'E': 6000.0, 'C': .85, 'Dm': .5, 'T': 13.0, 'V': None}) == {'Dm': .62},
+       'el tope que alguien con 10 eventos pasó, y no el del que tiene 3 ni el que se igualó')
+    a, b = {'ana': {'ev': 12, 'score': 48.0}, 'beto': {'ev': 3, 'score': 48.0}, 'cami': {'ev': 12, 'score': 60.0}}, {}
+    b = {q: dict(v, score=v['score'] - 1) for q, v in a.items()}
+    ok([x[0] for x in cambios_de_letra(a, b)] == ['ana'], 'cambia de letra quien cruza un corte y tiene letra')
+
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
 
@@ -321,6 +389,8 @@ def _self_check():
 def main():
     if '--auto' in sys.argv:
         return _self_check()
+    if '--topes' in sys.argv:
+        return topes()
     pre = '--pre' in sys.argv
     filas = pool(pre)
     print('\n══ SIMULACION DEL SCORE ══')

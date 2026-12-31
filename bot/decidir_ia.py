@@ -72,8 +72,9 @@ OIDOS = os.path.join(BASE, 'datos', 'oidos.json')
 #: ⏸️ APAGADO. `OIR_HOST=1` (variable del repo) lo prende EN MODO PRUEBA: se ve en las Pistas de ✅ Decidir y en el registro, y no contesta
 #: nada, no mueve puntos y la IA no lo ve. Para que decida hay que medirlo antes contra lo que Dlx conteste (`acierto_oido()`)
 OIDO_PRENDIDO = os.environ.get('OIR_HOST') == '1'
-#: debajo de esto no se muestra, y cuántos días se guardan
-OIDO_PISO, OIDO_DIAS = .5, 60
+#: debajo de esto no se muestra, y cuántos días se guardan. Medido el 31/12/2026 contra el ganador de la llave (12 eventos, 40 batallas):
+#: con 0,5 acertaba 35 y fallaba 5; desde 0,65, 28 y 1; desde 0,75, 24 y 0
+OIDO_PISO, OIDO_DIAS = .65, 60
 #: los días que espera lo que no suma antes de cerrarse como está (Dlx, 12/11/2026: «siempre dar un periodo de 28 días»)
 DIAS = D.NADIE_DIAS
 
