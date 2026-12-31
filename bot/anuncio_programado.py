@@ -39,8 +39,8 @@ for _p in (SCR, BASE):
 RUTA = os.path.join(BASE, 'datos', 'anuncio_programado.json')
 API = 'https://discord.com/api/v10'
 TOPE = 2000
-#: el único servidor nuestro: donde un anuncio puede salir y sonar sin pedirle permiso a nadie
-NUESTRO = ('DRA',)
+#: los nuestros: donde un anuncio puede salir y sonar sin pedirle permiso a nadie (Dlx, 30/12/2026: «FFA y DRA son parte nuestra… es mi dirección»)
+NUESTRO = ('DRA', 'FFA')
 
 
 def _json(ruta, defecto=None):
@@ -158,16 +158,16 @@ def _auto():
             mal.append(t)
             print('  🔴 ' + t)
 
-    a = {'id': 'x', 'desde': '2026-10-19T13:00:00-04:00', 'hasta': '2026-10-19T22:00:00-04:00', 'servidores': ['DRA', 'FFA'], 'acordado': ['FFA'],
+    a = {'id': 'x', 'desde': '2026-10-19T13:00:00-04:00', 'hasta': '2026-10-19T22:00:00-04:00', 'servidores': ['DRA', 'DDF'], 'acordado': ['DDF'],
          'mensajes': [{'aqui': True, 'marca': 'M1', 'lineas': ['hola']}, {'marca': 'M2', 'lineas': ['chau']}]}
     et = dt.timezone(dt.timedelta(hours=-4))
     ok(not en_ventana(a, dt.datetime(2026, 10, 19, 12, 59, tzinfo=et)) and en_ventana(a, dt.datetime(2026, 10, 19, 13, 7, tzinfo=et))
        and not en_ventana(a, dt.datetime(2026, 10, 20, 3, 0, tzinfo=et)), 'sale en su ventana, no antes ni a la madrugada')
     ok(not en_ventana(dict(a, pausado=True), dt.datetime(2026, 10, 19, 13, 7, tzinfo=et)), '«pausado» lo frena')
-    ok(pendientes(a, {}) == [('DRA', 0), ('DRA', 1), ('FFA', 0), ('FFA', 1)]
-       and pendientes(a, {'x': {'DRA': {'0': '1', '1': '2'}}}) == [('FFA', 0), ('FFA', 1)], 'lo anotado no se vuelve a mandar')
+    ok(pendientes(a, {}) == [('DRA', 0), ('DRA', 1), ('DDF', 0), ('DDF', 1)]
+       and pendientes(a, {'x': {'DRA': {'0': '1', '1': '2'}}}) == [('DDF', 0), ('DDF', 1)], 'lo anotado no se vuelve a mandar')
     ok(pendientes(dict(a, acordado=[]), {}) == [('DRA', 0), ('DRA', 1)], '🤝 sin el sí del dueño, a un socio no le llega')
-    ok(texto(a['mensajes'][0], 'FFA') == 'hola' and not suena({'todos': True}, 'FFA') and suena({'aqui': True}, 'DRA'), '🤝 y con su sí, tampoco suena')
+    ok(texto(a['mensajes'][0], 'DDF') == 'hola' and not suena({'todos': True}, 'DDF') and suena({'aqui': True}, 'DRA') and suena({'todos': True}, 'FFA'), '🤝 y con su sí, tampoco suena')
     ok(texto(a['mensajes'][0]).startswith('@here\n\n') and texto(a['mensajes'][1]) == 'chau', '@here sólo en el primero')
     ok(texto({'todos': True, 'lineas': ['x']}) == '@everyone\n\nx', '@everyone si lo pide')
     ok(ya_esta([{'author': {'id': 'B'}, 'content': 'algo M1 algo', 'id': '9'}], 'M1', 'B') == '9'

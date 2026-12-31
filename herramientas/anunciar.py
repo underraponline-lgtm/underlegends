@@ -9,7 +9,7 @@
     --canal ID       en ese canal (con `--servidor` para el link): uno suelto, como el chat general de un servidor
                      donde el bot no puede escribir en anuncios (02/11/2026). No se guarda en datos/servidores.json
     --everyone       menciona a todos. SÓLO si Dlx lo pide para ese anuncio
-    --here           (sólo en DRA, igual que --everyone) menciona a los que están conectados: el de siempre (Dlx, 29/09/2026: «QUE SUELTES ESE HERE!!»)
+    --here           (sólo en DRA y FFA, igual que --everyone) menciona a los que están conectados: el de siempre (Dlx, 29/09/2026: «QUE SUELTES ESE HERE!!»)
     --fijar          además lo fija en el canal (pide el permiso de fijar)
     --usuarios       que suenen las <@ID> que escribe el mensaje (si no, se ven azules y no avisan)
 
@@ -77,7 +77,8 @@ def main():
     # 📣 @here y @everyone van por el mismo permiso de Discord (`parse: ['everyone']`); sin él, se ven azules y no suenan
     mencion = '@everyone' if '--everyone' in sys.argv else '@here' if '--here' in sys.argv else ''
     # 🤝 en un servidor que no es nuestro no suena nunca (Dlx, 27/12/2026: «eso es spam y molesta a la gente»)
-    if mencion and sv != 'DRA':
+    # 🏠 FFA y DRA son nuestros (Dlx, 30/12/2026: «FFA y DRA son parte nuestra, entonces no es spam, es mi dirección»)
+    if mencion and sv not in ('DRA', 'FFA'):
         print('🔴 %s no es nuestro servidor: ahí no se manda con mención a todos. Sin %s.' % (sv, mencion))
         return 2
     everyone = bool(mencion)
