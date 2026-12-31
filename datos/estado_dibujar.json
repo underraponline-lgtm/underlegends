@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-31T22:21:47Z",
+ "cuando": "2026-12-31T22:47:51Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 531.1,
+ "dur_s": 793.1,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.4
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 24.3
+   "s": 23.8
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 26.5
+   "s": 1.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 6 persona(s)",
+   "que": "tanda 1 de 1 · 23 persona(s)",
    "ok": true,
-   "s": 242.5
+   "s": 521.4
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 164.5
+   "s": 173.0
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 69.7
+   "s": 70.2
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "870",
-  "nombre": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
-  "sv": "FFA",
+  "n": "871",
+  "nombre": "PROSU TE ODIO VOL.1",
+  "sv": "DW",
   "dia": "2026-12-31"
  },
  "cuotas": {
   "kv": {
-   "write": 552,
-   "read": 52084
+   "write": 586,
+   "read": 54068
   },
   "objeto": {
-   "leidas": 3214090,
-   "escritas": 61363,
-   "pedidos": 38877
+   "leidas": 3293657,
+   "escritas": 63226,
+   "pedidos": 40163
   },
   "worker": {
-   "pedidos": 33502,
+   "pedidos": 33780,
    "errores": 0,
-   "sub": 42513,
+   "sub": 42717,
    "cortados": 0,
    "p50_ms": 1.22,
-   "p99_ms": 21.03,
+   "p99_ms": 20.98,
    "cpu": {
-    "total": 75711,
-    "objeto_10": 2812,
-    "worker_10": 2401
+    "total": 76124,
+    "objeto_10": 2795,
+    "worker_10": 2388
    }
   },
   "r2": {
