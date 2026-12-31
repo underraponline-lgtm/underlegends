@@ -1467,7 +1467,7 @@ const ok = (cond, que, det) => {
         && u.radio.length === 14 && u.radio[13][0] === A.diaET() && u.radio[13][1].beats === 7 && !Object.keys(u.radio[12][1]).length,
       '🗂️ el Dashboard sabe qué se tocó, qué vieron todos y no tocó nadie, y cuántos minutos sonó la radio por día', JSON.stringify([u.opciones, u.clics, u.radio.slice(-1)]));
       ok((await A.rutaAvisos(new Request('https://x/avisos/dueno/uso', { method: 'POST', body: '{}' }), envO, '/avisos/dueno/uso')).status === 401, '🗂️ sin cuenta no se ve');
-      o.sql.exec("DELETE FROM clics WHERE k LIKE 'radio:%'"); o.sql.exec("DELETE FROM estado WHERE k IN ('opciones', 'resumen:uso')"); if (o.estadoMem) o.estadoMem.delete('opciones');
+      o.sql.exec("DELETE FROM clics WHERE k LIKE 'radio:%'"); o.sql.exec("DELETE FROM estado WHERE k IN ('opciones', 'resumen:botones')"); if (o.estadoMem) o.estadoMem.delete('opciones');
       ok(o.sql.exec('SELECT dia, k, n FROM clics').toArray().length === clicsAntes.length, '(quedó como estaba)');
     }
     o.medidasGuardar(Date.now(), true);
