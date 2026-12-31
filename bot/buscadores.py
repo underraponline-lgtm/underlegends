@@ -34,7 +34,7 @@ TOPE = 10000
 PREFIJO = 'lg-indexnow:'
 #: qué quiere decir cada respuesta (documentación de IndexNow)
 DICE = {200: 'recibidas', 202: 'recibidas; falta que el buscador lea la clave de la página', 400: 'el pedido está mal armado',
-        403: 'la clave no vale: la página no la sirve', 422: 'hay direcciones que no son de este sitio, o la clave no tiene su forma',
+        403: 'todavía no validó la clave: si la página ya la sirve, probar de nuevo en medio minuto (la primera vez, 31/12/2026, fue así)', 422: 'hay direcciones que no son de este sitio, o la clave no tiene su forma',
         429: 'demasiados avisos: esperar'}
 
 
@@ -106,6 +106,8 @@ def main():
         return 1
     r = requests.post(DESTINO, json=a, headers={'Content-Type': 'application/json; charset=utf-8'}, timeout=60)
     print('   %s %d: %s' % ('✅' if r.status_code in (200, 202) else '🔴', r.status_code, DICE.get(r.status_code, 'respuesta desconocida')))
+    if r.status_code not in (200, 202):   # lo que explica el buscador, sin la clave por si la repite
+        print('      %s' % re.sub(r'\s+', ' ', r.text).replace(a['key'], '(clave)')[:300])
     return 0 if r.status_code in (200, 202) else 1
 
 
