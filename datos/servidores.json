@@ -1178,6 +1178,50 @@
      "1556788222930059346"
     ]
    }
+  },
+  "EFS": {
+   "nombre": "[EFS] Early Freestyle Sessions T3",
+   "guild_id": "1403986527431954482",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "EFS",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 31/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "completa",
+    "aviso": "1441177844662141130",
+    "desde": "2026-12-31"
+   },
+   "invitacion": "https://discord.gg/cMctW8sScr",
+   "invitacion_liga": {
+    "codigo": "cMctW8sScr",
+    "canal": "『✅』𝐕𝐄𝐑𝐈𝐅𝐈𝐂𝐀𝐓𝐄",
+    "canal_id": "1404192907170156684",
+    "creada": "2026-12-31"
+   },
+   "canales_setup": {
+    "an": "1466996414906236980",
+    "in": "1466996455540789308",
+    "ve": "1441177844662141130",
+    "ge": "1466922927881720123",
+    "ll": [
+     "1466997331328241754",
+     "1580797097677168742"
+    ],
+    "lg": [
+     "1530055582634086590",
+     "1531782944774160475",
+     "1535520541254098986",
+     "1536153424922542090",
+     "1587674258220257451"
+    ],
+    "ev": [
+     "1466996414906236980",
+     "1466996455540789308",
+     "1441177844662141130"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

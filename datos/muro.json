@@ -3089,14 +3089,6 @@
 },
 "cambios": [
 {
-"tipo": "tarjeta",
-"t": "2026-11-10T01:14:14Z",
-"quien": [
-"romeo"
-],
-"carta": "temporada"
-},
-{
 "tipo": "rango",
 "t": "2026-11-11T05:38:21Z",
 "quien": [
@@ -6758,6 +6750,12 @@
 "panchok"
 ],
 "racha": 5
+},
+{
+"tipo": "svnuevo",
+"t": "2026-12-31T20:33:15Z",
+"sv": "EFS",
+"tier": 3
 }
 ],
 "noche_antes": {
@@ -9012,7 +9010,8 @@
 "FMS": 3,
 "FRE": 3,
 "KUR": 3,
-"MMO": 3
+"MMO": 3,
+"EFS": 3
 },
 "meta": [
 "2026-12-28",

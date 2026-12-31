@@ -9,6 +9,7 @@
   "DDS": 2,
   "DRA": 1,
   "DW": 3,
+  "EFS": 3,
   "FDS": 3,
   "FFA": 1,
   "FFS": 4,
@@ -104,6 +105,16 @@
    "suma": true,
    "competitivo": false,
    "duelos": true,
+   "perfil": false
+  },
+  "EFS": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
    "perfil": false
   },
   "FDS": {
@@ -267,6 +278,7 @@
   "DDS": "2026-11-06",
   "DRA": "2026-09-22",
   "DW": "2026-11-20",
+  "EFS": "2026-12-31",
   "FDS": "2026-10-20",
   "FFA": "2026-09-22",
   "FFS": "2026-09-28",
