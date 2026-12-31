@@ -1460,14 +1460,14 @@ const ok = (cond, que, det) => {
       o.clics({ c: { 'radio:abrirla': 3, 'radio:· minuto beats': 7 } });
       ok(o.sql.exec('SELECT COUNT(*) AS n FROM estado').toArray()[0].n === filas0, '🗂️ se juntan en memoria: seis navegadores, ni una escritura');
       o.clicsVolcar();
-      o.sql.exec("INSERT INTO clics (dia, k, n) VALUES ('2026-12-30', 'radio:siguiente', 900)");
+      o.sql.exec("INSERT INTO clics (dia, k, n) VALUES ('2026-12-30', 'radio:siguiente', 900), ('2026-12-30', 'radio:terminar', 460)");
       const u = await (await o.fetch(new Request('https://avisos/uso-opciones', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } }))).json();
       ok(u.ok && u.opciones['radio:abrirla'][0] === 6 && u.opciones['radio:canal beats'][1] === A.diaET() && !u.opciones['<mala>']
-        && u.clics.some((x) => x[0] === 'radio:abrirla' && x[1] === 3 && x[2] === 3) && !u.clics.some((x) => x[0] === 'radio:canal beats' || x[0] === 'radio:siguiente')
+        && u.clics.some((x) => x[0] === 'radio:abrirla' && x[1] === 3 && x[2] === 3) && !u.clics.some((x) => x[0] === 'radio:canal beats' || /:(siguiente|terminar)$/.test(x[0]))
         && u.radio.length === 14 && u.radio[13][0] === A.diaET() && u.radio[13][1].beats === 7 && !Object.keys(u.radio[12][1]).length,
       '🗂️ el Dashboard sabe qué se tocó, qué vieron todos y no tocó nadie, y cuántos minutos sonó la radio por día', JSON.stringify([u.opciones, u.clics, u.radio.slice(-1)]));
       ok((await A.rutaAvisos(new Request('https://x/avisos/dueno/uso', { method: 'POST', body: '{}' }), envO, '/avisos/dueno/uso')).status === 401, '🗂️ sin cuenta no se ve');
-      o.sql.exec("DELETE FROM clics WHERE k LIKE 'radio:%'"); o.sql.exec("DELETE FROM estado WHERE k IN ('opciones', 'resumen:opciones')"); if (o.estadoMem) o.estadoMem.delete('opciones');
+      o.sql.exec("DELETE FROM clics WHERE k LIKE 'radio:%'"); o.sql.exec("DELETE FROM estado WHERE k IN ('opciones', 'resumen:uso')"); if (o.estadoMem) o.estadoMem.delete('opciones');
       ok(o.sql.exec('SELECT dia, k, n FROM clics').toArray().length === clicsAntes.length, '(quedó como estaba)');
     }
     o.medidasGuardar(Date.now(), true);
