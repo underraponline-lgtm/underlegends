@@ -54,13 +54,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "d057f6da456a68eb",
+   "firma": "1ba4cb019fd15b99",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-31T06:34:29Z",
+   "t": "2026-12-31T21:41:15Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -145,13 +145,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "8d5dc34ec540e06b",
+   "firma": "66484dccaf26365f",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
    "img_h": "3ab4ca0bc2",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-28T16:40:12Z",
+   "t": "2026-12-31T21:41:18Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "f7112f0b0e4bf908",
+ "info_h": "718a1e8dec087dcd",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -694,13 +694,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "3c7b50a982553496",
+   "firma": "c5bd7155e0d1c36e",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-31T05:16:03Z",
+   "t": "2026-12-31T21:41:20Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -896,5 +896,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-31T20:33:56Z"
+ "t": "2026-12-31T21:41:21Z"
 }
