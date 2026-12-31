@@ -4569,6 +4569,13 @@ console.log('\n«EL PASE DE RAPERO»\n');
      && conf.filter((c) => c.que === 'mal').length === 1);
   r = await tocar(O, '0', `lb:ok:${N}:${O}:x`);
   ok('un botón con la versión rota no anota nada', r.json?.type === 4 && conf.length === 3);
+  // ⏳ y el de hace más de dos semanas (31/12/2026): se queda sin botones y no anota nada; el de trece días sigue sirviendo
+  const deHace = (dias) => Object.assign({}, msg, { id: String((BigInt(Date.now() - dias * 86400000) - 1420070400000n) << 22n) });
+  const viejo = (dias, que) => pedir({ type: 3, guild_id: G, message: deHace(dias), member: { user: { id: O }, permissions: '0' },
+    data: { component_type: 2, custom_id: `lb:${que}:${N}:${O}:2` } });
+  const v15 = [await viejo(15, 'ok'), await viejo(15, 'mal')], v13 = await viejo(13, 'mal');
+  ok('⏳ a los 15 días vence: se va con sus botones y no anota nada; a los 13 sigue', v15.every((x) => x.json?.type === 7 && /venció/.test(JSON.stringify(x.json.data))
+     && !JSON.stringify(x.json.data).includes('lb:')) && conf.length === 3 && v13.json?.type === 9, JSON.stringify(v15[0].json).slice(0, 200));
   // 🚫 «¿alguien no vino?» (22/12/2026): el menú va al objeto, el mensaje dice a quién y sigue ahí para corregirlo
   const menu = [{ type: 10, content: '🚫 **¿Alguien se anotó y no vino sin avisar?**' }, { type: 1, components: [{ type: 3, custom_id: `lb:falta:${N}:${O}:2`,
     min_values: 0, max_values: 2, options: [{ label: 'Eze', value: 'Eze', default: false }, { label: 'Van_du', value: 'Van_du', default: false }] }] }];
