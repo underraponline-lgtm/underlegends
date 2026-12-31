@@ -49,9 +49,16 @@
 @media(hover:hover) and (pointer:fine){.ex-en label.no:hover{background:#24242d}}
 .ex-tx{flex:1 1 auto;width:100%;box-sizing:border-box;min-height:120px;max-height:260px;resize:none;margin-top:14px;padding:14px 16px;border:0;border-radius:0;background:#e6e6ea;color:#111;font:600 18px/1.4 Archivo,sans-serif}
 .ex-tx:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+/* 📖 qué repasar antes: cada página, a un toque */
+.ex-rp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ex-rp p{flex:1 0 100%;margin:0 0 2px;font-weight:800}
+.ex-rp button{min-height:44px;padding:0 10px;border:0;border-radius:0;background:#f3f3f0;color:#0b0b0c;font:800 16px/1 Archivo,sans-serif;cursor:pointer}
+.ex-rp button:active{scale:.97}
+.ex-rp button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.ex-rp button:hover{background:var(--a)}}
 /* 🪜 la escalera de premios: del mejor al de por entregarlo */
-.ex-es{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px}
-.ex-es li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:62px;padding:5px 16px 5px 8px;background:#24242d}
+.ex-es{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ex-es li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px;padding:2px 16px 2px 8px;background:#24242d}
 .ex-es span{display:grid;place-items:center;width:52px;height:52px}
 .ex-es img{display:block;width:52px;height:52px;object-fit:contain}
 .ex-es i{width:34px;height:34px;border-radius:50%;background:var(--a);box-shadow:inset 0 0 0 5px #b98a00}
@@ -67,6 +74,8 @@
 .nv:has(.ex-ya) .tq:not(.ex-f){visibility:hidden}
 @keyframes exn{from{opacity:0;transform:scale(1.18)}}
 @media(max-width:900px){.ex-n b{font-size:200px}}
+/* en la tableta parada sobra alto: la escalera entera, sin bajar */
+@media(min-width:741px) and (max-width:1100px) and (min-height:860px){.fdw.exw:not(.pre){max-height:min(800px,calc(100dvh - 60px))}}
 @media(max-width:740px){
 .fdw.exw.pre{height:calc(100dvh - 34px)}
 .fdw.exw.pre .fd-c{flex:1 1 auto}
@@ -91,7 +100,7 @@
 .ex-en{grid-auto-rows:minmax(48px,1fr);gap:7px}
 .ex-en label{min-height:48px;font-size:17px;line-height:1.15;gap:10px;padding:5px 9px}
 .ex-en i{width:24px;height:24px}
-.ex-es{margin:12px 0;gap:5px}
+.ex-es{margin:9px 0 0;gap:4px}
 .ex-es li{grid-template-columns:42px minmax(0,1fr) auto;gap:10px;min-height:52px;padding:3px 10px 3px 6px}
 .ex-es span,.ex-es img{width:42px;height:42px}
 .ex-es b{font-size:18px}

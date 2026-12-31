@@ -63,6 +63,10 @@ const Escalera = ({ ex, r2 }) => (
     <li key={t.de} className={a === 'premium' ? 'pr' : undefined}><span>{r2 && foto ? <img src={r2 + '/web/' + foto + '.webp'} alt="" width="52" height="52" /> : <i aria-hidden="true" />}</span>
       <div><b>{P ? P[0] + (b ? ' y ' + PREMIO[b][0] : '') : puntos(t.pts)}</b><small>{P ? P[1] : 'Por terminarlo'}</small></div><em className="gr">{t.de}</em></li>); })}</ul>
 );
+/** 📖 Qué repasar antes (Dlx, 31/12/2026: «sí, ajústalo»): los cinco primeros sacaron de 4 a 7, y ninguna de las 8 tareas lleva a estas páginas.
+ * 🔒 Sólo dónde mirar, nunca qué se pregunta. Al cerrar la ventana vuelve la franja, y desde ahí se empieza */
+const REPASO = [['guia', 'Guía'], ['tienda', 'Tienda'], ['competencias', 'Competencias'], ['plazas', 'Plazas'], ['pase', 'Pase'], ['crews', 'Crews']];
+const Repaso = ({ t, a }) => <div className="ex-rp"><p>{t}</p>{REPASO.map(([r, n]) => <button key={r} type="button" onClick={() => a(r)}>{n}</button>)}</div>;
 const Rayas = ({ n, i }) => <div className="ex-tk" aria-hidden="true">{Array.from({ length: n }, (_, j) => <i key={j} className={j < i ? 'si' : j === i ? 'va' : undefined} />)}</div>;
 
 export default function Examen({ ex, dc, r2, ir, ruta }) {
@@ -136,14 +140,14 @@ export default function Examen({ ex, dc, r2, ir, ruta }) {
       : <p><b>Te llevas {puntos(fin.pts)}</b> por terminarlo. Ya están en tu cuenta.</p>;
     const foto = r2 && (paso ? 'k-insignia-premium' : G && G[2]), sigue = <button type="button" className="lk" onClick={() => { mandaDicho(); setAbre(false); }}>Seguir en la página</button>;
     V = { k: paso ? 'v' : fin.dio ? 'a' : 'n', paso: 'fin', titulo: paso ? '¡Pasaste!' : G ? '¡Te ganaste un ' + G[0] + '!' : fin.dio ? '¡Te llevas ' + fin.pts + ' Puntos!' : no ? 'Esta vez no se dio' : fin.pasa ? (faltan === 1 ? 'Te faltó una' : 'Te faltaron ' + faltan) : 'El examen ya cerró',
-      v: <>{paso || fin.dio ? <Tiras /> : null}{foto && fin.n ? <div className="ex-pz"><img src={r2 + '/web/' + foto + '.webp'} alt="" /><span className="gr">{fin.bien} de {fin.n} bien</span></div> : fin.n ? <Numero a={fin.bien} pie={'de ' + fin.n + ' bien'} /> : null}</>,
+      v: <>{paso || fin.dio ? <Tiras /> : null}{foto && fin.n ? <div className="ex-pz"><img src={r2 + '/web/' + foto + '.webp'} alt="" /><span className="gr">{fin.bien + ' de ' + fin.n + ' bien'}</span></div> : fin.n ? <Numero a={fin.bien} pie={'de ' + fin.n + ' bien'} /> : null}</>,
       p: G && !paso ? <><Boton chico tono="v" onClick={abre1}>Abrirlo ahora</Boton>{sigue}</> : paso && !fin.sin ? <Boton chico tono="v" onClick={() => irA('inventario')}>Ver mi Premium</Boton> : no || paso || !fin.n ? <Boton chico tono="b" onClick={() => { mandaDicho(); setAbre(false); }}>Seguir en la página</Boton> : <Boton chico tono="b" onClick={() => irA('guia')}>Abrir la Guía</Boton>,
       h: <>{paso ? null : drop}{paso ? (fin.sin === 1 ? <p>Los Pases Premium de esta prueba ya se habían repartido cuando entregaste. Igual quedaste entre los que mejor conocen la página.</p>
         : fin.sin ? <p><b>Ganaste un Pase Premium.</b> Dlx te lo guarda en tu Inventario.</p>
           : <p><b>Ganaste un Pase Premium</b> y ya está guardado en tu Inventario. Vale una temporada entera, la que tú elijas.</p>)
         : no ? <p>El Pase Premium era con {fin.pasa}{fin.ult ? ', y hoy era el último día.' : ', y ya usaste tus intentos.'} Lo que probaste nos sirvió igual.</p>
-          : fin.n ? <p>El Pase Premium es con {fin.pasa}. <b>Mañana tienes otro intento.</b> Mientras tanto, recorre lo que no llegaste a abrir.</p> : <p>Gracias por probar la página.</p>}
-      {paso ? drop : null}{dicho}</> };
+          : fin.n ? <p>El Pase Premium es con {fin.pasa}. <b>Mañana tienes otro intento.</b></p> : <p>Gracias por probar la página.</p>}
+      {fin.e === 'manana' ? <Repaso t="Para el próximo, repasa:" a={irA} /> : null}{paso ? drop : null}{dicho}</> };
   } else if (enc) V = enc;
   else if (P) {
     const { i, x } = P, ult = i === ex.n - 1, cero = seg <= 0;
@@ -164,9 +168,9 @@ export default function Examen({ ex, dc, r2, ir, ruta }) {
     const ultimo = ex.intento > 1, [a, b] = ex.s || [15, 25];
     V = { k: 'a', paso: 'antes', cl: 'esc', titulo: ultimo ? 'Tu último intento' : 'Lo último: el examen', v: <Numero a={ex.n} pie="preguntas" />,
       p: <><Boton chico cargando={va} onClick={() => pide({ op: 'examen' })}>Empezar</Boton>{pie('')}</>,
-      h: <><p>Sobre la página que acabas de probar.</p>
-        <Escalera ex={ex} r2={r2} />
-        <p><b>Cada pregunta tiene su reloj</b>: {a === b ? a : 'de ' + a + ' a ' + b} segundos. {ultimo ? 'Es tu último intento: suma sólo si subes de premio.' : 'Tienes ' + ex.de + ' intentos, uno por día.'}</p></> };
+      h: <><p><b>Cada pregunta tiene su reloj</b>: {a === b ? a : 'de ' + a + ' a ' + b} segundos. {ultimo ? 'Es tu último intento: suma sólo si subes de premio.' : 'Tienes ' + ex.de + ' intentos, uno por día.'}</p>
+        <Repaso t="Repasa antes de empezar:" a={(r) => { setAbre(false); ir(r); }} />
+        <Escalera ex={ex} r2={r2} /></> };
   }
   const aMedias = ex.e === 'va';
   return (
