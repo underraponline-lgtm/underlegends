@@ -33,10 +33,12 @@ import cssMueve from './mueve.css?inline';
 import { usarCss } from '../css.js';
 import { useDeAntes } from './de_antes.js';
 import { faltan as faltanToques, pedido as pidenToques } from './toques.js';
+import { LLEGADA, PRIMERA_VISITA, tuto } from '../primera.js';
 import { enIngles } from '../idioma.js';
 import { abrio, anotarOpciones, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, nombresDeLaLiga, seccionDe } from './medir.js';
 
 const Toques = lazy(() => import('./toques.jsx'));
+const Llegada = lazy(() => import('./llegada.jsx'));
 const W = typeof window !== 'undefined' ? window : {};
 tenderPuente();
 escucharErrores();
@@ -312,6 +314,9 @@ export default function App() {
   const [toques, setToques] = useState(() => faltanToques() || pidenToques());
   useEffect(() => { const f = () => setToques(true); W.addEventListener('lg:toques', f); return () => W.removeEventListener('lg:toques', f); }, []);
   const sinToques = useCallback(() => setToques(false), []);
+  // 👋 «¿Primera vez en la Liga?», para quien aterriza en un link (llegada.jsx)
+  const [aterriza, setAterriza] = useState(() => PRIMERA_VISITA && !!LLEGADA && (tuto() || {}).franja !== 'no');
+  const sinLlegada = useCallback(() => setAterriza(false), []);
   useDeAntes();
 
   // el título de la pestaña (un perfil pone el suyo)
@@ -347,6 +352,7 @@ export default function App() {
           </Cascara>
         </Aislada>
         {toques && ruta.nombre === 'lobby' && (!X.sinflo || pidenToques()) ? <Aislada n="toques" reinicio={reinicio}><Suspense fallback={null}><Toques liga={liga} dc={yo.dc} ir={ir} alCerrar={sinToques} /></Suspense></Aislada> : null}
+        {aterriza && !X.sinflo ? <Aislada n="llegada" reinicio={reinicio}><Suspense fallback={null}><Llegada ruta={ruta} dc={yo.dc} alCerrar={sinLlegada} /></Suspense></Aislada> : null}
         <Aislada n="version" reinicio={reinicio}><Version ruta={ruta} ir={ir} /></Aislada>
       </div>
     </LigaCtx.Provider>

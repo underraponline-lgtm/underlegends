@@ -2879,7 +2879,9 @@ export const TUTO_EV = new Set(['tour', 'tour_fin', 'salta0', 'salta1', 'salta2'
   // 🚪 entrar con su cuenta, de quien nunca entró (30/12/2026, `pasoEntrar()` de cuenta.js): vio la Entrada, tocó «Entrar»
   // (`ent_app`: desde el navegador de otra app, como TikTok), entró, dijo que no en la pantalla de Discord, o algo falló a la
   // vuelta. Los que tocaron y no están en ninguna de las tres últimas no volvieron
-  'ent_ve', 'ent_toca', 'ent_app', 'ent_si', 'ent_no', 'ent_mal']);
+  'ent_ve', 'ent_toca', 'ent_app', 'ent_si', 'ent_no', 'ent_mal',
+  // 👋 llegó por un link sin conocernos y vio «¿Primera vez en la Liga?» en la página nueva, y tocó «Ver cómo» (31/12/2026)
+  'llega', 'llega_si']);
 
 /**
  * 📊 QUÉ SECCIONES SE ABREN (Dlx, 12/10/2026, el research «página sencilla»: «hacé todo menos los dos puntos que
