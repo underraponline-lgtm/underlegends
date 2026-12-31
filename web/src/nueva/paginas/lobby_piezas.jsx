@@ -59,7 +59,8 @@ export function UltimaHora({ liga, ir }) {
     // 🏆 los MES AWARDS abren el 1 a las 6 PM ET y duran tres días; en enero de 2027, hasta el 10 (`bot/mes_awards.py`)
     const hoy = String(liga.diaClave(liga.ahora)), dia = Number(hoy.slice(8, 10)), horaET = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'America/New_York' }).format(new Date(liga.ahora)));
     const hasta = (m) => (m === '2027-01' ? 10 : 4), sig = new Date(Date.UTC(+hoy.slice(0, 4), +hoy.slice(5, 7), 1)), quedan = Math.round((sig - Date.parse(hoy)) / 864e5), mSig = sig.toISOString().slice(0, 7);
-    if (dia <= hasta(hoy.slice(0, 7)) && (dia > 1 || horaET >= 18)) out.push({ k: 'v' + hoy.slice(0, 7), sv: '', a: 'MES AWARDS.', b: 'Ya se vota, hasta el ' + hasta(hoy.slice(0, 7)), ir: 'ligas/awards' });
+    const ult = hasta(hoy.slice(0, 7)); // cierran a las 6 PM ET del último día
+    if ((dia < ult || (dia === ult && horaET < 18)) && (dia > 1 || horaET >= 18)) out.push({ k: 'v' + hoy.slice(0, 7), sv: '', a: 'MES AWARDS.', b: 'Ya se vota, hasta el ' + hasta(hoy.slice(0, 7)), ir: 'ligas/awards' });
     else if (quedan <= 6) out.push({ k: 'w' + mSig, sv: '', a: 'MES AWARDS.', b: 'Se vota del 1 al ' + hasta(mSig) + ' de ' + new Intl.DateTimeFormat('es', { month: 'long', timeZone: 'UTC' }).format(sig), ir: 'ligas/awards' });
     const fin = String((liga.d.fase || {}).termina || ''), faltan = fin ? Math.round((Date.parse(fin) - Date.parse(hoy)) / 864e5) : -1;
     if (faltan >= 0 && faltan <= 10) out.push({ k: 't' + fin, sv: '', a: 'La Temporada ' + String(liga.temp || 'T1').replace(/\D/g, '') + ' termina ' + (faltan === 0 ? 'hoy' : 'el ' + new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(fin))) + '.', b: 'Mira cómo vas', ir: 'ranking' });
