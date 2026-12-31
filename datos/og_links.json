@@ -352,6 +352,7 @@
   "elemental": "d526eba9f9ed5f8e",
   "elgede": "c81909962e5deafe",
   "elgitano": "ca480b6ae36988e5",
+  "elgiu": "da3faab378eeed9e",
   "elhugo": "71e72029909f7dbe",
   "elian": "9edd94f0aad3405a",
   "elirick": "8f3e87312af56245",
@@ -368,11 +369,12 @@
   "emblema": "43f7d9cc90ca40a0",
   "emcigah": "98bfededd4709aa5",
   "ememc": "e7c01aa016c323b2",
-  "emvi": "a60e4333130b9550",
+  "emvi": "e1bf046d5a35ef82",
   "enesse": "18f2a7d8edb0bcfb",
   "enessenossiguedebiendo": "dc3a832ba9d7179b",
   "enma": "74b424536b2595a7",
   "enrigueto": "0754d4090b37bb31",
+  "enzerio": "b1162e7868b6b10d",
   "epills": "85bc9ef8060d5429",
   "eraclito": "f55273719cec2dc9",
   "ercs": "472ca087ebfa0d2a",
@@ -1846,8 +1848,8 @@
   "fms-peru": "cc59424c9be8c12f",
   "fms-titans": "1167c555df513e0b",
   "fre-fms-argentina": "648dfe60cc53fc13",
-  "fzl": "3e9fd2069981d1df",
-  "kur-fms-espana": "46ef85e0423a9672",
+  "fzl": "2af24399f7cfef5e",
+  "kur-fms-espana": "caf092f682095c20",
   "lkr-champions": "439ac697ceb44c82",
   "lkr-champions-league": "d7d4edef8d3c3280",
   "lkr-fms-argentina": "b9a35cba34457431",
@@ -1859,7 +1861,7 @@
   "lkr-fms-tricolor": "b601e18631e566f6",
   "lkr-la-liga-lfv": "cb6c925d4c439015",
   "snake-generations": "ed8b6d6e6d9999cb",
-  "snake-new-chapter": "a369c2a123c88100",
+  "snake-new-chapter": "718c684776fb01d3",
   "ufl-andes": "171ea4c2a3ca1546",
   "ufl-argenspana": "231d6deb09f2a7b1",
   "ufl-carimex": "608b6b757c212b3c",
@@ -2357,7 +2359,7 @@
    "2026-12-30"
   ],
   "bastyretro": [
-   "061c3aba4a",
+   "0f953aa10a",
    "2026-12-30"
   ],
   "bau": [
@@ -2761,7 +2763,7 @@
    "2026-12-30"
   ],
   "howlz": [
-   "5a9b95e891",
+   "4986882b83",
    "2026-12-30"
   ],
   "humildad": [
@@ -2813,7 +2815,7 @@
    "2026-12-29"
   ],
   "jayden": [
-   "a781c353e1",
+   "c7cd8ec785",
    "2026-12-30"
   ],
   "jd": [
@@ -2837,7 +2839,7 @@
    "2026-12-29"
   ],
   "jobaking": [
-   "666a1fcc92",
+   "b44cb96696",
    "2026-12-30"
   ],
   "johao": [
@@ -2877,7 +2879,7 @@
    "2026-12-29"
   ],
   "karma": [
-   "93f24eb774",
+   "faa5358dfe",
    "2026-12-30"
   ],
   "keider": [
@@ -2957,7 +2959,7 @@
    "2026-12-30"
   ],
   "leiter": [
-   "0f40542529",
+   "e3374d3449",
    "2026-12-30"
   ],
   "lemolia": [
@@ -3057,7 +3059,7 @@
    "2026-11-21"
   ],
   "majiztral": [
-   "9a3065125a",
+   "19366146fc",
    "2026-12-30"
   ],
   "makmah": [
@@ -3393,7 +3395,7 @@
    "2026-12-30"
   ],
   "ritmo": [
-   "b2a2a9a070",
+   "d777f630a6",
    "2026-12-30"
   ],
   "rodas": [
@@ -3517,7 +3519,7 @@
    "2026-12-30"
   ],
   "soulb": [
-   "3a3078b0d4",
+   "dc27192acf",
    "2026-12-30"
   ],
   "sultan": [
@@ -3545,7 +3547,7 @@
    "2026-12-29"
   ],
   "telmex": [
-   "f8f9390d89",
+   "d6040ef0e9",
    "2026-12-30"
   ],
   "tenor": [
@@ -3601,7 +3603,7 @@
    "2026-12-30"
   ],
   "tøkiø": [
-   "0e06d21ec5",
+   "1bb5106bbc",
    "2026-12-30"
   ],
   "usagi": [
@@ -4289,8 +4291,8 @@
    "2026-12-30"
   ],
   "guess": [
-   "d7dfb002bd",
-   "2026-12-28"
+   "1e6009fd3a",
+   "2026-12-30"
   ],
   "gus": [
    "a6ebbf7372",
@@ -4369,7 +4371,7 @@
    "2026-12-29"
   ],
   "jayden": [
-   "1f8f579599",
+   "5e81fb3ff7",
    "2026-12-30"
   ],
   "jd": [
@@ -4681,7 +4683,7 @@
    "2026-12-27"
   ],
   "meta": [
-   "242d794acb",
+   "883a76c3e8",
    "2026-12-30"
   ],
   "meteoro": [
@@ -4949,7 +4951,7 @@
    "2026-12-28"
   ],
   "ritmo": [
-   "5763e71a9c",
+   "bd3b7677c8",
    "2026-12-30"
   ],
   "rodas": [
@@ -5181,8 +5183,8 @@
    "2026-12-29"
   ],
   "velatz": [
-   "b3ab904256",
-   "2026-12-29"
+   "1ed7f6e949",
+   "2026-12-30"
   ],
   "verc": [
    "2447b0100f",
@@ -5193,7 +5195,7 @@
    "2026-12-30"
   ],
   "vilca": [
-   "9a8e86b840",
+   "d3e453929c",
    "2026-12-30"
   ],
   "vixoverso": [

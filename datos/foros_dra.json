@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "709d2f3e51c0a8df",
+ "info_h": "19ffe8e4a8933dad",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -395,13 +395,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "fzl": {
-   "firma": "451241dea4118b9a",
+   "firma": "3e7fdc506a56706a",
    "hilo": "1586234009082536027",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-9b68a8823b.png",
-   "img_h": "9b68a8823b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-e5ab4760a9.png",
+   "img_h": "e5ab4760a9",
    "mas": [],
    "msg": "1586234009082536027",
-   "t": "2026-12-29T01:36:13Z",
+   "t": "2026-12-31T02:06:38Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -870,5 +870,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-31T00:07:35Z"
+ "t": "2026-12-31T03:05:24Z"
 }

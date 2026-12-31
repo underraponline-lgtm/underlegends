@@ -3936,6 +3936,13 @@
   "autor": "1150099153238630410",
   "canal": "1470097588635176960",
   "canal_pregunta": "1470097588635176960",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-30 7:53 PM ET",
+   "tot": 7
+  },
   "cuando": "2026-12-28T21:39:03.017000+00:00",
   "donde": "llave",
   "evento": "BATTLEWORD",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T00:27:17+00:00",
+ "cuando": "2026-12-31T02:57:06+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6700,7 +6700,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "Kahnny",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -9033,6 +9033,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "URBF",
+   "canal": "⋆📢│Anuncios",
+   "tit": "para salir de la tumba, la temporada actual de fmh se saltará debido a la inactividad de l",
+   "tx": "",
+   "cuando": "2026-12-31T02:50:36",
+   "msg_id": "1588026564103377008",
+   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1588026564103377008"
+  },
+  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "Mientras que no reinicies la mía que ya estamos en la última fecha",
@@ -9292,18 +9301,23 @@
    "cuando": "2026-12-20T04:30:02",
    "msg_id": "1584065319046217759",
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584065319046217759"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "tit": "FORMATO",
-   "tx": "Torneo exprés (8 cupos · 8vos a Final): 🎹 Octavos: Temática en 4x4 (3 entradas c/u). 💀 Cuartos: 2 min (ida y vuelta) + 4x4 libre (6 entradas en total) ⚔️Semis: 12x12 (2 entradas c/u) + 8x8 (3 entradas c/u). 🔥 Final: 40 s",
-   "cuando": "2026-12-19T16:29:29",
-   "msg_id": "1583883986009063516",
-   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583883986009063516"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "752001150831820872",
+   "msg_id": "1588021835788853270",
+   "cuando": "2026-12-31T02:31:49"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1116805391033045112",
+   "msg_id": "1588021363153575967",
+   "cuando": "2026-12-31T02:29:56"
+  },
   {
    "servidor": "KUR",
    "canal": "「📝」-INSCRIPCIONES",
@@ -37289,20 +37303,6 @@
    "discord_id": "1259661900816453722",
    "msg_id": "1571259765563203749",
    "cuando": "2026-11-14T20:25:20"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1324178951119175711",
-   "msg_id": "1571259733871038535",
-   "cuando": "2026-11-14T20:25:13"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1571259711368470619",
-   "cuando": "2026-11-14T20:25:07"
   }
  ]
 }
