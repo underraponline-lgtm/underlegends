@@ -288,13 +288,22 @@ def grabo_y_no_llego(ll, ses):
     return next(((a, b) for a, b in ses or [] if b and b - a >= dt.timedelta(minutes=5) and any(a - m <= t <= b + m for t in ll['ts'][:1])), None)
 
 
+def era_socio(conf, dia):
+    """🤝 ¿Ese día ya era socio? Quien entró solo con `/setup` lo es desde el día que lo corrió (`setup.desde`): lo que hizo antes no lo
+    perdió ULAYA. MOB entró el 31/12/2026 y su llave del 30 salía como «no grabó»"""
+    c = conf or {}
+    # ⚠️ sólo quien ENTRÓ así: un socio de antes también puede correr `/setup` (un canal nuevo) y no por eso dejó de serlo
+    desde = (c.get('setup') or {}).get('desde') if c.get('alta') == 'setup' else ''
+    return bool(c.get('confirmado')) and str(dia) >= str(desde or '')
+
+
 def anunciados_sin_nada(anuncios, llaves, grabs, svs, dias, hasta):
     """Lo anunciado esos días en un socio, sin una llave ni una grabación después: `[{k, sv, dia, nombre, guild, canal, ts}]`. Puede que no
     se haya hecho: lo dice la causa. Dos anuncios seguidos del mismo servidor son uno. `hasta`: los de después todavía pueden estar por empezar."""
     out = []
     for a in sorted(anuncios or [], key=lambda x: str(x.get('cuando'))):
         t, g, sv = _iso(a.get('cuando')), str(a.get('guild_id') or ''), str(a.get('servidor') or '')
-        if not t or not g or not str(a.get('msg_id') or '').isdigit() or not ((svs or {}).get(sv) or {}).get('confirmado'):
+        if not t or not g or not str(a.get('msg_id') or '').isdigit() or not era_socio((svs or {}).get(sv), dia_et(t)):
             continue
         t = t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
         if dia_et(t) not in dias or t > hasta:
@@ -368,7 +377,7 @@ def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=Non
         if ll.get('no'):
             continue
         conf = (svs or {}).get(ll['sv']) or {}
-        if not conf.get('confirmado'):
+        if not era_socio(conf, ll['dia']):
             res['sin_bot'].append(dict(ll, por='no es socio confirmado'))
             continue
         if bot_guilds is not None and ll['guild'] not in bot_guilds:
@@ -848,6 +857,9 @@ def _self_check():
     k = lambda xs: sorted(x['k'] for x in xs)
     ok(k(res['grabadas']) == ['1', '2'], 'una grabación cubre dos llaves del mismo servidor dentro del margen')
     ok(k(res['faltan']) == ['3', '4'] and k(res['sin_bot']) == ['5', '6'], 'faltan las de FRZ y DW; CH (no socio) y SGR (sin bot) van aparte')
+    svs_n = dict(svs, DW={'confirmado': True, 'alta': 'setup', 'setup': {'desde': '2026-11-25'}}, FRZ={'confirmado': True, 'setup': {'desde': '2026-11-25'}})
+    res_n = auditar(ls, grabs, fallas, svs_n, vivo={'4': False})
+    ok(k(res_n['faltan']) == ['3', '6'] and k(res_n['sin_bot']) == ['4', '5'], 'lo de antes de entrar con /setup no es una falta; si ya era socio, sí')
     frz = next(x for x in res['faltan'] if x['k'] == '3')
     dw = next(x for x in res['faltan'] if x['k'] == '4')
     ok(any('aislada (timeout) ahí ahora' in c for c in frz['causas']) and any('no pude entrar' in c and 'aislada' in c for c in frz['causas'])
