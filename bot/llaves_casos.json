@@ -8109,6 +8109,55 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "🏁 WOF: «Llave 1 k-oz», sin los dos puntos que tienen las otras tres (#853, 29/12/2026)",
+   "texto": "⚔️ CUARTOS DE FINAL\nLlave 1 k-oz 🇨🇱🆚 Ztiven 🇵🇷\n\nLlave 2:marcocks🇪🇸  🆚 Adriagner 🇳🇮\n\nLlave 3: Jaber🇪🇸  🆚 Hvnzo 🇨🇱\n\nLlave 4: Guanche 🇮🇨 🆚 Julda z🇨🇴\n🔥 SEMIFINALES\nZtiven 🇵🇷  🆚 Adriagner 🇳🇮\nJaber🇪🇸 🆚 Julda z🇨🇴\n🏆 FINAL\nZtiven 🇵🇷 🆚 Jaber🇪🇸\nganador Jaber🇪🇸\nsubcampeon Ztiven 🇵🇷",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "k-oz 🇨🇱",
+       "Ztiven 🇵🇷"
+      ],
+      [
+       "marcocks🇪🇸",
+       "Adriagner 🇳🇮"
+      ],
+      [
+       "Jaber🇪🇸",
+       "Hvnzo 🇨🇱"
+      ],
+      [
+       "Guanche 🇮🇨",
+       "Julda z🇨🇴"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Ztiven 🇵🇷",
+       "Adriagner 🇳🇮"
+      ],
+      [
+       "Jaber🇪🇸",
+       "Julda z🇨🇴"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Ztiven 🇵🇷",
+       "Jaber🇪🇸"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [
@@ -15068,6 +15117,75 @@
       "Beto 🇦🇷"
      ],
      "Beto 🇦🇷",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF: «Llave 1 k-oz», sin los dos puntos que tienen las otras tres (#853, 29/12/2026)",
+   "texto": "⚔️ CUARTOS DE FINAL\nLlave 1 k-oz 🇨🇱🆚 Ztiven 🇵🇷\n\nLlave 2:marcocks🇪🇸  🆚 Adriagner 🇳🇮\n\nLlave 3: Jaber🇪🇸  🆚 Hvnzo 🇨🇱\n\nLlave 4: Guanche 🇮🇨 🆚 Julda z🇨🇴\n🔥 SEMIFINALES\nZtiven 🇵🇷  🆚 Adriagner 🇳🇮\nJaber🇪🇸 🆚 Julda z🇨🇴\n🏆 FINAL\nZtiven 🇵🇷 🆚 Jaber🇪🇸\nganador Jaber🇪🇸\nsubcampeon Ztiven 🇵🇷",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "k-oz 🇨🇱",
+      "Ztiven 🇵🇷"
+     ],
+     "Ztiven 🇵🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "marcocks🇪🇸",
+      "Adriagner 🇳🇮"
+     ],
+     "Adriagner 🇳🇮",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Jaber🇪🇸",
+      "Hvnzo 🇨🇱"
+     ],
+     "Jaber🇪🇸",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Guanche 🇮🇨",
+      "Julda z🇨🇴"
+     ],
+     "Julda z🇨🇴",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Ztiven 🇵🇷",
+      "Adriagner 🇳🇮"
+     ],
+     "Ztiven 🇵🇷",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Jaber🇪🇸",
+      "Julda z🇨🇴"
+     ],
+     "Jaber🇪🇸",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Ztiven 🇵🇷",
+      "Jaber🇪🇸"
+     ],
+     "Jaber🇪🇸",
      0
     ]
    ]

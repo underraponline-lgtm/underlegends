@@ -1194,7 +1194,8 @@
     var out = [], actual = null, bats = [], previas = [], bloques = [[]], playOff = false, texto0 = texto;
     texto = plano(texto);
     // 🔢 sin el número de cada cruce («1\.», «1️⃣», «A.»), antes de armar las rondas: ver `sinNumeroDeCruce()`
-    sinNumeroDeCruce(lineas(unirContinuadas(texto))).forEach(function (l) {
+    // 🏷️ ni la etiqueta a la que se le olvidaron los dos puntos: ver `sinEtiquetaSuelta()`
+    sinNumeroDeCruce(sinEtiquetaSuelta(lineas(unirContinuadas(texto)))).forEach(function (l) {
       if (LINEA_DESTACADA.test(l)) return;
       var m = buscarRonda(l), nombres = nombresDeLinea(l);
       var cy = !m && !nombres.length && CYPHER_ENC.test(l.trim());
@@ -1274,6 +1275,26 @@
     if (m[4]) return [!!m[5], [['n', parseInt(m[4], 10)]]];
     if (m[6]) return [true, [['r', ROMANOS[m[6]]]].concat(m[6].length === 1 ? [['a', m[6].charCodeAt(0) - 64]] : [])];
     return [true, [['a', m[7].toUpperCase().charCodeAt(0) - 64]]];
+  }
+  /* 🏷️ la etiqueta del cruce SIN los dos puntos («Llave 1 k-oz 🇨🇱🆚 Ztiven», WOF, #853, 29/12/2026), si la llave numera así
+     dos cruces o más: `escuchar._sin_etiqueta_suelta()` */
+  var ETIQUETA_SUELTA = new RegExp('^((?:[ \\t>#*_~•·▪▸►➢➤◦‣\\-–—]|[' + EMOJI_ETIQUETA + '])*?)' +
+    '(cruce|batalla|duelo|combate|llave|match|partid[oa]|enfrentamiento)[ \\t]*#?[ \\t]*' +
+    '([0-9]{1,2})(?:([ \\t]*[:：.)])|(?=[ \\t]))[ \\t]*(?=\\S)', 'iu');
+  function sinEtiquetaSuelta(ls) {
+    var vistos = Object.create(null), sueltas = [], out = ls.slice();
+    ls.forEach(function (l, i) {
+      var m = ETIQUETA_SUELTA.exec(l);
+      if (!m || nombresDeLinea(l).length < 2) return;
+      var p = m[2].toLowerCase();
+      (vistos[p] = vistos[p] || Object.create(null))[parseInt(m[3], 10)] = 1;
+      if (!m[4]) sueltas.push([i, m]);
+    });
+    sueltas.forEach(function (x) {
+      var m = x[1], nuevo = m[1] + ls[x[0]].slice(m[0].length);
+      if (Object.keys(vistos[m[2].toLowerCase()]).length > 1 && nombresDeLinea(nuevo).length === nombresDeLinea(ls[x[0]]).length) out[x[0]] = nuevo;
+    });
+    return out;
   }
   function sinNumeroDeCruce(ls) {
     var cambios = {}, prev = null, marcados = 0;

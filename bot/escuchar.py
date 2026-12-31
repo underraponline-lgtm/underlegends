@@ -1961,6 +1961,36 @@ def _valores_del_numero(m):
     return True, [('a', ord(m.group('a').upper()) - 64)]
 
 
+#: 🏷️ la etiqueta del cruce SIN los dos puntos: «Llave 1 k-oz 🇨🇱🆚 Ztiven 🇵🇷». Ver `_sin_etiqueta_suelta()`
+ETIQUETA_SUELTA = re.compile(r'^(?P<lead>(?:[ \t>#*_~•·▪▸►➢➤◦‣\-–—]|[' + _EMOJI_ETIQUETA + r'])*?)'
+                             r'(?P<p>cruce|batalla|duelo|combate|llave|match|partid[oa]|enfrentamiento)[ \t]*#?[ \t]*'
+                             r'(?P<n>[0-9]{1,2})(?:(?P<f>[ \t]*[:：.)])|(?=[ \t]))[ \t]*(?=\S)', re.I)
+
+
+def _sin_etiqueta_suelta(lineas):
+    """🏷️ Los renglones que dicen «Llave 1 k-oz 🆚 Ztiven», sin los dos puntos, si la llave numera así sus cruces.
+
+    🔴 DEBUT/WOF, #853, 29/12/2026: «Llave 1 k-oz 🇨🇱🆚 Ztiven 🇵🇷», «Llave 2:marcocks…», «Llave 3: Jaber…». A la primera se
+    le olvidaron los dos puntos, `ETIQUETA_CRUCE` los pide, y «Llave 1 k-oz» entró al ranking como una persona: K-Oz no
+    cobró sus cuartos. Hacen falta DOS cruces de esa llave con la misma palabra y otro número: un nombre que empiece con
+    «Batalla 1» y no tenga hermanos queda como está. Y sin la etiqueta tienen que quedar los mismos lados: «Match 7 vs
+    ATR» es alguien contra ATR."""
+    vistos, sueltas = {}, []
+    for i, l in enumerate(lineas):
+        m = ETIQUETA_SUELTA.match(l)
+        if not m or not SEP.search(l):
+            continue
+        vistos.setdefault(m.group('p').lower(), set()).add(int(m.group('n')))
+        if not m.group('f'):
+            sueltas.append((i, m))
+    out = list(lineas)
+    for i, m in sueltas:
+        nuevo = m.group('lead') + lineas[i][m.end():]
+        if len(vistos[m.group('p').lower()]) > 1 and len(nombres_de_linea(nuevo)) == len(nombres_de_linea(lineas[i])):
+            out[i] = nuevo
+    return out
+
+
 def _sin_numero_de_cruce(lineas):
     """🔢 Los renglones de la llave sin el número de cada cruce adelante, si la llave ENTERA está numerada en orden.
 
@@ -2043,7 +2073,8 @@ def _rondas_crudas(texto, _play_off=True):
     # esto, un equipo partido en dos lineas se pierde y la ronda entera
     # puede quedar a medias sin que nada falle.
     # 🔢 y sin el número de cada cruce («1\.», «1️⃣», «A.»), antes de armar las rondas: ver `_sin_numero_de_cruce()`
-    for l in _sin_numero_de_cruce(unir_continuadas(texto).splitlines()):
+    # 🏷️ ni la etiqueta a la que se le olvidaron los dos puntos («Llave 1 k-oz»): ver `_sin_etiqueta_suelta()`
+    for l in _sin_numero_de_cruce(_sin_etiqueta_suelta(unir_continuadas(texto).splitlines())):
         # 🔑 lo que cuenta algo de una batalla no es una batalla: ver `LINEA_DESTACADA`
         if LINEA_DESTACADA.match(l):
             continue
@@ -8016,6 +8047,13 @@ def _check_numero_de_cruce():
         ('NO un solo número marcado, ni una letra con punto que es parte del nombre: «B. DEMON🇪🇨» adentro del marco (DDF)',
          primeros('# CUARTOS\n1. ana vs bea\ncami vs dora\n') == ['1. ana', 'cami']
          and primeros('# CUARTOS\n⚡ ⌞WALKER🇨🇴⌝  🆚  ⌞B. DEMON🇪🇨⌝\n⚡ ⌞ECLIPSE🇨🇱⌝  🆚  ⌞NEXUS🇵🇪⌝\n') == ['WALKER🇨🇴', 'ECLIPSE🇨🇱']),
+        ('🏷️ «Llave 1 k-oz», sin los dos puntos que sí tienen las otras tres, es K-Oz (WOF, #853, 29/12/2026)',
+         primeros('⚔️ CUARTOS DE FINAL\nLlave 1 k-oz 🇨🇱🆚 Ztiven 🇵🇷\n\nLlave 2:marcocks🇪🇸  🆚 Adriagner 🇳🇮\n\nLlave 3: Jaber🇪🇸  🆚 '
+                  'Hvnzo 🇨🇱\n\nLlave 4: Guanche 🇮🇨 🆚 Julda z🇨🇴\n') == ['k-oz 🇨🇱', 'marcocks🇪🇸', 'Jaber🇪🇸', 'Guanche 🇮🇨']
+         and primeros('# SEMIFINALES\nBatalla 1 ana 🆚 bea\nBatalla 2 cami 🆚 dora\n') == ['ana', 'cami']),
+        ('NO si es la única numerada, ni si sin ella no queda nadie de ese lado',
+         primeros('# SEMIFINALES\nLlave 1 ana 🆚 bea\ncami 🆚 dora\n') == ['Llave 1 ana', 'cami']
+         and primeros('# SEMIFINALES\nMatch 7 🆚 bea\nMatch 2: cami 🆚 dora\n') == ['Match 7', 'cami']),
         ('y es idempotente: leer la llave ya sin números la deja igual',
          _sin_numero_de_cruce(_sin_numero_de_cruce(traducir(plano(t630)).splitlines()))
          == _sin_numero_de_cruce(traducir(plano(t630)).splitlines())),
