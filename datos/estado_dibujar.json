@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-31T05:00:25Z",
+ "cuando": "2026-12-31T10:21:16Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 157.6,
+ "dur_s": 3657.4,
  "pasos": [
   {
    "n": "2f",
@@ -15,7 +15,7 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.4
+   "s": 1.5
   },
   {
    "n": "2f3",
@@ -27,67 +27,67 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 20.1
+   "s": 25.7
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 23.5
+   "s": 24.5
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 1 persona(s)",
+   "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 13.0
+   "s": 3305.8
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 28.8
+   "s": 218.9
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 67.9
+   "s": 78.0
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "862",
-  "nombre": "LLAVES COMPETICIÓN DE FREESTYLE",
-  "sv": "WOF",
-  "dia": "2026-12-02"
+  "n": "866",
+  "nombre": "REVIVIMO",
+  "sv": "FVS",
+  "dia": "2026-12-30"
  },
  "cuotas": {
   "kv": {
-   "write": 129,
-   "read": 15514
+   "write": 272,
+   "read": 27623
   },
   "objeto": {
-   "leidas": 594929,
-   "escritas": 17485,
-   "pedidos": 8783
+   "leidas": 1381696,
+   "escritas": 33999,
+   "pedidos": 18164
   },
   "worker": {
-   "pedidos": 26267,
+   "pedidos": 30377,
    "errores": 0,
-   "sub": 35787,
+   "sub": 40088,
    "cortados": 0,
-   "p50_ms": 1.31,
-   "p99_ms": 21.61,
+   "p50_ms": 1.26,
+   "p99_ms": 21.32,
    "cpu": {
-    "total": 61894,
-    "objeto_10": 2982,
-    "worker_10": 2093
+    "total": 70126,
+    "objeto_10": 2980,
+    "worker_10": 2258
    }
   },
   "r2": {
-   "objetos": 27883,
-   "gb": 8.417,
-   "ts": 1798659540
+   "objetos": 28156,
+   "gb": 8.655,
+   "ts": 1798712497
   }
  }
 }
