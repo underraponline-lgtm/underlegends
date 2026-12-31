@@ -586,6 +586,10 @@
     "servidor": [
      "FFA",
      123
+    ],
+    "cazador": [
+     "Colesito",
+     19500
     ]
    }
   },
@@ -779,6 +783,10 @@
     "servidor": [
      "FFA",
      145
+    ],
+    "cazador": [
+     "Abyssus",
+     19750
     ]
    }
   },
@@ -986,6 +994,10 @@
     "servidor": [
      "FFA",
      143
+    ],
+    "cazador": [
+     "MCNadie",
+     20000
     ]
    }
   },
@@ -1154,6 +1166,10 @@
     "servidor": [
      "FFA",
      44
+    ],
+    "cazador": [
+     "Berrun",
+     14500
     ]
    }
   },
@@ -1382,6 +1398,10 @@
     "servidor": [
      "FFA",
      105
+    ],
+    "cazador": [
+     "Valen",
+     26500
     ]
    }
   },
@@ -1594,6 +1614,10 @@
     "servidor": [
      "FFA",
      79
+    ],
+    "cazador": [
+     "Valen",
+     20000
     ]
    }
   },
@@ -1839,6 +1863,10 @@
     "servidor": [
      "FFA",
      104
+    ],
+    "cazador": [
+     "Andres",
+     20750
     ]
    }
   },
@@ -2097,6 +2125,10 @@
     "servidor": [
      "FFA",
      97
+    ],
+    "cazador": [
+     "Magic",
+     24500
     ]
    }
   },
@@ -2321,6 +2353,10 @@
     "servidor": [
      "FFA",
      45
+    ],
+    "cazador": [
+     "TøKīØ🦠🧠",
+     20000
     ]
    }
   },
@@ -2564,6 +2600,10 @@
     "servidor": [
      "FFA",
      39
+    ],
+    "cazador": [
+     "Over",
+     14500
     ]
    }
   },
@@ -2787,6 +2827,10 @@
     "servidor": [
      "FFA",
      65
+    ],
+    "cazador": [
+     "Xclusivo",
+     20000
     ]
    }
   },
@@ -2914,6 +2958,11 @@
      1
     ],
     [
+     "Makmah",
+     11,
+     1
+    ],
+    [
      "Drexx",
      9,
      1
@@ -2929,7 +2978,8 @@
      "URBF": 2,
      "FFA": 3,
      "WOF": 2,
-     "FVS": 1
+     "FVS": 1,
+     "DW": 2
     },
     "gente": {
      "DDF": 9,
@@ -2937,7 +2987,8 @@
      "URBF": 18,
      "KUR": 8,
      "FFA": 26,
-     "FVS": 7
+     "FVS": 7,
+     "DW": 11
     },
     "gana": "FFA"
    },
@@ -2948,7 +2999,7 @@
     "DDF": 9,
     "DDS": 0,
     "DRA": 0,
-    "DW": 0,
+    "DW": 11,
     "FDS": 0,
     "FFA": 26,
     "FRZ": 0,
