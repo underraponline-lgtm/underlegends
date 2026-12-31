@@ -109,7 +109,7 @@ export function setupInicioMsg(d) {
 export function setupRecordarMsg(d) {
   return DR.panel(COLOR.servidor, [DR.im('p_servidor', 'Tu servidor'),
     V.seccion('## Falta un paso en ' + d.nombre + '\n¡Hola! Te escribo de parte de **Dlx**, de **Under Legends** (la Liga Global). Ya estoy en tu servidor, '
-      + 'pero todavía nadie corrió **/setup**, así que tus eventos no le suman puntos a tu gente.', V.mini(d.icono)),
+      + 'pero nadie terminó el **/setup**, así que tus eventos no le suman puntos a tu gente.', V.mini(d.icono)),
     V.T('La Temporada 1 cierra este **domingo 3 de enero**. Si lo dejas listo en enero, tus eventos cuentan para la **Temporada 2**, que arranca '
       + 'en febrero.\nSon unos 2 minutos, y no cambio nada en tu servidor hasta que toques **Aplicar**.'),
     V.fila(V.boton('¿Quieres saber cómo se hace?', d.como, 1, { emoji: { name: '🧭' } })),
