@@ -16,7 +16,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, premios, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, probar_mensaje, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, premios, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, probar_mensaje, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar, campeones]
       url:
         description: sólo para probar_imagen e historia_imagen · la dirección pública del JPG, ya subido a nuestro R2 (ig/historias/…)
         required: false
@@ -71,6 +71,9 @@ jobs:
           if [ "$QUE" = probar ]; then cd m && python plazas_ig.py --probar 2>/dev/null | grep -E '^probar:' || echo "probar: no anduvo"; exit 0; fi
           # 🗺️ y después de leer los afiches, lo que ve la página «Plazas cerca de ti» (04/12/2026): a KV (`plazas:web`), con UN
           # pedido y sólo si cambió. También en números
+          # 🏆 «campeones» (31/12/2026): los textos del Instagram de cada plaza que tiene canal en el Ranking global, a R2: de ahí
+          # sale quién ganó cada final (bot/global_campeones.py). Va también con la corrida diaria. El registro, números
+          if [ "$QUE" = campeones ]; then cd m && python campeones_ig.py 2>/dev/null | grep -E '^campeones:' || echo "campeones: no anduvo"; exit 0; fi
           # 🔁 «plazas» (la corrida diaria, 05/12/2026): refresca 40 cuentas (que «activa» siga siendo verdad), lee los
           # afiches nuevos (tope 20) y arma la página. Lo programado no trae `que`: cae acá
           if [ "$QUE" = plazas ]; then
@@ -81,6 +84,7 @@ jobs:
             python plazas_ig.py --afiches 2>/dev/null | grep -E '^afiches:' || echo "afiches: no anduvo"
             python plazas_ig.py --imagenes 2>/dev/null | grep -E '^imagenes:' || echo "imagenes: no anduvo"
             python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
+            python campeones_ig.py 2>/dev/null | grep -E '^campeones:' || echo "campeones: no anduvo"
             exit 0
           fi
           if [ "$QUE" = envios ]; then

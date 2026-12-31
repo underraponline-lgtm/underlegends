@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T07:55:50+00:00",
+ "cuando": "2026-12-31T16:26:27+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9026,6 +9026,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
+   "tit": "Esta es su chance para probar la nueva pagina, dar su feedback y obtener el PASE PREMIUM T",
+   "tx": "",
+   "cuando": "2026-12-31T08:46:06",
+   "msg_id": "1588116026154025062",
+   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1588116026154025062"
+  },
+  {
    "servidor": "LKR",
    "canal": "║📢Anuncios-Generales",
    "tit": "FALTAN 6 PERSONAS PA LA FMS",
@@ -9150,15 +9159,6 @@
    "cuando": "2026-12-26T23:12:52",
    "msg_id": "1586522215116177518",
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1586522215116177518"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "🍺🔥 HEINEKEN FREE | FECHA 6 🔥🍺",
-   "tx": "¡Finalizó la sexta jornada (1v1) y Park-Ji Sung ya supera los 60 puntos! 🏆 PODIO Y DESTACADOS DE LA FECHA 6 🥇 Campeón: Park-Ji Sung 🇰🇷 (+11 pts) 🥈 Subcampeón: Azillmoyta 🇰🇷 (+8 pts) ⭐ MVP de la Fecha: MCNADIE 🇦🇷 (+1 pt e",
-   "cuando": "2026-12-26T22:23:34",
-   "msg_id": "1586509809400676373",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1586509809400676373"
   },
   {
    "servidor": "URBF",

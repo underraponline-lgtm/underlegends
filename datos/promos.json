@@ -138,6 +138,39 @@
 ],
 "liga": [
 {
+"id": "v-JcMuwFizlSw",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-31T16:30:13Z",
+"sv": "FRZ",
+"quien": [
+"BM",
+"Raezer"
+],
+"url": "https://www.youtube.com/watch?v=JcMuwFizlSw",
+"plat": "yt",
+"vid": "JcMuwFizlSw",
+"tit": "BM vs RAEZER | #FMSDISCORD 2026/27 | Jornada 2 - Temporada 17 | Freestyle Zone",
+"de": "",
+"img": "https://i.ytimg.com/vi/JcMuwFizlSw/hqdefault.jpg"
+},
+{
+"id": "v-bzM2vsKoGRU",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-31T16:00:19Z",
+"sv": "FRZ",
+"quien": [
+"MTZ"
+],
+"url": "https://www.youtube.com/watch?v=bzM2vsKoGRU",
+"plat": "yt",
+"vid": "bzM2vsKoGRU",
+"tit": "MTZ vs SERXINHO | #FMSDISCORD 2026/27 | Jornada 2 - Temporada 17 | Freestyle Zone",
+"de": "",
+"img": "https://i.ytimg.com/vi/bzM2vsKoGRU/hqdefault.jpg"
+},
+{
 "id": "v-1UiGbuNRKUU",
 "o": "liga",
 "por": "socio",
@@ -1144,6 +1177,22 @@
 "tit": "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle",
 "de": "",
 "img": "https://i.ytimg.com/vi/79nyrY1qg4o/hqdefault.jpg"
+},
+{
+"id": "v--1xtnDiaGDU",
+"o": "liga",
+"por": "canal",
+"t": "2026-12-15T22:00:23Z",
+"sv": "",
+"quien": [
+"Catarsis"
+],
+"url": "https://www.youtube.com/watch?v=-1xtnDiaGDU",
+"plat": "yt",
+"vid": "-1xtnDiaGDU",
+"tit": "Soñar Despierto [Video Lyric] - Catarsis - prod. By Gaxillic",
+"de": "Catarsis",
+"img": "https://i.ytimg.com/vi/-1xtnDiaGDU/hqdefault.jpg"
 },
 {
 "id": "v-HhlIbbuwYvM",

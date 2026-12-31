@@ -116,7 +116,7 @@
     1797140090882
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x6",
     "t1",
     1795751718747
    ],
@@ -10252,6 +10252,15 @@
    ]
   }
  },
+ "jotap": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798735236502
+   ]
+  }
+ },
  "juanpa": {
   "servidor": {
    "⚔️ DUELISTA": [
@@ -11171,6 +11180,11 @@
     "🥉 AL PODIO",
     "t1",
     1795395638670
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1798735236502
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -18487,6 +18501,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1797712718711
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1798735236502
    ]
   },
   "pais": {
@@ -18548,6 +18567,11 @@
     "🛫 NÓMADA",
     "t1",
     1797318326679
+   ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1798735236502
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -19130,7 +19154,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x25",
+    "👑 CAMPEÓN x26",
     "t1",
     1793029252929
    ],

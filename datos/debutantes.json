@@ -1113,6 +1113,17 @@
    "vence": "2026-12-13T02:11:39+00:00",
    "vencido": true
   },
+  "Compare  B1": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-11T19:20:40+00:00",
+   "did": "",
+   "evento": "RANDOM BATTLES 2 LLAVES",
+   "n": 868,
+   "sv": "WOF",
+   "vence": "2026-12-18T19:20:40+00:00",
+   "vencido": true
+  },
   "Coyo": {
    "avisado": "2026-12-22",
    "chat": "2026-12-22",
@@ -2913,6 +2924,17 @@
    "n": 661,
    "sv": "CH",
    "vence": "2026-11-25T03:02:41+00:00",
+   "vencido": true
+  },
+  "Kinkross": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-26T16:22:38+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 867,
+   "sv": "WOF",
+   "vence": "2026-11-02T16:22:38+00:00",
    "vencido": true
   },
   "Kixxy": {
@@ -5295,8 +5317,8 @@
    "avisado": "2026-10-31",
    "avisado_cumplido": "2026-11-12",
    "chat": "2026-10-31",
-   "con": 535,
-   "cumplido": "2026-10-27T20:02:54+00:00",
+   "con": 867,
+   "cumplido": "2026-10-26T16:22:38+00:00",
    "debut": "2026-10-21T19:03:49+00:00",
    "did": "1345623878474403901",
    "evento": "World Of Free EVENT",
@@ -6120,6 +6142,17 @@
    "sv": "FFA",
    "vence": "2027-01-02T03:16:22+00:00",
    "vencido": false
+  },
+  "chimpansini": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-11T19:20:40+00:00",
+   "did": "",
+   "evento": "RANDOM BATTLES 2 LLAVES",
+   "n": 868,
+   "sv": "WOF",
+   "vence": "2026-12-18T19:20:40+00:00",
+   "vencido": true
   },
   "compare": {
    "avisado": "2026-11-14",
