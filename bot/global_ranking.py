@@ -808,6 +808,11 @@ def correr(red=False, escribir=True):
         # paso 2b8): un solo escritor de datos/global_clips.json. Acá sólo se rearma el archivo de la página, más abajo
     if red:
         batallas, mvps, semillas, estado, plantel, equipos = leido
+        try:
+            import global_campeones as CA                # 🏆 quién ganó cada final de plaza, según su Instagram
+            print('🏆 ' + CA.completar(batallas, previo.get('batallas') or []))
+        except Exception as e:                           # noqa: BLE001 — sin campeones, la final queda como hasta ahora
+            print('⚠️ los campeones de plaza no se leyeron: %s' % str(e)[:100])
         if escribir:
             _escribir(BATALLAS, {'batallas': batallas, 'equipos': equipos, 'mvp': mvps, 'semillas': semillas, 'fu': estado,
                                  'plantel': plantel, 'fechas': previo.get('fechas') or {}, 't': ahora_et().isoformat()})

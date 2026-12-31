@@ -84,7 +84,8 @@ _NO_BATALLA = re.compile(r'\b(?:mejores rimas|mejores momentos|lo mejor de|rimas
                          r'|(?:^|\s)#shorts?\b')
 _FORMATO = re.compile(r'\b(?:batallon|muerte subita|exhibicion|exhibition|face to face|cara a cara|contra todos|'
                       r'royal rumble|cypher|5 vidas)\b')
-_EQUIPOS = re.compile(r'\b(?:duplas?|parejas?|equipos?|tag team|trios?|cuartetos?|[234] ?vs? ?[234])\b')
+_EQUIPOS = re.compile(r'\b(?:duplas?|parejas?|equipos?|tag team|trios?|cuartetos?|[2-9] ?vs? ?[2-9])\b')
+_TERCER = re.compile(r'\W*(?:por (?:el )?)?(?:3\w*|tercer)\W*(?:(?:y|/)\W*(?:4\w*|cuarto)\W*)?(?:puesto|lugar)')
 _CAMPEON = re.compile(r'\b(?:campeon|campeona|bicampeon|bicampeona|tricampeon|tricampeona|camino al titulo|'
                       r'se corona|se consagra|gano|ganador|ganadora)\b')
 _ANIO = re.compile(r'\b(20\d\d)\b')
@@ -134,8 +135,35 @@ def _ronda(pl):
     i = 0
     while i < len(pl) and not pl[i].isalnum():
         i += 1
+    ter = _TERCER.match(pl, i)                           # «3º Y 4º PUESTO», en su propio tramo
+    if ter:
+        return 'tercer', ter.end()
     m = _RONDA_RE.match(pl, i)
-    return (_DE_FRASE[m.group(0)], m.end()) if m else (None, None)
+    if not m:
+        return None, None
+    # «FINAL 3º Y 4º PUESTO» es el partido por el tercero, no la final
+    ter = _TERCER.match(pl, m.end()) if _DE_FRASE[m.group(0)] == 'final' else None
+    return ('tercer', ter.end()) if ter else (_DE_FRASE[m.group(0)], m.end())
+
+
+def _que_ronda(tr, i):
+    """`(ronda, tramo, lo que sobra de ese tramo)`: de los tramos que no son la batalla, el que mejor dice la ronda.
+
+    31/12/2026: «| FINAL NACIONAL 2026 | PERROS DE TRABA | GABO vs ESTBAN | 4TOS |» se leía como LA final, porque valía
+    el primer tramo que empezara con una ronda. 14 batallas de octavos y cuartos sumaban como finales. Ahora, si uno dice
+    sólo la ronda («4TOS») y otro la usa para nombrar el evento («FINAL NACIONAL 2026»), manda el que la dice sola."""
+    halladas = []
+    for k, (o, pl) in enumerate(tr):
+        if k != i:
+            r, fin = _ronda(pl)
+            if r:
+                halladas.append((r, k, o[fin:], pl))
+    if not halladas:
+        return None, None, ''
+    r, k, resto, pl = halladas[0]
+    if r == 'final' and (_limpio(resto) or pl.strip(' .!') in ('final nacional', 'final internacional')):
+        r, k, resto, pl = next((h for h in halladas[1:] if not _limpio(h[2])), halladas[0])
+    return r, k, resto
 
 
 def _tramos(t):
@@ -182,13 +210,7 @@ def leer_titulo(t, canal=None):
         x['motivo'] = 'no_batalla'
         return x
     pelea = re.sub(r'^\s*\([^)]*\)\s*', '', tr[i][0])  # «(BATALLÓN) A vs B»: el formato no es parte del nombre
-    ronda, j, resto = None, None, ''
-    for k, (o, pl) in enumerate(tr):
-        if k != i:
-            r, fin = _ronda(pl)
-            if r:
-                ronda, j, resto = r, k, o[fin:]
-                break
+    ronda, j, resto = _que_ronda(tr, i)
     # el evento: lo que viene después de la batalla, más lo que sobra del tramo de la ronda («Regional Coquimbo»)
     partes = [o for k, (o, _) in enumerate(tr) if k > i and k != j] + ([resto] if resto.strip() else [])
     if not any(_limpio(s) for s in partes):
@@ -860,6 +882,19 @@ def _self_check():
     x = leer_titulo('KG 🇵🇪 VS NAHUAL DEXO 🇲🇽 - FINAL INTERNACIONAL | Supremacía Mc Internacional 2026')
     ok(x['ronda'] == 'final' and x['evento'] == 'Supremacía Mc Internacional 2026'
        and x['lados'] == [[('KG', 'pe')], [('NAHUAL DEXO', 'mx')]], 'Supremacía: %r' % x)
+    for t, r, ev in (
+            ('| FINAL NACIONAL 2026 | PERROS DE TRABA FREESTYLE-RAP | GABO vs ESTBAN | 4TOS |', 'cuartos',
+             'FINAL NACIONAL 2026 · PERROS DE TRABA FREESTYLE-RAP'),
+            ('| FINAL NACIONAL 2026 | PERROS DE TRABA FREESTYLE-RAP | ESTBAN vs SEBASTIAN | FINAL |', 'final',
+             'FINAL NACIONAL 2026 · PERROS DE TRABA FREESTYLE-RAP'),
+            ('JOTAKA vs ARIES | Semifinal Regional Coquimbo | Final Nacional 2026', 'semifinal', None),
+            ('XINAKO VS KLENCHOS - FINAL - GENERAL RAP NACIONAL 2026', 'final', None),
+            ('MISTER EGO vs MWZ | FINAL 3º Y 4º PUESTO | LIGA PFB 2026', 'tercer', None),
+            ('MISTER EGO VS MWZ | 3º Y 4º PUESTO | FINAL LIGA PFB 2026', 'tercer', None),
+            ('Gatika vs Supe | OCTAVOS | 3º Cumpleaños Gladiator Battles', 'octavos', None)):
+        x = leer_titulo(t)
+        ok(x['ronda'] == r and (ev is None or x['evento'] == ev), 'la ronda de «%s»: %r, %r' % (t, x['ronda'], x['evento']))
+    ok(leer_titulo('STICK GINO KATA vs QAIUKEN ZILA2K PCH: Final: LZ NO MERCY 5vs5 2026')['motivo'] == 'equipos', 'cinco contra cinco')
     for t, m in (('DESTELLO + Fusok/El Barto vs. NAZION + Tenaz/Nizer: LA FINAL 🏆 - DEM PUERTO VARAS 2026', 'equipos'),
                  ('GASPER y JOTA SHOY vs NEKROOS y ALMENDRADES | Exhibición | Red Bull Batalla', 'formato'),
                  ('XPLAIN vs ENMA 🇦🇷 vs JC SNAKE: 8vos: DEM Perú 🇵🇪 x LZ - Fecha 8', 'varios'),
