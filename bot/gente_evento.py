@@ -36,6 +36,12 @@ import sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
+#: la hora de la Liga, con su cambio de verano a invierno (era −4 fijo hasta el 31/12/2026); el −4 queda sólo si falta la base
+try:
+    from zoneinfo import ZoneInfo
+    ESTE = ZoneInfo('America/New_York')
+except Exception:                                        # noqa: BLE001
+    ESTE = dt.timezone(dt.timedelta(hours=-4))
 for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -204,7 +210,7 @@ def jurado(L, F, con_voto=False):
         if len(ns) < 2 or not all(ns) or len(set(ns)) != len(ns):
             continue
         try:
-            dia = (dt.datetime.fromtimestamp(int(v['pub']) / 1000, dt.timezone.utc) - dt.timedelta(hours=4)).date()
+            dia = dt.datetime.fromtimestamp(int(v['pub']) / 1000, dt.timezone.utc).astimezone(ESTE).date()
         except (KeyError, TypeError, ValueError, OSError):
             continue
         if not -VOTO_ANTES <= (dia - d0).days <= VOTO_DESPUES:
