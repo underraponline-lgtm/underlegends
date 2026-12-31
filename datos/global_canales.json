@@ -1,5 +1,5 @@
 {
- "_leeme": "Los canales de YouTube que lee bot/global_fuente_youtube.py para el ranking global (Dlx, 20/11/2026). Se edita a mano y el orden importa: si dos canales suben la misma batalla, cuenta la del que va primero. Cada canal: «id» (el UC… del canal), «slug» (corto; va en el id de sus eventos, así que no se cambia), «nombre», «pais» (ISO-2 en minúsculas, o null si es internacional) y «tipo» (cuánto pesa un evento suyo: ver PESO en bot/global_ranking.py; null = sólo cuentan los eventos que reconozca una regla). Opcionales: «reglas», que se prueban en orden contra el NOMBRE DEL EVENTO (sin tildes ni mayúsculas; basta una de las palabras de «si»): la primera que trae «tipo» lo decide, y lo mismo con «pais» y «pais_sin_bandera». «pais_sin_bandera»: true cuando el canal le pone bandera sólo a los de afuera, así quien no la trae es del país del evento; un evento con dos banderas en el nombre es binacional y no la usa. «equipos»: palabras del nombre del evento que lo marcan como de equipos aunque sus títulos no lo digan («secret wars»: «EL BARTO BTI» son dos). «renombra»: {texto del título: cómo leerlo}, para títulos que el canal sube traducidos. Nunca se lee ni se guarda una vista ni un like: YouTube no deja sacar métricas de sus datos.",
+ "_leeme": "Los canales de YouTube que lee bot/global_fuente_youtube.py para el ranking global (Dlx, 20/11/2026). Se edita a mano y el orden importa: si dos canales suben la misma batalla, cuenta la del que va primero. Cada canal: «id» (el UC… del canal), «slug» (corto; va en el id de sus eventos, así que no se cambia), «nombre», «pais» (ISO-2 en minúsculas, o null si es internacional) y «tipo» (cuánto pesa un evento suyo: ver PESO en bot/global_ranking.py; null = sólo cuentan los eventos que reconozca una regla). Opcionales: «reglas», que se prueban en orden contra el NOMBRE DEL EVENTO (sin tildes ni mayúsculas; basta una de las palabras de «si»): la primera que trae «tipo» lo decide, y lo mismo con «pais» y «pais_sin_bandera». «pais_sin_bandera»: true cuando el canal le pone bandera sólo a los de afuera, así quien no la trae es del país del evento; un evento con dos banderas en el nombre es binacional y no la usa. «equipos»: palabras del nombre del evento que lo marcan como de equipos aunque sus títulos no lo digan («secret wars»: «EL BARTO BTI» son dos). «renombra»: {texto del título: cómo leerlo}, para títulos que el canal sube traducidos. «ig»: la cuenta de Instagram de la propia plaza (la que enlaza su canal de YouTube o la de nuestra lista): de ahí sale quién ganó cada final (bot/global_campeones.py), porque los videos no lo dicen. Nunca se lee ni se guarda una vista ni un like: YouTube no deja sacar métricas de sus datos.",
  "canales": [
   {
    "id": "UCRRtRg9N0R0WHZcyPZGiLKg",
@@ -40,6 +40,7 @@
   {
    "id": "UCz2RMwQ7-_4e08TXIxgAugQ",
    "slug": "supremacia",
+   "ig": ["supremacia.mc"],
    "nombre": "Supremacía MC",
    "pais": "pe",
    "tipo": "plaza",
@@ -52,6 +53,7 @@
   {
    "id": "UCvXmT2bjGcUvoAEuDYUcwJQ",
    "slug": "dem",
+   "ig": ["dembattles"],
    "nombre": "DEM Battles",
    "pais": "cl",
    "tipo": "plaza",
@@ -64,6 +66,7 @@
   {
    "id": "UCmaotvG4dA27vH7--RFpO1Q",
    "slug": "dem-peru",
+   "ig": ["dembattles.pe"],
    "nombre": "DEM Perú",
    "pais": "pe",
    "tipo": "plaza",
@@ -75,6 +78,7 @@
   {
    "id": "UCP8bmhXTdZXV_nr1jWen7aQ",
    "slug": "dem-argentina",
+   "ig": ["dem.argentina", "dembattles.arg"],
    "nombre": "DEM Argentina",
    "pais": "ar",
    "tipo": "plaza",
@@ -86,6 +90,7 @@
   {
    "id": "UCDO5BUxW2WazWbpFV_bFr3Q",
    "slug": "inmortal",
+   "ig": ["ligainmortal"],
    "nombre": "Liga Inmortal",
    "pais": "cl",
    "tipo": "plaza",
@@ -95,6 +100,7 @@
   {
    "id": "UC1Ql53opBR0cNiu9M3wRk2w",
    "slug": "hypnotic",
+   "ig": ["hypnotic.palace"],
    "nombre": "Hypnotic Palace",
    "pais": "uy",
    "tipo": "plaza",
@@ -103,6 +109,7 @@
   {
    "id": "UCLlN9iBlHghbUlSDX68I98w",
    "slug": "raptablo",
+   "ig": ["raptablo_oficial", "raptablo_ayacucho"],
    "nombre": "Raptablo",
    "pais": "pe",
    "tipo": "plaza",
@@ -125,6 +132,7 @@
   {
    "id": "UCs1qLwjY_dpsx419yq28K8Q",
    "slug": "ctbr",
+   "ig": ["colombiatienebuenarima", "ctbr_movimiento"],
    "nombre": "Colombia Tiene Buena Rima",
    "pais": "co",
    "tipo": "plaza",
@@ -171,6 +179,7 @@
   {
    "id": "UCxsNNAg4vxjqCSZz2qWuzPQ",
    "slug": "srn",
+   "ig": ["son_raperosnatos", "sonraperosnatos"],
    "nombre": "Son Raperos Natos",
    "pais": "cl",
    "tipo": "plaza",
@@ -179,6 +188,7 @@
   {
    "id": "UC3722ORXK-9FPCXoyeibywA",
    "slug": "gdp",
+   "ig": ["gladiadoresdelpuerto"],
    "nombre": "Gladiadores del Puerto",
    "pais": "cl",
    "tipo": "plaza",
@@ -187,6 +197,7 @@
   {
    "id": "UCnQRlOCoG5phkjmH4So7EOA",
    "slug": "titanes",
+   "ig": ["titanesliricistas"],
    "nombre": "Titanes Liricistas",
    "pais": "cl",
    "tipo": "plaza",
@@ -195,6 +206,7 @@
   {
    "id": "UC0BqKzPg3gBzcKjLfyE0SFQ",
    "slug": "iraki",
+   "ig": ["iraki.battles"],
    "nombre": "Iraki Battles",
    "pais": "cl",
    "tipo": "plaza",
@@ -203,6 +215,7 @@
   {
    "id": "UCSSNd4EsPDOfI3kb-4T8U1g",
    "slug": "kinta",
+   "ig": ["kinta.dimension"],
    "nombre": "Kinta Dimensión",
    "pais": "cl",
    "tipo": "plaza",
@@ -221,6 +234,7 @@
   {
    "id": "UCgjBD-TF3qDy7_Ifc2V0yLw",
    "slug": "lz",
+   "ig": ["limitezerope"],
    "nombre": "LZ (Límite Zero)",
    "pais": "pe",
    "tipo": "plaza",
@@ -229,6 +243,7 @@
   {
    "id": "UCeLMamSm3qq8IUYupBjawjg",
    "slug": "untalrap",
+   "ig": ["untalrap"],
    "nombre": "UNT al Rap",
    "pais": "pe",
    "tipo": "plaza",
@@ -237,6 +252,7 @@
   {
    "id": "UCAZ5YxDTAye8gQXAyfYNQZw",
    "slug": "linea404",
+   "ig": ["linea404_battles"],
    "nombre": "Línea 404",
    "pais": "pe",
    "tipo": "plaza",
@@ -254,6 +270,7 @@
   {
    "id": "UCCpOc1hVqAiMMMqs6aMFuSA",
    "slug": "corrientes",
+   "ig": ["corrientes_free", "corrientes_"],
    "nombre": "Corrientes Free",
    "pais": "ar",
    "tipo": "plaza",
@@ -262,6 +279,7 @@
   {
    "id": "UCL1n8wJHrUKhmjxU25rkObQ",
    "slug": "dem-uruguay",
+   "ig": ["dem.uruguay"],
    "nombre": "DEM Uruguay",
    "pais": "uy",
    "tipo": "plaza",
@@ -280,6 +298,7 @@
   {
    "id": "UClxpvR6m02fo77PU6smOWWA",
    "slug": "gambito",
+   "ig": ["gambito.freestyle"],
    "nombre": "Gambito Freestyle",
    "pais": "co",
    "tipo": "plaza",
@@ -296,6 +315,7 @@
   {
    "id": "UCzJh6BY_EcXwfoLJ_KeLYAQ",
    "slug": "sueltale",
+   "ig": ["sueltaleelbeatvenezuela"],
    "nombre": "Suéltale el Beat",
    "pais": "ve",
    "tipo": "plaza",
@@ -304,6 +324,7 @@
   {
    "id": "UCieyTYDyjWZhFxwuOpa8SJg",
    "slug": "pila-de-ra",
+   "ig": ["piladerap"],
    "nombre": "Pila de Ra'",
    "pais": "do",
    "tipo": "plaza",
@@ -313,6 +334,7 @@
   {
    "id": "UCM8vN8V778Mqj1Dhi2T5Krg",
    "slug": "bvs",
+   "ig": ["bvsfreestyle"],
    "nombre": "BVS Freestyle",
    "pais": "pr",
    "tipo": "plaza",
@@ -321,6 +343,7 @@
   {
    "id": "UCViU6L0Tunt4z9SS6-ro7Cg",
    "slug": "perros-de-traba",
+   "ig": ["perros_de_traba_freestyle"],
    "nombre": "Perros de Traba",
    "pais": "cr",
    "tipo": "plaza",
@@ -337,6 +360,7 @@
   {
    "id": "UCSQGp9XsrQtzEY9LVN0Mqsg",
    "slug": "gym-tj",
+   "ig": ["freestylegym_"],
    "nombre": "Freestyle GYM TJ",
    "pais": "mx",
    "tipo": "plaza",
@@ -354,6 +378,7 @@
   {
    "id": "UCTCgb6l8-nvAc2pFXq1mSJQ",
    "slug": "lfm",
+   "ig": ["lfmoficial"],
    "nombre": "Liga de Freestyle Monterrey",
    "pais": "mx",
    "tipo": "plaza",
@@ -362,6 +387,7 @@
   {
    "id": "UCmd7DZs85aTnnFWmYrIE4-g",
    "slug": "rml",
+   "ig": ["rapmastersleagueqro"],
    "nombre": "Rap Masters League",
    "pais": "mx",
    "tipo": "plaza",
@@ -371,6 +397,7 @@
   {
    "id": "UCzkQKyWGle3m4nqiG-SAK7Q",
    "slug": "colima",
+   "ig": ["falconleague.colima"],
    "nombre": "Falcon Music Colima",
    "pais": "mx",
    "tipo": "plaza",
@@ -388,6 +415,7 @@
   {
    "id": "UCQGuunixzamZMz62H5AgZLQ",
    "slug": "zona-groove",
+   "ig": ["groovezona"],
    "nombre": "Zona Groove",
    "pais": "es",
    "tipo": "plaza",
@@ -396,6 +424,7 @@
   {
    "id": "UCvPuM3g03QwNIVugw7zquFw",
    "slug": "general-rap",
+   "ig": ["generalrrap"],
    "nombre": "General Rap Alicante",
    "pais": "es",
    "tipo": "plaza",
@@ -406,6 +435,7 @@
   {
    "id": "UCmdQNhhc6m-X9gs3eRRv7NA",
    "slug": "boomback",
+   "ig": ["boomback_toledo"],
    "nombre": "Boom Back Toledo",
    "pais": "es",
    "tipo": "plaza",
@@ -414,6 +444,7 @@
   {
    "id": "UCubmi_EvEl4Uu_JY_RfoDag",
    "slug": "valdeskills",
+   "ig": ["valdeskills"],
    "nombre": "ValdeSkills",
    "pais": "es",
    "tipo": "plaza",
@@ -422,6 +453,7 @@
   {
    "id": "UC_JQyMEgQ2MaWYwpp6L61Og",
    "slug": "sureste-manda",
+   "ig": ["surestemanda"],
    "nombre": "Sureste Manda",
    "pais": "es",
    "tipo": "plaza",
@@ -430,6 +462,7 @@
   {
    "id": "UCNJZuirTaexbldGcBkvQvrQ",
    "slug": "audi-free",
+   "ig": ["audifree_"],
    "nombre": "Audi Free",
    "pais": "es",
    "tipo": "plaza",
@@ -438,6 +471,7 @@
   {
    "id": "UCfjgUDAkXifVfzI9vJGR_BA",
    "slug": "renap",
+   "ig": ["renapmallorca"],
    "nombre": "RENAP Mallorca",
    "pais": "es",
    "tipo": "plaza",
@@ -446,6 +480,7 @@
   {
    "id": "UCINIfuTN-dM4h6hAHvn63nw",
    "slug": "gladiator",
+   "ig": ["gladiator_battles_"],
    "nombre": "Gladiator Battles",
    "pais": "es",
    "tipo": "plaza",
@@ -455,6 +490,7 @@
   {
    "id": "UCxLuYhun6iao9ubpdHdT5GQ",
    "slug": "street-gandia",
+   "ig": ["streetbattle67"],
    "nombre": "Street Battle Gandia",
    "pais": "es",
    "tipo": "plaza",
@@ -463,6 +499,7 @@
   {
    "id": "UCGw_1oc1klcl5TjpTdlvOVw",
    "slug": "under-lleida",
+   "ig": ["underlleida"],
    "nombre": "Under Lleida",
    "pais": "es",
    "tipo": "plaza",
@@ -472,6 +509,7 @@
   {
    "id": "UC_Bi9j9RE2CHUf6LRceJ4XQ",
    "slug": "durden",
+   "ig": ["durden.battle"],
    "nombre": "Durden Battle",
    "pais": "es",
    "tipo": "plaza",
@@ -480,6 +518,7 @@
   {
    "id": "UCdBhclbpaAYSYCmusLzAMIQ",
    "slug": "elparke",
+   "ig": ["elparke_freestyle"],
    "nombre": "Elparke Freestyle",
    "pais": "es",
    "tipo": "plaza",
@@ -488,6 +527,7 @@
   {
    "id": "UC-si8AdxaDFujh2LITx71Gw",
    "slug": "gallos-norte",
+   "ig": ["gallosdelnortegz"],
    "nombre": "Gallos del Norte",
    "pais": "es",
    "tipo": "plaza",
@@ -497,6 +537,7 @@
   {
    "id": "UCQn9liBjW5fRyjy7wtG0PHQ",
    "slug": "costa-battles",
+   "ig": ["costa_battles"],
    "nombre": "Costa Battles",
    "pais": "es",
    "tipo": "plaza",
@@ -505,6 +546,7 @@
   {
    "id": "UCJMlPETeZ_zVbNcOLnU_DUg",
    "slug": "best-level",
+   "ig": ["bestlevelfreestyle"],
    "nombre": "Best Level Freestyle",
    "pais": "co",
    "tipo": "plaza",
@@ -513,6 +555,7 @@
   {
    "id": "UCSEOcJkptLDl0IV73qK0rhQ",
    "slug": "punchline",
+   "ig": ["punchlineunderworld"],
    "nombre": "Punchline Underworld",
    "pais": "co",
    "tipo": "plaza",
@@ -522,6 +565,7 @@
   {
    "id": "UC3COnbbho_9AKCiL0hcS6xg",
    "slug": "master-rappers",
+   "ig": ["masterrappersleague"],
    "nombre": "Master Rappers League",
    "pais": "co",
    "tipo": "plaza",
