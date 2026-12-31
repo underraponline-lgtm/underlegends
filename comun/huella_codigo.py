@@ -143,8 +143,22 @@ se redibuja de mas antes que de menos.
 ⚠️ **Y `escudos.py` NO SE TOCO PARA ESTO**: vive en la huella de las cuatro, y
 cambiarlo la habria movido por otro lado. La version 2 queda como
 `VERSION_VIEJA`, asi `migrar()` pasa los sellos sin redibujar.
+
+LA VERSION 4: EL ICONO ES DE QUIEN LO LLEVA, NO DE TODOS (31/12/2026)
+----------------------------------------------------------------------
+🔴 **Urban cambio su icono tres veces en una noche y el ciclo de la 1:52 AM
+dibujo dos horas**: 1.309 cartas de 468 personas, y el siguiente una hora mas.
+Seis veces en una semana. Desde el 13/10 las cartas llevan el escudo del
+servidor que ELEGISTE, asi que ese icono lo dibujan solo la Temporada y la
+Competitiva de quien eligio Urban: seis personas, doce cartas.
+
+`datos/iconos_sv.json` sale de esta huella y el icono entra al sello de cada
+uno (`icono()`, que pide `bot/que_cambio.huellas()`). ⚠️ Eso vale mientras un
+icono se dibuje SOLO por el servidor elegido: `_quien_dibuja_iconos()` mira
+que ninguna otra parte de las cartas lo pida, y el self-check se pone rojo.
 """
 import ast
+import functools
 import hashlib
 import json
 import os
@@ -237,6 +251,47 @@ def _con_icono():
     return _con_icono_memo[0]
 
 
+_iconos_memo = []
+
+
+def icono(sv):
+    """El ícono de hoy de `sv` (`guild/hash`) si las cartas lo dibujan, o '' si va con silueta. Entra al sello de quien
+    ELIGIÓ ese servidor (versión 4: ver arriba). Sin saber cuáles se dibujan, cualquiera: de más antes que de menos."""
+    if not _iconos_memo:
+        try:
+            with open(os.path.join(BASE, ICONOS), encoding='utf-8') as f:
+                _iconos_memo.append(json.load(f).get('iconos') or {})
+        except (OSError, ValueError, AttributeError):
+            _iconos_memo.append({})
+    con = _con_icono()
+    return str(_iconos_memo[0].get(sv) or '') if con is None or sv in con else ''
+
+
+#: los únicos archivos de las cartas que piden un ícono de Discord, y los dos por el servidor elegido. `normal_gen.py` es el
+#: diseño viejo de la Servidor: sólo corre con `exportar_png.py --viejo`, a mano
+CON_ELEGIDO = ('01_Temporada/normal_v3.py', '02_Competitivo/v2/gencomp.py')
+DISENO_VIEJO = ('03_Servidor/normal_gen.py',)
+
+
+def _quien_dibuja_iconos(leer=None):
+    """Los archivos que dibujan una carta y piden un ícono de Discord sin estar en `CON_ELEGIDO`. Tiene que dar `[]`."""
+    def de_disco(rel):
+        with open(os.path.join(BASE, rel), encoding='utf-8') as f:
+            return f.read()
+    leer = leer or de_disco
+    out = []
+    for rel in sorted({a for c in CARPETAS for a in archivos(c) if not a.startswith('comun/')}):
+        if rel in CON_ELEGIDO or rel in DISENO_VIEJO:
+            continue
+        for n in ast.walk(ast.parse(leer(rel))) if rel.endswith('.py') else ():
+            de = isinstance(n, ast.ImportFrom) and ((n.module or '') == 'comun.escudos'
+                                                    or ((n.module or '') == 'comun' and any(a.name == 'escudos' for a in n.names)))
+            if de or (isinstance(n, ast.Import) and any(a.name == 'comun.escudos' for a in n.names)):
+                out.append(rel)
+                break
+    return out
+
+
 def _iconos_que_dibujan(iconos, con):
     """Lo que la huella mira de `iconos_sv.json` (versión 3): sólo los íconos de `con`, ordenados. Ver arriba."""
     return json.dumps({sv: v for sv, v in (iconos or {}).items() if sv in con},
@@ -325,9 +380,10 @@ def _sin_docstrings(arbol):
     return arbol
 
 
-#: la normalizacion de hoy, y la de antes (para migrar los sellos sin redibujar: ver arriba). 3 = sólo los íconos que una carta lee
-VERSION = 3
-VERSION_VIEJA = 2
+#: la normalizacion de hoy, y la de antes (para migrar los sellos sin redibujar: ver arriba). 3 = sólo los íconos que una carta
+#: lee; 4 = sin los íconos, que van en el sello de quien los lleva
+VERSION = 4
+VERSION_VIEJA = 3
 
 
 def _es_consola(st):
@@ -370,6 +426,9 @@ def _sin_lo_que_no_dibuja(arbol):
     return arbol
 
 
+# ⚡ `comun/` es la misma para las cuatro cartas y se analizaba cuatro veces (31/12/2026). La memoria va por el CONTENIDO, no por
+# el nombre: un archivo que cambia en el medio se vuelve a analizar
+@functools.lru_cache(maxsize=1024)
 def normalizar(ruta, datos, version=VERSION):
     """El contenido de ese archivo sin lo que no cambia el dibujo.
 
@@ -439,6 +498,8 @@ def de(carta, version=VERSION):
         h.update(b'\0')
     # y los dibujos: ver `DIBUJOS`
     for rel in dibujos():
+        if rel == ICONOS and version >= 4:               # el ícono va en el sello de quien lo lleva: ver `icono()`
+            continue
         try:
             d = _bytes_dibujo(rel, version)
         except OSError:
@@ -527,6 +588,24 @@ def _self_check():
             ok = (_iconos_que_dibujan(base, con) == _iconos_que_dibujan(otro, con)) == igual
             mal += not ok
             print('   %s %-34s %s' % ('✅' if ok else '🔴', que, 'no cambia' if igual else 'CAMBIA'))
+
+    # 🏠 LA VERSIÓN 4: el ícono va en el sello de quien lo lleva, y sólo se dibuja por el servidor elegido (31/12/2026)
+    otros = _quien_dibuja_iconos()
+    ok = not otros
+    mal += not ok
+    print('   %s %s' % ('✅' if ok else '🔴', 'un ícono se dibuja sólo por el servidor elegido' if ok else
+                        'piden un ícono sin que su sello lo sepa (sumalo en `que_cambio.huellas()`): ' + ', '.join(otros)))
+    ok = _quien_dibuja_iconos(lambda r: 'from comun.escudos import escudo' if r == '04_Pais/maqueta.py' else '') == ['04_Pais/maqueta.py']
+    mal += not ok
+    print('   %s %s' % ('✅' if ok else '🔴', 'y si otra carta empieza a pedirlo, se nota'))
+    if con:
+        guardado, _iconos_memo[:] = list(_iconos_memo), [{uno: '1/a', 'ZZZ': '9/z'}]
+        ok = icono(uno) == '1/a' and icono('ZZZ') == '' and icono('') == ''
+        antes4, antes3 = de('temporada'), de('temporada', 3)
+        _iconos_memo[:] = guardado
+        ok = ok and antes4 != antes3
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', 'el ícono de cada uno, y vacío para los que van con silueta'))
 
     # ⚠️ QUE NO DE LO MISMO PARA LAS CUATRO. Es el modo de fallar de
     # `huellas()` que ya costo caro: un hash uniforme no se distingue de
