@@ -11889,9 +11889,6 @@ export class Avisos {
   medidasGuardar(ahora, forzar) {
     if (!forzar && this.medT && ahora - this.medT < 10 * MIN) return;
     this.medT = ahora;
-    const g = this.medidasVer();
-    this.med = { filas: {}, kv: {}, pedidos: {}, antiraid: {} };
-    this.guardar('medidas', g);
     // 📏 LO DE HOY APARTE, porque lo acumulado no alcanzó (04/11/2026). El 27/10 el objeto se pasó de los 5 millones de
     // filas y lo acumulado explicaba la mitad: guarda las 80 consultas que más leyeron desde el 05/10, y una que empieza
     // a leer mucho hoy no llega nunca a esa lista. Se mide por día de Cloudflare (UTC), que es por el que se corta, y
@@ -11899,9 +11896,26 @@ export class Avisos {
     const dia = new Date(ahora).toISOString().slice(0, 10);
     let h = this.leer('medidas_hoy');
     if (!h || h.dia !== dia) {
-      if (h) this.guardar('medidas_ayer', h);
+      const pend = h && h.pend;
+      if (h) { delete h.pend; this.guardar('medidas_ayer', h); }
       h = { dia, filas: {} };
+      if (pend) h.pend = pend;
     }
+    // ✍️ LO ACUMULADO, UNA VEZ POR HORA (31/12/2026). El objeto se duerme cientos de veces por día y en cada siesta esto
+    // escribía dos filas, `medidas` y `medidas_hoy`: el medidor era lo que MÁS escribía, 1 de cada 4 filas. Lo que todavía
+    // no pasó a `medidas` espera dentro de `medidas_hoy` (`pend`), que se guarda igual: no se pierde nada y es la mitad
+    const pasa = ahora - ((this.leer('medidas') || {}).t || 0) >= HORA;
+    if (pasa) {
+      this.guardar('medidas', this.medidasVer());
+      delete h.pend;
+    } else {
+      h.pend = h.pend || {};
+      for (const c of ['filas', 'kv', 'pedidos', 'antiraid']) {
+        const p = h.pend[c] = h.pend[c] || {};
+        for (const [k, n] of Object.entries(this.med[c] || {})) p[k] = (p[k] || 0) + n;
+      }
+    }
+    this.med = { filas: {}, kv: {}, pedidos: {}, antiraid: {} };
     for (const [k, n] of Object.entries(this.medHoy)) h.filas[k] = (h.filas[k] || 0) + n;
     this.medHoy = {};
     h.escritas = h.escritas || {};
@@ -11918,14 +11932,15 @@ export class Avisos {
     if (this.leer('filas_freno') !== dia && Object.values(h.filas).reduce((a, n) => a + n, 0) > FILAS_FRENO) this.guardar('filas_freno', dia);
   }
 
-  /** 📏 Lo guardado más lo que todavía no se guardó: `{desde, t, filas, kv, pedidos, antiraid}`, cada uno de mayor a menor */
+  /** 📏 Lo guardado, más lo que espera en `medidas_hoy` (`pend`), más lo que todavía no se guardó: `{desde, t, filas, kv, pedidos, antiraid}`, cada uno de mayor a menor */
   medidasVer() {
     const ahora = Date.now();
     const g = this.leer('medidas') || {};
+    const pend = (this.leer('medidas_hoy') || {}).pend || {};
     const out = { desde: g.desde || ahora, t: ahora };
     for (const c of ['filas', 'kv', 'pedidos', 'antiraid']) {
       const suma = Object.assign({}, g[c] || {});
-      for (const [k, n] of Object.entries(this.med[c] || {})) suma[k] = (suma[k] || 0) + n;
+      for (const de of [pend, this.med]) for (const [k, n] of Object.entries(de[c] || {})) suma[k] = (suma[k] || 0) + n;
       out[c] = Object.fromEntries(Object.entries(suma).sort((a, b) => b[1] - a[1]).slice(0, c === 'filas' ? 80 : 60));
     }
     return out;
@@ -28447,7 +28462,7 @@ export class Avisos {
       dias.push({ dia, bot: c('bot'), web: c('web'), visitas: v ? v.n : 0 });
     }
     return { t: ahora, uso: this.usoResumen(), semanas: this.usoSemanas(ahora), dias, secciones: this.seccionesResumen(),
-      tutorial: this.tutorialResumen(), filas: { hoy: this.leer('medidas_hoy'), ayer: this.leer('medidas_ayer') },
+      tutorial: this.tutorialResumen(), filas: { hoy: Object.assign(this.leer('medidas_hoy') || {}, { pend: undefined }), ayer: this.leer('medidas_ayer') },
       // 🧾🐉 y lo mismo que ve el Dashboard de las acciones y los drops, para `herramientas/uso.py` (sólo números)
       acciones: this.accionesResumen(ahora), drops: this.dropsResumen(ahora), historico: this.historico(ahora),
       // 🐞 lo que se le rompió a la gente, 7 días: dónde y qué, nunca de quién (una pasada de bugs no ve esto recorriendo)

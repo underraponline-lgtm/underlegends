@@ -1450,6 +1450,17 @@ const ok = (cond, que, det) => {
     o.medidasGuardar(Date.now(), true);
     ok((o.leer('medidas') || {}).kv && o.medidasVer().kv['cfg:*'] === md.kv['cfg:*'],
       'guardar lo medido no lo cuenta dos veces');
+    // ✍️ dos siestas en la misma hora escriben UNA fila cada una; a la hora pasa lo acumulado, entero y sin repetir
+    {
+      const t0 = Date.now(), k0 = o.medidasVer().kv['cfg:*'], ac = () => (o.leer('medidas') || {}).kv['cfg:*'], g0 = ac();
+      const escribe = []; const real = o.guardar; o.guardar = function (k, v) { escribe.push(k); return real.call(this, k, v); };
+      o.med.kv['cfg:*'] = 3; o.medidasGuardar(t0 + 1000, true); o.med.kv['cfg:*'] = 4; o.medidasGuardar(t0 + 2000, true);
+      const una = escribe.join(), antes = ac(), ve = o.medidasVer().kv['cfg:*'];
+      o.med.kv['cfg:*'] = 5; o.medidasGuardar(t0 + 61 * 60000, true);
+      delete o.guardar;
+      ok(una === 'medidas_hoy,medidas_hoy' && antes === g0 && ve === k0 + 7 && ac() === k0 + 12 && o.medidasVer().kv['cfg:*'] === k0 + 12
+        && !(o.leer('medidas_hoy') || {}).pend, 'cada siesta guarda una fila, y a la hora lo acumulado pasa entero', JSON.stringify([una, antes, ve, ac(), k0]));
+    }
     globalThis.fetch = antesF;
   }
 }
