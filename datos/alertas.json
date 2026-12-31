@@ -44,8 +44,12 @@
   "2v2 2 · FDS · 23/10 · cuartos · Revo🇻🇪 + xubaru🇻🇪 🆚 Scot 🇵🇪 - Sosa 🇺🇾 + mientras": "2026-10-26T05:32:19.335316+00:00"
  },
  "ciclo:cola": {
-  "t": "2026-12-30T01:13:18.638567+00:00",
-  "texto": "7 corridas del ciclo se cancelaron esperando su turno de dibujar (29/12 8:13 PM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/52631740664"
+  "t": "2026-12-31T07:18:46.141839+00:00",
+  "texto": "4 corridas del ciclo se cancelaron esperando su turno de dibujar (31/12 2:18 AM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/52904375954"
+ },
+ "ciclo:dibujar": {
+  "t": "2026-12-31T07:18:42.078136+00:00",
+  "texto": "El ciclo, en «dibujar», se cortó antes de terminar (31/12 2:18 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/52904375954"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
