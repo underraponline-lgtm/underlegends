@@ -395,13 +395,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "fzl": {
-   "firma": "451241dea4118b9a",
+   "firma": "8988f128871952c9",
    "hilo": "1586234009082536027",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-9b68a8823b.png",
-   "img_h": "9b68a8823b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-d921d60f2e.png",
+   "img_h": "d921d60f2e",
    "mas": [],
    "msg": "1586234009082536027",
-   "t": "2026-12-29T01:36:13Z",
+   "t": "2026-12-31T01:07:49Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -870,5 +870,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-31T00:07:35Z"
+ "t": "2026-12-31T01:07:51Z"
 }
