@@ -785,3 +785,5 @@
 @media(max-width:600px),(min-width:821px){.ev-li .ev-pq:not(.uno) .ev-tq .nv-tj:nth-child(n+3),.ev-li .ev-pq.gr1:not(.uno) .ev-tq .nv-tj:nth-child(n+2){display:none}}
 @media(max-width:600px),(min-width:821px) and (max-width:1180px){.ev-li .ev-pq.gr1:not(.uno) .ev-tq{display:none}}
 @media(min-width:1181px){.ev-li .ev-pq.gr1:not(.uno) .ev-tq{height:auto;align-self:flex-end;margin-bottom:-30px}.ev-li .ev-pq.gr1:not(.uno) .ev-tq img{height:126px}.ev-li .ev-pq.gr1:not(.uno) b{font-size:29px}}
+/* en el celular quién suena va en un renglón: con cuatro nombres pasaba a dos y corría la lista */
+@media(max-width:820px){.lv-lh p{-webkit-line-clamp:1}}

@@ -73,7 +73,7 @@ export function Escena({ sv, y, on, carga, desde = 0, mudo = false }) {
   const linea = subs && iL >= 0 && t - letra[iL][0] < 9 ? letra[iL][1] : '';
   const barras = calor.slice(0, Math.max(1, Math.ceil(d / CADA))), tope = Math.max(4, ...barras), hayB = barras.length >= POCAS;
   return (
-    <div className={'eb' + (on && !quieto() ? ' va' : '')} style={conEscena(sv, 'linear-gradient(rgba(3,3,4,.5),rgba(3,3,4,.84)),')}>
+    <div className={'ev-esc' + (on && !quieto() ? ' va' : '')} style={conEscena(sv, 'linear-gradient(rgba(3,3,4,.5),rgba(3,3,4,.84)),')}>
       <Lados liga={liga} nombres={y.nombres || []} quien={quien} />
       <p className="eb-l" aria-hidden="true">{linea ? <span>{linea}</span> : null}</p>
       {hayB || !mudo ? <div className="eb-c">
