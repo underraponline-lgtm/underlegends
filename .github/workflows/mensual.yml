@@ -20,9 +20,11 @@ on:
         type: choice
         options: [juntar, publicar]
       mes:
-        description: el mes (2026-12). Vacío = el mes anterior
+        description: el mes (2026-12) o la temporada (temporada-1). Vacío = el mes anterior
         required: false
         type: string
+
+# 🏁 LA TEMPORADA (Dlx, 31/12/2026): `mes: temporada-1` une los meses ya juntados; antes hay que juntar cada uno
 
 concurrency:
   group: mensual
@@ -67,7 +69,7 @@ jobs:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
           [ -n "$MES" ] || MES=$(TZ=America/New_York date -d "$(TZ=America/New_York date +%Y-%m-01) -1 day" +%Y-%m)
-          case "$MES" in [0-9][0-9][0-9][0-9]-[0-9][0-9]) ;; *) echo "✗ el mes tiene que ser como 2026-12"; exit 1;; esac
+          case "$MES" in [0-9][0-9][0-9][0-9]-[0-9][0-9]|temporada-[0-9]) ;; *) echo "✗ el mes tiene que ser como 2026-12 (o temporada-1)"; exit 1;; esac
           export UL_RAIZ="$GITHUB_WORKSPACE" PYTHONIOENCODING=utf-8
           cd m
           R="$RUNNER_TEMP/registro.txt"
