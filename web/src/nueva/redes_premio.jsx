@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { RED_NOMBRE } from '../redes_ico.jsx';
 import { Boton, Hoja } from './piezas.jsx';
 import { alCambiar } from '../al_dia.js';
+import { num } from '../liga.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const E = { d: null, p: null, oyen: new Set() };
@@ -46,6 +47,10 @@ const ERRORES = {
 };
 const CUANTAS = (n) => (n === 1 ? 'Con una red' : 'Con ' + n + ' redes');
 
+/** Lo que tocó además del drop: la pieza asegurada, por su nombre, o los Puntos si ya las tenía todas */
+const toco = (dio) => (dio && dio.pieza && dio.pieza.n ? 'Te tocó «' + dio.pieza.n + '». Está en tu Inventario.'
+  : dio && dio.en_puntos ? 'Ya tenías todas las piezas: te llevaste ' + num(dio.en_puntos) + ' Puntos de Tienda.' : '');
+
 /** La ventana. `ir`: para llevar a verificarse */
 export function RedesPremio({ abierta, alCerrar, ir }) {
   const d = useRedesPremio();
@@ -81,8 +86,8 @@ export function RedesPremio({ abierta, alCerrar, ir }) {
           <ol className="nv-rp-e">{d.escalones.map((x) => (
             <li key={x.n} className={x.estado === 'cobrado' ? 'ya' : x.estado === 'cobrar' ? 'ok' : undefined}>
               <small>{CUANTAS(x.n)}</small>
-              {(x.que || []).map((q, i) => (i ? <span key={i}>{q.tx}</span> : <b key={i}>{q.tx}</b>))}
-              {x.estado === 'cobrado' ? <em>Ya es tuyo</em>
+              {(x.estado === 'cobrado' && toco(x.dio) ? x.que.filter((q) => q.k !== 'pieza') : x.que || []).map((q, i) => (i ? <span key={i}>{q.tx}</span> : <b key={i}>{q.tx}</b>))}
+              {x.estado === 'cobrado' ? <><em>Ya es tuyo</em>{toco(x.dio) ? <span className="nv-rp-t">{toco(x.dio)}</span> : null}</>
                 : x.estado === 'cobrar' ? <button type="button" disabled={!!ocup} onClick={(e) => cobrar(x.n, e.currentTarget)}>{ocup === x.n ? 'Abriendo' : 'Cobrar'}</button>
                   : <em>{Math.min(n, x.n)} de {x.n}</em>}
             </li>

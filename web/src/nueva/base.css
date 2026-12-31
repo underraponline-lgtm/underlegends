@@ -12,7 +12,7 @@
 #nv-pagina{outline:0;min-height:60vh}
 
 /* ── las piezas (piezas.jsx) ── */
-.nv-hoja{border:0;padding:0;color:#fff;background:#0f0f12;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;
+.nv-hoja{border:0;padding:0;color:#fff;background:#0f0f12;max-width:none;max-height:100dvh;overflow:auto;overscroll-behavior:contain;
   margin:auto;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);animation:nv-cae .3s var(--sale)}
 .nv-hoja::backdrop{background:rgba(3,3,4,.74)}
 .nv-hoja-der,.nv-hoja-arr{--top:0px}:is(.nv-hoja-der,.nv-hoja-arr)::backdrop{background:linear-gradient(transparent var(--top,0px),rgba(3,3,4,.74) 0)}
@@ -237,7 +237,7 @@ footer svg polygon{fill:#f6f6f6}
 .lis ul{padding:2px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .lis ul[hidden]{display:none}
 .lis li button{min-height:48px;width:100%;text-align:left;font-weight:800;font-size:19px;border-top:2px solid #333338}
-.nv-hoja{border:0;padding:0;color:#fff;background:#0f0f12;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
+.nv-hoja{border:0;padding:0;color:#fff;background:#0f0f12;max-width:none;overflow:auto;overscroll-behavior:contain}
 .nv-hoja h2.gr{font-size:62px;line-height:.92;padding-right:50px;overflow-wrap:anywhere}
 .nv-hoja h3{font-weight:900;font-size:19px;margin:22px 0 4px;color:var(--a)}
 /* la hoja de los perfiles y de Tu cuenta (`#zho` de la maqueta): sube desde el pie y se cierra donde está el pulgar */
@@ -526,6 +526,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .nv-rp-e button:disabled{opacity:.6}
 .nv-rp-m{font-weight:800;margin:10px 0}
 .nv-rp .nv-bt{margin:18px 0 12px}
+.nv-rp-e .nv-rp-t{color:#fff;font-weight:700}
 .nv-rp-r{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:16px}
 .nv-rp-r li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:2px solid #34343a}
 .nv-rp-r b{font-weight:900;font-size:18px}

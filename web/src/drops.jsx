@@ -66,7 +66,11 @@ export function calentarApertura() { if (nuevas) nuevas().then((m) => m.calentar
 //: dónde se cuelga el escenario: el shadow root de la página (ahí vale su CSS), que sale de cualquier elemento suyo
 function hostDe(el) {
   const raiz = el && el.getRootNode ? el.getRootNode() : null;
-  return typeof ShadowRoot !== 'undefined' && raiz instanceof ShadowRoot ? raiz : document.body;
+  if (typeof ShadowRoot !== 'undefined' && raiz instanceof ShadowRoot) return raiz;
+  // el botón que se tocó puede ya no estar (al cobrar, su lugar pasa a decir «Ya es tuyo»): afuera de la página no vale el CSS y el
+  // escenario salía chico, corrido y con el borde del navegador
+  const pag = document.getElementById('inicio-nuevo');
+  return (pag && pag.shadowRoot) || document.body;
 }
 //: `m.todo` (la página nueva): si es un cofre, abre también lo que trae
 export const abrirReal = (id, m) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', m && m.todo ? { id, todo: 1 } : { id }) : Promise.resolve(null));
