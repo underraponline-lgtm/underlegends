@@ -11,6 +11,7 @@ import { Boton, Cara, Vacio, useLiga } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { ArmaEscudo, textoCrew } from './crews_crear.jsx';
+import { PorNombre, pasarEnlace } from './crews_invita.jsx';
 import { aBase64 } from '../../imagen.js';
 import { Copia, EscudoCrew, ImagenEscudo, portadaCrew, aspectoCrew, cls, copiar, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
 
@@ -109,16 +110,17 @@ export function ManejarCrew({ liga, ir, seccion = '', mod = '', children }) {
         <h3 className="gr">Trae a alguien</h3>
         <p>Quien abra el enlace entra sin esperar ni cumplir lo que pides. Cada enlace vence en 7 días.</p>
         <div className="cm-ch" role="group" aria-label="Para cuántas personas sirve">{USOS.map(([n, tx]) => <button key={n} type="button" aria-pressed={usos === n} onClick={() => setUsos(n)}>{tx}</button>)}</div>
-        <div className="cm-bo"><Boton tono="v" chico cargando={va} disabled={x.llena} onClick={() => hacer({ accion: 'link_crear', max: usos }, 'Enlace armado: cópialo y pásaselo.')}>Armar un enlace</Boton><button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes/invitar')}>Buscar por nombre</button></div>
+        <div className="cm-bo"><Boton tono="v" chico cargando={va} disabled={x.llena} onClick={() => hacer({ accion: 'link_crear', max: usos }, 'Enlace armado: cópialo y pásaselo.')}>Armar un enlace</Boton></div>
         {links.map((l) => (
           <div key={l.cod} className="cm-lk">
             <span>{linkCrew(c.id, l.cod).replace(/^https:\/\//, '')}</span>
-            <Copia className="" texto={linkCrew(c.id, l.cod)}>Copiar</Copia>
+            {navigator.share && window.matchMedia('(pointer: coarse)').matches ? <button type="button" onClick={() => pasarEnlace(c, linkCrew(c.id, l.cod)).then(setMsg)}>Compartir</button> : <Copia className="" texto={linkCrew(c.id, l.cod)}>Copiar</Copia>}
             <button type="button" disabled={va} onClick={() => hacer({ accion: 'link_borrar', cod: l.cod }, 'Enlace borrado.')}>Borrar</button>
           </div>
         ))}
         {links.length ? <p className="cm-mu">{links.map((l) => (l.max ? l.usos + ' de ' + l.max : (l.usos === 1 ? 'entró 1' : 'entraron ' + l.usos)) + ', vence el ' + diaCrew(l.vence)).join(' · ')}</p> : null}
         {x.llena ? <p className="cm-mu">La crew está llena.</p> : null}
+        <PorNombre liga={liga} c={c} mia={mia} P={P} va={va} hacer={hacer} llena={x.llena} />
       </>
     );
   } else if (t === 'ped') {

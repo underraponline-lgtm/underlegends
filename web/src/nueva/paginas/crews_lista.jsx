@@ -31,9 +31,9 @@ export function Entra({ x, mia, dc, ir, adentro = false }) {
   const c = x.c;
   const ver = adentro ? null : <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Verla por dentro</button>;
   if (x.mia) return <Boton onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Ver mi crew</Boton>;
-  if (!dc) return <><Boton onClick={() => entrar()}>Entrar con mi cuenta</Boton>{ver}</>;
+  if (!dc) return <>{adentro ? <p className="q ll">Una crew es un equipo de raperos. Es gratis y se rapea por voz, desde cualquier país.</p> : null}<Boton onClick={() => entrar('s')}>Entrar con mi cuenta</Boton>{ver}</>;
   if (!mia) return ver;
-  if (!mia.de) return <><Boton onClick={() => ir('cuenta')}>Verificarme para entrar</Boton>{ver}</>;
+  if (!mia.de) return <><Boton onClick={() => ir('cuenta/verificar')}>Verificarme para entrar</Boton>{ver}</>;
   const hacer = (cuerpo, ok) => {
     if (va) return;
     setVa(true); setMsg('');
@@ -44,7 +44,15 @@ export function Entra({ x, mia, dc, ir, adentro = false }) {
   const pedi = (mia.ped || []).some((p) => p.crew === c.id);
   let b;
   if (x.invitado) {
-    b = <Boton cargando={va} disabled={!!(mia.crew && mia.rol === 'lider')} onClick={() => hacer({ accion: 'responder', crew: c.id, si: true }, 'Ya estás adentro.')}>{mia.crew ? 'Cambiarme' : 'Unirme'}</Boton>;
+    const lidera = !!(mia.crew && mia.rol === 'lider'), inv = (mia.inv || []).find((i) => i.crew === c.id);
+    const de = inv && inv.de ? (x.filas.find((f) => f.k === inv.de) || {}).n : '';
+    b = (
+      <>
+        {adentro ? <p className="q ll"><b>{de ? 'Te invitó ' + limpio(de) + '.' : 'Te invitaron.'}</b>{mia.crew ? ' Estás en ' + nombreCrew(mia.crew) + ': ' + (lidera ? 'primero pásale el mando a alguien.' : 'si aceptas, la dejas y por 7 días no te puedes cambiar otra vez.') : ''}</p> : null}
+        <Boton cargando={va} disabled={lidera} onClick={() => hacer({ accion: 'responder', crew: c.id, si: true }, 'Ya estás adentro.')}>{mia.crew ? 'Cambiarme' : 'Unirme'}</Boton>
+        {adentro ? <button type="button" className="lk" disabled={va} onClick={() => hacer({ accion: 'responder', crew: c.id, si: false }, 'Listo, no entras.')}>No, gracias</button> : null}
+      </>
+    );
   } else if (mia.crew) b = <p className="q">Ya estás en {nombreCrew(mia.crew)}. Para cambiarte, sales y esperas 7 días.</p>;
   else if (pedi) b = <><p className="q"><b>Pedido enviado.</b> Si nadie contesta en 7 días, se vence solo.</p><button type="button" className="lk" disabled={va} onClick={() => hacer({ accion: 'cancelar_pedido', crew: c.id }, 'Pedido cancelado.')}>Cancelar</button></>;
   else if (mia.espera_ms > 0) b = <p className="q">Saliste de una crew hace poco: puedes entrar a otra en {Math.max(1, Math.ceil(mia.espera_ms / 86400000))} {Math.ceil(mia.espera_ms / 86400000) === 1 ? 'día' : 'días'}.</p>;

@@ -3,6 +3,7 @@
 // lo que contestan (`VERIF`, aviso `lg:verif`). El CSS es `verificar_maq.css`, bajo `.su`.
 // ⚠️ El país se pide sólo después de aceptar las reglas: antes el Worker no puede poner el rol.
 import { useEffect, useRef, useState } from 'react';
+import { enlaceGuardado } from './crews_invita.jsx';
 import { usarCss } from '../../css.js';
 import maq from './verificar_maq.css?inline';
 import { useVerif } from '../../cuenta.jsx';
@@ -117,6 +118,7 @@ function Elegir({ ops, cc, onCc, listo, cargando, otros }) {
 
 function Fin({ liga, dc, ir, espera, cuando }) {
   const [q, setQ] = useState(1);
+  const [inv] = useState(enlaceGuardado);            // vino por el enlace de una crew: se lo devuelve ahí
   const x = AH[q];
   const k = (liga.yo && liga.yo.k) || (dc && dc.clave) || '';
   const [copiado, setCopiado] = useState('');
@@ -130,6 +132,7 @@ function Fin({ liga, dc, ir, espera, cuando }) {
     <>
       <h1 className="gr">{espera ? 'Listo. Tu tarjeta está en camino' : 'Ya eres de los nuestros'}</h1>
       <p>{espera ? 'La estamos dibujando: ' + cuando + ' No tienes que quedarte aquí, te avisamos en la campana.' : 'Tu perfil y tu tarjeta de Servidor ya están arriba, con tu nombre y tu foto.'} ¿A qué vienes?</p>
+      {inv ? <div className="vr-a"><button type="button" className="bt" onClick={() => ir('crew/' + encodeURIComponent(inv.id))}>{'Entrar a ' + inv.id}</button></div> : null}
       <div className="vr-ah" role="group" aria-label="A qué vienes">{AH.map((y, i) => <button key={y[0]} type="button" className="gr" aria-pressed={i === q} onClick={() => setQ(i)}>{y[0]}</button>)}</div>
       <div className="vr-ad"><p>{x[1]}</p><div><button type="button" className="bt n" onClick={() => va(x[2][1])}>{x[2][0]}</button>{x[3] ? <button type="button" className="lk" onClick={() => va(x[3][1])}>{x[3][0]}</button> : null}</div></div>
       <div className="vr-a">

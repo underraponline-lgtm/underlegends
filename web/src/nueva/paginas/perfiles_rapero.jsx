@@ -17,6 +17,7 @@ import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx
 import { datosV10, eloDe, pu, sinB } from '../../perfil_datos.js';
 import { usePerfilExtra } from '../../perfil_extra.js';
 import { escenaDe, fondoEn, fondoPropio, posDe, useFondos } from '../../fondos.js';
+import { svDicho, useElegidos } from '../../elegidos.js';
 import { pasePost, refrescarPases, usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
 import { textoRol, useRoles } from '../../roles.js';
@@ -311,6 +312,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   useCrews();
   const cv = crewDe(k);
   const crew = liga.crewDe(f);
+  const eleg = useElegidos();
   const fo = (useFondos() || {})[k];
   const fondo = urlDe(fondoEn(fo, 'perfil', { cc: f.cc, sv: f.sv })) || (poco && (f.nv ? escena(liga, 'ia-callejon') : escenaDe(f.sv))) || escena(liga, 'escena');
   const cp0 = (pub && pub.cp && pub.cp[k]) || '';
@@ -453,7 +455,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
                 {f.cc ? <button type="button" className="pf-ft-pa" onClick={() => ir('pais/' + f.cc)}><Bandera cc={f.cc} />{nombrePais(f.cc)}</button> : poco ? 'Sin país todavía' : null}
                 {rg ? <i style={{ background: liga.colorRg(rg) }}>Rango {rg}</i> : null}
               </p>
-              {poco ? <p className="pf-zni0">{limpio((liga.svs[f.sv] || {}).nombre || '')}</p> : nv || pa ? (
+              {poco ? <p className="pf-zni0">{limpio((liga.svs[svDicho(eleg, k, f.sv)] || {}).nombre || '')}</p> : nv || pa ? (
                 <p className="pf-zni0">
                   {nv ? <button type="button" className="pf-zn6" onClick={() => setNivel(true)}>Nivel {nv[0]}</button> : null}{' '}
                   {pa && pa.nivel ? <b>Pase {pa.nivel}</b> : null}{' '}

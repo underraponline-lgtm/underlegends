@@ -1,6 +1,7 @@
 // 👥 LO QUE LE CONVIENE A UNA CREW Y LO QUE PUEDE CADA RANGO. Aparte de crewpanel.jsx (30/12/2026) porque lo dibujan dos
 // pantallas: los Ajustes de la página de hoy y «Manejar la crew» de la nueva (`nueva/paginas/crews_manejar.jsx`).
 import { num } from './liga.js';
+import { crewDe } from './crews.js';
 
 const DIA = 86400000;
 
@@ -54,4 +55,29 @@ export function consejosCrew(liga, c, mia, T, todas) {
   const modo = todas && todas.ranking && todas.ranking.modo;
   if (manda && modo === 'reps' && !(c.reps || []).length && n > 1) out.push({ p: 72, ico: '🏅', t: 'Elijan a sus representantes', d: 'El ranking de crews de esta temporada cuenta sólo los puntos de los representantes.', b: ['Elegirlos', 'reps'] });
   return out.sort((a, b) => b.p - a.p);
+}
+
+// 🎯 A QUIÉN INVITAR (15/11/2026, Dlx: «mejores cómo la opción de invitar»): antes había que saber el nombre y escribirlo.
+// Sugiere a quien puede entrar —verificado (tiene la carta de Servidor, que llega al verificarse) y sin crew— y le
+// importa a la crew: de su servidor, de su país, que el que invita sigue, que jugó hace poco. El objeto vuelve a mirar
+// todo al invitar: esto sólo ordena
+export function sugeridosCrew(liga, c, mia, n = 6) {
+  // 🧑 `persona()` (18/11/2026): con `liga.T` solo, a quien invita desde más allá del #200 le quedaba `liga.yo`, que es la
+  // fila de quien mira y no siempre está (o no es la del Líder, como mod): sin servidor ni país, nadie «de tu servidor»
+  const yo = liga.persona(mia.de) || liga.yo || {};
+  const en = new Set((c.gente || []).map((g) => g[0]));
+  const inv = new Set((mia.invitados || []).map((x) => x.k));
+  const sigo = new Set(liga.sigue || []);
+  return Object.values(liga.T).filter((f) => f && f.k && f.k !== mia.de && !en.has(f.k) && !inv.has(f.k) && (f.c || []).includes('servidor') && !crewDe(f.k))
+    .map((f) => {
+      const dias = f.ult && f.ult[0] ? Math.max(0, Math.floor((liga.ahora - new Date(f.ult[0] + 'T16:00:00Z')) / DIA)) : 99;
+      const porque = [];
+      let p = 0;
+      if (yo.sv && f.sv === yo.sv) { p += 30; porque.push('de tu servidor'); }
+      if (yo.cc && f.cc === yo.cc) { p += 20; porque.push('de tu país'); }
+      if (sigo.has(f.k)) { p += 25; porque.push('lo sigues'); }
+      if (dias <= 7) { p += 20; porque.push(dias === 0 ? 'compitió hoy' : dias === 1 ? 'compitió ayer' : 'compitió hace ' + dias + ' días'); } else if (dias <= 21) p += 8;
+      p += Math.min(f.ev || 0, 20) / 2;
+      return { f, p, porque };
+    }).filter((x) => x.p >= 20).sort((a, b) => b.p - a.p).slice(0, n);
 }

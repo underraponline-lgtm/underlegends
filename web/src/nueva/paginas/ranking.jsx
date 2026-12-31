@@ -18,6 +18,7 @@ import { Boton, Vacio, Bandera, escena } from '../piezas.jsx';
 import { limpio, norm, num, quienMira, resultado, siglaDe, srcLogo } from '../../liga.js';
 import { useMira } from '../../porque.jsx';
 import { fondoOpcion, fondoPropio, ponerFondoLugar, useFondos } from '../../fondos.js';
+import { svDicho, useElegidos } from '../../elegidos.js';
 import { Escudo, escudoDe } from '../../escudo.jsx';
 import { useCompetencias } from '../../competencias_datos.js';
 import { enlace, usePerfiles } from '../../piezas.jsx';
@@ -742,12 +743,13 @@ function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica, compartir, dij
   );
 }
 
-function Fila({ r, rk, c, f, i, w, mia, tuya, sel, alTocar, fondo, children }) {
+function Fila({ r, rk, c, f, i, w, mia, tuya, sel, alTocar, fondo, eleg, children }) {
   const g0 = de(r.g0, c);
   const chico = r.chico ? r.chico(f, c) : '';
   // un toque la elige, como siempre; el enlace a su perfil es para Google y para abrirlo en otra pestaña (enlace.jsx)
   const va = destino(f), Q = va ? Enlace : 'button';
-  const quien = !f.p ? 'Todavía sin puesto' : g0 ? '' : [f.sv && !f.cr ? siglaDe(f.sv) : '', f.crew && c.liga.crewDe ? limpio((c.liga.crewDe(f) || {}).crew || '') : ''].filter(Boolean).join(', ');
+  const sv = f.cr ? '' : svDicho(eleg, f.k, f.sv);          // el que eligió, no donde más compite (Dlx, 12/10/2026)
+  const quien = !f.p ? 'Todavía sin puesto' : g0 ? '' : [sv ? siglaDe(sv) : '', f.crew && c.liga.crewDe ? limpio((c.liga.crewDe(f) || {}).crew || '') : ''].filter(Boolean).join(', ');
   return (
     <li className={mia ? 'mia' : undefined} style={{ '--i': Math.min(i, 9) }} data-k={idDe(f)}>
       <Q {...(va ? { a: va, role: 'button' } : { type: 'button' })} className={'kfl' + (fondo ? ' cf' : '')} aria-pressed={sel} onClick={alTocar}>
@@ -817,6 +819,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const [G, Gmal] = useGlobal(enGlo);
   const ligas = useLigas(pedido === 'asc' || pedido === 'lig', liga.d.sello);
   const fondos = useFondos();
+  const eleg = useElegidos();
   const C = useCompetencias();
   const perf = usePerfiles();
   const angosto = useAngosto('(max-width: 900px)');
@@ -946,7 +949,7 @@ export default function Ranking({ liga, ruta, ir }) {
       divs && !filt && i < tope && (!ant || ant.dv !== f.dv) ? (
         <li key={'dv' + f.dv} className="cor2" style={{ background: (liga.d.div.c || [])[f.dv] }}>{(liga.d.div.n || [])[f.dv] || ''}<span>{pl(divs[f.dv], 'rapero')}</span></li>
       ) : null,
-      <Fila key={k} r={r} rk={rk} c={c} f={f} i={i} w={w} mia={mia} tuya={mia && !g0 && !mirando} sel={abierta} alTocar={() => tocar(f)} fondo={fondoDe(f)}>
+      <Fila key={k} r={r} rk={rk} c={c} f={f} i={i} w={w} mia={mia} tuya={mia && !g0 && !mirando} sel={abierta} alTocar={() => tocar(f)} fondo={fondoDe(f)} eleg={eleg}>
         {abierta && angosto && selF ? <CaraACara r={r} rk={rk} c={c} f={selF} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} compartir={compartir} dijo={dijo} /> : null}
       </Fila>,
       corte && f.p === corte[0] ? <li key="corte" className="cor2">{corte[1]}<span>{corte[3]}</span></li> : null,

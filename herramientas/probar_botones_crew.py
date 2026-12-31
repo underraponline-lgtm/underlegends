@@ -1,7 +1,7 @@
 """🧪 ¿Funciona cada botón de las crews? (15/11/2026, Dlx: «asegúrate que todos los botones de crew funcionen»). La página construida (bot/paginas), con la cuenta y el objeto simulados: cada clic
 tiene que mandar al objeto la acción que corresponde. Nada llega al objeto de verdad: /api/avisos/crew* se contesta acá.
 
-    python herramientas/probar_botones_crew.py      (antes, `npx vite build` en web/: prueba lo construido)
+    python herramientas/probar_botones_crew.py [n]  (n: un solo caso, 0 a 5; antes, `npx vite build` en web/: prueba lo construido)
 """
 import json, os, sys, time, mimetypes
 from urllib.parse import urlparse, quote
@@ -75,14 +75,20 @@ def correr(pw, quien, mia, ruta, pasos):
     ctx.route('**/*', servir)
     dc = {'id': '700000000000000001', 'clave': quien, 'n': quien.capitalize()}
     ctx.add_init_script("try{localStorage.setItem('lg:visita','2026-11-10');localStorage.setItem('lg:carga',String(Date.now()));"
-                        "localStorage.setItem('lg:cambios',JSON.stringify('9.99'));localStorage.setItem('lg:tuto',JSON.stringify({hecho:1}));"
+                        "localStorage.setItem('lg:cambios',JSON.stringify('9.99'));localStorage.setItem('lg:tuto','1');localStorage.setItem('lg:lista','1');"
                         "localStorage.setItem('lg:dc'," + json.dumps(json.dumps(dc)) + ")}catch(e){}")
     pg = ctx.new_page()
+    pg.set_default_timeout(8000)
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('http://liga.test' + ruta, wait_until='load')
-    pg.wait_for_function("document.documentElement.classList.contains('lg-fuera')", timeout=40000)
-    pg.wait_for_timeout(3500)
+    # la nueva vive en el shadow root de #inicio-nuevo; la pregunta de la primera visita se contesta
+    for _ in range(80):
+        pg.wait_for_timeout(250)
+        if pg.evaluate("""() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Sí' && x.offsetWidth); if (b) b.click();
+            const R = (document.querySelector('#inicio-nuevo') || {}).shadowRoot; return !!R && !!R.querySelector('.cm-ci2 .cm-bo, #ct-hoja, .cu-sw, [role=switch]'); }"""):
+            break
+    pg.wait_for_timeout(1500)
     R = pg.locator('#inicio-nuevo')
     resultados = []
     for nombre, hacer, espera in pasos:
@@ -95,7 +101,10 @@ def correr(pw, quien, mia, ruta, pasos):
             resultados.append((ok, nombre, nuevos))
         except Exception as e:
             resultados.append((False, nombre, 'ERROR ' + str(e)[:160]))
-    pg.screenshot(path=os.path.join(S, 'crew_%s.png' % quien), full_page=False)
+    try:
+        pg.screenshot(path=os.path.join(S, 'crew_%s.png' % quien), full_page=False, timeout=8000)
+    except Exception:
+        pass  # la foto es para mirar: que falte no cambia si los botones andan
     b.close()
     return resultados, errs
 
@@ -122,58 +131,50 @@ def texto(t):
 
 ruta_crew = '/freestyle-rap/crew/' + quote(CREW)
 
+# 🆕 LA PÁGINA NUEVA (31/12/2026). Hasta ese día esto probaba los botones de la de antes, y desde que se abrió la nueva (30/12) moría
+# esperando la pantalla de carga: nadie se enteró de que «Entrar con el link» e «invitar por nombre» no existían ahí.
 with sync_playwright() as pw:
-    # ⚙️ 16/11/2026: el panel de quien manda se mudó a su página, Ajustes, una sección por pantalla (crew2.jsx)
     def en(sec, f):
         def g(pg, R):
             pg.evaluate("(h) => { location.hash = h }", '#/crew/' + quote(CREW) + '/ajustes/' + sec)
             pg.wait_for_timeout(700)
             return f(pg, R)
         return g
+
+    def buscar(pg, R):
+        R.get_by_label('O invítalo por su nombre').fill('Bloo')
+        pg.wait_for_timeout(300)
+        R.locator('.cm-pn .iv').first.click()
+
+    def fila(quien, luego):
+        def f(pg, R):
+            R.locator('.cm-aj .pn').get_by_role('button', name=quien).first.click()
+            pg.wait_for_timeout(200)
+            luego(pg, R)
+        return f
     pasos_lider = [
-        ('se ven los consejos', en('consejos', texto('Consejos para tu crew')), lambda xs: True),
-        ('consejo «Abrirla» abre la crew', en('consejos', boton('Abrirla')), es(accion='entrada', entrada='abierta')),
-        ('«Copiar el link» arma uno hasta que se llene', en('invitar', boton('Copiar el link')), es(accion='link_crear', max=0)),
-        ('Invitar a un sugerido', en('invitar', lambda pg, R: R.locator('.cw-sug li .btn').first.click()), es(accion='invitar')),
-        ('Cancelar una invitación (dos toques)', en('invitar', dos_toques('Cancelar', '¿Cancelarla?')), es(accion='desinvitar', a='tam')),
-        ('Aceptar un pedido', en('pedidos', lambda pg, R: R.locator('#cw-pedidos .btn.verde').first.click()), es(accion='decidir', a='liberia', si=True)),
-        ('Rechazar un pedido', en('pedidos', lambda pg, R: R.locator('#cw-pedidos .btn.borde2').first.click()), es(accion='decidir', a='liberia', si=False)),
-        ('Cambiar el rango', en('gente', lambda pg, R: R.get_by_label('El rango de Six', exact=False).select_option('miembro')), es(accion='rol', a='six', rol='miembro')),
-        ('Hacer Líder (dos toques)', en('gente', dos_toques('Hacer Líder', '¿Seguro?')), es(accion='lider')),
-        ('Sacar (dos toques)', en('gente', dos_toques('Sacar', '¿Sacarlo?')), es(accion='sacar')),
-        ('Elegir un representante', en('reps', lambda pg, R: R.locator('#cw-reps input[type=checkbox]').first.click()), es(accion='reps')),
-        ('Cómo se entra: con pedido', en('entrada', lambda pg, R: R.locator('input[name=cw-entrada]').nth(1).click()), es(accion='entrada', entrada='pedido')),
-        ('Requisitos: guardar', en('entrada', lambda pg, R: (R.locator('#cw-req + form select').select_option('A'), R.locator('#cw-req + form button[type=submit]').click())),
-         lambda xs: any(x.get('accion') == 'req' and x.get('req', {}).get('rg') == 'A' for x in xs)),
-        ('El nombre: guardar', en('crew', lambda pg, R: (R.get_by_label('La sigla').fill('CZD'), R.get_by_role('button', name='Guardar · 1.000').click())),
-         es(accion='nombre', sigla='CZD')),
-        # 🧩 16/11/2026: con un escudo, la pestaña abre en «Armar escudo»; se elige una división y se guarda el código largo
-        ('El escudo armado', en('crew', lambda pg, R: (R.get_by_role('radio', name='Partido').click(), pg.wait_for_timeout(200),
-                                             R.get_by_role('button', name='Usar este escudo · 1.000').click())),
-         lambda xs: any(x.get('accion') == 'logo' and str(x.get('escudo', '')).startswith('esc:escudo.corona.e41373.0e0e10.partido.fino.') for x in xs)),
-        ('Pestaña «Subir mi logo»', en('crew', lambda pg, R: (R.get_by_role('tab', name='🖼️ Subir mi logo').click(), pg.wait_for_timeout(200),
-                                                   R.locator('.cw-logo-el input[type=file]').count())),
-         lambda xs: True),
-        ('La descripción: guardar', en('crew', lambda pg, R: (R.get_by_label('La descripción de la crew').fill('Los del desierto, rimando fuerte'),
-                                                    R.locator('form:has(textarea[aria-label="La descripción de la crew"]) button').click())),
-         es(accion='desc', desc='Los del desierto, rimando fuerte')),
-        ('Más links: uno para 5', en('invitar', lambda pg, R: (R.locator('.cw-mas-links summary').click(), pg.wait_for_timeout(200),
-                                                 R.get_by_label('Para cuántos sirve el link').select_option('5'), R.get_by_role('button', name='Armar link').click())),
-         es(accion='link_crear', max=5)),
+        ('Armar un enlace para 5', en('invitar', lambda pg, R: (boton('Para 5')(pg, R), boton('Armar un enlace')(pg, R))), es(accion='link_crear', max=5)),
+        ('Invitar a un sugerido', en('invitar', lambda pg, R: R.locator('.cm-pn .iv').first.click()), es(accion='invitar')),
+        ('Buscar por nombre e invitar', en('invitar', buscar), lambda xs: any(x.get('accion') == 'invitar' and x.get('a') for x in xs)),
+        ('Cancelar una invitación', en('invitar', boton('Cancelar')), es(accion='desinvitar', a='tam')),
+        ('Aceptar un pedido', en('pedidos', boton('Que entre')), es(accion='decidir', a='liberia', si=True)),
+        ('Rechazar un pedido', en('pedidos', boton('Ahora no')), es(accion='decidir', a='liberia', si=False)),
+        ('Cambiar el rango', en('gente', fila('Six', boton('Miembro'))), es(accion='rol', a='six', rol='miembro')),
+        ('Sacar (dos pasos)', en('gente', lambda pg, R: (boton('Sacar de la crew')(pg, R), pg.wait_for_timeout(200), boton('Sí, sacarlo')(pg, R))), es(accion='sacar', a='six')),
+        ('Elegir un representante', en('reps', lambda pg, R: R.locator('.cm-aj .pn .cm-rp button').first.click()), es(accion='reps')),
+        ('Cómo se entra: otra forma', en('entrada', lambda pg, R: R.locator('.cm-aj .pn .cm-ch button[aria-pressed=false]').first.click()), es(accion='entrada')),
     ]
-    pasos_afuera = [
-        ('Aceptar la invitación', boton('Aceptar la invitación'), es(accion='responder', crew=CREW, si=True)),
-        ('No, gracias', boton('No, gracias'), es(accion='responder', crew=CREW, si=False)),
-    ]
-    pasos_link = [('Entrar con el link', boton('Entrar con el link'), es(accion='link_unirse', cod='abcdefghjk'))]
-    pasos_pedir = [('Pedir entrar a otra crew', lambda pg, R: R.get_by_role('button', name='Pedir entrar').first.click(), es(accion='pedir', crew='Follombia'))]
-    pasos_cuenta = [('Recibir invitaciones: apagar', lambda pg, R: R.get_by_label('Recibir invitaciones de otras crews').click(), es(accion='pref_inv', si=False))]
-    pasos_fundar = [('Fundar una crew', lambda pg, R: (R.locator('.cw-armar input').first.fill('Los del Sur'), R.get_by_role('button', name='Fundar · 2.500 Puntos de Tienda').click()),
-                     lambda xs: any(x.get('accion') == 'crear' and x.get('nombre') == 'Los del Sur' and str(x.get('escudo', '')).startswith('esc:') for x in xs))]
+    pasos_si = [('Aceptar la invitación', boton('Unirme'), es(accion='responder', crew=CREW, si=True))]
+    pasos_no = [('No, gracias', boton('No, gracias'), es(accion='responder', crew=CREW, si=False))]
+    pasos_link = [('Entrar con el enlace', boton('Unirme'), es(accion='link_unirse', cod='abcdefghjk'))]
+    pasos_pedir = [('Pedir entrar a otra crew', lambda pg, R: R.locator('.cm-ci2 .bt').first.click(), es(accion='pedir', crew='Follombia'))]
+    pasos_cuenta = [('Recibir invitaciones: apagar', lambda pg, R: R.get_by_text('Recibir invitaciones de otras crews').first.click(), es(accion='pref_inv', si=False))]
     total, fallas = 0, 0
-    casos = [('oasis', mia_lider(), ruta_crew, pasos_lider), ('erian', mia_afuera(True), ruta_crew, pasos_afuera),
+    casos = [('oasis', mia_lider(), ruta_crew, pasos_lider), ('erian', mia_afuera(True), ruta_crew, pasos_si), ('erian', mia_afuera(True), ruta_crew, pasos_no),
              ('erian', mia_afuera(), ruta_crew + '?u=abcdefghjk', pasos_link), ('erian', mia_afuera(), '/freestyle-rap/crew/Follombia', pasos_pedir),
-             ('oasis', mia_lider(), '/cuenta/crew', pasos_cuenta), ('erian', mia_afuera(), '/freestyle-rap/crews?armar=1', pasos_fundar)]
+             ('oasis', mia_lider(), '/cuenta/crew', pasos_cuenta)]
+    if len(sys.argv) > 1:   # `python … 1`: sólo ese caso, para correrlos de a uno
+        casos = [casos[int(sys.argv[1])]]
     for quien, mia, ruta, pasos in casos:
         res, errs = correr(pw, quien, mia, ruta, pasos)
         print('\n── %s en %s' % (quien, ruta))

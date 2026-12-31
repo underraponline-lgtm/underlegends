@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { limpio, norm, num, siglaDe } from './liga.js';
 import { razonesCrew } from './parati.js';
 import { Cara, DosToques } from './piezas.jsx';
-import { consejosCrew } from './crew_consejos.js';
+import { consejosCrew, sugeridosCrew } from './crew_consejos.js';
 import { aBase64, achicar } from './imagen.js';
 import { crewsAbiertas, notaTarjeta, ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
 import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, codigoEscudo, delNombre,
@@ -322,31 +322,6 @@ function ConsejosCrew({ xs, ir }) {
       {xs.length > 3 ? <button type="button" className="te-link" onClick={() => setTodos(!todos)}>{todos ? 'Ver menos' : 'Ver ' + (xs.length - 3) + ' más'}</button> : null}
     </div>
   );
-}
-
-// 🎯 A QUIÉN INVITAR (15/11/2026, Dlx: «mejores cómo la opción de invitar»): antes había que saber el nombre y escribirlo.
-// Sugiere a quien puede entrar —verificado (tiene la carta de Servidor, que llega al verificarse) y sin crew— y le
-// importa a la crew: de su servidor, de su país, que el que invita sigue, que jugó hace poco. El objeto vuelve a mirar
-// todo al invitar: esto sólo ordena
-export function sugeridosCrew(liga, c, mia, n = 6) {
-  // 🧑 `persona()` (18/11/2026): con `liga.T` solo, a quien invita desde más allá del #200 le quedaba `liga.yo`, que es la
-  // fila de quien mira y no siempre está (o no es la del Líder, como mod): sin servidor ni país, nadie «de tu servidor»
-  const yo = liga.persona(mia.de) || liga.yo || {};
-  const en = new Set((c.gente || []).map((g) => g[0]));
-  const inv = new Set((mia.invitados || []).map((x) => x.k));
-  const sigo = new Set(liga.sigue || []);
-  return Object.values(liga.T).filter((f) => f && f.k && f.k !== mia.de && !en.has(f.k) && !inv.has(f.k) && (f.c || []).includes('servidor') && !crewDe(f.k))
-    .map((f) => {
-      const dias = f.ult && f.ult[0] ? Math.max(0, Math.floor((liga.ahora - new Date(f.ult[0] + 'T16:00:00Z')) / DIA)) : 99;
-      const porque = [];
-      let p = 0;
-      if (yo.sv && f.sv === yo.sv) { p += 30; porque.push('de tu servidor'); }
-      if (yo.cc && f.cc === yo.cc) { p += 20; porque.push('de tu país'); }
-      if (sigo.has(f.k)) { p += 25; porque.push('lo sigues'); }
-      if (dias <= 7) { p += 20; porque.push(dias === 0 ? 'compitió hoy' : dias === 1 ? 'compitió ayer' : 'compitió hace ' + dias + ' días'); } else if (dias <= 21) p += 8;
-      p += Math.min(f.ev || 0, 20) / 2;
-      return { f, p, porque };
-    }).filter((x) => x.p >= 20).sort((a, b) => b.p - a.p).slice(0, n);
 }
 
 // 🔗 EL LINK, EN UN TOQUE (15/11/2026): copiar el de la crew (el que sirve «hasta que se llene»; si no hay, se arma) o

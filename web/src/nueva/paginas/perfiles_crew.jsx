@@ -19,11 +19,12 @@ import { paraAbrir } from '../../crew_semana.jsx';
 import { useModsEstado, useQuienMod } from '../../mods.js';
 import { CrewReclama } from '../../regreso.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
-import { Baldosa, EscudoCrew, Flecha, HUB, PartesComunidad, aspectoCrew, cls, copiar, enLetras, nombreCrew, portadaCrew, quieto } from './comunidad_util.jsx';
+import { Baldosa, EscudoCrew, Flecha, HUB, PartesComunidad, aspectoCrew, cls, enLetras, nombreCrew, portadaCrew, quieto } from './comunidad_util.jsx';
 import { Entra, vaDe } from './crews_lista.jsx';
 import { cierraEl } from './crews_hora.js';
 import { ManejarCrew } from './crews_manejar.jsx';
 import { textoCrew } from './crews_crear.jsx';
+import { ConEnlace, codigoPara, pasarEnlace } from './crews_invita.jsx';
 
 const DIA = 86400000;
 /** Las secciones de los ajustes de antes, en las pestañas de `ManejarCrew` */
@@ -198,6 +199,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
   const P = usePerfilesLiga();
   const { va, msg, setMsg, hacer } = useHacer();
   const [saliendo, setSaliendo] = useState(false);
+  const [cayo, setCayo] = useState(false);          // el enlace de invitación ya no sirve: se ofrece lo de siempre
   const xs = useMemo(() => armarCrews(liga, todas, mia, P), [liga, todas, mia, P]);
   const cs = liga.d.crews || [];
   const viva = crewViva(id) || (() => { const c = cs.find((o) => limpio(o.crew).toLowerCase() === limpio(id).toLowerCase()); return c ? crewViva(c.clave || c.crew) : null; })();
@@ -212,7 +214,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
     const t = setTimeout(() => setEsperaFin(true), 5000);
     return () => clearTimeout(t);
   }, [viva, todas]);
-  useEffect(() => { setSaliendo(false); setMsg(''); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setSaliendo(false); setCayo(false); setMsg(''); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const noEsta = !!todas && !!reintento.current && (todas !== reintento.current || esperaFin);
 
   const volver = (
@@ -242,13 +244,13 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
   // el enlace que ya tenga sin tope; si no, uno nuevo. Quien no puede invitar comparte la página de la crew
   const invitar = () => {
     if (manda) { const h = document.getElementById('inicio-nuevo'), el = h && h.shadowRoot && h.shadowRoot.getElementById('cmma'); if (el) el.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); return; }
-    const dicho = (ok) => setMsg(ok ? 'Copiado: el enlace para invitar.' : 'No se pudo copiar el enlace.');
-    if (!mia || mia.rol === 'miembro') { copiar(HUB + '/freestyle-rap/crew/' + encodeURIComponent(c.id)).then(dicho); return; }
+    if (!mia || mia.rol === 'miembro') { pasarEnlace(c, HUB + '/freestyle-rap/crew/' + encodeURIComponent(c.id)).then(setMsg); return; }
     const l = (mia.links || []).find((o) => !o.max);
-    if (l) { copiar(linkCrew(c.id, l.cod)).then(dicho); return; }
-    hacer('inv', { accion: 'link_crear', max: 0 }, '').then((j) => { if (j && j.cod) copiar(linkCrew(c.id, j.cod)).then(dicho); });
+    if (l) { pasarEnlace(c, linkCrew(c.id, l.cod)).then(setMsg); return; }
+    hacer('inv', { accion: 'link_crear', max: 0 }, '').then((j) => { if (j && j.cod) pasarEnlace(c, linkCrew(c.id, j.cod)).then(setMsg); });
   };
   const invi = x.mia && mia && (mia.inv || [])[0];
+  const cod = x.mia || cayo ? '' : codigoPara(c.id);
   const cuerpo = (
     <>
       <LaSemana liga={liga} x={x} T={T} yo={x.mia && mia ? mia.de : ''} />
@@ -261,7 +263,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
       <PartesComunidad en="crews" ir={ir} />
       {volver}
       <section className={cls('cm-c1', port ? 'pr' : as.clara && 'cl')} style={{ '--f': as.f, ...port }}><div className="an cm-cg">
-        <div className="cm-ce"><EscudoCrew logo={x.logo} nombre={c.nombre} sigla={c.sigla} /></div>
+        <div className={cls('cm-ce', (cod || x.invitado) && 'ch')}><EscudoCrew logo={x.logo} nombre={c.nombre} sigla={c.sigla} /></div>
         <div className="cm-ci2">
           {T ? <span className="cm-et ne" style={{ background: (T.colores || [])[x.tier], color: '#0b0b0d' }}>{T.nombres[x.tier]}</span> : null}
           <h1 className="gr">{nombreCrew(c)}</h1>
@@ -281,7 +283,8 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
                   {invi ? <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(invi.crew))}>Tienes una invitación</button> : null}
                 </>
               )
-            ) : <Entra x={x} mia={mia} dc={dc} ir={ir} adentro />}
+            ) : cod ? <ConEnlace x={x} mia={mia} dc={dc} ir={ir} cod={cod} alEntrar={setMsg} alCaer={(t) => { setCayo(true); setMsg(t); }} />
+              : <Entra x={x} mia={mia} dc={dc} ir={ir} adentro />}
             {comoMod && !x.mia && !enAj ? <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes')}>Manejarla como Mod</button> : null}
           </div>
           {msg ? <p className="cm-mu" role="status">{msg}</p> : null}

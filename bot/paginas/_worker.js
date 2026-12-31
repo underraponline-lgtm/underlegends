@@ -1178,12 +1178,14 @@ async function vistaCrew(req, env, id, url) {
   id = c.id;
   const nombre = String(c.nombre || id).trim();
   const n = (c.gente || []).length;
+  // 📨 `/c/<código>` es una invitación y se dice (31/12/2026): lo abre gente que no nos conoce, desde un chat
+  const invita = /^\/c\//.test(url.pathname);
   const desc = (c.desc ? String(c.desc).trim().slice(0, 160) + ' · ' : '') + n + (n === 1 ? ' integrante' : ' integrantes')
-    + (c.sigla ? ' · ' + String(c.sigla).toUpperCase() : '') + ' · una crew de la Liga Global de Freestyle.';
+    + (c.sigla ? ' · ' + String(c.sigla).toUpperCase() : '') + ' · Una crew para competir en rap por voz, gratis y desde cualquier país.';
   // 🖼️ la miniatura armada por el ciclo (`bot/og_links.py`: logo, nombre, sigla y cuántos son), si ya está; si no, el logo
   const og = await hayOg('crew', slugOg(id));
   const img = og || (R2_CREWS.test(String(c.logo || '')) ? String(c.logo) : url.origin + '/og/p/crews.png');
-  return conVista(req, env, url, { tab: nombre + ' · Liga Global de Freestyle', titulo: nombre + ' · crew de la Liga Global', desc, img,
+  return conVista(req, env, url, { tab: nombre + ' · Liga Global de Freestyle', titulo: invita ? 'Únete a ' + nombre + ', crew de la Liga Global' : nombre + ' · crew de la Liga Global', desc, img,
     alt: og ? nombre + ', una crew de la Liga Global de Freestyle' : 'El logo de ' + nombre,
     can: WEB + '/freestyle-rap/crew/' + encodeURIComponent(id) });
 }

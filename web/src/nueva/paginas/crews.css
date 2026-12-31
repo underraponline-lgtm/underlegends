@@ -129,7 +129,7 @@
 @media(max-width:1000px){.cm-cj{grid-template-columns:1fr}}
 @media(max-width:1000px){.cm-cj li{grid-template-rows:auto auto auto}}
 @media(max-width:740px){.cm-cg{grid-template-columns:1fr;gap:16px}}
-@media(max-width:740px){.cm-ce{height:200px;width:200px}}
+@media(max-width:740px){.cm-ce{height:200px;width:200px}.cm-ce.ch{height:124px;width:124px}}
 @media(max-width:740px){.cm-ci2 p{font-size:18px}}
 @media(max-width:740px){.cm-mz{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}}
 @media(max-width:740px){.cm-tb a{grid-template-columns:34px 54px minmax(0,1fr) auto;gap:11px;min-height:82px;grid-template-areas:"p t n u" "p t b b";row-gap:0;padding:8px 0}}
@@ -360,7 +360,7 @@
 @media(max-width:740px){#cmm .bt:not(.nv-bt-ch){font-size:34px;min-height:66px;padding:0 34px 0 36px}}
 .cm-pq2>*>span:last-child{overflow-wrap:normal}
 /* el botón de tu crew en una sola línea: partido en dos, su flecha quedaba debajo de los flotantes */
-@media(max-width:740px){.cm-ci2 .cm-bo .bt{white-space:nowrap;font-size:min(7.2vw,28px);max-width:100%}}
+@media(max-width:740px){#cmm .cm-ci2 .cm-bo .bt{white-space:nowrap;font-size:min(7.2vw,28px);max-width:100%;padding-inline:clamp(12px,5vw,24px)}}
 /* «Consejos y rangos» de Manejar la crew (30/12/2026): lo que decían los ajustes de antes */
 .cm-aj .pn .cm-tp{list-style:none;width:100%;border-top:3px solid #0b0b0d}
 .cm-aj .pn .cm-tp li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #b9b9bd}
@@ -370,3 +370,16 @@
 .cm-aj .pn .cm-rgs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 20px;padding:11px 0;border-bottom:1px solid #b9b9bd;font-size:17px;line-height:1.35}
 .cm-aj .pn .cm-rgs dt{font-weight:800}.cm-aj .pn .cm-rgs dd{margin:0}
 @media(max-width:740px){.cm-aj .pn .cm-rgs div{grid-template-columns:1fr}}
+/* 🔗 invitar por su nombre (crews_invita.jsx) */
+.cm-pn{display:grid;gap:10px;width:min(100%,560px);margin-top:8px;padding-top:18px;border-top:3px solid #0b0b0d}
+.cm-aj .pn .cm-pn label{font-size:20px}
+.cm-pn input{width:100%;height:54px;border:3px solid #0b0b0d;background:#fff;color:#111;font:700 18px Archivo,sans-serif;padding:0 16px;border-radius:0}
+.cm-pn input::placeholder{color:#5c5c5c;opacity:1}
+.cm-pn .l>div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:68px;border-bottom:1px solid #c9c9cf}
+.cm-pn .l .cm-c{width:48px;height:48px}
+.cm-pn .l b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.cm-pn .l small{display:block;font-size:16px;line-height:1.3;color:#55555e}
+.cm-pn .l small i{font-style:normal}.cm-pn .l small::first-letter{text-transform:uppercase}
+.cm-pn .l .iv{display:grid;place-items:center;height:48px;padding:0 18px;background:#0b0b0d;color:#fff;font-weight:900;font-size:17px}.cm-pn .l .iv:disabled{opacity:.5}
+@media(max-width:740px){.cm-pn .l small i{display:none}.cm-pn .l .iv{padding:0 14px}}
+.cm-pn .l em{font-style:normal;font-weight:800}.cm-pn .l .lk{min-height:44px}
+.cm-ci2 .cm-bo .ll{flex-basis:100%;max-width:52ch}

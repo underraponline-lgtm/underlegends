@@ -31,6 +31,9 @@ export function useElegidos() {
   return m;
 }
 
+/** El que se dice de alguien: el que eligió; si dijo que ninguno, ninguno; y si nunca eligió, `sv` (donde más compite) */
+export const svDicho = (m, k, sv) => (k && m && Object.prototype.hasOwnProperty.call(m, k) ? m[k] : sv || '');
+
 /** El servidor que eligió `k`, si es uno de la Liga; si no eligió, ''. */
 export const svElegido = (liga, m, k) => {
   const s = k && m ? m[k] : '';
