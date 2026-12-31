@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T04:32:45Z",
+ "t": "2026-12-31T04:54:18Z",
  "sv": {
   "SR": {
    "filas": [
@@ -456,8 +456,8 @@
     [
      "Park Ji Sung",
      "cl",
-     17470,
-     2850,
+     17770,
+     3150,
      "Oasis"
     ],
     [
@@ -491,15 +491,15 @@
     [
      "SIX",
      "ar",
-     7140,
-     510,
+     7365,
+     735,
      "Six"
     ],
     [
      "verc",
      "cl",
-     6475,
-     0,
+     6775,
+     300,
      "Verc"
     ],
     [
@@ -559,6 +559,13 @@
      "Abyssus"
     ],
     [
+     "Mr still ballin",
+     "no",
+     4085,
+     1035,
+     "Over"
+    ],
+    [
      "PRRR",
      "ao",
      3980,
@@ -566,11 +573,11 @@
      "Hassan"
     ],
     [
-     "Mr still ballin",
-     "no",
-     3860,
-     810,
-     "Over"
+     "Guess",
+     "ar",
+     3790,
+     225,
+     "Guess"
     ],
     [
      "Molusco",
@@ -585,13 +592,6 @@
      3620,
      240,
      ""
-    ],
-    [
-     "Guess",
-     "ar",
-     3565,
-     0,
-     "Guess"
     ],
     [
      "agus",
@@ -650,6 +650,13 @@
      "Andres"
     ],
     [
+     "Trrrr",
+     "jm",
+     2635,
+     300,
+     "BNA"
+    ],
+    [
      "Bloody Kramer",
      "ve",
      2545,
@@ -662,13 +669,6 @@
      2495,
      0,
      "Velatz"
-    ],
-    [
-     "Trrrr",
-     "jm",
-     2335,
-     0,
-     "BNA"
     ],
     [
      "tenor",
@@ -923,6 +923,13 @@
      "JVO"
     ],
     [
+     "Prosu",
+     "co",
+     735,
+     335,
+     "Prosu"
+    ],
+    [
      "Camila",
      "ve",
      705,
@@ -1040,13 +1047,6 @@
      510,
      0,
      "Miniboy"
-    ],
-    [
-     "Prosu",
-     "co",
-     510,
-     110,
-     "Prosu"
     ],
     [
      "Richard",
@@ -2439,6 +2439,50 @@
        "Deuxs",
        "Tercero",
        110
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "mesi",
+     "dia": "2026-12-31",
+     "rango": "plata i",
+     "puntos": [
+      [
+       "Oasis",
+       "Campeón",
+       300
+      ],
+      [
+       "BNA",
+       "Campeón",
+       300
+      ],
+      [
+       "Verc",
+       "Campeón",
+       300
+      ],
+      [
+       "Guess",
+       "Subcampeón",
+       225
+      ],
+      [
+       "Over",
+       "Subcampeón",
+       225
+      ],
+      [
+       "Six",
+       "Subcampeón",
+       225
+      ],
+      [
+       "Prosu",
+       "Subcampeón",
+       225
       ]
      ],
      "fuera": []
