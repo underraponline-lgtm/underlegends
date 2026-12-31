@@ -8,7 +8,7 @@ import { hora, limpio, num, utc } from '../../liga.js';
 import { dondeEstoy, nombreDe, nombreLiga, todasLasLigas, useCompetencias } from '../../competencias_datos.js';
 import { Boton } from '../piezas.jsx';
 import Acordar, { AcordarLink } from './ligas_acordar.jsx';
-import { Car, Faq, Flechas, aPerfil, cap, cierraEl as cierra, coma, diaDe, enPalabras, escenaLg, fondoH, ju, ordinal, pl, useFila } from './ligas_util.jsx';
+import { Car, Faq, Flechas, aPerfil, bajarA, cap, cierraEl as cierra, coma, diaDe, enPalabras, escenaLg, fondoH, ju, ordinal, pl, useFila } from './ligas_util.jsx';
 
 const pct = (p) => Math.round((p || 0) * 100);
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.93) 0 38%,rgba(3,3,4,.35)),linear-gradient(0deg,#030304 1%,transparent 40%)';
@@ -151,7 +151,8 @@ export default function Competencias({ liga, sub }) {
     ['r', String(((listas.r[0] || { r: [{ p: [] }] }).r[0].p.length * 2) || ''), 'La Rapid', 'Ocho de tu nivel. Tres batallas y eres campeón.', M.rapid ? num(M.rapid) + ' para el campeón' : ''],
   ].filter((p) => listas[p[0]].length);
   const nomOp = (k, x) => (k === 'l' ? nombreLiga(C, x) + (mias.includes(x) ? ', estás aquí' : '') : (k === 'c' ? 'Copa ' : 'Rapid ') + x.id + (x.id === mio[k] ? ', estás aquí' : ''));
-  const irGrupo = (id) => { setCual('l'); setSel((s) => Object.assign({}, s, { l: id })); };
+  // la tabla está más arriba: sin llevarte, tocar un grupo no se notaba (31/12/2026)
+  const irGrupo = (e, id) => { const raiz = e.currentTarget.getRootNode(); setCual('l'); setSel((s) => Object.assign({}, s, { l: id })); setTimeout(() => bajarA(raiz, 'cp'), 60); };
   const minis = (C.mini || []).filter((x) => (MINIS[x.id] && (x.t || []).length) || x.id === 'revancha');
   // los jurados con mejor nota, como hoy (la nota sale sólo con suficientes votos); a igual nota, el que más votó.
   // ⚠️ No por «votó como la mayoría»: quien vota solo coincide siempre, y la lista daba 100 de 100 a todos
@@ -241,7 +242,7 @@ export default function Competencias({ liga, sub }) {
           </div>
           <ul className="lg-ro" ref={fGr}>
             {todas.filter((g) => (g.t || []).length).map((g) => (
-              <li key={g.id}><button type="button" onClick={() => irGrupo(g.id)}><Car k={g.t[0][0]} n={N(g.t[0][0])} z={72} />
+              <li key={g.id}><button type="button" onClick={(e) => irGrupo(e, g.id)}><Car k={g.t[0][0]} n={N(g.t[0][0])} z={72} />
                 <span><small>{nombreLiga(C, g)}</small><b>{N(g.t[0][0])}</b><small>{g.t[0][3]} puntos</small></span></button></li>
             ))}
           </ul>
