@@ -207,6 +207,9 @@ export async function rutaObjeto(o, ruta, d, ahora = Date.now()) {
 }
 export function olvidar(o, quien) {
   for (const t of TABLAS_QUIEN) o.sql.exec('DELETE FROM ' + t + ' WHERE quien = ?', String(quien));
+  // 🤝 las batallas que se armaron quedan (se cuentan), sin su ID ni su nombre (31/12/2026: no estaban)
+  o.sql.exec("UPDATE busco SET a = '', na = '' WHERE a = ?", String(quien));
+  o.sql.exec("UPDATE busco SET b = '', nb = '' WHERE b = ?", String(quien));
 }
 
 // ═══ ⚡ EN EL WORKER ═══════════════════════════════════════════════════════════════════════════════════════════════

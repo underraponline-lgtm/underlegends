@@ -18657,6 +18657,7 @@ export class Avisos {
     // tarea no las vuelva a subir (`imgListo()` le devuelve qué borrar). Las de R2 las borra el Worker
     try { this.imgOlvidar(typeof d.clave === 'string' ? d.clave.slice(0, 100) : '', String(d.quien)); } catch (e) { /* sigue con lo demás */ }
     try { this.sql.exec("UPDATE crew_miembros SET quien = '' WHERE quien = ?", String(d.quien)); } catch (e) { /* sin crews */ }
+    try { this.sql.exec("UPDATE crews SET por = '' WHERE por = ?", String(d.quien)); } catch (e) { /* sin crews */ }
     // 🛍️ y lo suyo de la Tienda: lo que compró, lo que se puso, su lista y sus regalos (bot/tienda.js)
     try { TI.tiendaOlvidar(this, String(d.quien)); } catch (e) { /* sin tienda */ }
     const r = this.sql.exec("UPDATE subs SET quien = '' WHERE quien = ?", String(d.quien));
@@ -18702,6 +18703,15 @@ export class Avisos {
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    // 🎮🐉📋⚔️ y lo que contestó en los juegos de ULAYA, el drop salvaje que reclamó, sus tareas de la Directiva, los días que entró al panel
+    // de socios y sus batallas libres por jugar (31/12/2026: lo encontró bot/olvidar_todo_prueba.mjs, que mira TODAS las tablas)
+    try { JU.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    for (const [t, c] of [['drop_chat', 'quien'], ['dir_tarea', 'por']]) { try { this.sql.exec(`UPDATE ${t} SET ${c} = '' WHERE ${c} = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
+    for (const t of ['dir_tarea', 'socio_vistas']) { try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
+    if (d.clave && typeof d.clave === 'string') {
+      const suya = d.clave.slice(0, 100);
+      try { this.sql.exec("DELETE FROM libres WHERE estado = 'pend' AND (a = ? OR b = ?)", suya, suya); } catch (e) { /* sin la tabla */ }
+    }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
@@ -27406,7 +27416,10 @@ export class Avisos {
       this.sql.exec('DELETE FROM img_msj WHERE k = ?', k);
       this.sql.exec('INSERT OR REPLACE INTO img_olvido (k, t) VALUES (?, ?)', k, Date.now());
     }
-    if (quien) this.sql.exec('DELETE FROM img_msj WHERE dueno = ?', String(quien));
+    if (quien) {
+      this.sql.exec('DELETE FROM img_msj WHERE dueno = ?', String(quien));
+      this.sql.exec("UPDATE img_cola SET por = '' WHERE por = ?", String(quien));
+    }
   }
 
   /** ⚡ `bot/redibujo.py` subió esas cartas: les cambia la versión (`vr`, que /card y la página ponen en la URL). Y

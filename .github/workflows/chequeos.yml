@@ -122,6 +122,8 @@ jobs:
           node bot/jurado_prueba.mjs
           # 🗑️ quien pidió salir (19/12/2026): lo que escribió no queda ni se vuelve a guardar. Los archivos, `bot/bajas.py --auto`
           node bot/bajas_prueba.mjs
+          # 🗑️ y tabla por tabla: su ID no queda en ninguna sin un porqué (31/12/2026)
+          node bot/olvidar_todo_prueba.mjs
           # 🛡️ el anti-raid: lo de DDF se avisa, una vez, y nunca actúa solo
           node bot/antiraid_prueba.mjs
           # 🏟️ el lector de las batallas de liga en vivo: los mismos casos que el `--auto` de bot/ligas.py
