@@ -605,7 +605,7 @@ export function crewVencer(o, ahora = Date.now()) {
     const lideres = filas(o, "SELECT k FROM crew_miembros WHERE crew = ? AND rol IN ('lider','colider') AND pend = 0", c.id).map((x) => x.k);
     for (const x of lideres) {
       avisar(o, x, 'crew-pend:' + c.id, '⏳ ' + r.n + (r.n === 1 ? ' de ' + c.nombre + ' sale' : ' de ' + c.nombre + ' salen') + ' el ' + dia,
-        'Todavía no se verificaron en DRA: ' + quienes.join(', ') + (r.n > quienes.length ? ' y más' : '') + '. Pasales el link para verificarse.',
+        'Todavía no se verificaron en DRA: ' + quienes.join(', ') + (r.n > quienes.length ? ' y más' : '') + '. Pásales el link para verificarse.',
         '#/crew/' + encodeURIComponent(c.id));
     }
   }
@@ -879,14 +879,15 @@ function crewCarta(o, c, d, yo, por, ahora) {
  *  `carta_pend_t`; si mientras se miraba el Líder mandó otra, `cambio`. */
 function revisarCarta(o, c, d, ahora) {
   const lid = fila(o, "SELECT k FROM crew_miembros WHERE crew = ? AND rol = 'lider'", c.id);
-  const url = '#/crew/' + encodeURIComponent(c.id);
+  // el aviso abre donde se hace lo que dice: el editor, para arreglarla; el Inventario, para elegirla. La página de la crew no la muestra
+  const editor = '#/crew/' + encodeURIComponent(c.id) + '/ajustes/tarjeta', inv = '#/inventario';
   const motivo = String(d.motivo || '').replace(/\s+/g, ' ').trim().slice(0, 120);
   if (d.quitar === true) {
     if (!c.carta) return mal('cambio', 409);
     // vuelve al borrador para arreglarla, y sin la espera: quitarla no fue decisión del Líder
     o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta ELSE carta_borr END, carta = '', carta_t = 0, carta_falta_t = 0, carta_apagada = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
     anotar(o, c.id, 'carta_quitada', motivo, 'dueño');
-    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Quitamos la tarjeta de ' + c.nombre, (motivo ? motivo + '. ' : '') + 'Puedes arreglarla y mandarla de nuevo.', url);
+    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Quitamos la tarjeta de ' + c.nombre, (motivo ? motivo + '. ' : '') + 'Puedes arreglarla y mandarla de nuevo.', editor);
     return { ok: true };
   }
   // apagada no se aprueba ni se contesta: avisaría de algo que nadie puede ver
@@ -896,15 +897,15 @@ function revisarCarta(o, c, d, ahora) {
     if (!motivo) return mal('motivo');
     o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta_pend ELSE carta_borr END, carta_pend = '', carta_pend_t = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
     anotar(o, c.id, 'carta_no', motivo, 'dueño');
-    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Falta un arreglo en la tarjeta de ' + c.nombre, motivo + '. Cámbiala y mándala de nuevo: no gasta tu cambio del mes.', url);
+    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Falta un arreglo en la tarjeta de ' + c.nombre, motivo + '. Cámbiala y mándala de nuevo: no gasta tu cambio del mes.', editor);
     return { ok: true };
   }
   const primera = !c.carta;
   o.sql.exec("UPDATE crews SET carta = carta_pend, carta_t = ?, carta_pend = '', carta_pend_t = 0, carta_motivo = '', t = ? WHERE id = ?", ahora, ahora, c.id);
   anotar(o, c.id, 'carta_si', '', 'dueño');
   for (const g of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
-    if (primera) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 ' + c.nombre + ' estrenó su tarjeta', 'La ganaron entre todos: ya tienes la tuya, con tu foto y tu nombre.', url);
-    else if (lid && g.k === lid.k) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 La tarjeta nueva de ' + c.nombre + ' ya se ve', 'La aprobamos: cada quien la tiene con su foto.', url);
+    if (primera) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 ' + c.nombre + ' estrenó su tarjeta', 'La ganaron entre todos. Para usar la tuya, con tu foto y tu nombre, toca «De mi crew» en tu Inventario.', inv);
+    else if (lid && g.k === lid.k) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 La tarjeta nueva de ' + c.nombre + ' ya se ve', 'La aprobamos: quien usa la de la crew ya tiene la nueva, con su foto.', inv);
   }
   return { ok: true };
 }
@@ -1077,7 +1078,7 @@ export function crewAccion(o, d) {
     if (cuantos(o, cc.id) >= CREW_MAX) return mal('llena', 409, { max: CREW_MAX });
     if (!o.cuentaCambio(quien, 'crew-pedir', 10)) return mal('espera_dia', 429);
     o.sql.exec('INSERT OR REPLACE INTO crew_ped (crew, k, quien, t) VALUES (?, ?, ?, ?)', cc.id, k, quien, ahora);
-    for (const m of mandan(o, cc.id)) avisar(o, m, 'crew-ped:' + cc.id + ':' + k, nombreDe(o, k) + ' pidió entrar a ' + cc.nombre, 'Aceptalo o no desde la página de la crew.', '#/crew/' + encodeURIComponent(cc.id));
+    for (const m of mandan(o, cc.id)) avisar(o, m, 'crew-ped:' + cc.id + ':' + k, nombreDe(o, k) + ' pidió entrar a ' + cc.nombre, 'Acéptalo o no desde la página de la crew.', '#/crew/' + encodeURIComponent(cc.id));
     return { ok: true, pedido: true };
   }
   if (a === 'cancelar_pedido') {

@@ -198,7 +198,7 @@ else {
   const sql = { exec(q, ...ps) { const st = db.prepare(String(q).trim()); if (/^\s*(SELECT|WITH)/i.test(q)) { const r = st.all(...ps); return { toArray: () => r }; } st.run(...ps); return { toArray: () => [] }; } };
   const campana = [], estado = {};
   const o = { sql, state: { storage: { transactionSync: (f) => f() } }, ajustes: () => ({}), leer: (k) => estado[k] || null, guardar: (k, v) => { estado[k] = v; }, cuentaCambio: () => true, saldo: () => 9000,
-    aBandeja: (quien, clave, tipo, titulo, cuerpo) => campana.push({ quien, titulo, cuerpo }) };
+    aBandeja: (quien, clave, tipo, titulo, cuerpo, url) => campana.push({ quien, titulo, cuerpo, url }) };
   db.exec('CREATE TABLE tienda (id TEXT PRIMARY KEY, ref INTEGER, quien TEXT, monto INTEGER, t INTEGER)');
   db.exec('CREATE TABLE servidor (quien TEXT, temporada TEXT, sv TEXT, de TEXT, t INTEGER, fijo INTEGER)');
   db.exec('CREATE TABLE sigue (quien TEXT, a TEXT, t INTEGER, de TEXT)');
@@ -243,6 +243,7 @@ else {
   ok(yo(1, 'ana', { accion: 'carta_enviar' }).ok && yo(1, 'ana', { accion: 'carta_retirar' }).ok && !CW.crewCartasDueno(o).length && yo(1, 'ana', { accion: 'carta_enviar' }).ok, 'se puede retirar y volver a mandar: un arreglo no gasta el cambio');
   campana.length = 0;
   ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: CW.crewCartasDueno(o)[0].v, si: true }).ok && pub().carta.efecto === 'brillo' && campana.length === 5, 'aprobada: se ve, y se entera toda la crew');
+  ok(campana.every((x) => x.url === '#/inventario' && x.cuerpo.includes('«De mi crew»')), 'y el aviso lleva al Inventario, que es donde cada quien la elige');
   ok(yo(1, 'ana', { accion: 'carta_enviar', carta: base }).error === 'carta_espera', 'cambiarla, una vez cada 30 días');
   // cuál muestra cada uno en el lugar de su Temporada
   const usa = (n, k, si) => yo(n, k, CW.validarCrew({ accion: 'carta_usar', si }));
