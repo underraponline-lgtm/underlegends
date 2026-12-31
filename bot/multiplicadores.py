@@ -837,6 +837,42 @@ def sortear_metas(svs, ini, eventos):
     return out
 
 
+def cazador_de(semana, mw):
+    """🎯 El que más cobró en el Most Wanted de esa semana: `[nombre, puntos]` o `None`.
+
+    🔴 SE MIRA TAMBIÉN LA LISTA QUE SIGUE EN `actual` (31/12/2026). Los premios se sacan al cerrar la semana, y en ese
+    momento `most_wanted.py` todavía no pasó la lista al historial: corre después. Con la lista de un día se perdía uno
+    de siete; desde que es de una semana (12/10/2026) se perdía entera, y once semanas seguidas salieron sin cazador."""
+    ini, fin, cobro = _de_iso(semana['inicio']), _de_iso(semana['fin']), {}
+    listas = list((mw or {}).get('historial') or [])
+    actual = (mw or {}).get('actual') or {}
+    if actual.get('inicio') and actual['inicio'] not in {x.get('inicio') for x in listas}:
+        listas.append(actual)
+    for per in listas:
+        if per.get('inicio') and ini <= _de_iso(per['inicio']) < fin:
+            for b in per.get('buscados') or []:
+                for y in ((b.get('caza') or {}).get('por') or []):
+                    cobro[y['n']] = cobro.get(y['n'], 0) + (y.get('cobra') or 0)
+    if not cobro:
+        return None
+    q = max(cobro, key=lambda x: (cobro[x], x))
+    return [q, cobro[q]]
+
+
+def completar_cazadores(semanas, mw, ahora=None):
+    """🎯 El cazador de las semanas que ya cerraron y salieron sin él. El primer día se corrige también el que salió con la
+    lista a medio cerrar; después, lo anunciado queda: a nadie se le saca un reconocimiento ya publicado. Los demás
+    premios no se tocan. Devuelve cuántas cambió."""
+    n, ahora = 0, ahora or dt.datetime.now(dt.timezone.utc)
+    for s in semanas or []:
+        ps = s.get('premios_semana')
+        caz = cazador_de(s, mw) if ps else None
+        if caz and ps.get('cazador') != caz and (not ps.get('cazador') or ahora - _de_iso(s['fin']) < dt.timedelta(days=1)):
+            ps['cazador'] = caz
+            n += 1
+    return n
+
+
 def premios_semana(semana, eventos, vistos=None, mw=None, d=None):
     """Los premios de una semana cerrada: `{'figura', 'revelacion', 'cazador', 'servidor'}`.
 
@@ -863,15 +899,9 @@ def premios_semana(semana, eventos, vistos=None, mw=None, d=None):
     if nuevos:
         k = max(nuevos, key=lambda x: (nuevos[x], x))
         out['revelacion'] = [nombre[k], int(round(nuevos[k]))]
-    cobro = {}
-    for per in (mw or {}).get('historial') or []:
-        if per.get('inicio') and ini <= _de_iso(per['inicio']) < fin:
-            for b in per.get('buscados') or []:
-                for y in ((b.get('caza') or {}).get('por') or []):
-                    cobro[y['n']] = cobro.get(y['n'], 0) + (y.get('cobra') or 0)
-    if cobro:
-        q = max(cobro, key=lambda x: (cobro[x], x))
-        out['cazador'] = [q, cobro[q]]
+    caz = cazador_de(semana, mw)
+    if caz:
+        out['cazador'] = caz
     g = gente_de(ini, fin, eventos)
     if g:
         sv = max(g, key=lambda x: (len(g[x]), x))
@@ -1207,6 +1237,15 @@ def correr(ahora=None, aplicar=False, d=None, eventos=None, org_de=None, vistos=
                 rec['sv'][sv] = min(TECHO, rec['sv'][sv] * SEMILLERO_X)
                 rec.setdefault('premios', {}).setdefault(sv, []).append('semillero')
         semanas.append(rec)
+    # 🎯 el cazador de las semanas cerradas, con la lista ya terminada (sólo en una corrida de verdad)
+    if eventos is None:
+        try:
+            import most_wanted as _MW
+            nc = completar_cazadores(semanas, _MW.leer(), ahora)
+            if nc:
+                print('   🎯 el cazador de la semana, completado en %d semana(s)' % nc)
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude completar los cazadores de la semana: %s' % str(e)[:80])
     # el organizador de la semana en curso, en vivo: la página muestra cómo va
     cur = next((s for s in semanas if s.get('id') == pid), None)
     # ⚙️ EL MULTIPLICADOR A MANO (el Dashboard): sólo en una corrida de verdad, como los duelos
@@ -1493,6 +1532,21 @@ def _self_check():
        and pr.get('cazador') == ['Bea', 9000] and pr.get('servidor') == ['SR', 3],
        'la figura (Ana: 5.000 + 2.000 con «Vuelve» ×1,5), la revelación (Cid, debutó), el cazador (Bea) '
        'y el servidor (SR, 3 personas)  %s' % pr)
+
+    # 🎯 el cazador, con la lista todavía en `actual` al cerrar, y completado cuando pasa al historial
+    _s = {'inicio': _iso(en(10, 12, 11)), 'fin': _iso(en(10, 19, 11)), 'sv': {}}
+    _l = {'inicio': _iso(en(10, 12, 11)), 'buscados': [{'caza': {'por': [{'n': 'Bea', 'cobra': 9000}]}}]}
+    _l2 = dict(_l, buscados=_l['buscados'] + [{'caza': {'por': [{'n': 'Cid', 'cobra': 9500}]}}])
+    _otra = {'inicio': _iso(en(10, 19, 11)), 'buscados': [{'caza': {'por': [{'n': 'Dan', 'cobra': 99000}]}}]}
+    _w = [dict(_s, premios_semana={'figura': ['Ana', 1]}), dict(_s, id='sin cerrar')]
+    ok(cazador_de(_s, {'actual': _l}) == ['Bea', 9000] and cazador_de(_s, {'actual': _otra}) is None
+       and cazador_de(_s, {'historial': [_l2], 'actual': _l}) == ['Cid', 9500]
+       and [completar_cazadores(_w, {'actual': _l}, en(10, 19, 12)),
+            completar_cazadores(_w, {'historial': [_l2], 'actual': _otra}, en(10, 19, 12)),
+            completar_cazadores(_w, {'historial': [_l2], 'actual': _otra}, en(10, 19, 12)),
+            completar_cazadores(_w, {'historial': [_l]}, en(10, 25, 12))] == [1, 1, 0, 0]
+       and _w[0]['premios_semana'] == {'figura': ['Ana', 1], 'cazador': ['Cid', 9500]} and 'premios_semana' not in _w[1],
+       'el cazador sale aunque la lista siga en curso, el primer día queda el de la lista terminada, y después no se cambia')
 
     # los Clásicos: el tercer cruce, o más, con los ganados de antes
     rv = [[1, '2026-10-13T00:00:00Z', 'Ana', 'Bea', 'Ana', 't1'],
