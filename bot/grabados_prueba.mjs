@@ -337,6 +337,22 @@ if (!DatabaseSync) {
   ok((await pedirO('mis-batallas', { quien: 'x', no: true })).error, '🙈 sin una cuenta de verdad: no');
   ok((await pedirO('mis-batallas', { quien: de, no: false })).no === false && !(await listaNo()).ids.length, '🙈 apagado: vuelve todo');
 
+  // 🏆📻 la mejor batalla de cada evento, en la radio (31/12/2026)
+  {
+    const reg = Object.assign({}, CASOS.registro, { batallas: CASOS.registro.batallas.map((b) => Object.assign({}, b, { dur: 200 })), radio: [2, 1, 'x', 9] });
+    const suena = () => (o.leer(GR.BATALLAS) || []).map((b) => b.i).join(), una = (k) => 'g' + reg.ll + '-' + k, otro = (k, no) => reg.batallas[k].ids.find((i) => !reg.batallas[no].ids.includes(i));
+    const p = await pedirO('grabados-registrar', reg);
+    ok(p.radio === 1 && suena() === una(2) && o.leer(GR.BATALLAS)[0].s === 200, 'la radio: la primera del orden que mandó el motor', suena());
+    await pedirO('mis-batallas', { quien: otro(1, 0), no: true });
+    ok(suena() === una(1), 'si quien rapeó pidió que no se publique, va la que sigue', suena());
+    await pedirO('mis-batallas', { quien: otro(0, 1), no: true });
+    ok(suena() === '', 'y si no queda ninguna, ese evento no suena', suena());
+    await pedirO('mis-batallas', { quien: otro(1, 0), no: false }); await pedirO('mis-batallas', { quien: otro(0, 1), no: false });
+    ok(suena() === una(2), 'al volver atrás, vuelve', suena());
+    ok((await pedirO('grabados-radio', { orden: { [reg.ev]: [1], 'no-esta': [1] } })).con_orden === 1 && suena() === una(1), 'el orden de los eventos de antes, y sólo de los que están', suena());
+    await pedirO('grabados-registrar', CASOS.registro);
+  }
+
   // olvidarme y mudar la cuenta
   for (const b of CASOS.registro.batallas) for (const q of ['entera', 'previa', 'det', 'detp']) if (b[q]) await CARTAS.put(b[q].k, new Uint8Array(10));
   await pedirO('grabados-registrar', CASOS.registro);

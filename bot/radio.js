@@ -4,13 +4,19 @@
 // reloj, `(ahora - ep) módulo lo que dura la lista`. Los audios los sirve R2 directo. Al Worker le cuesta una lectura por minuto y ciudad.
 // ⚠️ EL RELOJ DE CADA APARATO MIENTE: la respuesta lleva `x-lg-ahora` (bot/paginas/_worker.js) y la página cuenta desde ahí.
 // ⚠️ Quitar una pista o saltarla mueve el punto de partida para que los demás sigan en el mismo segundo de lo que oían (`seguir()`).
+// 🏆 EN «RIMAS» TAMBIÉN SUENA LA MEJOR BATALLA DE CADA EVENTO, entera (31/12/2026): se elige y se guarda en bot/grabados.js.
 // ⚠️ APAGADA DE FÁBRICA. La lista va en KV (`radio`, la sube bot/radio.py) y la carpeta de R2 sale del token: mientras esté apagada no la
 // dice nadie. Quien pida que su música salga, sale: `quitar`.
 export const ESTADO = 'radio';                     // `{on, ep: {canal: ms}, fuera: [id]}`
 export const KV = 'radio';                         // `{v, canciones: [[id, título, de quién, segundos]], beats, rimas}`
+import { BATALLAS, RUTA_AUDIO, sellar } from './grabados.js';
 export const CANALES = ['canciones', 'beats', 'rimas'];
 // el primer punto de partida: cualquiera sirve, mientras sea el mismo para todos
 export const EP0 = Date.parse('2026-12-27T05:00:00Z');
+/** 🏆 Los segundos de silencio antes de cada batalla: la página presenta la batalla ahí (`AIRE` de web/src/nueva/radio.jsx) */
+export const AIRE = 4;
+/** Cuánto antes de que suene se da el enlace de una batalla */
+const PRONTO = 1500;
 const mod = (a, b) => ((a % b) + b) % b;
 
 /** Qué suena en `lista` a esa hora: `{n, id, va}` (en qué segundo va), o `null` si no hay nada */
@@ -53,6 +59,15 @@ export function mezcla(L, n = 1) {
   }
   return out;
 }
+/** 🏆 Las batallas enteras, repartidas parejo entre las rimas cortas (31/12/2026, Dlx: «la mejor por evento»): con tres rimas o más en el
+ *  medio. `B`: `[{i, t, q, s, l, a}]` de `radioBatallas()` (bot/grabados.js); la quinta casilla 'g' dice que el audio va sellado, no en la carpeta */
+export function reparte(L, B) {
+  const n = Math.min(B.length, L.length ? Math.floor(L.length / 3) : B.length), out = [];
+  if (!n) return L;
+  const p = L.length / n;
+  for (let i = 0; i < n; i += 1) out.push([B[i].i, B[i].t, B[i].q, B[i].s + AIRE, 'g', B[i].l], ...L.slice(Math.round(i * p), Math.round((i + 1) * p)));
+  return out;
+}
 /** 🎚️ Lo que suena de verdad en cada canal: la lista de KV más lo que se decidió en el Dashboard (sumadas, cambiadas de canal, quitadas y cuántas
  *  seguidas de la misma persona). Una que cambió de canal lleva en `x[4]` la carpeta donde está su audio: el archivo no se mueve */
 export function listas(T, e) {
@@ -63,16 +78,18 @@ export function listas(T, e) {
     out[va].push(va === c ? x : x.concat([c]));
   }));
   const tocada = (c) => n > 1 || out[c].length !== T[c].filter((x) => !fuera.includes(x[0])).length || out[c].some((x) => x[4]) || suma.some((x) => x[4] === c);
-  return Object.fromEntries(CANALES.map((c) => [c, c !== 'rimas' && tocada(c) ? mezcla(out[c], n) : out[c]]));
+  const B = (e.batallas || []).filter((b) => !fuera.includes(b.i));
+  return Object.fromEntries(CANALES.map((c) => [c, c === 'rimas' ? reparte(out[c], B) : tocada(c) ? mezcla(out[c], n) : out[c]]));
 }
 
 // ═══ en el objeto: sólo lo que se decide a mano ═══
 export function rutaObjeto(o, ruta, d) {
   if (ruta !== '/radio-estado') return null;
-  const e = Object.assign({ on: false, ep: {}, fuera: [] }, o.leer(ESTADO) || {});
+  const e = Object.assign({ on: false, ep: {}, fuera: [] }, o.leer(ESTADO) || {}), g = o.leer(BATALLAS), nuevas = Array.isArray(g) ? g : [];
   // se junta acá, donde los pedidos van de a uno: dos «quitar» a la vez sacan las dos
   if (d.pon && typeof d.pon === 'object') {
-    const { ep, quita, vuelve, mueve, suma, duda, encola, desencola, ...resto } = d.pon;
+    const { ep, quita, vuelve, mueve, suma, duda, encola, desencola, rb, ...resto } = d.pon;
+    if (rb) e.rb = nuevas;
     if (mueve) { e.mueve = Object.assign({}, e.mueve, mueve); Object.keys(e.mueve).forEach((k) => { if (!e.mueve[k]) delete e.mueve[k]; }); }
     if (suma) e.suma = (e.suma || []).filter((x) => x[0] !== suma[0]).concat([suma]).slice(-200);
     if (duda) e.duda = Object.assign({}, e.duda, duda);
@@ -81,7 +98,9 @@ export function rutaObjeto(o, ruta, d) {
     Object.assign(e, resto, { ep: Object.assign({}, e.ep, ep), fuera: (e.fuera || []).filter((x) => x !== vuelve && x !== quita).concat(quita ? [quita] : []) });
     o.guardar(ESTADO, e);
   }
-  return { ok: true, on: !!e.on, ep: e.ep || {}, fuera: e.fuera || [], mueve: e.mueve || {}, suma: e.suma || [], duda: e.duda || {}, cola: e.cola || [], seguidas: e.seguidas || 1, lista: e.lista !== false, separa: e.separa !== false };
+  return { ok: true, on: !!e.on, ep: e.ep || {}, fuera: e.fuera || [], mueve: e.mueve || {}, suma: e.suma || [], duda: e.duda || {}, cola: e.cola || [], seguidas: e.seguidas || 1, lista: e.lista !== false, separa: e.separa !== false,
+    // 🏆 las que suenan (`rb`) y las que ya cambiaron por un evento nuevo o porque alguien pidió que no salgan sus batallas
+    batallas: e.rb || [], ...(JSON.stringify(e.rb || []) !== JSON.stringify(nuevas) ? { nuevas } : {}) };
 }
 
 // ═══ ⚡ en el Worker ═══
@@ -94,16 +113,36 @@ export async function carpeta(token) {
   return 'radio/t1-' + [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32) + '/';
 }
 
+/** 🏆 El enlace de la batalla que suena y de las que vienen en un rato: sellado, vence en una hora, y sólo ésas. Si alguien pide que no
+ *  salgan sus batallas, deja de haber enlace en el próximo pedido */
+async function conSello(L, e, env) {
+  const s = suena(L, Number(e.ep.rimas) || EP0, Date.now()), out = L.slice();
+  if (!s || !env.DISCORD_TOKEN) return out;
+  for (let j = 0, t = -s.va; j < L.length && t < PRONTO; j += 1) {
+    const k = (s.n + j) % L.length, x = L[k], b = x[4] === 'g' ? (e.batallas || []).find((y) => y.i === x[0]) : null;
+    if (b) out[k] = x.concat([RUTA_AUDIO + await sellar({ b: b.a.b, k: b.a.k, s: b.a.s, ct: /\.ogg$/.test(b.a.k) ? 'audio/ogg' : 'audio/mp4' }, env.DISCORD_TOKEN, Date.now(), 60)]);
+    t += x[3];
+  }
+  return out;
+}
+
 /** `GET /radio` (público) · `POST /radio/mando {accion, canal, id}`: el dueño, o el ciclo con su clave. `H`: `{dueno, base}` */
 export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   const p = new URL(req.url).pathname;
   if (!env.AVISOS || !env.KV) return json({ error: 'sin objeto' }, 503);
   if (p === '/radio') {
     if (req.method !== 'GET') return json({ error: 'método' }, 405);
-    const e = await estado(env);
+    let e = await estado(env);
     if (e.error) return json(e, 502);
     if (!e.on) return json({ ok: true, on: 0 }, 200, 'public, max-age=60');
-    const L = listas(limpia(JSON.parse((await env.KV.get(KV, { cacheTtl: 60 })) || 'null')), e);
+    const T = limpia(JSON.parse((await env.KV.get(KV, { cacheTtl: 60 })) || 'null'));
+    let L = listas(T, e);
+    if (e.nuevas) {
+      // cambiaron las batallas: el primero que pregunta las pone, y lo que sonaba sigue en el mismo segundo
+      const N = listas(T, { ...e, batallas: e.nuevas }), z = await estado(env, { pon: { rb: 1, ep: { rimas: seguir(L.rimas, N.rimas, Number(e.ep.rimas) || EP0, Date.now()) } } });
+      if (!z.error) { e = z; L = listas(T, e); }
+    }
+    L.rimas = await conSello(L.rimas, e, env);
     return json({ ok: true, on: 1, base: H.base + '/' + await carpeta(env.DISCORD_TOKEN), canales: CANALES.filter((c) => L[c].length)
       .map((c) => ({ c, ep: Number(e.ep[c]) || EP0, l: L[c] })) }, 200, 'public, max-age=60');
   }
@@ -121,7 +160,8 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   const T = limpia(JSON.parse((await env.KV.get(KV)) || 'null')), L = listas(T, e), ep = (c) => Number(e.ep[c]) || EP0;
   // cambió algo: cada canal sigue en el mismo segundo de lo que oían
   const sigue = (N) => Object.fromEntries(CANALES.filter((c) => JSON.stringify(L[c]) !== JSON.stringify(N[c])).map((c) => [c, seguir(L[c], N[c], ep(c), ahora)]));
-  const esta = (id) => CANALES.some((c) => T[c].some((x) => x[0] === id)) || e.suma.some((x) => x[0] === id), corto = (x, n) => String(x || '').replace(/[<>\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const batalla = (id) => (e.batallas || []).some((b) => b.i === id);
+  const esta = (id) => CANALES.some((c) => T[c].some((x) => x[0] === id)) || e.suma.some((x) => x[0] === id) || batalla(id), corto = (x, n) => String(x || '').replace(/[<>\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   let pon = null;
   if (a === 'prender' || a === 'apagar') pon = { on: a === 'prender' };
   else if (a === 'pasar') {
@@ -137,6 +177,7 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
     // `duda`: ULAYA no encontró letra y preguntó. `va`: un canal, 'no' (se quita) o '' (deshacer)
     const id = String(d.id || ''), va = String(d.va || '');
     if (!esta(id)) return json({ error: 'no_esta' }, 404);
+    if (batalla(id)) return json({ error: 'canal' }, 400);
     if (!(CANALES.includes(va) || (a === 'duda' && ['no', '', '?'].includes(va)))) return json({ error: 'canal' }, 400);
     if (a === 'duda' && va === '?') pon = { duda: { [id]: '' } };
     else {
@@ -170,7 +211,7 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   } else if (a !== 'estado') return json({ error: 'faltan datos' }, 400);
   if (pon) e = await estado(env, { pon });
   if (e.error) return json(e, 502);
-  const M = listas(T, e), todas = CANALES.flatMap((c) => T[c].map((x) => [x[0], x[1], x[2], c])).concat(e.suma.map((x) => [x[0], x[1], x[2], x[4]]));
+  const M = listas(T, e), todas = CANALES.flatMap((c) => T[c].map((x) => [x[0], x[1], x[2], c])).concat(e.suma.map((x) => [x[0], x[1], x[2], x[4]]), (e.batallas || []).map((b) => [b.i, b.t, b.q, 'rimas']));
   return json({ ok: true, on: e.on ? 1 : 0, base: H.base + '/' + await carpeta(env.DISCORD_TOKEN), canales: CANALES.map((c) => ({ c, ep: ep(c), l: M[c], ahora: suena(M[c], ep(c), ahora) })),
     seguidas: e.seguidas, lista: e.lista, separa: e.separa, cola: e.cola, duda: todas.filter((x) => e.duda[x[0]] !== undefined).map((x) => [x[0], x[1], x[2], e.duda[x[0]]]),
     fuera: todas.filter((x) => e.fuera.includes(x[0])).map((x) => [x[0], x[1], x[2], CANALES.includes(e.mueve[x[0]]) ? e.mueve[x[0]] : x[3]]) });

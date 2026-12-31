@@ -149,7 +149,7 @@ export function PorServidor({ D, S }) {
 }
 
 /** La página de los links (la de la bio): cuántos la abrieron y qué tocaron, 7 días. `D.d.clics.links` = `{'discord instagram': [estos7, antes7]}` */
-const LINK = { discord: 'Discord', eventos: 'Eventos', videos: 'Videos', ranking: 'Rankings', plazas: 'Plazas', tarjetas: 'Tu tarjeta', 'tienda ropa': 'Tienda de ropa', tienda: 'Tienda', youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', threads: 'Threads', x: 'X', twitch: 'Twitch', kick: 'Kick' };
+const LINK = { entrar: 'Entrar gratis', discord: 'Discord', eventos: 'Eventos', videos: 'Videos', ranking: 'Rankings', plazas: 'Plazas', tarjetas: 'Tu tarjeta', 'tienda ropa': 'Tienda de ropa', tienda: 'Tienda', youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', threads: 'Threads', x: 'X', twitch: 'Twitch', kick: 'Kick' };
 const RED = { ...LINK, links: 'Sin saber de dónde', yt: 'YouTube', ig: 'Instagram', tt: 'TikTok', fb: 'Facebook' };
 function DeLosLinks({ D }) {
   const X = (D.d.clics && D.d.clics.links) || null;

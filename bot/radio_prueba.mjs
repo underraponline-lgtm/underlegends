@@ -57,6 +57,25 @@ ok(v6[1].cola.length === 1 && (await man({ accion: 'encolar', u: 'javascript:1',
 const mz = (n) => R.mezcla(['A', 'A', 'A', 'A', 'B', 'B', 'C', 'C'].map((q, i) => ['id' + i, '', q, 1]), n).map((x) => x[2]).join('');
 ok((await man({ accion: 'estado' }))[1].lista === true && (await man({ accion: 'solas', k: 'lista', va: false }))[1].lista === false && (await man({ accion: 'solas', k: 'on', va: true }))[0] === 400, 'lo que hace solo se prende y se apaga', '');
 ok(!/AA|BB|CC/.test(mz(1)) && /AA/.test(mz(2)) && !/AAA/.test(mz(2)) && (await man({ accion: 'seguidas', n: 2 }))[1].seguidas === 2, 'cuántas seguidas de la misma persona', [mz(1), mz(2)]);
+// 🏆 la mejor batalla de cada evento, en Rimas (31/12/2026)
+{
+  const caja = { radio: { on: true, ep: {}, fuera: [] } }, ob = { leer: (k) => caja[k], guardar: (k, v) => { caja[k] = JSON.parse(JSON.stringify(v)); } };
+  const rimas = Array.from({ length: 12 }, (_, i) => ['rima' + i, 'R' + i, 'q', 30]), kvb = JSON.stringify({ v: 1, canciones: L, beats: [], rimas });
+  const envb = Object.assign({}, env, { KV: { get: async () => kvb }, AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, op) => new Response(JSON.stringify(R.rutaObjeto(ob, '/radio-estado', JSON.parse(op.body)))) }) } });
+  const va = async (p, c) => (await R.ruta(new Request('https://x' + p, c ? { method: 'POST', body: JSON.stringify(c) } : {}), envb, false, async () => 'DUENO', { dueno: 'DUENO', base: 'https://r2.x' })).json();
+  const rim = (j) => j.canales.find((c) => c.c === 'rimas'), bt = (n) => ({ i: 'g' + n + '-3', t: 'Ana vs Bea', q: 'COPA ' + n, s: 200, l: String(n), a: { b: 'c', k: 'grab/secreta-' + n + '/3.m4a', s: 5000 } });
+  const a0 = rim(await va('/radio')), s0 = R.suena(a0.l, a0.ep, Date.now());
+  caja.grab_radio = [bt(900), bt(901), bt(902)];
+  const j1 = await va('/radio'), a1 = rim(j1), s1 = R.suena(a1.l, a1.ep, Date.now()), g = a1.l.map((x, i) => (x[4] === 'g' ? i : -1)).filter((i) => i >= 0);
+  ok(g.length === 3 && g[1] - g[0] === 5 && a1.l.length === 15 && a1.l[g[0]][3] === 200 + R.AIRE && a1.l[g[0]][5] === '900', 'entran repartidas entre las rimas, con su segundo de aire y su llave', a1.l);
+  ok(s1.id === s0.id && Math.abs(s1.va - s0.va) < 1 && caja.radio.rb.length === 3, 'y lo que sonaba no se corta', [s0, s1]);
+  ok(!JSON.stringify(j1).includes('secreta') && g.some((i) => /^\/api\/grabados\/a\/[\w-]{40,}$/.test(a1.l[i][6] || '')), 'el enlace va sellado y dónde está el audio no sale', a1.l.filter((x) => x[4]));
+  const m = await va('/radio/mando', { accion: 'quitar', id: 'g901-3' });
+  ok(rim(m).l.filter((x) => x[4] === 'g').length === 2 && m.fuera[0][1] === 'Ana vs Bea' && !JSON.stringify(m).includes('secreta'), 'Dlx la quita desde el Dashboard', m.fuera);
+  ok((await va('/radio/mando', { accion: 'mover', id: 'g900-3', va: 'beats' })).error === 'canal', 'una batalla no se cambia de canal');
+  caja.grab_radio = [];
+  ok(!rim(await va('/radio')).l.some((x) => x[4] === 'g') && !caja.radio.rb.length, 'si ya no puede sonar, sale en el próximo pedido');
+}
 const cae = await R.ruta(new Request('https://x/radio'), Object.assign({}, env, { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async () => { throw new Error('x'); } }) } }), false, async () => '', {});
 ok(cae.status === 502, 'un tropiezo no se guarda como «apagada»', cae.status);
 const w = readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');

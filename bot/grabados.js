@@ -189,6 +189,7 @@ function archivo(a) {
   return Object.assign({ k: String(a.k), s }, Number.isFinite(d) && d > 0 ? { dur: Math.round(d) } : {});
 }
 
+const ordenRadio = (L) => (Array.isArray(L) ? L : []).map((x) => Math.floor(Number(x))).filter((x) => x >= 1 && x <= 999).slice(0, 12);
 /**
  * 🧹 El registro de un evento, como se guarda: `{ev, ll, sv, g, nombre, dia, ini, bk, partes, mejor, batallas}` o
  * `{error}`. Lo que no vale se cae (una batalla sin archivos, un ID que no es un ID); lo que sobra no se copia.
@@ -226,6 +227,7 @@ export function limpiarRegistro(d) {
   return { ev, ll, bk, sv: txt(d.sv, 12).toUpperCase(), g: SNOW.test(String(d.g || '')) ? String(d.g) : '',
     nombre: txt(d.nombre, 90), dia: /^\d{4}-\d{2}-\d{2}$/.test(String(d.dia || '')) ? String(d.dia) : '',
     ini: Number.isFinite(ini) && ini > 1.7e12 && ini < 4e12 ? Math.round(ini) : 0,
+    ...(Array.isArray(d.radio) ? { radio: ordenRadio(d.radio) } : {}),
     // ✨ lo mejor de la noche y sus partes (`mejor_det`: de qué batalla sale cada pedazo, para «Entera ›»)
     partes, mejor: archivo(d.mejor) ? Object.assign(archivo(d.mejor), archivo(d.mejor_det) ? { det: archivo(d.mejor_det) } : {}) : null,
     batallas: batallas.sort((a, b) => a.k - b.k) };
@@ -303,6 +305,7 @@ export function misBatallas(o, d, ahora = Date.now()) {
     if (o.cuentaCambio && !o.cuentaCambio(quien, 'batallas_no', 10)) return { error: 'espera', estado: 429 };
     if (d.no) o.sql.exec('INSERT OR REPLACE INTO batallas_no (quien, t) VALUES (?, ?)', quien, ahora);
     else o.sql.exec('DELETE FROM batallas_no WHERE quien = ?', quien);
+    radioRehacer(o, ahora);
   }
   return { ok: true, no: hay() };
 }
@@ -333,7 +336,44 @@ export function registrar(o, d, ahora = Date.now()) {
   o.sql.exec('INSERT INTO grab_hist (ev, ll, sv, nombre, dia, ini, n, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(ev) DO UPDATE SET ' +
     'll = excluded.ll, sv = excluded.sv, nombre = excluded.nombre, dia = excluded.dia, ini = excluded.ini, n = excluded.n, t = excluded.t',
   R.ev, R.ll, R.sv, R.nombre, R.dia, R.ini, R.batallas.length, ahora);
+  if (R.radio) o.guardar(BATALLAS + '_k', Object.assign({}, o.leer(BATALLAS + '_k'), { [R.ev]: R.radio }));
   return { ok: true, ev: R.ev, ll: R.ll, batallas: R.batallas.length, partes: R.partes ? R.partes.m.length : 0 };
+}
+
+// ── 🏆📻 LA MEJOR BATALLA DE CADA EVENTO, EN LA RADIO (Dlx, 31/12/2026: «que en rimas sean las batallas completas de las grabaciones…
+// así promocionamos también eso», y a la pregunta de cuántas, «la mejor por evento») ──────────────────────────────────────────
+// Cuál es la mejor lo decide la reacción de la llamada (`orden_radio()` de bot/grabados.py) y llega con el registro como un orden: si la
+// primera no se puede poner, va la que sigue. Elegir una y oír el evento entero sigue siendo del Premium: acá no se elige ni se retrocede.
+/** Dónde queda la lista que suena, ya masticada: `/radio` se pide todo el día y lee UNA fila. El orden de cada evento, en `…_k` */
+export const BATALLAS = 'grab_radio';
+/** `[{i, t, q, s, l, a: {b, k, s}}]`, de la más nueva a la más vieja. ⚠️ Sin las de quien pidió que no se publiquen, ni las retiradas */
+export function radioBatallas(o, ahora = Date.now()) {
+  const K = (o.leer && o.leer(BATALLAS + '_k')) || {}, no = new Set(noPublicar(o)), por = new Map(), vistas = new Set();
+  for (const f of o.sql.exec("SELECT b.ev, b.k, b.nombres, b.ids, b.dur, b.entera, e.ll, e.sv, e.nombre, e.bk FROM grab_ev e JOIN grab_b b ON b.ev = e.ev " +
+    "WHERE e.hasta_e > ? AND b.retirada = 0 AND b.entera != '' ORDER BY e.dia DESC, e.t DESC", ahora).toArray()) {
+    const p = (K[f.ev] || []).indexOf(f.k), b = filaB(f), antes = por.get(f.ev);
+    if (p < 0 || !b.entera || !b.entera.k || b.dur < 60 || b.dur > 720 || b.nombres.length < 2 || b.ids.some((x) => no.has(x)) || /red\s*bull/i.test(f.nombre)) continue;
+    if (!antes || p < antes.p) por.set(f.ev, { p, f, b });
+  }
+  return [...por.values()].filter((x) => !vistas.has(x.f.ll) && vistas.add(x.f.ll)).slice(0, 60).map(({ f, b }) => ({ i: 'g' + f.ll + '-' + f.k, t: b.nombres.join(' vs '),
+    // un evento sin nombre propio se guarda como «La llave»
+    q: !f.nombre || /^la llave$|sin t[ií]tulo/i.test(f.nombre) ? 'Evento de ' + f.sv : f.nombre,
+    s: b.dur, l: f.ll, a: { b: f.bk, k: b.entera.k, s: b.entera.s } }));
+}
+/** Se vuelve a armar cuando entra un evento, vence uno, o alguien pide que no salgan las suyas. Escribe sólo si cambió */
+export function radioRehacer(o, ahora = Date.now()) {
+  if (!o.leer || !o.guardar) return 0;
+  const L = radioBatallas(o, ahora);
+  if (JSON.stringify(L) !== JSON.stringify(o.leer(BATALLAS) || [])) o.guardar(BATALLAS, L);
+  return L.length;
+}
+/** El orden de los eventos que ya estaban (`{ev: [k, …]}`), y afuera el de los que ya no están */
+export function radioOrden(o, d, ahora = Date.now()) {
+  const hay = new Set(o.sql.exec('SELECT ev FROM grab_ev').toArray().map((f) => f.ev)), K = Object.assign({}, o.leer(BATALLAS + '_k'));
+  for (const [ev, L] of Object.entries((d && d.orden) || {}).slice(0, 400)) K[ev] = ordenRadio(L);
+  for (const ev of Object.keys(K)) if (!hay.has(ev)) delete K[ev];
+  o.guardar(BATALLAS + '_k', K);
+  return { ok: true, eventos: hay.size, con_orden: Object.keys(K).length, suenan: radioRehacer(o, ahora) };
 }
 
 export const YT = /^[A-Za-z0-9_-]{11}$/;
@@ -571,6 +611,7 @@ export async function olvidar(o, quien) {
       ',' + q + ',', b.ev, b.k);
     o.sql.exec('UPDATE grab_ev SET sin_partes = 1 WHERE ev = ?', b.ev);
   }
+  if (fs.length) radioRehacer(o);
   return fs.length;
 }
 
@@ -594,6 +635,7 @@ export async function rutaObjeto(o, req, ruta) {
     const r = registrar(o, d, ahora);
     if (r.error) return json(r, 400);
     r.podados = await podar(o, ahora);
+    r.radio = radioRehacer(o, ahora);
     return json(r);
   }
   if (ruta === '/grabados-config') {
@@ -608,7 +650,8 @@ export async function rutaObjeto(o, req, ruta) {
   if (ruta === '/grabados-foro-datos') return json(historia(o));
   if (ruta === '/grabados-nostalgia-datos') return json(nostalgia(o, ahora));
   if (ruta === '/grabados-foro-guardar') { const r = foroGuardar(o, d, ahora); return json(r, r.error ? 400 : 200); }
-  if (ruta === '/grabados-podar') return json({ ok: true, borrados: await podar(o, ahora) });
+  if (ruta === '/grabados-podar') return json({ ok: true, borrados: await podar(o, ahora), radio: radioRehacer(o, ahora) });
+  if (ruta === '/grabados-radio') return json(radioOrden(o, d, ahora));
   return json({ error: 'ruta' }, 404);
 }
 
@@ -746,7 +789,7 @@ export async function ruta(req, env, ctx, esCiclo, sesionDe) {
   }
   const acciones = { '/grabados/registrar': 'grabados-registrar', '/grabados/config': 'grabados-config', '/grabados/podar': 'grabados-podar',
     '/grabados/youtube': 'grabados-youtube', '/grabados/foro-datos': 'grabados-foro-datos', '/grabados/foro-guardar': 'grabados-foro-guardar',
-    '/grabados/nostalgia-datos': 'grabados-nostalgia-datos' };
+    '/grabados/nostalgia-datos': 'grabados-nostalgia-datos', '/grabados/radio': 'grabados-radio' };
   if (acciones[p]) {
     if (req.method !== 'POST') return json({ error: 'método' }, 405);
     if (!esCiclo) return new Response('', { status: 403 });

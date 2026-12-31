@@ -144,7 +144,7 @@ export default function Radio({ D }) {
           <Tab et="Canales" on={q ? '' : canal} va={(k) => { setCanal(k); setB(''); setN(8); }} L={d.canales.map((c) => [c.c, NOM[c.c] || c.c, c.l.length])} /></div>
         <ul className="sf-fs">{L.slice(0, n).map(({ x, c, no }) => (
           <li key={x[0]} className={no ? 'no' : undefined}><div><b>{x[1]}</b><span>{no ? <em>Ya no suena</em> : de(x, c) + ', ' + min(x[3])}{q ? ' en ' + NOM[c] : ''}</span></div>
-            {no ? null : <select value={c} disabled={ocup} aria-label={'Dónde suena ' + x[1]} onChange={(e) => hacer({ accion: 'mover', id: x[0], va: e.target.value }, 'Ahora suena en ' + NOM[e.target.value] + '.')}>{Object.entries(NOM).map(([k, y]) => <option key={k} value={k}>{y}</option>)}</select>}
+            {no || x[4] === 'g' ? null : <select value={c} disabled={ocup} aria-label={'Dónde suena ' + x[1]} onChange={(e) => hacer({ accion: 'mover', id: x[0], va: e.target.value }, 'Ahora suena en ' + NOM[e.target.value] + '.')}>{Object.entries(NOM).map(([k, y]) => <option key={k} value={k}>{y}</option>)}</select>}
             <Bt k="f" disabled={ocup} aria-label={(no ? 'Que vuelva: ' : 'Quitar: ') + x[1]} onClick={() => hacer({ accion: no ? 'volver' : 'quitar', id: x[0] }, no ? 'Vuelve a sonar.' : 'Ya no suena.')}>{no ? 'Que vuelva' : 'Quitar'}</Bt></li>
         ))}{L.length ? null : <li><div><span>{q ? 'Nada con ese nombre.' : 'Aquí no queda nada.'}</span></div></li>}</ul>
         {L.length > n ? <Bt k="f" onClick={() => setN(n + 12)}>Ver {Math.min(12, L.length - n)} más</Bt> : null}</section>

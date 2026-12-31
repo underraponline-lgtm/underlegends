@@ -146,6 +146,44 @@ def armar(ev, ll, sv, dia, batallas, archivos, nombre='', g='', ini=0, partes=No
     return out
 
 
+def orden_radio(batallas, mejor=None):
+    """🏆📻 La mejor batalla del evento para la radio: `[k, …]`, de la mejor a la peor. `batallas`: `[(k, segundos)]`.
+
+    Manda cuánta reacción de la llamada juntó cada una en «Lo mejor de la noche» (`mejor`: su json, `partes` y `calor`), que
+    está medido con una sola escala para todo el evento. ⚠️ El `calor` de cada batalla no sirve para compararlas: va de 0 a 9
+    contra su propio máximo, y con él ganaban las cortas (medido el 31/12/2026 en nueve eventos). Sin ese archivo, o a igual
+    reacción, la más avanzada."""
+    m = {}
+    cal = (mejor or {}).get('calor') or []
+    for p in (mejor or {}).get('partes') or []:
+        a, b = int(float(p.get('desde') or 0) // 5), int(float(p.get('hasta') or 0) // 5)
+        m[p.get('k')] = m.get(p.get('k'), 0) + sum(cal[a:b + 1])
+    return [k for k, s in sorted(batallas, key=lambda x: (-m.get(x[0], 0), -x[0])) if RADIO_S[0] <= s <= RADIO_S[1]]
+
+
+def radio_de_antes(aplicar=False):
+    """Los eventos registrados antes del 31/12/2026 no traían el orden: se saca del índice del motor y se le manda al Worker."""
+    from concurrent.futures import ThreadPoolExecutor
+    ev = {}
+    for f in indice_leer():
+        ev.setdefault(f['ev'], []).append(f)
+    _bk, api, _SC, s = _sesion_api()
+
+    def uno(e):
+        mj = next((f for f in ev[e] if f.get('mejor') and f.get('clave_det')), None)
+        D = None
+        if mj:
+            r = s.get('%s/objects/%s' % (api, mj['clave_det']), timeout=30)
+            D = r.json() if r.ok else None
+        return e, orden_radio([(f['k'], f.get('dur') or 0) for f in ev[e] if not f.get('mejor')], D)
+    with ThreadPoolExecutor(6) as ex:
+        orden = dict(ex.map(uno, ev))
+    print('%d eventos, %d con batalla para la radio' % (len(orden), sum(1 for v in orden.values() if v)))
+    if aplicar:
+        print(*_al_worker('/grabados/radio', {'orden': orden}))
+    return orden
+
+
 def _api(bk, nombre):
     import subir_cartas as SC
     return 'https://api.cloudflare.com/client/v4/accounts/%s/r2/buckets/%s' % (SC.CUENTA, nombre), SC
@@ -179,6 +217,8 @@ def _al_worker(ruta, cuerpo):
         return r.status_code, {}
 
 
+#: 📻 cuánto puede durar una batalla para sonar entera en la radio (lo mismo que `radioBatallas()` de grabados.js)
+RADIO_S = (60, 720)
 #: cuánto queda una fila en el índice del motor: lo mismo que lo entero en el Worker (`CFG0.dias_entera`); el permiso lo
 #: decide siempre el Worker, esto es sólo para que el motor (YouTube, portadas) encuentre los archivos mientras existen
 DIAS_INDICE = 30
@@ -297,6 +337,12 @@ def desde_motor(ev, sv, dia, guion, hechas, grab=None, ll=None, nombre='', mejor
         cuerpo = armar(ev, ll or '', sv, dia, [(k, b) for k, b, _, _ in hechas], archivos, nombre=nombre or next(
             (b.get('evento') for _, b, _, _ in hechas if b.get('evento')), ''), g=(guion or {}).get('servidor') or '', ini=ini,
             partes=partes, mejor=mj, bk=bk, mejor_det=mjd)
+        try:      # 🏆 cuál suena entera en la radio
+            with open(mejor_json, encoding='utf-8') as fh:
+                D = json.load(fh)
+        except (OSError, TypeError, ValueError):
+            D = None
+        cuerpo['radio'] = orden_radio([(b['k'], b['dur']) for b in cuerpo['batallas']], D)
         ok_i = indice_guardar(ev, filas_indice(cuerpo, SC.PUBLICA))
         if not ll:
             print('grabados: %d batallas subidas, sin llave: no se registran (índice %s)' % (len(cuerpo['batallas']), 'ok' if ok_i else 'NO'))
@@ -357,6 +403,10 @@ def _auto():
             shutil.rmtree(t, ignore_errors=True)
     else:
         print('  ⓘ sin ffmpeg: el corte no se prueba')
+    # 🏆📻 la mejor para la radio: la que más reacción juntó en «Lo mejor de la noche», y nunca una de 40 s ni una de 20 min
+    MJ = {'partes': [{'k': 1, 'desde': 0, 'hasta': 9}, {'k': 2, 'desde': 10, 'hasta': 19}, {'k': 4, 'desde': 20, 'hasta': 24}], 'calor': [1, 1, 9, 8, 9]}
+    if orden_radio([(1, 90), (2, 200), (3, 300), (4, 40), (5, 1300)], MJ) != [2, 1, 3] or orden_radio([(1, 90), (2, 200)]) != [2, 1] or orden_radio([]):
+        fallas.append('orden_radio() no elige la mejor batalla')
     for f in fallas:
         print('🔴 ' + f)
     print('todo ok · grabados' if not fallas else '%d fallas' % len(fallas))
@@ -377,6 +427,9 @@ def main():
         st, j = _al_worker('/grabados/config', cambio)
         print(st, json.dumps(j, ensure_ascii=False))
         return 0 if st == 200 else 1
+    if '--radio' in a:
+        radio_de_antes('--aplicar' in a)
+        return 0
     if '--podar' in a:
         st, j = _al_worker('/grabados/podar', {})
         print(st, json.dumps(j, ensure_ascii=False))

@@ -6,7 +6,7 @@
 import { alCambiar } from '../al_dia.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Foto } from './piezas.jsx';
-import { quienMira } from '../liga.js';
+import { limpio, quienMira } from '../liga.js';
 import { cargaTapa } from '../tapa.js';
 import { ajx, ponAjx } from './ajustes_nueva.js';
 import { contarMinutos } from './medir.js';
@@ -44,10 +44,11 @@ export function sonando(R, canal) {
   if (!R || !T) return null;
   const ahora = R.h + (performance.now() - R.p);
   let p = (((ahora - Number(canal.ep || 0)) / 1000) % T + T) % T;
+  let n = 0;
   for (const x of l) {
     const s = Number(x[3]) || 0;
-    if (p < s) return { id: x[0], titulo: x[1], quien: x[2], en: p, dura: s, dir: x[4] || '' };
-    p -= s;
+    if (p < s) return { id: x[0], titulo: x[1], quien: x[2], en: p, dura: s, dir: x[4] || '', ll: x[5] || '', url: x[6] || '', n };
+    p -= s; n += 1;
   }
   return null;
 }
@@ -80,6 +81,37 @@ function despierta() {
     s.connect(P.g); P.g.connect(P.cx.destination);
   } catch (e) { /* suena al volumen del teléfono */ }
 }
+
+// ── 🎙️ el narrador (31/12/2026, Dlx: «que haya un narrador, pero que hable muy poco… Under Legends on the beat… empezar poquito a
+// poquito»): una frase de 2 o 3 segundos sobre el arranque de un tema, cada `CADA`, y la que presenta la mejor batalla. Sólo cuando la
+// pista cambia sola con la radio sonando: nunca al abrir la página ni al cambiar de canal. Sale del puesto en la lista: todos oyen la misma.
+// La voz (`ap/nar-*.m4a`) está hecha en la computadora con Kokoro (Apache 2.0, voz em_alex): no es de nadie
+const CADA = 4;
+const FRASES = { canciones: ['beat', 'radio'], beats: ['beat', 'rima'] };
+/** Qué dice al empezar la pista `n` de ese canal, o '' */
+const queDice = (canal, n) => (FRASES[canal] && n % CADA === 0 ? FRASES[canal][(n / CADA) % FRASES[canal].length] : '');
+const N = { b: {}, s: null };
+/** Segundos de aire antes de cada batalla: ahí la presenta, sin taparle la primera rima (`AIRE` de bot/radio.js) */
+const AIRE = 4;
+function narra(cual, vol, sola) {
+  try {
+    const AC = W.AudioContext || W.webkitAudioContext;
+    P.cx = P.cx || new AC();
+    if (P.cx.state === 'suspended') P.cx.resume();
+    N.b[cual] = N.b[cual] || fetch('/ap/nar-' + cual + '.m4a').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('no')))).then((b) => new Promise((ok, no) => { P.cx.decodeAudioData(b, ok, no); }));
+    N.b[cual].then((buf) => {
+      const s = P.cx.createBufferSource(), g = P.cx.createGain();
+      if (!P.a || P.a.paused || (!sola && P.v < 0.01)) return;
+      s.buffer = buf; g.gain.value = Math.min(1, vol * 1.7);
+      s.connect(g); g.connect(P.cx.destination);
+      // la música baja mientras habla y vuelve sola
+      if (!sola) va(vol * 0.4, 250);
+      N.s = s; s.onended = () => { if (N.s !== s) return; N.s = null; if (!sola && P.a && !P.a.paused) va(vol, 700); };
+      s.start();
+    }).catch(() => { delete N.b[cual]; });
+  } catch (e) { /* sin narrador: la música sigue igual */ }
+}
+function calla() { const s = N.s; N.s = null; if (s) try { s.stop(); } catch (e) { /* ya había terminado */ } }
 
 /** «Suma la tuya»: el enlace a tu tema. Lo oye una persona antes de que suene (`/api/avisos/pedido`, tipo `cancion`) */
 const Q = ['Tema', 'Beat', 'Rima'];
@@ -133,6 +165,18 @@ function entra(e, dos) {
     for (const z of [16, 15, 14]) { e.style.fontSize = z + 'px'; e.style.fontStretch = '66%'; if (e.scrollHeight <= e.clientHeight + 1) break; }
   }
 }
+/** La línea de lo que va sonando: un solo trazo que sale del costado del círculo, lo abraza por abajo y sigue por el borde del nombre
+ *  (31/12/2026, Dlx: «que la línea de progreso se vea debajo del círculo, que esté completa… hay un pedacito vacío»: antes empezaba
+ *  debajo del círculo, que la tapaba). Sin el nombre, da la vuelta entera. El avance es `--p`, el mismo de siempre */
+function Linea({ w, d }) {
+  const g = d > 60 ? 4 : 3, r = (d - g) / 2, c = d / 2, y = (d > 60 ? 61 : d) - g / 2, x = c + Math.sqrt(Math.max(0, r * r - (y - c) * (y - c)));
+  const con = `M${g / 2} ${c}A${r} ${r} 0 0 0 ${x.toFixed(2)} ${y}H${w}`, sin = `M${g / 2} ${c}A${r} ${r} 0 1 0 ${d - g / 2} ${c}A${r} ${r} 0 0 0 ${g / 2} ${c}`;
+  return (
+    <svg className="u-li" width={w} height={d} viewBox={`0 0 ${w} ${d}`} strokeWidth={g} aria-hidden="true">
+      <path className="u-l0" d={`M${x.toFixed(2)} ${y}H${w}`} /><path className="u-l1" d={con} pathLength="100" /><path className="u-l2" d={sin} pathLength="100" />
+    </svg>
+  );
+}
 const chico = () => W.innerWidth <= 740;
 // laptop de pantalla baja (1366×768): con el nombre al lado tapaba el botón principal de siete páginas («Comprar», «Abrir mi
 // enlace»). Ahí va como en el celular, sólo el círculo y pegada al borde; al pasar por encima sale el nombre
@@ -154,8 +198,9 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [suma, setSuma] = useState(false);
   const [cede, setCede] = useState(false);
   const [Y, setY] = useState({ y: 22, su: true });
+  const [li, setLi] = useState({ w: 0, d: 0 });
   const [, setTic] = useState(0);
-  const n = useRef(null), re = useRef(0), qui = useRef(false);
+  const n = useRef(null), re = useRef(0), qui = useRef(false), ult = useRef(null);
   // la que apagaste o cambiaste en otro dispositivo llega con la cuenta, un segundo después de abrir: si acá no la tocaste, manda eso
   const tocada = useRef(false);
   tocada.current = toco;
@@ -180,7 +225,10 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const canales = R && R.on ? (R.canales || []).filter((c) => c && (c.l || []).length) : [];
   const canal = canales[Math.min(cn, canales.length - 1)] || null;
   const s = canal ? sonando(R, canal) : null;
-  const src = s && R.base ? R.base + (s.dir || canal.c) + '/' + s.id + '.mp3' : '';
+  // 🏆 la mejor batalla de cada evento (canal Rimas): su enlace viene sellado y cambia en cada pedido; se queda el primero, o se cortaría sola
+  const bat = !!s && s.dir === 'g', sellos = useRef({});
+  if (bat && s.url && (!sellos.current[s.id] || Date.now() - sellos.current[s.id].t > 2400000)) sellos.current = { [s.id]: { u: s.url, t: Date.now() } };
+  const src = !s || !R.base ? '' : bat ? (sellos.current[s.id] || {}).u || '' : R.base + (s.dir || canal.c) + '/' + s.id + '.mp3';
   const rima = !!canal && canal.c === 'rimas';
   const hay = !!s;
   const suena = on && toco && !cede && hay;
@@ -217,20 +265,31 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   }, [src, hay]); // eslint-disable-line react-hooks/exhaustive-deps
   // sonando: la pista de ahora, desde el punto en que va
   useEffect(() => {
-    if (!suena || !src) { if (P.a && !P.a.paused) va(0, on ? 1000 : 350, () => P.a.pause()); return undefined; }
+    if (!suena || !src) { calla(); ult.current = null; if (P.a && !P.a.paused) va(0, on ? 1000 : 350, () => P.a.pause()); return undefined; }
     let vivo = true;
+    // cambió sola, sin que nadie toque nada: ahí puede hablar el narrador
+    const sola = !!ult.current && ult.current.c === canal.c && ult.current.src !== src && s.en < 6;
+    ult.current = { c: canal.c, src };
+    const dice = sola && !bat ? queDice(canal.c, s.n) : '';
     const a = pista();
     const arranca = () => {
       if (!vivo) return;
       if (a.getAttribute('data-src') !== src) { a.pause(); pon(0); a.setAttribute('data-src', src); a.src = src; }
-      const poner = () => { const z = sonando(R, canal); try { if (z && Math.abs(a.currentTime - z.en) > 0.6) a.currentTime = z.en; } catch (e) { /* todavía sin datos */ } };
+      const poner = () => { const z = sonando(R, canal), en = z ? Math.max(0, z.en - (bat ? AIRE : 0)) : 0; try { if (z && Math.abs(a.currentTime - en) > 0.6) a.currentTime = en; } catch (e) { /* todavía sin datos */ } };
       if (a.readyState) poner(); else a.addEventListener('loadedmetadata', poner, { once: true });
       // con la pantalla de carga delante arranca callada (el toque ya la deja) y sube cuando se va: si no, tapaba su sonido
-      const sube = () => { if (!vivo) return; if (cargaTapa()) setTimeout(sube, 200); else va(vo / 100, 1300); };
+      const sube = () => {
+        if (!vivo) return;
+        if (cargaTapa()) { setTimeout(sube, 200); return; }
+        const z = bat ? sonando(R, canal) : null, falta = z && z.id === s.id ? AIRE - z.en : 0;
+        if (falta > 0.3) { if (falta > AIRE - 1.5) narra('mejor', vo / 100, true); setTimeout(() => { if (vivo) { poner(); va(vo / 100, 500); } }, falta * 1000); return; }
+        va(vo / 100, 1300);
+        if (dice) setTimeout(() => { if (vivo) narra(dice, vo / 100); }, 1500);
+      };
       a.play().then(sube).catch(() => {});
     };
     if (!a.paused && P.v > 0.02 && a.getAttribute('data-src') !== src) va(0, 280, arranca); else arranca();
-    return () => { vivo = false; };
+    return () => { vivo = false; calla(); };
   }, [suena, src]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 🎧 cuánto se escucha de verdad cada canal (medir.js): suena, y no está callada
@@ -244,6 +303,8 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
     if (!e) return;
     const h = e.offsetHeight, y = chico() ? 84 : bajo() ? 12 : 22, nv = e.closest('.nv');
     setY({ y, su: true });
+    const f = e.querySelector('.u-ft'), w = e.offsetWidth, d = f ? f.offsetWidth : 0;
+    setLi((v) => (v.w === w && v.d === d ? v : { w, d }));
     if (nv) nv.style.setProperty('--ra', y + h + 'px');
     if (alMover) alMover({ izq: true, y, h });
   }, [conBarra, alMover]);
@@ -282,10 +343,10 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
     if (e.target.matches('input')) return;
     if (e.key === 'Escape' && ab) { e.stopPropagation(); abre(false, true); return; }
   };
-  const yt = /^[\w-]{11}$/.test(s.id) ? 'https://youtu.be/' + s.id : '';
+  const yt = !bat && /^[\w-]{11}$/.test(s.id) ? 'https://youtu.be/' + s.id : '';
   const r2 = liga.d && liga.d.r2;
   const fila = !rima && canal.c === 'canciones' ? liga.fila(s.quien) : null;
-  const perfil = () => { if (fila && fila.k) ir('r/' + encodeURIComponent(fila.k)); else if (yt) W.open(yt, '_blank', 'noopener'); };
+  const perfil = () => { if (bat) ir('llave/' + s.ll); else if (fila && fila.k) ir('r/' + encodeURIComponent(fila.k)); else if (yt) W.open(yt, '_blank', 'noopener'); };
   const prende = () => { const v = toco ? !on : true; despierta(); setToco(true); setOn(v); S('on', v ? 1 : 0); ponAjx({ pausa: v ? undefined : 1 }); };
   const elige = (j) => { despierta(); setToco(true); setCn(j); setOn(true); S('on', 1); ponAjx({ canal: j || undefined, pausa: undefined }); };
   // arrastrando se guarda al soltar, no en cada paso
@@ -301,17 +362,18 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
         <div className="ulr-b" inert={ab ? undefined : ''}>
           <div className="u-le">
             <div className="u-ns">
-              <button type="button" className="u-q" data-clic={fila ? 'su perfil' : 'su canal'} onClick={perfil} title={rima ? 'Ver la batalla' : fila ? 'Ver su perfil' : 'Ver su canal'}>{rima ? s.titulo : s.quien}</button>
-              <a className="u-t" data-clic="oírla en youtube" target="_blank" rel="noopener" href={yt || undefined} title={rima ? 'Ver la batalla en YouTube' : 'Oírla entera en YouTube'}>{rima ? s.quien : s.titulo}</a>
+              <button type="button" className="u-q" data-clic={bat ? 'la batalla' : fila ? 'su perfil' : 'su canal'} onClick={perfil} title={rima ? 'Ver la batalla' : fila ? 'Ver su perfil' : 'Ver su canal'}>{bat ? limpio(s.titulo) : rima ? s.titulo : s.quien}</button>
+              {bat ? <button type="button" className="u-t" data-clic="la batalla" onClick={perfil} title="Ver la llave">{limpio(s.quien)}</button>
+                : <a className="u-t" data-clic="oírla en youtube" target="_blank" rel="noopener" href={yt || undefined} title={rima ? 'Ver la batalla en YouTube' : 'Oírla entera en YouTube'}>{rima ? s.quien : s.titulo}</a>}
             </div>
             {b('es', 'Guardar la radio', 'u-es', (e) => abre(false, e.detail === 0))}
-            <i className="u-li" />
           </div>
           <div className="u-ft">
-            <Foto key={s.id} src={yt ? 'https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg' : ''} className="u-ca" lazy={false} />
+            <Foto key={s.id} src={yt ? 'https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg' : bat && r2 ? r2 + '/web/v-b.webp' : ''} className="u-ca" lazy={false} />
             {r2 && yt ? <Foto key={s.id + 'r'} src={r2 + '/web/ra-' + s.id + '.webp'} className="u-ca" lazy={false} /> : null}
             <button type="button" className="u-k" data-r="on" data-clic={on ? 'apagarla' : 'encenderla'} aria-label={on ? 'Apagar la radio' : 'Encender la radio'} title={on ? 'Apagar la radio' : 'Encender la radio'} style={on ? undefined : { opacity: 0.6 }} onClick={prende}><Sv d={I.on} /></button>
           </div>
+          {li.d ? <Linea {...li} /> : null}
           <span className="u-eq" aria-hidden="true"><Sv d={I.no} /></span>
         </div>
         <button type="button" className="ulr-p" data-clic="abrirla" aria-expanded={ab} aria-label={on ? 'Abrir la radio. Suena ' + s.titulo + ', ' + s.quien : 'Abrir la radio, está apagada'} onClick={(e) => { qui.current = false; abre(true, e.detail === 0); }} />
