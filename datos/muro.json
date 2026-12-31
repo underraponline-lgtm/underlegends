@@ -369,6 +369,15 @@
 "temporada"
 ]
 },
+"caliz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "vilca": {
 "rg": "C",
 "c": [
@@ -392,15 +401,6 @@
 ]
 },
 "lrs": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"caliz": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -462,6 +462,15 @@
 "rg": "C",
 "c": []
 },
+"player": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "eidp": {
 "rg": "C",
 "c": [
@@ -521,15 +530,6 @@
 },
 "julda": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"player": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -702,6 +702,10 @@
 "temporada"
 ]
 },
+"1200": {
+"rg": "E",
+"c": []
+},
 "paria": {
 "rg": "D",
 "c": []
@@ -714,10 +718,6 @@
 "servidor",
 "temporada"
 ]
-},
-"1200": {
-"rg": "E",
-"c": []
 },
 "deuxs": {
 "rg": "C",
@@ -780,7 +780,24 @@
 "temporada"
 ]
 },
+"fin": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lvel": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"shadow": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -818,28 +835,11 @@
 "rg": "D",
 "c": []
 },
-"fin": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "saiko": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"shadow": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1093,6 +1093,15 @@
 "rg": "E",
 "c": []
 },
+"tmaxturbopn": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "blitz": {
 "rg": "E",
 "c": []
@@ -1143,15 +1152,6 @@
 "yeyox": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"tmaxturbopn": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1325,6 +1325,10 @@
 "temporada"
 ]
 },
+"scot": {
+"rg": "",
+"c": []
+},
 "alexi": {
 "rg": "",
 "c": []
@@ -1343,10 +1347,6 @@
 "servidor",
 "temporada"
 ]
-},
-"scot": {
-"rg": "",
-"c": []
 },
 "saz": {
 "rg": "",
@@ -8959,7 +8959,7 @@
 "n": "Saiko",
 "k": "saiko",
 "de": 93,
-"a": 84
+"a": 85
 }
 ],
 "sorpresas": []

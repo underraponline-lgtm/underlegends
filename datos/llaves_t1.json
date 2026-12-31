@@ -94463,5 +94463,382 @@
    "min": 65,
    "v": 1
   }
+ },
+ "867": {
+  "dia": "2026-10-26",
+  "escala": "16+",
+  "fecha": "26/10",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1564313316548018248"
+  ],
+  "n": 867,
+  "nombre": "(sin titulo)",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       ".SosaATR",
+       "Tmax Turbo [PN]"
+      ],
+      ".SosaATR",
+      ""
+     ],
+     [
+      [
+       "Agente sombra",
+       "Kinkross 🇪🇦"
+      ],
+      "Agente sombra",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "Shadow"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Marcos",
+       "Kourier"
+      ],
+      "Marcos",
+      "Revivido: Kourier 🇲🇽"
+     ],
+     [
+      [
+       "Molusco",
+       "Scot"
+      ],
+      "Molusco",
+      "Revivido: Scot 🇦🇷"
+     ],
+     [
+      [
+       "ONZASS",
+       "Scot"
+      ],
+      "ONZASS",
+      ""
+     ],
+     [
+      [
+       "viper",
+       "Kourier"
+      ],
+      "viper",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       ".SosaATR",
+       "Agente sombra"
+      ],
+      ".SosaATR",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "Marcos"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "Molusco"
+      ],
+      "ONZASS",
+      ""
+     ],
+     [
+      [
+       "viper",
+       "DarnBless"
+      ],
+      "viper",
+      "Walk-in 1: DarnBless 🇨🇴"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       ".SosaATR"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "viper"
+      ],
+      "ONZASS",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "ONZASS"
+      ],
+      "1200",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    10000
+   ],
+   [
+    "ONZASS",
+    "Subcampeón",
+    7500
+   ],
+   [
+    ".SosaATR",
+    "Semifinal",
+    5250
+   ],
+   [
+    "viper",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Agente sombra",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kourier",
+    "Octavos",
+    1875
+   ],
+   [
+    "Scot",
+    "Octavos",
+    1875
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Kinkross 🇪🇦",
+    "Octavos",
+    1250
+   ],
+   [
+    "Shadow",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 107,
+   "v": 1
+  }
+ },
+ "868": {
+  "dia": "2026-12-11",
+  "escala": "16+",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1581027964907294874"
+  ],
+  "n": 868,
+  "nombre": "RANDOM BATTLES 2 LLAVES",
+  "participantes": 19,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Julda"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "chimpansini"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Jotap"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Calíz"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Compare 🇨🇴 B1"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Lambroggini 🇦🇷",
+       "Compare 🇨🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "TMAX 🇪🇸",
+       "chimpansini"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Fin"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Player"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Dios"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    10000
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Fin",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Player",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Compare 🇨🇴 B1",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Jotap",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2500
+   ],
+   [
+    "chimpansini",
+    "Cuartos",
+    2500
+   ]
+  ],
+  "ver": {
+   "min": 28348,
+   "v": 1
+  }
  }
 }
