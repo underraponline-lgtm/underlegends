@@ -283,7 +283,7 @@ def correr(aplicar=False, ahora=None):
     import most_wanted as MW
     import precios as PR
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
-    pool, evs, _R = MW.cargar_todo()
+    pool, evs, _R = MW.cargar_todo(todos=True, ahora=ahora)
     viejo = _leer()
     antes = viejo.get('retos') or {}
     nuevo = retos(evs, PR.discords(pool), ahora=ahora)

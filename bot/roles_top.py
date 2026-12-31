@@ -101,6 +101,13 @@ def _estado():
         return {}
 
 
+def de_esta_temporada(est, actual):
+    """El estado, o uno vacío si es el de otra temporada: los cinco de la T1 no «dejan el top 5» cuando arranca la T2, ni
+    `bot/roles.py` se lo sigue poniendo en el perfil a quien ya no tiene el rol. Sin `de`, es el de la T1. Pura."""
+    est = est or {}
+    return dict(est, de=actual) if est.get('de', 't1') == actual else {'de': actual}
+
+
 def _vitrina(cual):
     import json
     import io
@@ -180,7 +187,8 @@ def correr(aplicar):
         if len(ms) < 1000:
             break
     import json
-    est = _estado()
+    from comun.temporada import ACTUAL
+    est = de_esta_temporada(_estado(), ACTUAL)
     hechos = []
     for cual, nombre, _ in ROLES:
         filas = _vitrina(cual)
@@ -226,6 +234,10 @@ def _self_check():
     ok(len(ROLES) == 2 and all(n.startswith('「') for _, n, _ in ROLES), 'los dos roles, con su marco')
     ok(novedades(None, ['A']) == ([], []) and novedades(['A', 'B', 'C'], ['B', 'A', 'D']) == (['D'], ['C'])
        and novedades(['A', 'B'], ['B', 'A']) == ([], []), 'novedades(): la primera vez nada; entra D, sale C; moverse adentro no')
+    e1 = {'temporada': ['A'], 'competitivo': ['B']}
+    ok(de_esta_temporada(e1, 't1') == dict(e1, de='t1') and de_esta_temporada(dict(e1, de='t1'), 't2') == {'de': 't2'}
+       and de_esta_temporada(dict(e1, de='t2'), 't2') == dict(e1, de='t2') and de_esta_temporada(None, 't1') == {'de': 't1'},
+       'de_esta_temporada(): con la temporada nueva se empieza de cero, sin anunciar que salen los de la anterior')
     m = mensaje('competitivo', ['D_x'], ['C'], {'D_x': 4}, {'D_x': '123'})
     t = m['components'][1]['components'][0]['content']
     ok(m['components'][0] == {'type': 10, 'content': '<@123>'} and m['allowed_mentions'] == {'users': ['123']}

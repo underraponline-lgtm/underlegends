@@ -13,7 +13,7 @@ on:
       pagina: {description: la página que dibuja, required: true, default: d_plaza.html, type: string}
       # 12 y no más: GitHub da 20 a la vez para todo, y el ciclo de la Liga usa hasta 5 cada media hora
       robots: {description: cuántos robots a la vez (hasta 16), required: false, default: '12', type: string}
-      navegadores: {description: cuántos por robot, required: false, default: '2', type: string}
+      navegadores: {description: 'cuántos por robot (medido el 31/12: con 4, 5,7 s por cuadro y robot; con 2, 7,9)', required: false, default: '4', type: string}
       cuadros: {description: 'a-b, vacío = entero', required: false, type: string}
 
 concurrency:
