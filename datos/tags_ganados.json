@@ -2223,30 +2223,6 @@
    ]
   }
  },
- "azzilmoyta": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1798694236708
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
-    "t1",
-    1798694236708
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1798694236708
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1798694236708
-   ]
-  }
- },
  "badterne": {
   "servidor": {
    "🏅 PODIOS": [
@@ -3162,7 +3138,19 @@
   }
  },
  "brix": {
+  "pais": {
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1798695245014
+   ]
+  },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798695245014
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -5877,6 +5865,11 @@
     "DA LA CARA",
     "t1",
     1795326365320
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1798695245014
    ]
   },
   "servidor": {
@@ -5906,6 +5899,11 @@
     "⚡ RELÁMPAGO",
     "t1",
     1796015450315
+   ],
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798695245014
    ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
@@ -7149,6 +7147,11 @@
     "t1",
     1794962387538
    ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1798695245014
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -7681,6 +7684,11 @@
     "t1",
     1793029252929
    ],
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798694236708
+   ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
     "t1",
@@ -7790,20 +7798,6 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
-   ]
-  }
- },
- "eriankeloke": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1798694236708
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1798694236708
    ]
   }
  },
@@ -8836,6 +8830,11 @@
    ]
   },
   "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798694236708
+   ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
     "t1",
@@ -8847,7 +8846,7 @@
     1797923189013
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1797922121401
    ],
@@ -8865,6 +8864,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1798694236708
    ],
    "🥈 SIEMPRE EN LA FINAL": [
     "🥈 SIEMPRE EN LA FINAL",
@@ -9021,6 +9025,11 @@
     "🎖️ CURTIDO",
     "t1",
     1793029252929
+   ],
+   "🎯 CAZADOR CAZADO": [
+    "🎯 CAZADOR CAZADO",
+    "t1",
+    1798695245014
    ],
    "🎯 CAZARRECOMPENSAS": [
     "🎯 CAZARRECOMPENSAS",
@@ -15095,6 +15104,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1798262301305
+   ],
+   "🧊 SANGRE FRÍA": [
+    "🧊 SANGRE FRÍA",
+    "t1",
+    1798695245014
    ]
   },
   "pais": {
@@ -15127,6 +15141,11 @@
     "t1",
     1798254704960
    ],
+   "🌐 IMPERIO": [
+    "🌐 IMPERIO",
+    "t1",
+    1798695245014
+   ],
    "🏁 SEMIFINALISTA SERIAL": [
     "🏁 SEMIFINALISTA SERIAL",
     "t1",
@@ -15143,7 +15162,7 @@
     1793062856503
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793927666370
    ],
@@ -15161,6 +15180,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793930915855
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1798695245014
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -18702,6 +18726,11 @@
     "📆 HABITUÉ",
     "t1",
     1794954779213
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1798695245014
    ]
   },
   "temporada": {
@@ -20434,6 +20463,11 @@
     "t1",
     1793029252929
    ],
+   "📋 SEMANA PERFECTA x%d": [
+    "📋 SEMANA PERFECTA x2",
+    "t1",
+    1798695245014
+   ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
@@ -21059,6 +21093,11 @@
     "🥉 AL PODIO",
     "t1",
     1795751718747
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798695245014
    ]
   }
  },
@@ -21573,6 +21612,16 @@
     "🏆 CAMPEÓN",
     "t1",
     1797126962468
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798695245014
+   ],
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1798695245014
    ]
   },
   "temporada": {

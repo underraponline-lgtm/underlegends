@@ -2316,6 +2316,13 @@
   [854, "29/12", "URBF", "semifinales", "Makmah", "Trot", "Makmah", "Trot"],
   [854, "29/12", "URBF", "semifinales", "Motera", "Campoy", "Motera", "Campoy"],
   [854, "29/12", "URBF", "final", "Motera", "Makmah", "Motera", "Makmah"],
-  [854, "29/12", "URBF", "octavos", "EIDP", "odiceo", "EIDP", "odiceo", "ganador: ✅ Decidir"]
+  [854, "29/12", "URBF", "octavos", "EIDP", "odiceo", "EIDP", "odiceo", "ganador: ✅ Decidir"],
+  [866, "30/12", "FVS", "cuartos", "MCNadie", "TommyHighfier🇩🇪", "MCNadie", "TommyHighfier🇩🇪"],
+  [866, "30/12", "FVS", "cuartos", "Saiko", "Deuxs", "Saiko", "Deuxs"],
+  [866, "30/12", "FVS", "cuartos", "Guess", "Deuxs", "Guess", "Deuxs"],
+  [866, "30/12", "FVS", "cuartos", "Prosu", "Brix", "Prosu", "Brix"],
+  [866, "30/12", "FVS", "semifinales", "MCNadie", "Saiko", "MCNadie", "Saiko"],
+  [866, "30/12", "FVS", "semifinales", "Guess", "Prosu", "Guess", "Prosu"],
+  [866, "30/12", "FVS", "final", "MCNadie", "Guess", "MCNadie", "Guess"]
  ]
 }

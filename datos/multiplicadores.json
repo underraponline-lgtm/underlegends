@@ -2903,9 +2903,16 @@
    },
    "copa": {
     "org": "NC",
-    "clave": "nc"
+    "clave": "nc",
+    "n": 863,
+    "nombre": "mesi"
    },
    "organizadores": [
+    [
+     "NC",
+     19,
+     1
+    ],
     [
      "Drexx",
      9,
@@ -2915,13 +2922,15 @@
    "semillero": {
     "nuevos": {
      "URBF": 2,
-     "WOF": 2
+     "WOF": 2,
+     "FFA": 1
     },
     "gente": {
      "DDF": 9,
      "WOF": 9,
      "URBF": 18,
-     "KUR": 8
+     "KUR": 8,
+     "FFA": 19
     },
     "gana": null
    },
@@ -2934,7 +2943,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 0,
+    "FFA": 19,
     "FRZ": 0,
     "FVS": 0,
     "LKR": 0,

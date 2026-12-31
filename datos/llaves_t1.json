@@ -79619,7 +79619,7 @@
        "Molusco"
       ],
       "Rodas",
-      "Revivido: Rödas🇵🇷"
+      "Revivido: Rödas🇳🇬"
      ],
      [
       [
@@ -93908,18 +93908,18 @@
     "b": [
      [
       [
-       "Oasis, Hassan, azzilmoyta 🇰🇷, Verc, PRAISERIZA",
+       "Oasis, Hassan, Gocho, Verc, PRAISERIZA",
        "LEY FONTANA 🌐 / PRODIGY 🇦🇷, Agus, tixer, Basik"
       ],
-      "Oasis, Hassan, azzilmoyta 🇰🇷, Verc, PRAISERIZA",
+      "Oasis, Hassan, Gocho, Verc, PRAISERIZA",
       ""
      ],
      [
       [
-       "Guess, Over, erian keloke, Six, Prosu",
+       "Guess, Over, Erian, Six, Prosu",
        "Brix, Julda, MCO, EIDP, MCNadie"
       ],
-      "Guess, Over, erian keloke, Six, Prosu",
+      "Guess, Over, Erian, Six, Prosu",
       ""
      ]
     ],
@@ -93929,10 +93929,10 @@
     "b": [
      [
       [
-       "Oasis, Hassan, azzilmoyta 🇰🇷, Verc, PRAISERIZA",
-       "Guess, Over, erian keloke, Six, Prosu"
+       "Oasis, Hassan, Gocho, Verc, PRAISERIZA",
+       "Guess, Over, Erian, Six, Prosu"
       ],
-      "Oasis, Hassan, azzilmoyta 🇰🇷, Verc, PRAISERIZA",
+      "Oasis, Hassan, Gocho, Verc, PRAISERIZA",
       ""
      ]
     ],
@@ -93941,6 +93941,11 @@
   ],
   "sv": "FFA",
   "tabla": [
+   [
+    "Gocho",
+    "Campeón",
+    2000
+   ],
    [
     "Hassan",
     "Campeón",
@@ -93962,9 +93967,9 @@
     2000
    ],
    [
-    "azzilmoyta 🇰🇷",
-    "Campeón",
-    2000
+    "Erian",
+    "Subcampeón",
+    1500
    ],
    [
     "Guess",
@@ -93983,11 +93988,6 @@
    ],
    [
     "Six",
-    "Subcampeón",
-    1500
-   ],
-   [
-    "erian keloke",
     "Subcampeón",
     1500
    ],
@@ -94039,6 +94039,384 @@
   ],
   "ver": {
    "min": 57,
+   "v": 1
+  }
+ },
+ "864": {
+  "dia": "2026-12-03",
+  "escala": "16+",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1513624656538636459/1518202754294612028/1578090001000828952"
+  ],
+  "n": 864,
+  "nombre": "FU BATTLE NIGHT II",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Vize, Magic",
+       "Dios, Player"
+      ],
+      "Vize, Magic",
+      "ganador según #veredictos; cobra: Vice 🇳🇮& Soul🇲🇽; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Afinnpapa, Efimero",
+       "Erian, Fejka 🇮🇱"
+      ],
+      "Afinnpapa, Efimero",
+      "ganador según #veredictos; cobra: alfinpapa + efimero; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Motera, Medster",
+       "DarnBless, Vince"
+      ],
+      "Motera, Medster",
+      "ganador según #veredictos; cobra: motera🇪🇸  + medster🇪🇸; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Marcos, R-Flow",
+       "reprechaje"
+      ],
+      "",
+      "cobra: MArcos + r_flow; cobra: reprechaje; sin final: ✅ Decidir (la llave llega sólo a las semis); Sin integrantes: reprechaje"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sin": [
+   "reprechaje"
+  ],
+  "sv": "CEU",
+  "tabla": [
+   [
+    "Afinnpapa",
+    "Semifinal",
+    2625
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Efimero",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Fejka 🇮🇱",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Magic",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Medster",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Motera",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Player",
+    "Semifinal",
+    2625
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Vince",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Vize",
+    "Semifinal",
+    2625
+   ]
+  ],
+  "ver": {
+   "min": 55,
+   "v": 1
+  }
+ },
+ "865": {
+  "dia": "2026-12-03",
+  "escala": "8-15",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1578102297156780155"
+  ],
+  "n": 865,
+  "nombre": "AYUNTAMIENTO DE NECTAR",
+  "participantes": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Abyssus",
+       "Motera",
+       "MaYeuTyK"
+      ],
+      "Abyssus, Motera",
+      "triple (3 bandas, pasan 2); también pasa: Motera🇪🇸"
+     ],
+     [
+      [
+       "LitKunai",
+       "Faso",
+       "Dios"
+      ],
+      "LitKunai",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Mathias 🇻🇪",
+       "AGUSTIN",
+       "medster🇲🇽"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Vince 🇪🇨",
+       "feka 🇮🇱",
+       "BETELGEUSE🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "VINS FEQUA VENHIKSO",
+       "Panchok"
+      ],
+      "",
+      "cobra: VINS FEQUA VENHIKSO; cobra: Panchok 🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "LitKunai",
+       "Motera, Abyssus"
+      ],
+      "",
+      "cobra: LITkunai 🇨🇴; cobra: MOTERA + ABYSSUS; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "LitKunai",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    3500
+   ],
+   [
+    "VINS FEQUA VENHIKSO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Abyssus",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Faso",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Motera",
+    "Semifinal",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 729,
+   "v": 1
+  }
+ },
+ "866": {
+  "dia": "2026-12-30",
+  "escala": "8-15",
+  "fecha": "30/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1588043338718912554"
+  ],
+  "n": 866,
+  "nombre": "REVIVIMO",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCNadie",
+       "TommyHighfier🇩🇪"
+      ],
+      "MCNadie",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "Deuxs"
+      ],
+      "Saiko",
+      ""
+     ],
+     [
+      [
+       "Guess",
+       "Deuxs"
+      ],
+      "Guess",
+      ""
+     ],
+     [
+      [
+       "Prosu",
+       "Brix"
+      ],
+      "Prosu",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCNadie",
+       "Saiko"
+      ],
+      "MCNadie",
+      ""
+     ],
+     [
+      [
+       "Guess",
+       "Prosu"
+      ],
+      "Guess",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCNadie",
+       "Guess"
+      ],
+      "MCNadie",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "MCNadie",
+    "Campeón",
+    7500
+   ],
+   [
+    "Guess",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Deuxs",
+    "Cuartos",
+    2000
+   ],
+   [
+    "TommyHighfier🇩🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 65,
    "v": 1
   }
  }

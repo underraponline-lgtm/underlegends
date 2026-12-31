@@ -5187,6 +5187,12 @@
 "prueba"
 ]
 },
+"Fejka": {
+"debut": [
+"2026-12-31T05:22:49Z",
+"prueba"
+]
+},
 "Feliposo": {
 "debut": [
 "2026-12-12T05:17:55Z",
@@ -9259,6 +9265,10 @@
 "esc_10": [
 "2026-12-30T17:00:00Z",
 "t1"
+],
+"duelista": [
+"2026-12-31T05:22:49Z",
+"prueba"
 ]
 },
 "MCO": {
@@ -12717,6 +12727,10 @@
 "esc_3": [
 "2026-12-01T17:00:00Z",
 "t1"
+],
+"trotamundos": [
+"2026-12-31T05:22:49Z",
+"prueba"
 ]
 },
 "R-flow & Panchok": {
@@ -14899,6 +14913,12 @@
 "prueba"
 ]
 },
+"TommyHighfier": {
+"debut": [
+"2026-12-31T05:22:49Z",
+"prueba"
+]
+},
 "Tony": {
 "campeon": [
 "2026-11-06T01:59:31Z",
@@ -15294,6 +15314,12 @@
 "VILCA Y DANU": {
 "debut": [
 "2026-11-10T22:57:17Z",
+"prueba"
+]
+},
+"VINS FEQUA VENHIKSO": {
+"debut": [
+"2026-12-31T05:22:49Z",
 "prueba"
 ]
 },
@@ -16731,20 +16757,6 @@
 "prueba"
 ]
 },
-"azzilmoyta": {
-"campeon": [
-"2026-12-31T05:03:26Z",
-"prueba"
-],
-"debut": [
-"2026-12-31T05:03:26Z",
-"prueba"
-],
-"podio": [
-"2026-12-31T05:03:26Z",
-"prueba"
-]
-},
 "baggio": {
 "ascenso": [
 "2026-10-15T05:25:20Z",
@@ -17060,20 +17072,6 @@
 "epil": {
 "debut": [
 "2026-12-19T19:59:36Z",
-"prueba"
-]
-},
-"erian keloke": {
-"cazador": [
-"2026-12-31T05:03:26Z",
-"prueba"
-],
-"debut": [
-"2026-12-31T05:03:26Z",
-"prueba"
-],
-"podio": [
-"2026-12-31T05:03:26Z",
 "prueba"
 ]
 },

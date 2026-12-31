@@ -1027,7 +1027,23 @@
    "monto": 500,
    "t": "2026-11-30T21:53:23Z",
    "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
+   "e": "cazado",
+   "por": [
+    [
+     "Afinnpapa",
+     250
+    ],
+    [
+     "Efimero",
+     250
+    ]
+   ],
+   "ev": {
+    "n": 864,
+    "nombre": "FU BATTLE NIGHT II",
+    "sv": "CEU",
+    "t": "2026-12-03T16:46:15Z"
+   }
   },
   {
    "id": 62,
@@ -1590,6 +1606,10 @@
    "e": "cazado",
    "por": [
     [
+     "Erian",
+     100
+    ],
+    [
      "Guess",
      100
     ],
@@ -1603,10 +1623,6 @@
     ],
     [
      "Six",
-     100
-    ],
-    [
-     "erian keloke",
      100
     ]
    ],
@@ -1677,6 +1693,8 @@
   "NXUZ": 1000,
   "Zetryko": 1000,
   "Xervoe": 500,
+  "Afinnpapa": 250,
+  "Efimero": 250,
   "Zafeyn": 5000,
   "Neo": 3000,
   "Oasis": 3000,
@@ -1686,7 +1704,7 @@
   "OG": 11100,
   "Panchok": 13000,
   "Player": 1000,
-  "erian keloke": 440,
+  "Erian": 100,
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,
@@ -1698,7 +1716,8 @@
   "Miniboy": 850,
   "Thaniel": 850,
   "Lizeninn": 1700,
-  "Trot": 1700
+  "Trot": 1700,
+  "erian keloke": 340
  },
  "rachas": {
   "activas": [
@@ -1709,15 +1728,15 @@
     "monto": 3900
    },
    {
-    "cabeza": "Panchok",
-    "racha": 4,
-    "maxima": 12,
-    "monto": 3200
-   },
-   {
     "cabeza": "Carlosmo",
     "racha": 5,
     "maxima": 5,
+    "monto": 3100
+   },
+   {
+    "cabeza": "Panchok",
+    "racha": 4,
+    "maxima": 11,
     "monto": 3100
    },
    {
@@ -1743,12 +1762,6 @@
     "racha": 4,
     "maxima": 4,
     "monto": 2400
-   },
-   {
-    "cabeza": "Over",
-    "racha": 3,
-    "maxima": 10,
-    "monto": 2200
    },
    {
     "cabeza": "Carlosss",

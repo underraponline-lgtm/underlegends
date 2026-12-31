@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T05:13:52Z",
+ "t": "2026-12-31T05:31:50Z",
  "sv": {
   "SR": {
    "filas": [
@@ -531,6 +531,13 @@
      "yinn"
     ],
     [
+     "Erian",
+     "pa",
+     5010,
+     840,
+     "Erian"
+    ],
+    [
      "Za",
      "ar",
      4960,
@@ -545,13 +552,6 @@
      "OG"
     ],
     [
-     "Erian",
-     "pa",
-     4785,
-     615,
-     "Erian"
-    ],
-    [
      "Abyssus",
      "pa",
      4325,
@@ -559,18 +559,18 @@
      "Abyssus"
     ],
     [
-     "Mr still ballin",
-     "no",
-     4085,
-     1035,
-     "Over"
-    ],
-    [
      "PRRR",
      "ao",
-     3980,
-     0,
+     4280,
+     300,
      "Hassan"
+    ],
+    [
+     "Mr still ballin",
+     "no",
+     3860,
+     810,
+     "Over"
     ],
     [
      "Guess",
@@ -650,13 +650,6 @@
      "Andres"
     ],
     [
-     "Trrrr",
-     "jm",
-     2635,
-     300,
-     "BNA"
-    ],
-    [
      "Bloody Kramer",
      "ve",
      2545,
@@ -669,6 +662,13 @@
      2495,
      0,
      "Velatz"
+    ],
+    [
+     "Trrrr",
+     "jm",
+     2335,
+     0,
+     "BNA"
     ],
     [
      "tenor",
@@ -720,6 +720,13 @@
      "OKAM"
     ],
     [
+     "Gocho",
+     "ve",
+     1625,
+     1025,
+     "Gocho"
+    ],
+    [
      "Nacioenmilan",
      "it",
      1610,
@@ -746,13 +753,6 @@
      1370,
      0,
      "Benjixo"
-    ],
-    [
-     "Gocho",
-     "ve",
-     1325,
-     725,
-     "Gocho"
     ],
     [
      "Park Sung-jong",
@@ -2450,6 +2450,11 @@
      "rango": "plata i",
      "puntos": [
       [
+       "Hassan",
+       "Campeón",
+       300
+      ],
+      [
        "Verc",
        "Campeón",
        300
@@ -2460,7 +2465,7 @@
        300
       ],
       [
-       "BNA",
+       "Gocho",
        "Campeón",
        300
       ],
@@ -2470,12 +2475,7 @@
        300
       ],
       [
-       "Guess",
-       "Subcampeón",
-       225
-      ],
-      [
-       "Over",
+       "Prosu",
        "Subcampeón",
        225
       ],
@@ -2485,7 +2485,12 @@
        225
       ],
       [
-       "Prosu",
+       "Guess",
+       "Subcampeón",
+       225
+      ],
+      [
+       "Erian",
        "Subcampeón",
        225
       ]

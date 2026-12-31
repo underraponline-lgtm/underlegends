@@ -89082,5 +89082,446 @@
    ]
   ],
   "v": 2
+ },
+ "864": {
+  "antes": {
+   "Afinnpapa": [
+    384,
+    206,
+    true
+   ],
+   "DarnBless": [
+    62,
+    73,
+    false
+   ],
+   "Dios": [
+    16,
+    16,
+    false
+   ],
+   "Efimero": [
+    354,
+    137,
+    true
+   ],
+   "Erian": [
+    5,
+    5,
+    false
+   ],
+   "Magic": [
+    355,
+    143,
+    true
+   ],
+   "Marcos": [
+    40,
+    43,
+    false
+   ],
+   "Medster": [
+    198,
+    353,
+    false
+   ],
+   "Motera": [
+    53,
+    59,
+    false
+   ],
+   "Player": [
+    57,
+    64,
+    false
+   ],
+   "R-Flow": [
+    396,
+    229,
+    true
+   ],
+   "Vince": [
+    704,
+    653,
+    true
+   ],
+   "Vize": [
+    209,
+    377,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Vize, Magic",
+    "Dios, Player",
+    "Vize, Magic"
+   ],
+   [
+    "Afinnpapa, Efimero",
+    "Erian, Fejka 🇮🇱",
+    "Afinnpapa, Efimero"
+   ],
+   [
+    "Motera, Medster",
+    "DarnBless, Vince",
+    "Motera, Medster"
+   ],
+   [
+    "Marcos, R-Flow",
+    "reprechaje",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Afinnpapa": 6,
+   "DarnBless": 54,
+   "Dios": 58,
+   "Efimero": 19,
+   "Erian": 97,
+   "Magic": 16,
+   "Marcos": 44,
+   "Medster": 2,
+   "Motera": 15,
+   "Player": 37,
+   "R-Flow": 7,
+   "Vince": 1,
+   "Vize": 4
+  },
+  "fecha": "03/12",
+  "nombre": "FU BATTLE NIGHT II",
+  "num": 864,
+  "participantes": 16,
+  "sello": {},
+  "sv": "CEU",
+  "t": "2026-12-31T05:20:44Z",
+  "tabla": [
+   [
+    "Dios",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Player",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Fejka 🇮🇱",
+    "Semifinal",
+    2625
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Vince",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Vize",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Magic",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Afinnpapa",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Efimero",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Motera",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Medster",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    2625
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    2625
+   ]
+  ],
+  "v": 2
+ },
+ "865": {
+  "antes": {
+   "Abyssus": [
+    26,
+    27,
+    false
+   ],
+   "Dios": [
+    16,
+    16,
+    false
+   ],
+   "Faso": [
+    242,
+    502,
+    false
+   ],
+   "LitKunai": [
+    178,
+    289,
+    false
+   ],
+   "MaYeuTyK": [
+    30,
+    31,
+    false
+   ],
+   "Motera": [
+    53,
+    59,
+    false
+   ],
+   "Panchok": [
+    4,
+    4,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Abyssus",
+    "MaYeuTyK",
+    "Abyssus"
+   ],
+   [
+    "LitKunai",
+    "Faso",
+    "LitKunai"
+   ],
+   [
+    "LitKunai",
+    "Dios",
+    "LitKunai"
+   ],
+   [
+    "VINS FEQUA VENHIKSO",
+    "Panchok",
+    ""
+   ],
+   [
+    "LitKunai",
+    "Motera, Abyssus",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Abyssus": 29,
+   "Dios": 58,
+   "Faso": 2,
+   "LitKunai": 4,
+   "MaYeuTyK": 51,
+   "Motera": 15,
+   "Panchok": 49
+  },
+  "fecha": "03/12",
+  "nombre": "AYUNTAMIENTO DE NECTAR",
+  "num": 865,
+  "participantes": 14,
+  "sello": {},
+  "sv": "URBF",
+  "t": "2026-12-31T05:20:46Z",
+  "tabla": [
+   [
+    "VINS FEQUA VENHIKSO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LitKunai",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Faso",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Motera",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Abyssus",
+    "Semifinal",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "866": {
+  "antes": {
+   "Brix": [
+    187,
+    316,
+    false
+   ],
+   "Deuxs": [
+    341,
+    92,
+    true
+   ],
+   "Guess": [
+    37,
+    39,
+    false
+   ],
+   "MCNadie": [
+    70,
+    85,
+    false
+   ],
+   "Prosu": [
+    61,
+    70,
+    false
+   ],
+   "Saiko": [
+    93,
+    119,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCNadie",
+    "TommyHighfier🇩🇪",
+    "MCNadie"
+   ],
+   [
+    "Saiko",
+    "Deuxs",
+    "Saiko"
+   ],
+   [
+    "Guess",
+    "Deuxs",
+    "Guess"
+   ],
+   [
+    "Prosu",
+    "Brix",
+    "Prosu"
+   ],
+   [
+    "MCNadie",
+    "Saiko",
+    "MCNadie"
+   ],
+   [
+    "Guess",
+    "Prosu",
+    "Guess"
+   ],
+   [
+    "MCNadie",
+    "Guess",
+    "MCNadie"
+   ]
+  ],
+  "ev_antes": {
+   "Brix": 5,
+   "Deuxs": 20,
+   "Guess": 34,
+   "MCNadie": 16,
+   "Prosu": 21,
+   "Saiko": 14
+  },
+  "fecha": "30/12",
+  "noche": true,
+  "nombre": "REVIVIMO",
+  "num": 866,
+  "participantes": 8,
+  "sello": {
+   "MCNadie": "6c8f63139640:a2f271582eab"
+  },
+  "sv": "FVS",
+  "t": "2026-12-31T05:20:47Z",
+  "tabla": [
+   [
+    "MCNadie",
+    "Campeón",
+    7500
+   ],
+   [
+    "Guess",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    3500
+   ],
+   [
+    "TommyHighfier🇩🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Deuxs",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

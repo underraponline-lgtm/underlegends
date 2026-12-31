@@ -1857,6 +1857,17 @@
    "vence": "2026-12-26T16:41:48+00:00",
    "vencido": true
   },
+  "Fejka": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-03T16:46:15+00:00",
+   "did": "",
+   "evento": "FU BATTLE NIGHT II",
+   "n": 864,
+   "sv": "CEU",
+   "vence": "2026-12-10T16:46:15+00:00",
+   "vencido": true
+  },
   "Feliposo": {
    "con": null,
    "cumplido": "",
@@ -5294,6 +5305,18 @@
    "vence": "2026-10-28T19:03:49+00:00",
    "vencido": false
   },
+  "TommyHighfier": {
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T03:57:16+00:00",
+   "did": "",
+   "evento": "REVIVIMO",
+   "n": 866,
+   "sv": "FVS",
+   "vence": "2027-01-07T03:57:16+00:00",
+   "vencido": false
+  },
   "Toretto Mexicano": {
    "con": null,
    "cumplido": "",
@@ -5377,6 +5400,17 @@
    "n": 479,
    "sv": "ACAD",
    "vence": "2026-10-23T20:31:59+00:00",
+   "vencido": true
+  },
+  "VINS FEQUA VENHIKSO": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-03T17:35:07+00:00",
+   "did": "",
+   "evento": "AYUNTAMIENTO DE NECTAR",
+   "n": 865,
+   "sv": "URBF",
+   "vence": "2026-12-10T17:35:07+00:00",
    "vencido": true
   },
   "VIOLAGINAS": {
@@ -5472,12 +5506,12 @@
    "avisado": "2026-12-11",
    "con": null,
    "cumplido": "",
-   "debut": "2026-12-11T21:47:07+00:00",
+   "debut": "2026-12-03T16:46:15+00:00",
    "did": "727641517312966716",
-   "evento": "HIPNOSIS BATTELS",
-   "n": 781,
-   "sv": "UFLUC",
-   "vence": "2026-12-18T21:47:07+00:00",
+   "evento": "FU BATTLE NIGHT II",
+   "n": 864,
+   "sv": "CEU",
+   "vence": "2026-12-10T16:46:15+00:00",
    "vencido": true
   },
   "Vize": {
@@ -5981,19 +6015,6 @@
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
   },
-  "azzilmoyta": {
-   "avisado": "2026-12-31",
-   "chat": "2026-12-31",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-31T03:52:22+00:00",
-   "did": "",
-   "evento": "mesi",
-   "n": 863,
-   "sv": "FFA",
-   "vence": "2027-01-07T03:52:22+00:00",
-   "vencido": false
-  },
   "beneroo": {
    "avisado": "2026-11-17",
    "avisado_cumplido": "2026-11-20",
@@ -6170,19 +6191,6 @@
    "sv": "ACAD",
    "vence": "2026-12-03T20:10:56+00:00",
    "vencido": true
-  },
-  "erian keloke": {
-   "avisado": "2026-12-31",
-   "chat": "2026-12-31",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-31T03:52:22+00:00",
-   "did": "",
-   "evento": "mesi",
-   "n": 863,
-   "sv": "FFA",
-   "vence": "2027-01-07T03:52:22+00:00",
-   "vencido": false
   },
   "erpi": {
    "avisado": "2026-10-31",

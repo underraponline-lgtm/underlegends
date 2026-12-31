@@ -116139,6 +116139,143 @@
     "santiki"
    ],
    "escribio": {}
+  },
+  {
+   "id": "21d19b2beb",
+   "tipo": "Batalla sin ganador",
+   "sec": "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · #865",
+   "que": "¿Quién pasó en cuartos?\nVince 🇪🇨 🆚 feka 🇮🇱 🆚 BETELGEUSE🇦🇷",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1798695234859,
+   "filas": [
+    2459
+   ],
+   "variantes": [
+    "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · cuartos · Vince 🇪🇨 🆚 feka 🇮🇱 🆚 BETELGEUSE🇦🇷"
+   ],
+   "escribio": {
+    "batalla": "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · cuartos · Vince 🇪🇨 🆚 feka 🇮🇱 🆚 BETELGEUSE🇦🇷"
+   }
+  },
+  {
+   "id": "284011cf19",
+   "tipo": "Batalla sin ganador",
+   "sec": "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · #865",
+   "que": "¿Quién pasó en cuartos?\nMathias 🇻🇪 🆚 AGUSTIN 🆚 medster🇲🇽",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1798695234859,
+   "filas": [
+    2460
+   ],
+   "variantes": [
+    "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · cuartos · Mathias 🇻🇪 🆚 AGUSTIN 🆚 medster🇲🇽"
+   ],
+   "escribio": {
+    "batalla": "AYUNTAMIENTO DE NECTAR · URBF · 03/12 · cuartos · Mathias 🇻🇪 🆚 AGUSTIN 🆚 medster🇲🇽"
+   }
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798695234859,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798695234859,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798695234859,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798695234859,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "4270be5e8d",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «santiki»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798695234859,
+   "filas": [
+    2208
+   ],
+   "variantes": [
+    "santiki"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -116194,6 +116331,7 @@
   "14e794b409": "2026-12-22",
   "255a7239af": "2026-12-24",
   "12a126136c": "2026-12-30",
+  "d42a916225": "2026-12-31",
   "30055e74a9": "",
   "9f2b381917": "",
   "25d5f269d2": "",
@@ -116508,6 +116646,9 @@
   "0476fb4fa8": "2026-12-30",
   "775020a7a7": "2026-12-30",
   "f1020dc645": "2026-12-31",
+  "ccf5d2f56a": "2026-12-31",
+  "aaf55f79f6": "2026-12-31",
+  "8d9d70f92d": "2026-12-31",
   "ef62d2d37e": "",
   "cd0383e8f7": "",
   "63f02e5d88": "",
