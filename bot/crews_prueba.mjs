@@ -406,7 +406,10 @@ if (!DatabaseSync) {
   const antes = plata(id(955));
   const le2 = yo(955, 'escb', { accion: 'logo', escudo: ES2, inicial: 20000 });
   ok(le1.precio > 0 && le2.ok && le2.precio === 0 && plata(id(955)) === antes && pubF().logo === ES2, 'el mismo escudo dos veces se paga una');
-  // 💸 y cerrar la crew con una imagen pagada que nadie revisó la devuelve
+  // 💸 y cerrar la crew con una imagen pagada que nadie revisó la devuelve. ⏱️ Con el reloj quieto: dos cobros o dos
+  // devoluciones en el mismo milisegundo son dos filas (el 31/12/2026 la segunda pisaba a la primera, y sólo en CI)
+  const relojDe = Date.now, quieto = Date.now();
+  Date.now = () => quieto;
   const lp = yo(955, 'escb', { accion: 'logo', logo_url: 'https://pub.r2.dev/logos-crews/pend.webp', logo_v: 'dudoso', inicial: 20000 });
   const le3 = yo(955, 'escb', { accion: 'logo', escudo: ES2, inicial: 20000 });
   ok(lp.logo === 'revisar' && le3.ok && le3.precio === 0 && plata(id(955)) === antes && !(le3.viejos || []).includes(ES2),
@@ -414,6 +417,7 @@ if (!DatabaseSync) {
   yo(955, 'escb', { accion: 'logo', logo_url: 'https://pub.r2.dev/logos-crews/pend2.webp', logo_v: 'dudoso', inicial: 20000 });
   ok(plata(id(955)) === antes - lp.precio && yo(955, 'escb', { accion: 'borrar' }).cerrada && plata(id(955)) === antes,
     'cerrar la crew con un logo pagado en revisión devuelve lo que costó');
+  Date.now = relojDe;
 
   // 🔀 quien cambia de nombre sigue en su crew (31/12/2026: dos personas salieron así, una era la Líder)
   CW.sembrar(o, { crews: [{ id: 'Renombres', gente: ['rviejo', 'rdos', 'rtres'] }] });

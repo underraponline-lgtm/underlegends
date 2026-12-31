@@ -465,16 +465,23 @@ function alcanza(o, d, monto) {
   return monto > s ? mal('saldo', 409, { saldo: s, precio: monto }) : { s };
 }
 
+/** ⏱️ `base`, o `base.2`, `base.3`… si en ese milisegundo ya había una fila con ese id: dos cobros son dos filas. */
+function idLibre(o, base) {
+  let id = base;
+  for (let n = 2; fila(o, 'SELECT 1 AS x FROM tienda WHERE id = ?', id); n += 1) id = base + '.' + n;
+  return id;
+}
+
 /** 💸 El cobro en la billetera (la tabla `tienda` del objeto, la misma que crear). Adentro de la transacción de quien llama. */
 function cobrar(o, quien, monto, ref, ahora) {
-  if (monto) o.sql.exec('INSERT OR REPLACE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', ref + ':' + quien + ':' + ahora, quien, -monto, ahora);
+  if (monto) o.sql.exec('INSERT INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', idLibre(o, ref + ':' + quien + ':' + ahora), quien, -monto, ahora);
 }
 
 /** 💸 Lo que se pagó por un logo que nunca se vio (lo rechazó el Dashboard o el Líder subió otro antes), de vuelta. */
 function devolverLogo(o, c, ahora) {
   if (!c || !c.logo_pago || !c.logo_pago_q) return;
-  o.sql.exec('INSERT OR REPLACE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)',
-    'crew-logo-dev:' + c.logo_pago_q + ':' + ahora, c.logo_pago_q, c.logo_pago, ahora);
+  o.sql.exec('INSERT INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)',
+    idLibre(o, 'crew-logo-dev:' + c.logo_pago_q + ':' + ahora), c.logo_pago_q, c.logo_pago, ahora);
   o.sql.exec("UPDATE crews SET logo_pago = 0, logo_pago_q = '' WHERE id = ?", c.id);
 }
 
