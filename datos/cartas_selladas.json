@@ -484,8 +484,8 @@
    "temporada": "98a22a8cc69c:7fd7c9fe956c"
   },
   "DarnBless": {
-   "competitivo": "d602c363fc20:80f3998a1d45",
-   "pais": "f206fb8b85b5:3da57c9f368f",
+   "competitivo": "d6e535bade43:80f3998a1d45",
+   "pais": "455c02430e41:3da57c9f368f",
    "servidor": "3005e9f92060:ff92c9978b23:324686",
    "temporada": "993dad70f12a:7fd7c9fe956c"
   },
@@ -702,8 +702,8 @@
    "temporada": "5297dd9dc1ef:7fd7c9fe956c"
   },
   "Fin": {
-   "competitivo": "35702753413a:80f3998a1d45",
-   "pais": "7d43a9f8d1a4:3da57c9f368f",
+   "competitivo": "755f2a009e67:80f3998a1d45",
+   "pais": "e1805f0995c9:3da57c9f368f",
    "servidor": "5c42522462b2:ff92c9978b23:55619e",
    "temporada": "9f252aaaa924:7fd7c9fe956c"
   },
@@ -1164,8 +1164,8 @@
    "servidor": "c56d4a8bc580:ff92c9978b23:055f77"
   },
   "Kuni": {
-   "competitivo": "e27c48894d5a:80f3998a1d45",
-   "pais": "73c5347b833d:3da57c9f368f",
+   "competitivo": "fee252994324:80f3998a1d45",
+   "pais": "3c58d4007f16:3da57c9f368f",
    "servidor": "dfb6079bdba0:ff92c9978b23:bcd566",
    "temporada": "b447ff4a35a2:7fd7c9fe956c"
   },
@@ -1705,8 +1705,8 @@
    "servidor": "11a3516424b1:f6b1a2c2ef8d:055f77"
   },
   "ONZASS": {
-   "competitivo": "a5950fe76fa2:80f3998a1d45",
-   "pais": "c315f1916c98:3da57c9f368f",
+   "competitivo": "94186f227c30:80f3998a1d45",
+   "pais": "58b4681c52bd:3da57c9f368f",
    "servidor": "011757b9b341:ff92c9978b23:948362",
    "temporada": "65f68eec0c07:7fd7c9fe956c"
   },
@@ -1773,10 +1773,10 @@
    "temporada": "fd04bddce68f:5f05c0ae5cf9"
   },
   "Panchok": {
-   "competitivo": "5bb8d8448619:80f3998a1d45",
-   "pais": "9e823f9cbe4b:3da57c9f368f",
-   "servidor": "51fe9ba0bfaf:ff92c9978b23:fa5778",
-   "temporada": "e5fa475d315f:7fd7c9fe956c"
+   "competitivo": "f1403dc1dff2:80f3998a1d45",
+   "pais": "f3595eb2b17f:3da57c9f368f",
+   "servidor": "1a2addac0d62:ff92c9978b23:fa5778",
+   "temporada": "410b1fae5c09:7fd7c9fe956c"
   },
   "Paria": {},
   "Partim": {
@@ -1959,10 +1959,10 @@
    "servidor": "8653848aebad:ff92c9978b23:055f77"
   },
   "Rojax": {
-   "competitivo": "4f181688ecc2:80f3998a1d45",
-   "pais": "6efaccdbfbaa:3da57c9f368f",
+   "competitivo": "365104321d5a:80f3998a1d45",
+   "pais": "ca5322ae9d46:3da57c9f368f",
    "servidor": "b1a75ff38f2f:ff92c9978b23:1f00d0",
-   "temporada": "87632dbefa40:7fd7c9fe956c"
+   "temporada": "73d96e6d78bc:7fd7c9fe956c"
   },
   "Ronin": {
    "servidor": "44872cc3122e:ff92c9978b23:055f77"
@@ -2746,5 +2746,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2026-12-31T20:17:08+00:00"
+ "cuando": "2026-12-31T20:40:02+00:00"
 }
