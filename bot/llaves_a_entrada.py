@@ -3926,10 +3926,13 @@ def marcar_releer(g, nom, sv, fec, releer, ahora=None):
 
 def guardar_releer(releer, aplicar=True):
     """La cola de `escuchar.RELEER` para la corrida siguiente: sólo las que esta corrida vio incompletas, con una
-    relectura más. Las que se resolvieron —o se cargaron completas— salen solas."""
+    relectura más. Las que se resolvieron —o se cargaron completas— salen solas. ⏳ La que espera a su organizador
+    (`escuchar.en_espera()`) se queda hasta su fecha, la vea esta corrida como incompleta o no."""
     out = {}
     for k, v in (releer or {}).items():
         if not v.get('_hoy'):
+            if E.en_espera(v):
+                out[k] = v
             continue
         v = {kk: vv for kk, vv in v.items() if kk != '_hoy'}
         v['vistas'] = int(v.get('vistas') or 0) + 1
@@ -3956,7 +3959,11 @@ def _prueba_releer():
         vistos.append(marcar_releer(g, 'X', 'FFA', '12/10', rl))
         rl = guardar_releer(rl, aplicar=False)
     sale = guardar_releer({'7': {'canal': '9', 'vistas': 1}}, aplicar=False)
+    # ⏳ la que espera hasta una fecha se queda aunque no se la vea incompleta, y se relee aunque ya pasó las 3; vencida, sale
+    esp, ido = ({'canal': '9', 'vistas': 5, 'hasta': h} for h in ('2999-01-01T00:00:00Z', '2020-01-01T00:00:00Z'))
+    espera = guardar_releer({'7': esp, '8': ido}, aplicar=False)
     return (vistos == [False, False, False, True] and rl['500']['vistas'] == 4 and sale == {}
+            and espera == {'7': esp} and E.a_releer('9', [{'id': '900'}], {'7': esp, '8': ido}) == ['7']
             and E.a_releer('9', [{'id': '900'}], {'500': {'canal': '9', 'vistas': 1}}) == ['500']
             and E.a_releer('9', [{'id': '400'}], {'500': {'canal': '9', 'vistas': 1}}) == []
             and E.a_releer('9', [{'id': '900'}], {'500': {'canal': '9', 'vistas': 3}}) == [])

@@ -5085,6 +5085,18 @@ RELEER = os.path.join(BASE, 'datos', 'releer_llaves.json')
 RELEER_VECES = 3
 
 
+def en_espera(v, ahora=None):
+    """⏳ Una llave de la cola que espera a su organizador hasta `hasta` (31/12/2026). La cola borra sola la que una corrida
+    no ve como incompleta; con `hasta` se queda y se relee en cada una hasta ese momento, aunque ya se haya releído
+    `RELEER_VECES` veces. Con `sola` se pide ese mensaje y nada más: los que vinieron después son de otros eventos (en WOF,
+    una de octubre traía 34 llaves ya cargadas y nueve preguntas repetidas). Pura."""
+    try:
+        h = datetime.datetime.fromisoformat(str((v or {}).get('hasta')).replace('Z', '+00:00'))
+        return (ahora or datetime.datetime.now(datetime.timezone.utc)) < h
+    except (TypeError, ValueError):
+        return False
+
+
 def releer_pendientes():
     """`{msg_id: {canal, evento, sv, fecha, vistas, desde}}` de `RELEER`, o `{}`."""
     try:
@@ -5101,7 +5113,7 @@ def a_releer(cid, ms, pendientes):
     viejo = min(ids) if ids else None
     return sorted(k for k, v in (pendientes or {}).items()
                   if str((v or {}).get('canal')) == str(cid) and str(k).isdigit()
-                  and int((v or {}).get('vistas') or 0) < RELEER_VECES and (viejo is None or int(k) < viejo))
+                  and (int((v or {}).get('vistas') or 0) < RELEER_VECES or en_espera(v)) and (viejo is None or int(k) < viejo))
 
 
 def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
@@ -5144,11 +5156,12 @@ def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
         # 🔁 Y LAS LLAVES INCOMPLETAS QUE YA SALIERON DE LA VENTANA (`RELEER`): la llave como está hoy y los mensajes
         # que vinieron después —el campeón que se puso aparte—. Un pedido por llave, a lo sumo `RELEER_VECES` corridas
         for k in a_releer(cid, ms, pendientes):
-            r2 = s.get('https://discord.com/api/v10/channels/%s/messages' % cid,
-                       params={'limit': 100, 'after': str(int(k) - 1)}, timeout=30)
+            sola = bool((pendientes.get(k) or {}).get('sola'))          # ⏳ ese mensaje y nada más: ver `en_espera()`
+            r2 = s.get('https://discord.com/api/v10/channels/%s/messages%s' % (cid, '/' + k if sola else ''),
+                       params=None if sola else {'limit': 100, 'after': str(int(k) - 1)}, timeout=30)
             if r2.status_code == 200:
                 ya = {m.get('id') for m in ms}
-                ms = ms + [m for m in r2.json() if m.get('id') not in ya]
+                ms = ms + [m for m in ([r2.json()] if sola else r2.json()) if m.get('id') not in ya]
                 releidas.append(k)
         n_msg += len(ms)
         # 🏰 las fases previas de este canal, para la llave que venga después (ver `con_fase_previa()`)
