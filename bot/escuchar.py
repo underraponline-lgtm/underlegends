@@ -838,8 +838,9 @@ def _numeradas(t):
 
 
 #: la ronda pegada a su batalla, sin dos puntos: «FINAL MOLUSCO🇦🇷 VS SOUL B🇨🇱». Con dos puntos («Final: A vs B») es una
-#: etiqueta, y ésa la lee `ETIQUETA_CRUCE` como siempre
-RONDA_PEGADA = re.compile(r'^([ \t>*_#]*)(GRAN[ \t]+FINAL|SEMI[ \t]*-?[ \t]*FINAL(?:ES)?|SEMIS?|CUARTOS(?:[ \t]+DE[ \t]+FINAL)?'
+#: etiqueta, y ésa la lee `ETIQUETA_CRUCE` como siempre. 🏆 Y con un emoji de adorno adelante: «🏆 FINAL Panchok 🇨🇱  🆚 1200 🇨🇱»
+#: (WOF, 30/12/2026) era una tercera semi de «FINAL Panchok», y el evento, con su campeón escrito, no contaba
+RONDA_PEGADA = re.compile(r'^((?:[ \t>*_#]|[' + _EMOJI_ETIQUETA + r'])*)(GRAN[ \t]+FINAL|SEMI[ \t]*-?[ \t]*FINAL(?:ES)?|SEMIS?|CUARTOS(?:[ \t]+DE[ \t]+FINAL)?'
                           r'|OCTAVOS|TERCER[ \t]+LUGAR|FINAL)[ \t]+(?=\S)(?![:：\-–])(.*)$', re.I)
 
 
@@ -1054,6 +1055,14 @@ CASILLERO_LLENO = re.compile(r'(?<![^\W_])(?:ganador(?:a|es)?|winner)(?:[ \t]+(?
                              r'cuartos?|octavos?|llave|cruce)?[ \t]*#?\d{0,2})?[ \t]*\([ \t]*([^()\n]*[^\W\d_][^\W_][^()\n]*)\)', re.I)
 
 
+#: 🧩 y el que lo dice sin paréntesis, con su bandera: «Ganador kuni 🇦🇷 🆚 panchok 🇨🇱» (WOF, 30/12/2026) es Kuni. Contaba 10
+#: raperos donde compitieron 8, y en la página pasaba de cuartos «Ganador kuni». ⚠️ Con bandera y sin dos puntos: «Ganador
+#: semifinal 1» es un casillero, y «Ganador: WALKER», el resultado
+CASILLERO_CON_NOMBRE = re.compile(r'(?<![^\W_])ganador(?:a|es)?[ \t]+(?!(?:(?:del?|la|el|batalla|semi\w*|cuartos?|octavos?|llave|cruce|ronda|'
+                                  r'previa|[sqco]f)[ \t]*#?\d{0,2}|#?\d{1,2})(?![^\W_]))'
+                                  r'(?=[^\W_](?:(?!\bvs\b|🆚)[^\n:])*?[\U0001F1E6-\U0001F1FF\U0001F3F3])', re.I)
+
+
 #: el número de la batalla pegado al nombre: «3.Hanzo vs DarnBless» (WOF, 14/12/2026), al lado de «1. Meta» y «2. RanaMexica»
 NUM_PEGADO = re.compile(r'^([ \t>*_]*)\d{1,2}\.(?=[^\W\d_]{2})')
 
@@ -1062,7 +1071,7 @@ def _sin_codigos(l):
     """El renglón de una batalla sin los códigos `[SF1]`, la etiqueta «Semifinal 1.» ni el «Ganador (…)» que ya dice quién
     es. Ver `COD_CRUCE` y `CASILLERO_LLENO`."""
     l = REPLICA_PAR.sub('', ETIQ_CRUCE.sub(r'\1', NUM_PEGADO.sub(r'\1', l, count=1), count=1))
-    l = CASILLERO_LLENO.sub(lambda m: m.group(1).strip(), l)
+    l = CASILLERO_CON_NOMBRE.sub('', CASILLERO_LLENO.sub(lambda m: m.group(1).strip(), l))
     if not COD_CRUCE.search(l):
         return l
     sin = COD_CRUCE.sub('', l)

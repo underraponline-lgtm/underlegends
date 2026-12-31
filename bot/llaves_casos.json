@@ -8028,6 +8028,87 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "🏁 🏆 «🏆 FINAL A 🆚 B» en un solo renglón, con el emoji adelante, es la final y no una tercera semi; y «Ganador Beto 🇦🇷» es Beto (WOF, 30/12/2026)",
+   "texto": "⚔️ CUARTOS DE FINAL\nLlave 1: Ana 🇵🇷 🆚 Beto 🇦🇷\n\nLlave 2: Cami 🇻🇪 🆚 Dani 🇲🇽\n\nLlave 3:  Eli 🇨🇱 vs Fede 🇨🇴\n\nLlave 4: Gina 🇦🇷 vs Hugo 🇨🇱\n\n🔥 SEMIFINALES\nGanador Dani 🇲🇽 🆚 Hugo 🇨🇱\nGanador Beto 🇦🇷 🆚  Eli 🇨🇱\n🏆 FINAL Eli 🇨🇱  🆚 Hugo 🇨🇱\nGanador semifinal 1 🆚 Ganador semifinal 2\n🥇 CAMPEÓN: Eli 🇨🇱 \n🥈 SUBCAMPEÓN: Hugo 🇨🇱",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Ana 🇵🇷",
+       "Beto 🇦🇷"
+      ],
+      [
+       "Cami 🇻🇪",
+       "Dani 🇲🇽"
+      ],
+      [
+       "Eli 🇨🇱",
+       "Fede 🇨🇴"
+      ],
+      [
+       "Gina 🇦🇷",
+       "Hugo 🇨🇱"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Dani 🇲🇽",
+       "Hugo 🇨🇱"
+      ],
+      [
+       "Beto 🇦🇷",
+       "Eli 🇨🇱"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Eli 🇨🇱",
+       "Hugo 🇨🇱"
+      ],
+      [
+       "Ganador semifinal 1",
+       "Ganador semifinal 2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🏆 «🏆 Final Boss 🆚 Ana»: quien se llama así no peleó arriba como «Boss», y sigue siendo una persona",
+   "texto": "SEMIFINALES\n🏆 Final Boss 🇨🇱 🆚 Ana 🇵🇷\nBeto 🇦🇷 🆚 Cami 🇻🇪\n\nFINAL\nFinal Boss 🇨🇱 🆚 Beto 🇦🇷\n🥇 CAMPEÓN: Beto 🇦🇷",
+   "rondas": [
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Final Boss 🇨🇱",
+       "Ana 🇵🇷"
+      ],
+      [
+       "Beto 🇦🇷",
+       "Cami 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Final Boss 🇨🇱",
+       "Beto 🇦🇷"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [
@@ -14876,6 +14957,117 @@
       "Eli 🇺🇾 + Fede 🇧🇴"
      ],
      "Ana 🇦🇷 + Beto 🇨🇱",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🏆 «🏆 FINAL A 🆚 B» en un solo renglón, con el emoji adelante, es la final y no una tercera semi; y «Ganador Beto 🇦🇷» es Beto (WOF, 30/12/2026)",
+   "texto": "⚔️ CUARTOS DE FINAL\nLlave 1: Ana 🇵🇷 🆚 Beto 🇦🇷\n\nLlave 2: Cami 🇻🇪 🆚 Dani 🇲🇽\n\nLlave 3:  Eli 🇨🇱 vs Fede 🇨🇴\n\nLlave 4: Gina 🇦🇷 vs Hugo 🇨🇱\n\n🔥 SEMIFINALES\nGanador Dani 🇲🇽 🆚 Hugo 🇨🇱\nGanador Beto 🇦🇷 🆚  Eli 🇨🇱\n🏆 FINAL Eli 🇨🇱  🆚 Hugo 🇨🇱\nGanador semifinal 1 🆚 Ganador semifinal 2\n🥇 CAMPEÓN: Eli 🇨🇱 \n🥈 SUBCAMPEÓN: Hugo 🇨🇱",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Ana 🇵🇷",
+      "Beto 🇦🇷"
+     ],
+     "Beto 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Cami 🇻🇪",
+      "Dani 🇲🇽"
+     ],
+     "Dani 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Eli 🇨🇱",
+      "Fede 🇨🇴"
+     ],
+     "Eli 🇨🇱",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Gina 🇦🇷",
+      "Hugo 🇨🇱"
+     ],
+     "Hugo 🇨🇱",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Dani 🇲🇽",
+      "Hugo 🇨🇱"
+     ],
+     "Hugo 🇨🇱",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Beto 🇦🇷",
+      "Eli 🇨🇱"
+     ],
+     "Eli 🇨🇱",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Eli 🇨🇱",
+      "Hugo 🇨🇱"
+     ],
+     "Eli 🇨🇱",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Ganador semifinal 1",
+      "Ganador semifinal 2"
+     ],
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🏆 «🏆 Final Boss 🆚 Ana»: quien se llama así no peleó arriba como «Boss», y sigue siendo una persona",
+   "texto": "SEMIFINALES\n🏆 Final Boss 🇨🇱 🆚 Ana 🇵🇷\nBeto 🇦🇷 🆚 Cami 🇻🇪\n\nFINAL\nFinal Boss 🇨🇱 🆚 Beto 🇦🇷\n🥇 CAMPEÓN: Beto 🇦🇷",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "Final Boss 🇨🇱",
+      "Ana 🇵🇷"
+     ],
+     "Final Boss 🇨🇱",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Beto 🇦🇷",
+      "Cami 🇻🇪"
+     ],
+     "Beto 🇦🇷",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Final Boss 🇨🇱",
+      "Beto 🇦🇷"
+     ],
+     "Beto 🇦🇷",
      0
     ]
    ]

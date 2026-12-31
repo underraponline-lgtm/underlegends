@@ -148,6 +148,10 @@
   var FINAL_EN_MEDIO = /^([ \t>*_#]*[\p{L}\p{N}][^\n]*?)[ \t]*[-─━—]{2,}[ \t]*FINAL[ \t]*[-─━—]{2,}[ \t]*([\p{L}\p{N}][^\n]*)$/gimu;
   var COD_CRUCE = /\[\s*(?:\d{1,2}|(?:SF|QF|CF|OF|C|S|B|M|G)\s*\d{1,2}|(?:LLAVE|SEMIS?|SEMI\s*-?\s*FINAL|CUARTOS?|OCTAVOS?|BATALLA|CRUCE|MATCH|DUELO|FINAL)\s*#?\s*\d{0,2})\s*\][ \t]*/gi;
   var CASILLERO_LLENO = /(^|[^\p{L}\p{N}])(?:ganador(?:a|es)?|winner)(?:[ \t]+(?:de[ \t]+)?(?:la[ \t]+|el[ \t]+)?(?:batalla|semi[ \t]*final|semis?|cuartos?|octavos?|llave|cruce)?[ \t]*#?\d{0,2})?[ \t]*\([ \t]*([^()\n]*\p{L}[\p{L}\p{N}][^()\n]*)\)/giu;
+  // 🧩 y sin paréntesis, con su bandera: «Ganador kuni 🇦🇷» es Kuni (WOF, 30/12/2026). Ver `escuchar.CASILLERO_CON_NOMBRE`
+  var CASILLERO_CON_NOMBRE = new RegExp('(^|[^\\p{L}\\p{N}])ganador(?:a|es)?[ \\t]+(?!(?:(?:del?|la|el|batalla|semi[\\p{L}]*|cuartos?|octavos?|llave|cruce|' +
+    'ronda|previa|[sqco]f)[ \\t]*#?\\d{0,2}|#?\\d{1,2})(?![\\p{L}\\p{N}]))' +
+    '(?=[\\p{L}\\p{N}](?:(?![^\\p{L}\\p{N}_]vs[^\\p{L}\\p{N}_]|\\u{1F19A})[^\\n:])*?[\\u{1F1E6}-\\u{1F1FF}\\u{1F3F3}])', 'giu');
   var ETIQ_CRUCE = /^([ \t>*_]*(?:[-•*·▪▸►]|\d{1,2}[.)])?[ \t]*)(?:semi[ \t]*-?[ \t]*final(?:es)?|semis?|cuartos?(?:[ \t]+de[ \t]+final)?|octavos?(?:[ \t]+de[ \t]+final)?|batalla|cruce)[ \t]*#?[ \t]*\d{1,2}[ \t]*[.)][ \t]+(?=\S)/iu;
   var COLA_FLECHA = /[ \t]*(?:➔|➜|\u{27A1}\u{FE0F}?|→|⇒|=>|->)[ \t]*([^\n]*)$/u, COLA_IGUAL = /([\]⌝ \t])=(?=[ \t]|$)[ \t]*([^\n]*)$/u;
   var DICHO_PAL = /^[^\p{L}\p{N}]*(?:ganador(?:a|es)?|ganan?|gan[oó]|pasa|winner|campe[oó]n(?:es)?)(?![\p{L}\p{N}])[\s:：*_`.\-–—]*/iu;
@@ -495,7 +499,7 @@
   function sinCodigos(l) {
     l = l.replace(/^([ \t>*_]*)\d{1,2}\.(?=\p{L}{2})/u, '$1').replace(ETIQ_CRUCE, '$1').replace(/[ \t]*\([^()\n]*r[eé]plica[^()\n]*\)/giu, '');
     // 🧩 «Ganador (Jaber 🇪🇸)»: el casillero que ya dice quién lo llenó (`CASILLERO_LLENO` de escuchar.py; WOF, 19/12/2026)
-    l = l.replace(CASILLERO_LLENO, function (_m, a, b) { return a + b.trim(); });
+    l = l.replace(CASILLERO_LLENO, function (_m, a, b) { return a + b.trim(); }).replace(CASILLERO_CON_NOMBRE, '$1');
     var sin = l.replace(COD_CRUCE, '');
     if (sin === l) return l;
     return !/[\[⌞]/.test(sin) && sin.split(SEP_G).every(function (x) { return /[\p{L}\p{N}]/u.test(x); }) ? sin : l;
@@ -666,7 +670,9 @@
     cerrar();
     return ls.join('\n');
   }
-  var RONDA_PEGADA = /^([ \t>*_#]*)(GRAN[ \t]+FINAL|SEMI[ \t]*-?[ \t]*FINAL(?:ES)?|SEMIS?|CUARTOS(?:[ \t]+DE[ \t]+FINAL)?|OCTAVOS|TERCER[ \t]+LUGAR|FINAL)[ \t]+(?=\S)(?![:：\-–])(.*)$/i;
+  // 🏆 con un emoji de adorno adelante también: «🏆 FINAL Panchok 🇨🇱  🆚 1200 🇨🇱» (WOF, 30/12/2026). Ver `escuchar.RONDA_PEGADA`
+  var RONDA_PEGADA = new RegExp('^((?:[ \\t>*_#]|[' + EMOJI_ETIQUETA + '])*)(GRAN[ \\t]+FINAL|SEMI[ \\t]*-?[ \\t]*FINAL(?:ES)?|SEMIS?|' +
+    'CUARTOS(?:[ \\t]+DE[ \\t]+FINAL)?|OCTAVOS|TERCER[ \\t]+LUGAR|FINAL)[ \\t]+(?=\\S)(?![:：\\-–])(.*)$', 'iu');
   function ladoN(x) { return String(x || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function rondaPegada(t) {
     var ls = t.split('\n'), vistos = new Set();
