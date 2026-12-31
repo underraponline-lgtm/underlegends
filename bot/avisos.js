@@ -4051,6 +4051,12 @@ export function horaBandera(horario, publicado, fecha) {
     return deLaPared(zona, base + (hm[0] * 60 + hm[1]) * MIN);
   }
   let dia = diaDe(t);
+  // 🌅 «FECHA: Mañana», y nada más (EFS GOD LEVEL, 12/12/2026): el día siguiente al del anuncio, en esa zona. De madrugada
+  // no se adivina. `cuando._es_manana()`
+  if (dia == null && f.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '') === 'MANANA') {
+    const loc2 = pared(zona, pub), hoy2 = loc2.ms - (loc2.ms % DIA_MS);
+    return loc2.ms - hoy2 < 5 * HORA ? null : deLaPared(zona, hoy2 + DIA_MS + (hm[0] * 60 + hm[1]) * MIN);
+  }
   if (dia == null && f) {
     dia = diaDe(f);
     // ⏱️ «FECHA: AHORA» es la hora de publicación, no «hoy» (DISCORD STYLE 19, DDS, 01/11/2026: con «6:40 🇵🇪» sin PM,

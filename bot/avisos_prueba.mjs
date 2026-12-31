@@ -678,7 +678,10 @@ const ok = (cond, que, det) => {
   // DISCORD STYLE 20 (DDS, 08/11/2026): la hora de verdad contra el título sin hora, y la fecha con el mes escrito
   const dds = A.camposLineas('📅 **FECHA:** Domingo 29 de noviembre.\n🕖 **HORA:** 7:00 PM 🇵🇪 Perú.\n\n🌎 **HORARIOS INTERNACIONALES**');
   ok(/7:00/.test(dds.horario || '') && A.horaBandera(dds.horario, '2026-11-08T05:10:49', dds.fecha) === Date.parse('2026-11-30T00:00:00Z')
-    && A.horaBandera('21:00 🇦🇷', '2026-12-20T15:00:00', '2 de enero') === Date.parse('2027-01-03T00:00:00Z'),
+    && A.horaBandera('21:00 🇦🇷', '2026-12-20T15:00:00', '2 de enero') === Date.parse('2027-01-03T00:00:00Z')
+    && A.horaBandera('- 5pm🇲🇽', '2026-12-12T20:17:38', '- Mañana') === Date.parse('2026-12-13T23:00:00Z')
+    && A.horaBandera('21:00 🇦🇷', '2026-12-31T20:00:00', 'MAÑANA 🔥') === Date.parse('2027-01-02T00:00:00Z')
+    && A.horaBandera('21:00 🇦🇷', '2026-12-31T04:30:00', 'mañana') === null && A.horaBandera('21:00 🇦🇷', '2026-12-31T20:00:00', 'Mañana ya') === null,
   '«HORA: 7:00 PM 🇵🇪» le gana a «HORARIOS INTERNACIONALES», y «Domingo 29 de noviembre» es ese día (y «2 de enero», el año que viene)',
   JSON.stringify(dds));
   // 📅 el punto 38 de la auditoría (19/11/2026): la fecha con números, el número suelto y «AHORA». Los bordes de la
