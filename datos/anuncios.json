@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T18:26:54+00:00",
+ "cuando": "2026-12-31T18:56:34+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6693,7 +6693,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VALKI",
+     "n": "HZ",
      "id": "846870712950194196"
     }
    ],
@@ -9051,9 +9051,7 @@
    "staff_cuentas": {
     "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
    },
-   "categoria_id": "1556787925918810162",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-30T18:35:28"
+   "categoria_id": "1556787925918810162"
   },
   {
    "nombre": "Supremacia",
@@ -9083,9 +9081,7 @@
    "staff_cuentas": {
     "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
    },
-   "categoria_id": "1556787925918810162",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-30T18:35:28"
+   "categoria_id": "1556787925918810162"
   },
   {
    "nombre": "COMPE NOCTURNA",
@@ -9115,9 +9111,7 @@
    "staff_cuentas": {
     "⁺. Filozico .⁺ 🇲🇽": "1498441174728577025"
    },
-   "categoria_id": "1556787925918810162",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-30T18:35:28"
+   "categoria_id": "1556787925918810162"
   },
   {
    "nombre": "LA CONQUISTA",
@@ -9158,9 +9152,7 @@
    "staff_cuentas": {
     "Jockie Music (3)": "412347780841865216"
    },
-   "categoria_id": "1556787925918810162",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-30T18:35:28"
+   "categoria_id": "1556787925918810162"
   },
   {
    "nombre": "SUPREMACIA",
@@ -9201,9 +9193,7 @@
    "staff_cuentas": {
     "Jockie Music (3)": "412347780841865216"
    },
-   "categoria_id": "1556787925918810162",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-30T18:35:28"
+   "categoria_id": "1556787925918810162"
   }
  ],
  "oficiales": [
@@ -9479,6 +9469,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "MMO",
+   "canal": "📝・inscripciones",
+   "discord_id": "1523188043455139984",
+   "msg_id": "1588265501778509956",
+   "cuando": "2026-12-31T18:40:04"
+  },
   {
    "servidor": "MMO",
    "canal": "📝・inscripciones",
@@ -37471,13 +37468,6 @@
    "discord_id": "792195339717312512",
    "msg_id": "1571315739309383832",
    "cuando": "2026-11-15T00:07:45"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1345454905325781012",
-   "msg_id": "1571315729846767748",
-   "cuando": "2026-11-15T00:07:43"
   }
  ]
 }
