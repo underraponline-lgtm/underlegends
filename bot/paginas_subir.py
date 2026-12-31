@@ -427,12 +427,16 @@ def main():
         mapa, n, de = sitemap(requests)
         print('   🔎 sitemap.xml: %d direcciones (de %s)' % (n, de))
         fs = sorted(fs + [('sitemap.xml', mapa)])
+    # 🔎 la prueba de que el sitio es nuestro, para avisarle a Bing (`buscadores.py`). ⚠️ Su nombre ES la clave: no se imprime
+    import buscadores
+    prueba = buscadores.archivo(tok)
+    fs = sorted(fs + [prueba])
     mal = dueno_distinto()
     if mal:
         sys.exit(mal)
     print('\n══ %s → Cloudflare Pages ══\n' % os.path.relpath(SITIO, BASE))
     for r, d in fs:
-        print('   %-16s %7.1f KB' % (r, len(d) / 1024))
+        print('   %-16s %7.1f KB' % ('(clave de Bing)' if r == prueba[0] else r, len(d) / 1024))
     print('\n   %d archivo(s) · %.1f KB' % (fs and len(fs) or 0,
                                             sum(len(d) for _r, d in fs) / 1024))
     if not aplicar:

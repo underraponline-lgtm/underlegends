@@ -339,6 +339,7 @@ jobs:
           python bot/frenado.py --auto
           python bot/desplegar.py --auto
           python bot/paginas_subir.py --auto
+          python bot/buscadores.py --auto
           # 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026): la lista, el motivo del grabador, «Listo», y que no mande mensajes
           node bot/sin_grabar_prueba.mjs
           # 🎛️ callar todo, el resumen con IA, grabar ahora, la copia y el motivo al moderar (28/12/2026)
