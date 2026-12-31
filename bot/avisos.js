@@ -226,8 +226,9 @@ const MIN = 60 * 1000;
 const HORA = 60 * MIN;
 // 📏 cuánto después del último pedido se guarda lo medido (ver `medPronto()`): menos que los ~10 s en que el objeto se
 // duerme. Mientras espera no puede dormirse, así que cada tanda cuesta estos segundos de más (13.000 GB-s gratis por día;
-// el objeto gasta ~450)
-const MED_QUIETO = 2000;
+// el objeto gasta ~450). Con 2 s una visita se partía en varias tandas y cada una escribía: 4.821 filas en 15 horas para
+// 1.151 despertares. Con 8 entran en una (31/12/2026)
+export const MED_QUIETO = 8000;
 // 🗂️ LAS RUTAS PÚBLICAS GUARDADAS Y LO QUE LAS TIRA (09/11/2026): ver `delMinuto()`. Desde que su copia vive también en
 // `estado`, sobrevive a que el objeto se duerma — y entonces quien elige un marco tiene que verlo al volver a pedir
 // `/pases` (la página lo hace, ver `refrescarPases()` en web/src/pase.js; el 26/10 «la carta se revertía»). Sólo las
@@ -18673,6 +18674,7 @@ export class Avisos {
     // tarea no las vuelva a subir (`imgListo()` le devuelve qué borrar). Las de R2 las borra el Worker
     try { this.imgOlvidar(typeof d.clave === 'string' ? d.clave.slice(0, 100) : '', String(d.quien)); } catch (e) { /* sigue con lo demás */ }
     try { this.sql.exec("UPDATE crew_miembros SET quien = '' WHERE quien = ?", String(d.quien)); } catch (e) { /* sin crews */ }
+    try { this.sql.exec("UPDATE crews SET por = '' WHERE por = ?", String(d.quien)); } catch (e) { /* sin crews */ }
     // 🛍️ y lo suyo de la Tienda: lo que compró, lo que se puso, su lista y sus regalos (bot/tienda.js)
     try { TI.tiendaOlvidar(this, String(d.quien)); } catch (e) { /* sin tienda */ }
     const r = this.sql.exec("UPDATE subs SET quien = '' WHERE quien = ?", String(d.quien));
@@ -18718,6 +18720,15 @@ export class Avisos {
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    // 🎮🐉📋⚔️ y lo que contestó en los juegos de ULAYA, el drop salvaje que reclamó, sus tareas de la Directiva, los días que entró al panel
+    // de socios y sus batallas libres por jugar (31/12/2026: lo encontró bot/olvidar_todo_prueba.mjs, que mira TODAS las tablas)
+    try { JU.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    for (const [t, c] of [['drop_chat', 'quien'], ['dir_tarea', 'por']]) { try { this.sql.exec(`UPDATE ${t} SET ${c} = '' WHERE ${c} = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
+    for (const t of ['dir_tarea', 'socio_vistas']) { try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
+    if (d.clave && typeof d.clave === 'string') {
+      const suya = d.clave.slice(0, 100);
+      try { this.sql.exec("DELETE FROM libres WHERE estado = 'pend' AND (a = ? OR b = ?)", suya, suya); } catch (e) { /* sin la tabla */ }
+    }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
@@ -26869,7 +26880,9 @@ export class Avisos {
   guardarAplausosRec() {
     try {
       this.sql.exec('INSERT INTO aplausos_rec (id, ks, n) SELECT a.id, p.ks, COUNT(*) FROM aplausos a JOIN aplaudidas p ON p.id = a.id ' +
-        'WHERE true GROUP BY a.id ON CONFLICT(id) DO UPDATE SET n = MAX(aplausos_rec.n, excluded.n), ks = excluded.ks');
+        'WHERE true GROUP BY a.id ON CONFLICT(id) DO UPDATE SET n = MAX(aplausos_rec.n, excluded.n), ks = excluded.ks ' +
+        // ✍️ sólo la que cambió: reescribía todas en cada vuelta (31/12/2026)
+        'WHERE excluded.n > aplausos_rec.n OR excluded.ks <> aplausos_rec.ks');
     } catch (e) { /* sin aplausos: nada que guardar */ }
   }
 
@@ -27455,7 +27468,10 @@ export class Avisos {
       this.sql.exec('DELETE FROM img_msj WHERE k = ?', k);
       this.sql.exec('INSERT OR REPLACE INTO img_olvido (k, t) VALUES (?, ?)', k, Date.now());
     }
-    if (quien) this.sql.exec('DELETE FROM img_msj WHERE dueno = ?', String(quien));
+    if (quien) {
+      this.sql.exec('DELETE FROM img_msj WHERE dueno = ?', String(quien));
+      this.sql.exec("UPDATE img_cola SET por = '' WHERE por = ?", String(quien));
+    }
   }
 
   /** ⚡ `bot/redibujo.py` subió esas cartas: les cambia la versión (`vr`, que /card y la página ponen en la URL). Y

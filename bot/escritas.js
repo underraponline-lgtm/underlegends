@@ -305,6 +305,18 @@ export async function rutaObjeto(o, ruta, d, ahora = Date.now()) {
 export function olvidar(o, quien) {
   o.sql.exec('DELETE FROM pluma WHERE quien = ?', String(quien));
   o.sql.exec('DELETE FROM escrita_cola WHERE quien = ?', String(quien));
+  // ✍️ y sus batallas (31/12/2026: no estaban): la que está abierta se cae, y en todas sale su ID, su nombre y su voto
+  const q = String(quien);
+  o.sql.exec("UPDATE escrita SET fase = 'caida' WHERE (a = ? OR b = ?) AND fase IN ('turno', 'voto')", q, q);
+  o.sql.exec("UPDATE escrita SET a = '', na = '' WHERE a = ?", q);
+  o.sql.exec("UPDATE escrita SET b = '', nb = '' WHERE b = ?", q);
+  o.sql.exec("UPDATE escrita SET ganador = '' WHERE ganador = ?", q);
+  for (const e of o.sql.exec('SELECT id, votos FROM escrita WHERE instr(votos, ?) > 0', q).toArray()) {
+    let vs = {};
+    try { vs = JSON.parse(e.votos || '{}'); } catch (x) { vs = {}; }
+    delete vs[q];
+    o.sql.exec('UPDATE escrita SET votos = ? WHERE id = ?', JSON.stringify(vs), e.id);
+  }
 }
 
 // ═══ ⚡ EN EL WORKER ═══════════════════════════════════════════════════════════════════════════════════════════════

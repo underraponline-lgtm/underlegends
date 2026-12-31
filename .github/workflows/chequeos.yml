@@ -122,6 +122,8 @@ jobs:
           node bot/jurado_prueba.mjs
           # 🗑️ quien pidió salir (19/12/2026): lo que escribió no queda ni se vuelve a guardar. Los archivos, `bot/bajas.py --auto`
           node bot/bajas_prueba.mjs
+          # 🗑️ y tabla por tabla: su ID no queda en ninguna sin un porqué (31/12/2026)
+          node bot/olvidar_todo_prueba.mjs
           # 🛡️ el anti-raid: lo de DDF se avisa, una vez, y nunca actúa solo
           node bot/antiraid_prueba.mjs
           # 🏟️ el lector de las batallas de liga en vivo: los mismos casos que el `--auto` de bot/ligas.py
@@ -293,6 +295,8 @@ jobs:
           # 👣 el camino de cada uno (25/12/2026): el Drop del chat a toques y sus pasos en orden, con cuenta y sin, y qué lleva a qué
           node bot/pasos_prueba.mjs
           python herramientas/que_lleva_a_que.py --auto
+          # 🏁 el cierre de la temporada, ensayado: que cada pieza cambie a la misma medianoche (31/12/2026)
+          python herramientas/ensayo_cierre.py --auto
           # 🔖 los enlaces que publica Python dicen de qué mensaje salieron (`?de=dc-…`)
           python bot/origen.py --auto
           node bot/directiva_prueba.mjs

@@ -707,6 +707,7 @@ export function olvidar(o, quien) {
   if (!SNOW.test(quien)) return;
   o.sql.exec('DELETE FROM buzon_enviado WHERE quien = ?', quien);
   o.sql.exec('DELETE FROM buzon_no WHERE quien = ?', quien);
+  try { o.sql.exec('DELETE FROM buzon_ayuda WHERE quien = ?', quien); } catch (e) { /* sin la tabla: nace con el primer «ayuda» */ }
   o.sql.exec("DELETE FROM buzon_hilo WHERE quien = ? AND (hilo = '' OR borrado = 1)", quien);
   o.sql.exec("UPDATE buzon_hilo SET quien = 'borrado', claves = '[]', t = 0 WHERE quien = ?", quien);
 }

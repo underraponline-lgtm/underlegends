@@ -5405,6 +5405,10 @@ const ok = (cond, que, det) => {
       JSON.stringify({ pz1, pz2, pz3, pz4, armadas }));
     // 📏 y lo medido se guarda solo cuando el objeto queda quieto (`medPronto()`), con cuántas veces se despertó y cuántos
     // pedidos atendió: antes lo guardaba el vigía cada 10 minutos, y el objeto se dormía antes (09/11/2026)
+    // (el reloj de esa espera va 100 veces más rápido: son 8 segundos)
+    const relojDeVerdad = globalThis.setTimeout;
+    globalThis.setTimeout = (f, ms, ...r) => relojDeVerdad(f, ms === A.MED_QUIETO ? ms / 100 : ms, ...r);
+    if (o.medTimer) { clearTimeout(o.medTimer); o.medTimer = null; }
     o.medir('filas', 'SELECT de la siesta', 5);
     await o.fetch(new Request('https://avisos/ajustes'));
     await o.fetch(new Request('https://avisos/ajustes'));
@@ -5417,7 +5421,9 @@ const ok = (cond, que, det) => {
     const filasErr = () => o.sql.exec("SELECT n FROM errores_pag WHERE msg = 'se rompio la siesta'").toArray();
     const enSeguida = ((o.leer('medidas_hoy') || {}).filas || {})['SELECT de la siesta'];
     const clicEnSeguida = filasClic().length + filasErr().length;
-    await new Promise((r) => setTimeout(r, 2400));
+    await new Promise((r) => setTimeout(r, 400));
+    globalThis.setTimeout = relojDeVerdad;
+    ok(A.MED_QUIETO >= 5000 && A.MED_QUIETO < 10000, 'se guarda antes de que el objeto se duerma (~10 s), y no en cada visita', A.MED_QUIETO);
     const mh = o.leer('medidas_hoy') || {};
     ok(!enSeguida && (mh.filas || {})['SELECT de la siesta'] === 5 && mh.despertares === 1 && mh.pedidos === 4,
       'lo medido se guarda al quedar quieto el objeto (una vez por tanda), con los despertares y los pedidos', JSON.stringify({ enSeguida, d: mh.despertares, p: mh.pedidos }));

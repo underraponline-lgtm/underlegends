@@ -110,6 +110,25 @@ if (!DatabaseSync) {
   ok(r.error === 'apagado' && !publicados.length, 'apagado, el llamado no publica nada');
 
   r = await pedir('regreso-ciclo', CICLO);
+  // ✍️ lo mismo otra vez no escribe nada, y un cambio escribe sólo esa fila (31/12/2026: se borraba y reescribía todo)
+  {
+    const foto = () => JSON.stringify(['rg_datos', 'rg_inact'].map((t) => sql.exec('SELECT * FROM ' + t + ' ORDER BY quien').toArray()));
+    const fijo = { o: { sql: { exec: (t, ...ps) => { if (/^(INSERT|DELETE|UPDATE)/.test(t) && /rg_(datos|inact)/.test(t)) escribio.push([t, ps[0]]); return sql.exec(t, ...ps); } }, guardar: () => {} } };
+    let escribio = [];
+    const antes = foto();
+    RG.ciclo(fijo.o, CICLO, AHORA);
+    ok(!escribio.length && foto() === antes, 'el mismo ciclo otra vez no reescribe las listas', JSON.stringify(escribio));
+    const otro = { on: CICLO.on, inact: { ...CICLO.inact, [ANA]: ['Ana', 61] }, rev: {}, crew: CICLO.crew };
+    escribio = [];
+    RG.ciclo(fijo.o, otro, AHORA);
+    ok(escribio.length === 2 && sql.exec('SELECT dias FROM rg_inact WHERE quien = ?', ANA).toArray()[0].dias === 61
+      && sql.exec('SELECT rev FROM rg_datos WHERE quien = ?', YO).toArray()[0].rev === '[]', 'un cambio escribe sólo lo distinto', JSON.stringify(escribio));
+    escribio = [];
+    RG.ciclo(fijo.o, { on: CICLO.on, inact: { [ANA]: ['Ana', 60] }, rev: {}, crew: {} }, AHORA);
+    ok(sql.exec('SELECT quien FROM rg_inact').toArray().length === 1 && !sql.exec('SELECT quien FROM rg_datos').toArray().length, 'quien ya no llega, se saca');
+    RG.ciclo(fijo.o, CICLO, AHORA);
+    ok(foto() === antes, 'y vuelve a quedar igual a lo que manda el ciclo');
+  }
   ok(r.ok && r.personas === 2 && r.inactivos === 3, 'el ciclo: los interruptores y las listas', JSON.stringify(r));
   r = await pedir('regreso-opciones', { quien: YO });
   ok(r.on.revancha && r.rev.length === 2 && r.rev[0].nombre === 'Ana' && r.rev[0].evento === 'LA COPA' && r.quedan === 2,

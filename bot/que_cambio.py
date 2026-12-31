@@ -631,6 +631,12 @@ def huellas():
             if carta == 'servidor':
                 h[carta] += ':' + hashlib.sha1(','.join(camis.get(quien) or [])
                                                .encode('utf-8')).hexdigest()[:6]
+            # 🏠 Y EL ÍCONO DEL SERVIDOR QUE ELIGIÓ, en las dos que lo dibujan (31/12/2026). Estaba en la parte del código,
+            # la misma para todos: Urban cambió el suyo tres veces en una noche y se redibujaron 1.309 cartas para seis
+            # personas. Como las camisetas, es dibujo: espera a la madrugada
+            _ico = huella_codigo.icono(elegidos.get(_CL(quien)) or '') if carta in ('temporada', 'competitivo') else ''
+            if _ico:
+                h[carta] += ':' + hashlib.sha1(_ico.encode('utf-8')).hexdigest()[:6]
         out[quien] = h
     return out
 
@@ -663,7 +669,7 @@ def por_que(antes, hoy, est=None):
             d1, _, c1 = v.partition(':')
             if d0 != d1:
                 n += 1
-            # la segunda parte, sin las camisetas de la Servidor
+            # la segunda parte, sin las camisetas de la Servidor ni el ícono del servidor elegido
             if c0.partition(':')[0] != c1.partition(':')[0]:
                 codcam = True
         out[carta] = (n, codcam)

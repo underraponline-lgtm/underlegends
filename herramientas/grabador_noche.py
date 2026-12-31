@@ -16,7 +16,6 @@ vivo (25/11/2026: se perdió «Nocturna Style» de DDS mientras se mezclaba). Po
   · si no hay nada esperando, no hace nada. Si ninguna hora sirvió, prueba de nuevo a la noche siguiente
 ⚠️ Ante la duda, no sube: si Discord o el Worker no contestan, se toma como que hay alguien.
 """
-import json
 import os
 import subprocess
 import sys
@@ -75,30 +74,44 @@ def en_vivo(llamada, ahora):
     return 0 if vivos and visto and ahora - visto / 1000 > LISTA_VALE_MIN * 60 else vivos
 
 
+def pedir(traer, sirve=(200,), veces=4, esperar=time.sleep):
+    """La respuesta de `traer()` cuando su código sirve. Un tropiezo (red caída, 5xx, 429) se reintenta; lo demás se corta ahí.
+    31/12/2026: son 33 servidores por foto y uno solo que fallara una vez perdía la madrugada entera, sin decir cuál fue."""
+    for i in range(veces):
+        try:
+            r = traer()
+            if r.status_code in sirve:
+                return r
+            fallo, pausa = 'contestó %s' % r.status_code, 2 * (i + 1)
+            if r.status_code == 429:
+                pausa = float(r.json().get('retry_after', 1)) + .3
+            elif r.status_code < 500:
+                break
+        except Exception as e:                           # noqa: BLE001
+            fallo, pausa = type(e).__name__, 2 * (i + 1)
+        if i < veces - 1:
+            esperar(pausa)
+    raise RuntimeError(fallo)
+
+
 def quieto():
     import requests
     import fotos as F
     s = requests.Session()
     s.headers['Authorization'] = 'Bot ' + F.env('DISCORD_TOKEN')
     try:
-        vivos = en_vivo(requests.get(WORKER + '/avisos/estado', timeout=30).json()['llamada'], time.time())
-    except Exception:                                    # noqa: BLE001
+        vivos = en_vivo(pedir(lambda: requests.get(WORKER + '/avisos/estado', timeout=30)).json()['llamada'], time.time())
+    except Exception as e:                               # noqa: BLE001
+        print('🌙 el Worker no dijo qué hay en vivo: %s %s' % (type(e).__name__, e))
         vivos = None
     en = 0
     try:
-        gs = s.get(API + '/users/@me/guilds', timeout=30)
-        gs.raise_for_status()
-        for g in gs.json():
-            for _ in range(4):
-                r = s.get('%s/guilds/%s/voice-states/@me' % (API, g['id']), timeout=30)
-                if r.status_code != 429:
-                    break
-                time.sleep(float(r.json().get('retry_after', 1)) + .3)
+        for g in pedir(lambda: s.get(API + '/users/@me/guilds', timeout=30)).json():
+            r = pedir(lambda: s.get('%s/guilds/%s/voice-states/@me' % (API, g['id']), timeout=30), (200, 404))
             if r.status_code == 200 and r.json().get('channel_id'):
                 en += 1
-            elif r.status_code not in (200, 404):
-                raise RuntimeError(r.status_code)
-    except Exception:                                    # noqa: BLE001
+    except Exception as e:                               # noqa: BLE001
+        print('🌙 Discord no dijo si ULAYA está en una llamada: %s %s' % (type(e).__name__, e))
         en = None
     return vivos, en
 
@@ -203,6 +216,27 @@ def _self_check():
     ok(en_vivo(lista, t + 3 * 3600) == 1, 'en vivo hace 3 h: todavía cuenta')
     ok(en_vivo(lista, t + 5 * 3600) == 0, 'la lista congelada de las 2:56 no cuenta a las 7:56')
     ok(en_vivo({'vivos': ['SR']}, t) == 1 and en_vivo({'vivos': [], 'mirado': 1}, t) == 0, 'sin la hora, se le cree')
+
+    class R:                                             # una respuesta de mentira
+        def __init__(self, c): self.status_code = c
+        def json(self): return {'retry_after': 0}
+
+    def prueba(codigos):
+        cola, usados = list(codigos), []
+
+        def traer():
+            c = cola.pop(0)
+            usados.append(c)
+            if c == 0:
+                raise OSError('sin red')
+            return R(c)
+        try:
+            return pedir(traer, (200, 404), esperar=lambda _: None).status_code, len(usados)
+        except RuntimeError as e:
+            return str(e), len(usados)
+    ok(prueba([503, 0, 429, 404]) == (404, 4), 'un tropiezo pasajero se reintenta')
+    ok(prueba([502] * 4) == ('contestó 502', 4), 'si no se recupera, no se sube y dice por qué')
+    ok(prueba([401, 200]) == ('contestó 401', 1), 'sin permiso no se insiste')
     print('  🔴 grabador de madrugada: ' + ', '.join(mal) if mal else '  ✅ grabador de madrugada: todo bien')
     return 1 if mal else 0
 

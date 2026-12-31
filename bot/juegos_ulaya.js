@@ -116,6 +116,8 @@ export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS juego_resp (ronda TEXT NOT NULL, q INTEGER NOT NULL, quien TEXT NOT NULL, op INTEGER NOT NULL, t INTEGER NOT NULL, '
     + 'PRIMARY KEY (ronda, q, quien)) WITHOUT ROWID');
 }
+/** 🗑️ «olvidarme»: lo que contestó en los juegos (31/12/2026: no estaba) */
+export const olvidar = (o, quien) => o.sql.exec('DELETE FROM juego_resp WHERE quien = ?', String(quien));
 const vacio = () => ({ on: false, canal: CANAL, actual: null, ult: null });
 export const estadoDe = (o) => Object.assign(vacio(), o.leer(ESTADO) || {});
 const pedirDc = (o, ruta, metodo = 'GET', cuerpo) => fetch('https://discord.com/api/v10' + ruta, { method: metodo,
