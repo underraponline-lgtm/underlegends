@@ -476,6 +476,11 @@ def main():
         print('  %d imagen(es) de tarjetas de crew (<k>/crew.webp), %.1f MB: van aparte de cartas_r2.json y no se cuentan acá'
               % (len(crew), sum(int(o['size']) for o in crew) / 1024 ** 2))
     todos = [o for o in todos if not o['key'].endswith(('/crew.webp', '/crew-m.webp'))]
+    # 🏁 y las del cierre de temporada (31/12/2026, bot/cierre.js): cuántas, sin decir de quién
+    fin = [o for o in todos if '/cierre-' in o['key']]
+    if fin:
+        print('  %d tarjeta(s) del cierre, %.1f MB: van aparte de cartas_r2.json y no se cuentan acá' % (len(fin), sum(int(o['size']) for o in fin) / 1024 ** 2))
+    todos = [o for o in todos if '/cierre-' not in o['key']]
     resto = [o for o in todos if not o['key'].startswith('fotos/')]
     objs = [o for o in resto if o['key'].endswith('.webp')]
     viejos = [o for o in resto if not o['key'].endswith('.webp')]

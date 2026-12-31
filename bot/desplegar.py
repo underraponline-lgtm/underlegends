@@ -80,6 +80,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'drops_chat.js',
            # 📋 el tablero de la Directiva (15/12/2026)
            'directiva.js',
+           # 🏁 `cierre.js` desde el 31/12/2026 (las tarjetas del cierre de temporada): avisos.js
+           'cierre.js',
            # 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026)
            'fotos_video.js', 'voto_rimas.js', 'voto_gente.js',
            # 🎟️ el sorteo desde Discord (15/12/2026)

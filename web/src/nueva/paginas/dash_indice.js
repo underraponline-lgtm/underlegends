@@ -62,4 +62,5 @@ export const INDICE = [
   ['Votaciones', 'A mano', 'amano/vot'],
   ['Transmitir y grabar', 'A mano', 'amano/tra'],
   ['Fotos de los raperos', 'A mano', 'amano/fot'],
+  ['Tarjetas del cierre de la temporada', 'A mano', 'amano/cie'],
 ];

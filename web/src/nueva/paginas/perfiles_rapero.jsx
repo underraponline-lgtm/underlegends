@@ -17,7 +17,7 @@ import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx
 import { datosV10, eloDe, pu, sinB } from '../../perfil_datos.js';
 import { usePerfilExtra } from '../../perfil_extra.js';
 import { escenaDe, fondoEn, fondoPropio, posDe, useFondos } from '../../fondos.js';
-import { usePaseDe, usePases } from '../../pase.js';
+import { pasePost, refrescarPases, usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
 import { textoRol, useRoles } from '../../roles.js';
 import { accionCrew, crewDe, errorCrew, useCrews } from '../../crews.js';
@@ -25,7 +25,7 @@ import { RED_NOMBRE, RED_SVG } from '../../redes_ico.jsx';
 import { vigilar } from '../../ancha.js';
 import { Arte, emblemasDe } from '../../emblemas.jsx';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
-import { CaraN, Copa, CopasDefs, NOMBRE, ORDEN, Tj, cl, coma, corto, fechaL, grande, nomEvento, plural, rangoDe, tuSu, useCabe } from './perfiles_util.jsx';
+import { CaraN, Copa, CopasDefs, NOMBRE, ORDEN, Tj, cl, coma, corto, delCierre, fechaL, grande, nomEvento, plural, rangoDe, tuSu, useCabe } from './perfiles_util.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { horasReto } from './comunidad_rival.jsx';
 import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
@@ -169,10 +169,14 @@ function InvitarCrew({ k }) {
 }
 
 /* ───────── el abanico de tarjetas ───────── */
-function Abanico({ liga, k, f, p, cs, esYo, mio, ir }) {
+function Abanico({ liga, k, f, p, cs: cs0, ex, esYo, mio, ir }) {
   const [i, setI] = useState(0);
   const [verla, setVerla] = useState('');
-  useEffect(() => { setI(0); }, [k]);
+  const [msg, setMsg] = useState('');
+  // 🏁 las que ganó en el cierre van adelante, salvo que haya elegido que salga primero una de las de siempre
+  const CI = delCierre(liga, ex), ci = Object.keys(CI), normal = !!ex && !!ex.ci && ex.ci.p === 'normal', cs = !ci.length ? cs0 : normal ? [...cs0, ...ci] : [...ci, ...cs0];
+  const nom = (x) => (CI[x] ? CI[x].n : NOMBRE[x] || '');
+  useEffect(() => { setI(0); }, [k, ci[0], normal]);
   const rg = rangoDe(liga, f);
   const rk = (p && p.rk) || {};
   if (!cs.length) {
@@ -186,7 +190,13 @@ function Abanico({ liga, k, f, p, cs, esYo, mio, ir }) {
   const n = cs.length;
   const j = Math.min(i, n - 1);
   const c = cs[j];
-  const dice = c === 'temporada' ? (!esYo && f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : f.oro || f.pod ? plural(Number(f.oro) || 0, 'título', 'títulos') + ' y ' + plural(Number(f.pod) || 0, 'podio', 'podios') : f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : '')
+  const primera = async () => {
+    setMsg('Un momento…');
+    const a = CI[c] ? { _ok: true } : await pasePost('carta-principal', { carta: c }), b = a && a._ok ? await pasePost('cierre-elige', { carta: CI[c] ? c.slice(3) : 'normal' }) : a;
+    setMsg(b && b._ok ? 'Listo: ahora sale primera.' : 'No se pudo. Prueba de nuevo.');
+    if (b && b._ok) { refrescarPases(); window.dispatchEvent(new CustomEvent('lg:perfil-extra', { detail: k })); }
+  };
+  const dice = CI[c] ? CI[c].t : c === 'temporada' ? (!esYo && f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : f.oro || f.pod ? plural(Number(f.oro) || 0, 'título', 'títulos') + ' y ' + plural(Number(f.pod) || 0, 'podio', 'podios') : f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : '')
     : c === 'competitivo' ? (rg && rk.co && rk.co[0] ? rk.co[0] + '.º de ' + rk.co[1] + ', rango ' + rg : rg ? 'Rango ' + rg + (f.sc ? ', con ' + coma(f.sc) : '') : '')
       : c === 'servidor' ? limpio((liga.svs[f.sv] || {}).nombre || siglaDe(f.sv) || '')
         : (f.cc ? (rk.pa ? (rk.pa[0] === 1 ? 'Número uno de ' : rk.pa[0] + '.º de ') + nombrePais(f.cc) + (f.on ? ', con ' + f.on : '') : nombrePais(f.cc)) : '');
@@ -194,23 +204,25 @@ function Abanico({ liga, k, f, p, cs, esYo, mio, ir }) {
     <div className="pf-zca">
       <div className={cl('pf-zfa', 'pf-q' + n, 'pf-fij')}>
         {cs.map((x, q) => {
+          // adelante, la que sigue a la derecha, la anterior a la izquierda y el resto atrás
           let pos = (q - j + n) % n;
-          if (pos === 2 && n === 3) pos = 3;
+          pos = pos === n - 1 && n > 2 ? 3 : pos > 2 ? 2 : pos;
           return (
-            <button key={x} type="button" className={'pf-p' + pos} aria-label={'Tarjeta de ' + NOMBRE[x]} aria-current={q === j ? 'true' : undefined}
-              onClick={() => (q === j ? setVerla(x) : setI(q))}><Tj liga={liga} k={k} carta={x} chica={false} lazy={false} /></button>
+            <button key={x} type="button" className={'pf-p' + pos} aria-label={CI[x] ? CI[x].t : 'Tarjeta de ' + NOMBRE[x]} aria-current={q === j ? 'true' : undefined}
+              onClick={() => (q === j ? setVerla(x) : setI(q))}><Tj liga={liga} k={k} carta={x} ci={CI[x]} chica={false} lazy={false} /></button>
           );
         })}
       </div>
       {n > 1 ? (
-        <div className="pf-zse" role="group" aria-label="Elige una tarjeta">
-          {cs.map((x, q) => <button key={x} type="button" aria-pressed={q === j} onClick={() => setI(q)}>{NOMBRE[x]}</button>)}
+        <div className={cl('pf-zse', ci.length && 'pf-mu')} role="group" aria-label="Elige una tarjeta">
+          {cs.map((x, q) => <button key={x} type="button" aria-pressed={q === j} onClick={() => { setI(q); setMsg(''); }}>{nom(x)}</button>)}
         </div>
       ) : null}
-      <p className="pf-zde" aria-live="polite">{dice}</p>
+      <p className="pf-zde" aria-live="polite">{msg || dice}</p>
+      {esYo && ci.length && j > 0 ? <button type="button" className="pf-lk pf-zir" onClick={primera}>Que salga primera</button> : null}
       {mio ? <button type="button" className="pf-lk pf-zir" onClick={() => ir('cuenta/tuyo')}>Cambiar mi tarjeta</button> : null}
-      <Hoja lado="abajo" abierta={!!verla} alCerrar={() => setVerla('')} etiqueta={'Tarjeta de ' + (NOMBRE[verla] || '')}>
-        {verla ? <div className="pf-zvt"><div className="pf-ztj"><figure><Tj liga={liga} k={k} carta={verla} chica={false} lazy={false} /><figcaption>{NOMBRE[verla]}</figcaption></figure></div></div> : null}
+      <Hoja lado="abajo" abierta={!!verla} alCerrar={() => setVerla('')} etiqueta={CI[verla] ? CI[verla].t : 'Tarjeta de ' + (NOMBRE[verla] || '')}>
+        {verla ? <div className="pf-zvt"><div className="pf-ztj"><figure><Tj liga={liga} k={k} carta={verla} ci={CI[verla]} chica={false} lazy={false} /><figcaption>{CI[verla] ? CI[verla].t : NOMBRE[verla]}</figcaption></figure></div></div> : null}
       </Hoja>
     </div>
   );
@@ -459,7 +471,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           {mio ? <TiraEvento liga={liga} k={k} ir={ir} /> : null}
           {mio ? null : <>{masDe}{hace}</>}
         </div>
-        <Abanico liga={liga} k={k} f={f} p={p} cs={cs} esYo={esYo} mio={mio} ir={ir} />
+        <Abanico liga={liga} k={k} f={f} p={p} cs={cs} ex={ex} esYo={esYo} mio={mio} ir={ir} />
         {mio ? hace : null}
         {mio ? (f.solo ? null : <ComoVa dentro liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />) : esYo ? null : <TuYEl liga={liga} k={k} f={f} D={D} dc={dc} />}
         {mio ? <div className="pf-z2">{masDe}</div> : null}

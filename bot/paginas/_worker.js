@@ -200,7 +200,7 @@ const AVISOS = {
   // 🖼️ tus marcos de carta y elegir cuál llevar (25/10/2026)
   '/api/avisos/marcos': 'POST',
   '/api/avisos/marco-elige': 'POST',
-  '/api/avisos/carta-principal': 'POST',
+  '/api/avisos/carta-principal': 'POST', '/api/avisos/cierre-elige': 'POST', '/api/avisos/dueno/cierre': 'POST',
   // 👤 la tanda 2 del perfil (27/10/2026): tu frase y tus emblemas, lo público de un perfil y quitar una frase reportada
   '/api/avisos/perfil-mio': 'POST', '/api/avisos/perfil-extra': 'POST', '/api/avisos/dueno/frase': 'POST',
   // 🏷️ tus TAGs y elegir cuál lleva cada carta (25/10/2026)

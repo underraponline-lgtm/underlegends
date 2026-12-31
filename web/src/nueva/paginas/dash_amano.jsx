@@ -12,8 +12,9 @@ const QUE = {
   vot: lazy(() => import('./dash_amano_voto.jsx')),
   tra: lazy(() => import('./dash_amano_directo.jsx')),
   fot: lazy(() => import('./dash_amano_fotos.jsx')),
+  cie: lazy(() => import('./dash_amano_cierre.jsx')),
 };
-const PARTES = [['dar', 'Dar o cambiar'], ['rad', 'Radio'], ['sor', 'Sorteos'], ['vot', 'Votaciones'], ['tra', 'Transmitir y grabar'], ['fot', 'Fotos']];
+const PARTES = [['dar', 'Dar o cambiar'], ['rad', 'Radio'], ['sor', 'Sorteos'], ['vot', 'Votaciones'], ['tra', 'Transmitir y grabar'], ['fot', 'Fotos'], ['cie', 'Cierre']];
 export default function AMano({ D, partes }) {
   usarCss('n-dash-amano', css);
   if (!D.owner) return <Caja t="A mano"><p>Esto es sólo de Dlx.</p></Caja>;

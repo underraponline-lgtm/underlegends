@@ -289,6 +289,9 @@ def sincronizar(s):
         # 👥 ni la de su crew: es su Temporada con otro dibujo, y si vale hoy lo sabe el objeto (bot/cartas_crew.py)
         if carta in ('crew.webp', 'crew-m.webp'):
             continue
+        # 🏁 ni las del cierre de temporada (`cierre-…`, bot/cierre.js): su lista vive en el objeto, y acá diría quién ganó antes del anuncio
+        if carta.startswith('cierre-'):
+            continue
         mapa.setdefault(quien, {})[carta[:-5]] = '%s/%s' % (PUBLICA, clave)
     salida = os.path.join(BASE, 'datos', 'cartas_r2.json')
     with open(salida, 'w', encoding='utf-8') as f:

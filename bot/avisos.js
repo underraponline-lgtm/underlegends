@@ -121,6 +121,8 @@ import * as ACO from './acordar.js';
 import * as MH from './mi_historia.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
+// 🏁 las tarjetas del cierre de temporada (31/12/2026). Apagadas de fábrica. bot/cierre.js
+import * as CI from './cierre.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
 import * as RDP from './redes_premio.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
@@ -4572,7 +4574,7 @@ const RUTAS = {
   '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST', '/avisos/juegos-ulaya': 'POST',
   // 🆕 el relanzamiento: cerrar varias y avisarle a su gente, con la clave del ciclo (`bot/crews_vivas.py --cerrar`).
   // ⚠️ Sin esta línea la ruta da 404 aunque su manejador exista: pasó el 29/10/2026
-  '/avisos/crews-cerrar': 'POST', '/avisos/crews-carta': 'POST',
+  '/avisos/crews-cerrar': 'POST', '/avisos/crews-carta': 'POST', '/avisos/cierre-ciclo': 'POST',
   // 🪪 los de las crews que no están verificados, con la clave del ciclo (`bot/crews_verificar.py`)
   '/avisos/crews-verificar': 'POST',
   // 🏆 el cierre de los tiers de las crews, a la campana de su gente (`bot/crews_tiers.py`, con la clave del ciclo)
@@ -4746,7 +4748,7 @@ const RUTAS = {
   // 🎟️ (25/10/2026) tus avisos del Pase y tu color premium, con tu sesión; el sorteo del premium (público) y entrar a él
   '/avisos/pase-avisos': 'POST', '/avisos/pase-color': 'POST', '/avisos/sorteo': 'POST', '/avisos/sorteo-entrar': 'POST',
   // 🖼️ tus marcos de carta y elegir cuál llevar, con tu sesión
-  '/avisos/marcos': 'POST', '/avisos/marco-elige': 'POST', '/avisos/carta-principal': 'POST',
+  '/avisos/marcos': 'POST', '/avisos/marco-elige': 'POST', '/avisos/carta-principal': 'POST', '/avisos/cierre-elige': 'POST', '/avisos/dueno/cierre': 'POST',
   // 🏷️ tus TAGs y elegir cuál lleva cada carta (con tu sesión), y el inventario del ciclo (con su clave)
   '/avisos/tags-mios': 'POST', '/avisos/tag-elige': 'POST', '/avisos/tags-ciclo': 'POST',
   // 🎭 tu estilo de juego y elegirlo (con tu sesión), y lo elegido de todos para el ciclo (con su clave). Ver `juegoElige()`
@@ -8755,7 +8757,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🌱 las 34 de antes, una vez: lo manda el ciclo, con su clave (`bot/crews_vivas.py --sembrar`); y 🪪 quiénes de las
   // crews no están verificados, cada corrida (`bot/crews_verificar.py`)
-  if (ruta === '/avisos/crews-carta' || ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc' || ruta === '/avisos/juegos-ulaya') {
+  if (ruta === '/avisos/cierre-ciclo' || ruta === '/avisos/crews-carta' || ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc' || ruta === '/avisos/juegos-ulaya') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
@@ -9368,7 +9370,7 @@ export async function rutaAvisos(req, env, ruta) {
   // reenvío de abajo: ese pasa el cuerpo tal cual, y acá el `quien` lo pone la sesión
   if (ruta === '/avisos/pase' || ruta === '/avisos/pase-vivo' || ruta === '/avisos/pase-avisos' || ruta === '/avisos/pase-color' ||
     ruta === '/avisos/sorteo' || ruta === '/avisos/sorteo-entrar' || ruta === '/avisos/marcos' || ruta === '/avisos/marco-elige'
-    || ruta === '/avisos/carta-principal' || ruta === '/avisos/tags-mios' || ruta === '/avisos/tag-elige'
+    || ruta === '/avisos/carta-principal' || ruta === '/avisos/cierre-elige' || ruta === '/avisos/tags-mios' || ruta === '/avisos/tag-elige'
     || ruta === '/avisos/vales' || ruta === '/avisos/vale-usar' || ruta === '/avisos/pase-dia' || ruta === '/avisos/premium-prueba' || ruta === '/avisos/pase-cielo'
     || ruta === '/avisos/juego-mio' || ruta === '/avisos/juego-elige'
     || ruta === '/avisos/looks' || ruta === '/avisos/look-guardar' || ruta === '/avisos/look-borrar') {
@@ -10031,6 +10033,17 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/dueno-vuelve', {
       method: 'POST', body: JSON.stringify({ k: String(d.k), que: String(d.que), por: q.id }), headers: { 'content-type': 'application/json' },
     });
+  }
+  // 🏁 las tarjetas del cierre, también apagadas: SÓLO DLX, ni siquiera el resto del equipo (diría quién ganó antes del anuncio)
+  if (ruta === '/avisos/dueno/cierre') {
+    const crudo = await req.text().catch(() => '');
+    let d = null;
+    try { d = crudo.length <= 1024 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
+    if (!d || typeof d !== 'object') return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (String(q.id) !== DUENO) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-cierre', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
   }
   // 🎟️ el sorteo del premium para el Dashboard: quién entró, los anteriores y volver a sortear (12/11/2026). Ver `sorteoDueno()`
   if (ruta === '/avisos/dueno/sorteo') {
@@ -13671,6 +13684,9 @@ export class Avisos {
       // 🆕 el relanzamiento (29/10/2026): cerrar varias y avisarle a su gente (`bot/crews_vivas.py --cerrar`)
       if (ruta === '/crews-cerrar') { const r = CW.crewsCerrar(this, d); await this.vaciarBasuraCrews(); return json(r, r.estado || 200); }
       // 🔌 el interruptor de la tarjeta de crew (bot/estreno.py)
+      if (ruta === '/cierre-ciclo') { const r = CI.ciclo(this, d); return json(r, r.error ? 400 : 200); }
+      if (ruta === '/cierre-elige') { const r = CI.elegir(this, { quien: d.quien, id: d.carta }); return json(r, r.error ? 400 : 200); }
+      if (ruta === '/dueno-cierre') return json(CI.dueno(this));
       if (ruta === '/crews-carta') { const r = CW.crewCartaCiclo(this, d); return json(r, r.estado || 200); }
       if (ruta === '/crews-tiers') { const r = CW.crewTiersAvisar(this, d); return json(r, r.estado || 200); }
       if (ruta === '/crews-verificar') {
@@ -18695,6 +18711,8 @@ export class Avisos {
     // 👥 y su lugar en una crew, sus invitaciones y sus pedidos (19/10/2026). Si era el líder, la crew pasa al colíder
     // más viejo; si era el único, se cierra (`crewOlvidar()`)
     if (d.clave && typeof d.clave === 'string') { try { CW.crewOlvidar(this, d.clave.slice(0, 100)); } catch (e) { /* sigue con lo demás */ } }
+    // 🏁 y sus tarjetas del cierre (31/12/2026, bot/cierre.js)
+    if (d.clave && typeof d.clave === 'string') { try { CI.olvidar(this, d.clave.slice(0, 100)); } catch (e) { /* sigue con lo demás */ } }
     // 🖼️ y sus imágenes de /perfil y /vitrina pedidas (20/11/2026): fuera de la cola y de las esperas, y anotado para que la
     // tarea no las vuelva a subir (`imgListo()` le devuelve qué borrar). Las de R2 las borra el Worker
     try { this.imgOlvidar(typeof d.clave === 'string' ? d.clave.slice(0, 100) : '', String(d.quien)); } catch (e) { /* sigue con lo demás */ }
@@ -26930,6 +26948,9 @@ export class Avisos {
     const out = { k, fr: '', em: [], dra: '', apl: 0, voz: 0, ref: 0, act: [] };
     const p = ((this.leer('roles_dir') || {}).dir || []).find((x) => x.k === k && x.dra);
     if (p) out.dra = p.dra;
+    // 🏁 y las tarjetas que ganó en el cierre, si están prendidas: bot/cierre.js
+    const ci = CI.deAlguien(this, k);
+    if (ci) out.ci = ci;
     if (ids.length) {
       const q = ids.map(() => '?').join(',');
       const pm = this.sql.exec('SELECT frase, emb FROM perfil_mio WHERE quien IN (' + q + ') ORDER BY t DESC LIMIT 1', ...ids).toArray()[0];

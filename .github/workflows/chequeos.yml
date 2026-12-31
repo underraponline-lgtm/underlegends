@@ -132,6 +132,8 @@ jobs:
           node bot/crews_prueba.mjs
           # 🃏 la tarjeta de crew que diseña su Líder, y las piezas del escudo
           node bot/crew_carta_prueba.mjs
+          # 🏁 las tarjetas del cierre: apagadas no salen en ningún lado, y nadie elige una que no ganó
+          node bot/cierre_prueba.mjs
           node bot/escudo_prueba.mjs
           # 🎁 las crews, tandas 2 y 3: el cofre y el dúo (una vez, a quien sigue y está verificado), reclamar, empujar y el respeto
           node bot/crews_semana_prueba.mjs

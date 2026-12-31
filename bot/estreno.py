@@ -27,6 +27,7 @@ COSAS = {
     'radio': ('la radio', simple('/radio/mando')),
     'premios': ('los premios por seguir nuestras redes', simple('/redes-premio/ciclo')),
     'crew': ('la tarjeta de crew', simple('/avisos/crews-carta')),
+    'cierre': ('las tarjetas del cierre', simple('/avisos/cierre-ciclo')),
     'minutazos': ('las mejores rimas de cada video, sin la letra', simple('/minutazos')),
 }
 
@@ -65,7 +66,7 @@ def mover(ks, si, pedir):
 
 def _self_check():
     base = {'/anotarse/ciclo': False, '/postulaciones': False, '/tag-propio/ciclo': True, '/radio/mando': False, '/redes-premio/ciclo': False, '/minutazos': False,
-            '/avisos/crews-carta': False}
+            '/avisos/crews-carta': False, '/avisos/cierre-ciclo': False}
 
     def falso(ruta, c):
         if ruta == '/radio/mando' and c['accion'] == 'prender':

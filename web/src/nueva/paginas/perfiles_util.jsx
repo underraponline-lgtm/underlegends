@@ -71,8 +71,18 @@ export function useCabe(n) {
   return h;
 }
 
-/** Una tarjeta en la caja de la maqueta (`.zt`). Sin esa tarjeta, nada */
-export function Tj({ liga, k, carta = 'temporada', chica = true, lazy = true }) {
+// 🏁 LAS QUE GANÓ EN EL CIERRE DE UNA TEMPORADA (31/12/2026, bot/cierre.js): llegan con lo público del perfil (`ex.ci`), sólo si están prendidas.
+// Van al lado de las de siempre con `ci:<id>` como nombre
+const NOMBRE_CI = { campeon: 'Campeón', cinturon: 'Cinturón', temporada: 'Top 5', competitivo: 'Top 5 Competitivo', ganador: 'Premio', staff: 'Equipo', nominado: 'Nominación' };
+/** `{ 'ci:campeon': { src, chica, t, n } }`, en el orden en que salen */
+export function delCierre(liga, ex) {
+  const out = {};
+  (((ex && ex.ci) || {}).c || []).forEach(([id, a, t]) => { out['ci:' + id] = { src: liga.d.r2 + '/' + a, chica: liga.d.r2 + '/' + a.replace('.webp', '.chica.webp'), t: aTarjeta(t), n: NOMBRE_CI[id.split('-')[0]] || 'Cierre' }; });
+  return out;
+}
+/** Una tarjeta en la caja de la maqueta (`.zt`). Sin esa tarjeta, nada. `ci`: una del cierre (`delCierre()`), con su propia forma */
+export function Tj({ liga, k, carta = 'temporada', chica = true, lazy = true, ci }) {
+  if (ci) return <span className="pf-zt pf-ci"><span className="nv-tj"><img src={chica ? ci.chica : ci.src} alt={ci.t} loading={lazy ? 'lazy' : undefined} onError={(e) => { if (e.target.src !== ci.src) e.target.src = ci.src; }} /></span></span>;
   if (!liga.cartaUrl(k, carta)) return null;
   return <span className={cl('pf-zt', 'pf-' + LETRA[carta])}><Tarjeta k={k} carta={carta} chica={chica} lazy={lazy} /></span>;
 }
