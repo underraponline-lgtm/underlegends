@@ -12890,5 +12890,14 @@
 "Sin hora": "No time yet",
 "La semana, por hora": "The week, hour by hour",
 "Con borde: a esa hora suele haber, todavía sin anunciar": "Outlined: there's usually one at that time, not announced yet",
-"Sin eventos en {p}": "No events in {p}"
+"Sin eventos en {p}": "No events in {p}",
+"Los eventos, por hora": "Events, hour by hour",
+"Vuelven las horas.": "The hours are back.",
+"En Eventos, toca": "In Events, tap",
+"y mira la semana con cada evento a su hora. En los días que vienen te dice también a qué horas suele haber. Los días, el mes y la semana siguen igual.": "and see the week with every event at its time. For the days ahead it also tells you when there's usually one. Days, month and week stay the same.",
+", cada día es ahora una línea de horas: a qué hora fue cada evento, uno debajo del otro. Si es hoy, una franja marca la hora que es ahora.": ", each day is now a timeline: when each event was, one below the other. If it's today, a strip marks the time right now.",
+"El examen de la prueba trae un repaso.": "The test's quiz comes with a review.",
+"Antes de empezar ves qué páginas mirar, y se abren con un toque. Tienes hasta el lunes {n} de enero.": "Before you start you see which pages to look at, and they open with one tap. You have until Monday, January {n}.",
+"Al escuchar un evento en Comunidad": "When you listen to an event in Community",
+", el botón de cerrar se queda a la vista aunque bajes.": ", the close button stays in sight even when you scroll."
 }
