@@ -28,13 +28,13 @@
    "titulo": "[CCS] Cono Cimiento sur"
   },
   "Desierto de Atacama": {
-   "firma": "98a751eac1b005a9",
+   "firma": "bfb98456d1f5d6fc",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-93ec96a421.png",
    "img_h": "93ec96a421",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-28T16:40:04Z",
+   "t": "2026-12-31T05:16:00Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -54,13 +54,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "d71fa4ce3ebe5ae8",
+   "firma": "d9d6c43da6d41340",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-29T23:39:03Z",
+   "t": "2026-12-31T05:15:55Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -184,13 +184,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "e1976b9a6c88913f",
+   "firma": "ae35a928d7fb7479",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-30T00:39:06Z",
+   "t": "2026-12-31T05:15:57Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "19ffe8e4a8933dad",
+ "info_h": "503bf896dffad763",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -395,13 +395,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "fzl": {
-   "firma": "3e7fdc506a56706a",
+   "firma": "fa3b64cc50f512df",
    "hilo": "1586234009082536027",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-e5ab4760a9.png",
-   "img_h": "e5ab4760a9",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-212d205b8d.png",
+   "img_h": "212d205b8d",
    "mas": [],
    "msg": "1586234009082536027",
-   "t": "2026-12-31T02:06:38Z",
+   "t": "2026-12-31T05:15:52Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -681,13 +681,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "6860781016c130aa",
+   "firma": "3c7b50a982553496",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-28T16:40:39Z",
+   "t": "2026-12-31T05:16:03Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -870,5 +870,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-31T04:06:27Z"
+ "t": "2026-12-31T05:16:04Z"
 }

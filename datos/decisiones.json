@@ -1151,6 +1151,48 @@
    "cuando": "2026-12-30 12:04 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "FU BATTLE NIGHT II · CEU · 03/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "MArcos + r_flow",
+      "reprechaje"
+     ]
+    ],
+    "pasaron": [
+     "Vice 🇳🇮& Soul🇲🇽",
+     "alfinpapa + efimero",
+     "motera🇪🇸  + medster🇪🇸"
+    ]
+   },
+   "cuando": "2026-12-31 12:16 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "AYUNTAMIENTO DE NECTAR · URBF · 03/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "VINS FEQUA VENHIKSO",
+      "Panchok 🇨🇱"
+     ],
+     [
+      "LITkunai 🇨🇴",
+      "MOTERA + ABYSSUS"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-31 12:16 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {

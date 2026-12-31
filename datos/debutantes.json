@@ -662,6 +662,19 @@
    "vence": "2026-11-06T22:52:29+00:00",
    "vencido": true
   },
+  "Basik": {
+   "avisado": "2026-12-31",
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T03:52:22+00:00",
+   "did": "592511642617511936",
+   "evento": "mesi",
+   "n": 863,
+   "sv": "FFA",
+   "vence": "2027-01-07T03:52:22+00:00",
+   "vencido": false
+  },
   "Bau": {
    "avisado": "2026-10-31",
    "chat": "2026-10-31",
@@ -3056,6 +3069,19 @@
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
+  },
+  "LEY FONTANA 🌐 / PRODIGY": {
+   "avisado": "2026-12-31",
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T03:52:22+00:00",
+   "did": "",
+   "evento": "mesi",
+   "n": 863,
+   "sv": "FFA",
+   "vence": "2027-01-07T03:52:22+00:00",
+   "vencido": false
   },
   "LGBD": {
    "avisado": "2026-10-29",
@@ -5955,6 +5981,19 @@
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
   },
+  "azzilmoyta": {
+   "avisado": "2026-12-31",
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T03:52:22+00:00",
+   "did": "",
+   "evento": "mesi",
+   "n": 863,
+   "sv": "FFA",
+   "vence": "2027-01-07T03:52:22+00:00",
+   "vencido": false
+  },
   "beneroo": {
    "avisado": "2026-11-17",
    "avisado_cumplido": "2026-11-20",
@@ -6131,6 +6170,19 @@
    "sv": "ACAD",
    "vence": "2026-12-03T20:10:56+00:00",
    "vencido": true
+  },
+  "erian keloke": {
+   "avisado": "2026-12-31",
+   "chat": "2026-12-31",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-31T03:52:22+00:00",
+   "did": "",
+   "evento": "mesi",
+   "n": 863,
+   "sv": "FFA",
+   "vence": "2027-01-07T03:52:22+00:00",
+   "vencido": false
   },
   "erpi": {
    "avisado": "2026-10-31",

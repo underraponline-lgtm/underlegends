@@ -89,318 +89,6 @@
    "reabiertas": []
   },
   {
-   "id": "4946dd7185",
-   "tipo": "Batalla sin ganador",
-   "sec": "ROBO DE IMAGEN · WOF · 19/11 · #706",
-   "que": "¿Quién pasó en cuartos?\nSweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
-   "rk": "R25",
-   "por": "el ciclo",
-   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
-   "t": 1797484138524,
-   "filas": [
-    1634
-   ],
-   "variantes": [
-    "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴"
-   ],
-   "escribio": {
-    "batalla": "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴"
-   }
-  },
-  {
-   "id": "9a484cc485",
-   "tipo": "Batalla sin ganador",
-   "sec": "DEBUT · WOF · 19/11 · #711",
-   "que": "¿Quién ganó en cuartos?\nJEIXDER 🆚 TEO",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
-   "rk": "R25",
-   "por": "el ciclo",
-   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
-   "t": 1797484138524,
-   "filas": [
-    1692
-   ],
-   "variantes": [
-    "DEBUT · WOF · 19/11 · cuartos · JEIXDER 🆚 TEO"
-   ],
-   "escribio": {
-    "batalla": "DEBUT · WOF · 19/11 · cuartos · JEIXDER 🆚 TEO"
-   }
-  },
-  {
-   "id": "84aefc1e0b",
-   "tipo": "Batalla sin ganador",
-   "sec": "DEBUT · WOF · 19/11 · #711",
-   "que": "¿Quién ganó en cuartos?\nK-OZ🇨🇱 🆚 player🇻🇪",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
-   "rk": "R25",
-   "por": "el ciclo",
-   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
-   "t": 1797484138524,
-   "filas": [
-    1801
-   ],
-   "variantes": [
-    "DEBUT · WOF · 19/11 · cuartos · K-OZ🇨🇱 🆚 player🇻🇪"
-   ],
-   "escribio": {
-    "batalla": "DEBUT · WOF · 19/11 · cuartos · K-OZ🇨🇱 🆚 player🇻🇪"
-   }
-  },
-  {
-   "id": "c79f5ffea6",
-   "tipo": "Batalla sin ganador",
-   "sec": "DEBUT · WOF · 19/11 · #711",
-   "que": "¿Quién ganó en cuartos?\nSHADOW 🇨🇴 🆚 # MAtito 🇧🇴",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
-   "rk": "R25",
-   "por": "el ciclo",
-   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
-   "t": 1797484138524,
-   "filas": [
-    1851
-   ],
-   "variantes": [
-    "DEBUT · WOF · 19/11 · cuartos · SHADOW 🇨🇴 🆚 # MAtito 🇧🇴"
-   ],
-   "escribio": {
-    "batalla": "DEBUT · WOF · 19/11 · cuartos · SHADOW 🇨🇴 🆚 # MAtito 🇧🇴"
-   }
-  },
-  {
-   "id": "f83e0790d5",
-   "tipo": "Nombre desconocido",
-   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
-   "que": "¿Quién es «JAUANAN🇦🇷»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1074
-   ],
-   "variantes": [
-    "JAUANAN🇦🇷"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "737a22574d",
-   "tipo": "Nombre desconocido",
-   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
-   "que": "¿Quién es «PENESCROTO»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1405
-   ],
-   "variantes": [
-    "PENESCROTO"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "1eed3bdb4e",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «INGE»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1420
-   ],
-   "variantes": [
-    "INGE"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "34d7e3c000",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «JUKAN»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1421
-   ],
-   "variantes": [
-    "JUKAN"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "fb8814ad57",
-   "tipo": "Nombre desconocido",
-   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
-   "que": "¿Quién es «Rizaz»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1468
-   ],
-   "variantes": [
-    "Rizaz"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "41e048fcb3",
-   "tipo": "Nombre desconocido",
-   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
-   "que": "¿Quién es «CHSE»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1545
-   ],
-   "variantes": [
-    "CHSE"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "5866a7bc23",
-   "tipo": "Nombre desconocido",
-   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
-   "que": "¿Quién es «Uzi :CL:»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1586
-   ],
-   "variantes": [
-    "Uzi :CL:"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "98b963f7db",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · SGR · 20/10 · #701",
-   "que": "¿Quién es «MOTOR V8»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    1911
-   ],
-   "variantes": [
-    "MOTOR V8"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "04da7a14cc",
-   "tipo": "Nombre desconocido",
-   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
-   "que": "¿Quién es «Bloody prosu saz la conciencia»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    2096
-   ],
-   "variantes": [
-    "Bloody prosu saz la conciencia"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "ac6c15bed4",
-   "tipo": "Nombre desconocido",
-   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
-   "que": "¿Quién es «Prosu y colesito y bloody»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    2097
-   ],
-   "variantes": [
-    "Prosu y colesito y bloody"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "67903569af",
-   "tipo": "Nombre desconocido",
-   "sec": "Dylan no quiere laburar · CHZ · 06/12 · #779",
-   "que": "¿Quién es «Charzy🇨🇴R»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    2123
-   ],
-   "variantes": [
-    "Charzy🇨🇴R"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "4270be5e8d",
-   "tipo": "Nombre desconocido",
-   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
-   "que": "¿Quién es «santiki»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1797484138524,
-   "filas": [
-    2208
-   ],
-   "variantes": [
-    "santiki"
-   ],
-   "escribio": {}
-  },
-  {
    "id": "f83e0790d5",
    "tipo": "Nombre desconocido",
    "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
@@ -116260,6 +115948,197 @@
     "santiki"
    ],
    "escribio": {}
+  },
+  {
+   "id": "dff0685017",
+   "tipo": "Bracket incompleto",
+   "sec": "FU BATTLE NIGHT II · CEU · 03/12",
+   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elígelo: cobra campeón; el que ganó la otra semifinal, si la llave lo dice, cobra subcampeón, y los demás de las semifinales cobran esa ronda. Si la llave no dice quién llegó a la final del otro lado, ese lugar no lo cobra nadie. Si no, ¿cuenta? A los 28 días sin final, el ciclo la ca",
+   "r": "Sin final: los de las semis cobran la semifinal",
+   "regla": "R26 · una llave que llega sólo a las semis, a los 28 días: los de las semis cobran la semifinal",
+   "rk": "R26",
+   "por": "el ciclo",
+   "porque": "la llave llega sólo a las semis y pasaron 28 días: los de las semis cobran la semifinal",
+   "t": 1798694222628,
+   "filas": [
+    2001
+   ],
+   "variantes": [
+    "FU BATTLE NIGHT II · CEU · 03/12"
+   ],
+   "escribio": {
+    "campeon": "FU BATTLE NIGHT II · CEU · 03/12"
+   }
+  },
+  {
+   "id": "3853a445ff",
+   "tipo": "Bracket incompleto",
+   "sec": "AYUNTAMIENTO DE NECTAR · URBF · 03/12",
+   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elígelo: cobra campeón; el que ganó la otra semifinal, si la llave lo dice, cobra subcampeón, y los demás de las semifinales cobran esa ronda. Si la llave no dice quién llegó a la final del otro lado, ese lugar no lo cobra nadie. Si no, ¿cuenta? A los 28 días sin final, el ciclo la ca",
+   "r": "Sin final: los de las semis cobran la semifinal",
+   "regla": "R26 · una llave que llega sólo a las semis, a los 28 días: los de las semis cobran la semifinal",
+   "rk": "R26",
+   "por": "el ciclo",
+   "porque": "la llave llega sólo a las semis y pasaron 28 días: los de las semis cobran la semifinal",
+   "t": 1798694222628,
+   "filas": [
+    2004
+   ],
+   "variantes": [
+    "AYUNTAMIENTO DE NECTAR · URBF · 03/12"
+   ],
+   "escribio": {
+    "campeon": "AYUNTAMIENTO DE NECTAR · URBF · 03/12"
+   }
+  },
+  {
+   "id": "ed04ac3506",
+   "tipo": "Nombre desconocido",
+   "sec": "mesi · FFA · 30/12 · #863",
+   "que": "¿Quién es «azzilmoyta 🇰🇷»?",
+   "r": "Es Gocho",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Gocho: estaba en la llamada del evento con un nombre parecido",
+   "t": 1798694222628,
+   "filas": [
+    2457
+   ],
+   "variantes": [
+    "azzilmoyta 🇰🇷"
+   ],
+   "escribio": {
+    "alias": [
+     "azzilmoyta",
+     "Gocho"
+    ],
+    "filas": [
+     476
+    ]
+   }
+  },
+  {
+   "id": "35871bd48d",
+   "tipo": "Nombre desconocido",
+   "sec": "mesi · FFA · 30/12 · #863",
+   "que": "¿Quién es «erian keloke»?",
+   "r": "Es Erian",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Erian: estaba en la llamada del evento con un nombre parecido",
+   "t": 1798694222628,
+   "filas": [
+    2458
+   ],
+   "variantes": [
+    "erian keloke"
+   ],
+   "escribio": {
+    "alias": [
+     "erian keloke",
+     "Erian"
+    ],
+    "filas": [
+     477
+    ]
+   }
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798694222628,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798694222628,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798694222628,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798694222628,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "4270be5e8d",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «santiki»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798694222628,
+   "filas": [
+    2208
+   ],
+   "variantes": [
+    "santiki"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -116295,8 +116174,6 @@
   "33c34a25ed": "2026-12-02",
   "c81d1ea6bd": "2026-12-02",
   "f63f20dffe": "2026-12-02",
-  "dff0685017": "2026-12-04",
-  "3853a445ff": "2026-12-04",
   "ae11dc25f7": "2026-12-04",
   "c5d5316846": "2026-12-06",
   "feb315e59a": "2026-12-06",
@@ -116630,6 +116507,7 @@
   "7f89759073": "2026-12-29",
   "0476fb4fa8": "2026-12-30",
   "775020a7a7": "2026-12-30",
+  "f1020dc645": "2026-12-31",
   "ef62d2d37e": "",
   "cd0383e8f7": "",
   "63f02e5d88": "",

@@ -1587,7 +1587,35 @@
    "monto": 500,
    "t": "2026-12-29T16:15:33Z",
    "fin": "2027-01-04T16:00:00Z",
-   "e": "activo"
+   "e": "cazado",
+   "por": [
+    [
+     "Guess",
+     100
+    ],
+    [
+     "Over",
+     100
+    ],
+    [
+     "Prosu",
+     100
+    ],
+    [
+     "Six",
+     100
+    ],
+    [
+     "erian keloke",
+     100
+    ]
+   ],
+   "ev": {
+    "n": 863,
+    "nombre": "mesi",
+    "sv": "FFA",
+    "t": "2026-12-31T03:52:22Z"
+   }
   },
   {
    "id": 107,
@@ -1617,7 +1645,7 @@
  "suma": {
   "Bloody": 1667,
   "Ivan": 1667,
-  "Prosu": 8166,
+  "Prosu": 8606,
   "Yeyox": 20000,
   "Karma": 250,
   "LRS": 250,
@@ -1635,12 +1663,12 @@
   "BLUE BURKA": 375,
   "BNA": 375,
   "Polosport": 375,
-  "Guess": 5000,
+  "Guess": 5440,
   "1200": 3000,
   "Tuca": 1000,
   "Emilio Alva": 2500,
   "PIERR": 5000,
-  "Six": 6200,
+  "Six": 6640,
   "Snow": 250,
   "Velatz": 250,
   "SGB": 500,
@@ -1654,10 +1682,11 @@
   "Oasis": 3000,
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
-  "Over": 6500,
+  "Over": 6940,
   "OG": 11100,
   "Panchok": 13000,
   "Player": 1000,
+  "erian keloke": 440,
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,
@@ -1692,6 +1721,12 @@
     "monto": 3100
    },
    {
+    "cabeza": "Oasis",
+    "racha": 3,
+    "maxima": 13,
+    "monto": 2500
+   },
+   {
     "cabeza": "Chase",
     "racha": 4,
     "maxima": 4,
@@ -1710,6 +1745,12 @@
     "monto": 2400
    },
    {
+    "cabeza": "Over",
+    "racha": 3,
+    "maxima": 10,
+    "monto": 2200
+   },
+   {
     "cabeza": "Carlosss",
     "racha": 3,
     "maxima": 5,
@@ -1723,12 +1764,6 @@
    },
    {
     "cabeza": "Eze",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
-    "cabeza": "MCNadie",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -1999,6 +2034,40 @@
      "nombre": "REVIVIENDO EL SERVER",
      "sv": "URBF",
      "t": "2026-12-29T21:25:12Z"
+    }
+   },
+   {
+    "cabeza": "MCNadie",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Guess",
+      340
+     ],
+     [
+      "Over",
+      340
+     ],
+     [
+      "Prosu",
+      340
+     ],
+     [
+      "Six",
+      340
+     ],
+     [
+      "erian keloke",
+      340
+     ]
+    ],
+    "ev": {
+     "n": 863,
+     "nombre": "mesi",
+     "sv": "FFA",
+     "t": "2026-12-31T03:52:22Z"
     }
    }
   ]

@@ -83,7 +83,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 1,
     "pts": 4000,
     "racha": "0/0"
@@ -106,8 +106,7 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "LKR": {
@@ -564,10 +563,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "LKR": {
     "duelos": "",
@@ -1054,12 +1050,12 @@
    },
    "FFA": {
     "duelos": "24/36",
-    "ev": 23,
+    "ev": 24,
     "oro": 5,
     "ovr": 65,
     "pod": 12,
-    "pts": 261427,
-    "racha": "2/6",
+    "pts": 265363,
+    "racha": "0/6",
     "tg": {
      "fin": 11,
      "fund": true
@@ -2110,6 +2106,20 @@
     "racha": "0/0"
    }
   },
+  "Basik": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3936,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "BastyRetro": {
    "ACAD": {
     "duelos": "1/2",
@@ -2609,11 +2619,11 @@
    },
    "FFA": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 4375,
+    "pts": 7525,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -2679,10 +2689,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Bull12r": {
@@ -3753,10 +3760,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7406,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Colesito": {
@@ -5162,8 +5166,7 @@
     "pts": 7000,
     "racha": "0/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "LKR": {
@@ -5642,12 +5645,12 @@
    },
    "FFA": {
     "duelos": "12/18",
-    "ev": 18,
+    "ev": 19,
     "oro": 2,
     "ovr": 60,
     "pod": 5,
-    "pts": 129360,
-    "racha": "2/2",
+    "pts": 132510,
+    "racha": "0/2",
     "tg": {
      "fin": 3
     }
@@ -5735,7 +5738,7 @@
     "duelos": "6/10",
     "ev": 8,
     "oro": 1,
-    "ovr": 49,
+    "ovr": 48,
     "pod": 3,
     "pts": 33575,
     "racha": "0/2",
@@ -5789,7 +5792,7 @@
     "duelos": "1/2",
     "ev": 2,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 9075,
     "racha": "0/1"
@@ -5957,7 +5960,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 1,
     "pts": 4000,
     "racha": "0/0"
@@ -6772,10 +6775,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Filozico": {
@@ -7637,14 +7637,14 @@
    },
    "FFA": {
     "duelos": "10/16",
-    "ev": 23,
+    "ev": 24,
     "oro": 3,
-    "ovr": 62,
-    "pod": 8,
-    "pts": 169411,
-    "racha": "0/4",
+    "ovr": 63,
+    "pod": 9,
+    "pts": 173911,
+    "racha": "1/4",
     "tg": {
-     "fin": 7
+     "fin": 8
     }
    },
    "FVS": {
@@ -7973,10 +7973,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Hammer 🇺🇾": {
@@ -8034,14 +8031,14 @@
    },
    "FFA": {
     "duelos": "14/16",
-    "ev": 12,
-    "oro": 5,
+    "ev": 13,
+    "oro": 6,
     "ovr": 60,
-    "pod": 8,
-    "pts": 55066,
-    "racha": "0/6",
+    "pod": 9,
+    "pts": 61066,
+    "racha": "1/6",
     "tg": {
-     "fin": 8,
+     "fin": 9,
      "fund": true
     }
    },
@@ -8843,10 +8840,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4950,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "JZ🇸🇻": {
@@ -9293,11 +9287,11 @@
    },
    "FFA": {
     "duelos": "1/8",
-    "ev": 15,
+    "ev": 16,
     "oro": 0,
     "ovr": 51,
     "pod": 1,
-    "pts": 64937,
+    "pts": 68087,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -10672,8 +10666,7 @@
     "pts": 10000,
     "racha": "0/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "LKR": {
@@ -10784,6 +10777,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "LEY FONTANA 🌐 / PRODIGY 🇦🇷": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3936,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -11027,10 +11034,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "WOF": {
     "duelos": "",
@@ -11554,7 +11558,7 @@
     "duelos": "5/6",
     "ev": 3,
     "oro": 2,
-    "ovr": 49,
+    "ovr": 48,
     "pod": 2,
     "pts": 66330,
     "racha": "0/2",
@@ -12276,10 +12280,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "MAT MC": {
@@ -12438,12 +12439,12 @@
    },
    "FFA": {
     "duelos": "1/5",
-    "ev": 7,
+    "ev": 8,
     "oro": 0,
     "ovr": 47,
     "pod": 1,
-    "pts": 27188,
-    "racha": "1/1",
+    "pts": 30338,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -12528,11 +12529,11 @@
    },
    "FFA": {
     "duelos": "7/20",
-    "ev": 29,
+    "ev": 30,
     "oro": 3,
     "ovr": 59,
     "pod": 4,
-    "pts": 178531,
+    "pts": 181681,
     "racha": "0/2",
     "tg": {
      "fin": 4
@@ -12930,7 +12931,7 @@
     "duelos": "",
     "ev": 4,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
     "pts": 14000,
     "racha": "1/1",
@@ -13129,8 +13130,7 @@
     "tg": {
      "bcasa": true,
      "fin": 12,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "FVS": {
@@ -14806,7 +14806,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 1,
     "pts": 4000,
     "racha": "0/0",
@@ -15565,7 +15565,7 @@
     "duelos": "7/9",
     "ev": 3,
     "oro": 1,
-    "ovr": 48,
+    "ovr": 47,
     "pod": 2,
     "pts": 42375,
     "racha": "1/1",
@@ -15884,14 +15884,14 @@
    },
    "FFA": {
     "duelos": "56/64",
-    "ev": 59,
-    "oro": 38,
-    "ovr": 81,
-    "pod": 48,
-    "pts": 738252,
-    "racha": "10/13",
+    "ev": 60,
+    "oro": 39,
+    "ovr": 82,
+    "pod": 49,
+    "pts": 744252,
+    "racha": "11/13",
     "tg": {
-     "fin": 47
+     "fin": 48
     }
    }
   },
@@ -15963,14 +15963,14 @@
    },
    "FFA": {
     "duelos": "24/29",
-    "ev": 15,
+    "ev": 16,
     "oro": 7,
-    "ovr": 65,
-    "pod": 10,
-    "pts": 251750,
-    "racha": "1/8",
+    "ovr": 66,
+    "pod": 11,
+    "pts": 256250,
+    "racha": "2/8",
     "tg": {
-     "fin": 6
+     "fin": 7
     }
    },
    "SR": {
@@ -16126,15 +16126,15 @@
    },
    "FFA": {
     "duelos": "26/33",
-    "ev": 28,
-    "oro": 15,
-    "ovr": 70,
-    "pod": 22,
-    "pts": 370871,
-    "racha": "1/9",
+    "ev": 29,
+    "oro": 16,
+    "ovr": 71,
+    "pod": 23,
+    "pts": 376871,
+    "racha": "2/9",
     "tg": {
      "bcasa": true,
-     "fin": 21
+     "fin": 22
     }
    }
   },
@@ -16341,7 +16341,7 @@
     "duelos": "",
     "ev": 15,
     "oro": 12,
-    "ovr": 55,
+    "ovr": 54,
     "pod": 13,
     "pts": 97081,
     "racha": "12/12",
@@ -16358,10 +16358,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Paria": {
@@ -16967,14 +16964,14 @@
    },
    "FFA": {
     "duelos": "5/7",
-    "ev": 6,
+    "ev": 7,
     "oro": 2,
     "ovr": 49,
-    "pod": 3,
-    "pts": 41592,
-    "racha": "0/2",
+    "pod": 4,
+    "pts": 46092,
+    "racha": "1/2",
     "tg": {
-     "fin": 2
+     "fin": 3
     }
    },
    "FVS": {
@@ -19218,14 +19215,14 @@
   "Six": {
    "FFA": {
     "duelos": "14/24",
-    "ev": 43,
+    "ev": 44,
     "oro": 7,
     "ovr": 69,
-    "pod": 17,
-    "pts": 352887,
-    "racha": "0/7",
+    "pod": 18,
+    "pts": 357387,
+    "racha": "1/7",
     "tg": {
-     "fin": 17,
+     "fin": 18,
      "fund": true
     }
    },
@@ -19616,7 +19613,7 @@
     "duelos": "",
     "ev": 12,
     "oro": 1,
-    "ovr": 52,
+    "ovr": 51,
     "pod": 5,
     "pts": 73650,
     "racha": "2/2",
@@ -20931,7 +20928,7 @@
     "duelos": "20/33",
     "ev": 44,
     "oro": 1,
-    "ovr": 66,
+    "ovr": 65,
     "pod": 7,
     "pts": 269186,
     "racha": "0/5",
@@ -21058,10 +21055,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7425,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FFA": {
     "duelos": "11/25",
@@ -21125,14 +21119,14 @@
   "Verc": {
    "FFA": {
     "duelos": "16/26",
-    "ev": 28,
-    "oro": 7,
+    "ev": 29,
+    "oro": 8,
     "ovr": 66,
-    "pod": 15,
-    "pts": 268278,
-    "racha": "0/9",
+    "pod": 16,
+    "pts": 274278,
+    "racha": "1/9",
     "tg": {
-     "fin": 14
+     "fin": 15
     }
    },
    "SR": {
@@ -22469,10 +22463,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "alejoz": {
@@ -22520,10 +22511,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "WOF": {
     "duelos": "",
@@ -22616,6 +22604,21 @@
     "racha": "0/0"
    }
   },
+  "azzilmoyta 🇰🇷": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 6000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "beneroo": {
    "CH": {
     "duelos": "1/3",
@@ -22646,10 +22649,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "LKR": {
     "duelos": "",
@@ -22784,7 +22784,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 1,
     "pts": 4000,
     "racha": "0/0"
@@ -23021,6 +23021,21 @@
     "pod": 0,
     "pts": 3000,
     "racha": "0/0"
+   }
+  },
+  "erian keloke": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 4500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "erpi": {
@@ -24208,10 +24223,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "setesfifi": {
@@ -24289,6 +24301,18 @@
     "pod": 0,
     "pts": 4125,
     "racha": "0/0"
+   },
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3936,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "tkl": {

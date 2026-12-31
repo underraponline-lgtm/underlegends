@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-31T04:54:18Z",
+ "t": "2026-12-31T05:13:52Z",
  "sv": {
   "SR": {
    "filas": [
@@ -475,18 +475,18 @@
      "PichulaMc"
     ],
     [
+     "PRAISERIZA",
+     "ve",
+     7765,
+     1400,
+     "PRAISERIZA"
+    ],
+    [
      "Makma",
      "ve",
      7575,
      330,
      "Makmah"
-    ],
-    [
-     "PRAISERIZA",
-     "ve",
-     7465,
-     1100,
-     "PRAISERIZA"
     ],
     [
      "SIX",
@@ -2450,6 +2450,11 @@
      "rango": "plata i",
      "puntos": [
       [
+       "Verc",
+       "Campeón",
+       300
+      ],
+      [
        "Oasis",
        "Campeón",
        300
@@ -2460,7 +2465,7 @@
        300
       ],
       [
-       "Verc",
+       "PRAISERIZA",
        "Campeón",
        300
       ],

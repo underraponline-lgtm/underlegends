@@ -82,9 +82,9 @@
     "sv": "FFA",
     "cc": "cl",
     "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 12000
+    "ev": 1,
+    "fase": "Campeón",
+    "valor": 14500
    },
    {
     "n": "Dios",
@@ -256,10 +256,38 @@
     "cond": "casa",
     "cond_t": "sólo cae en su propio servidor",
     "mult": 1.3,
-    "estado": "suelto",
-    "ev": 1,
-    "fase": "Octavos",
-    "valor": 7750
+    "estado": "cazado",
+    "ev": 2,
+    "fase": "Semifinal",
+    "valor": 7750,
+    "caza": {
+     "n": 863,
+     "evento": "mesi",
+     "sv": "FFA",
+     "t": "2026-12-31T03:52:22Z",
+     "por": [
+      {
+       "n": "Guess",
+       "cobra": 1500
+      },
+      {
+       "n": "Over",
+       "cobra": 1500
+      },
+      {
+       "n": "Prosu",
+       "cobra": 2000
+      },
+      {
+       "n": "Six",
+       "cobra": 1500
+      },
+      {
+       "n": "erian keloke",
+       "cobra": 3000
+      }
+     ]
+    }
    },
    {
     "n": "Paup",
