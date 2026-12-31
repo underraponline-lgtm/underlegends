@@ -1458,6 +1458,18 @@
    "vence": "2026-11-21T20:22:29+00:00",
    "vencido": true
   },
+  "Dominic": {
+   "avisado_cumplido": "2026-12-31",
+   "con": 791,
+   "cumplido": "2026-11-16T21:06:56+00:00",
+   "debut": "2026-11-16T18:48:34+00:00",
+   "did": "671144112161947678",
+   "evento": "SIX SEVEN STYLE 3",
+   "n": 652,
+   "sv": "DDS",
+   "vence": "2026-11-23T18:48:34+00:00",
+   "vencido": false
+  },
   "Dominik el disonantico": {
    "con": null,
    "cumplido": "",

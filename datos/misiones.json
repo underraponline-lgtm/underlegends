@@ -11046,13 +11046,6 @@
      0,
      0
     ],
-    "Dominic 🇲🇽": [
-     0,
-     0,
-     8,
-     0,
-     0
-    ],
     "Dominick": [
      1,
      0,
@@ -12426,6 +12419,15 @@
       "CH"
      ]
     },
+    "Afinnpapa": {
+     "d": [
+      2
+     ],
+     "s": [
+      "WOF",
+      "CEU"
+     ]
+    },
     "Agus": {
      "d": [
       0,
@@ -12513,12 +12515,6 @@
       "FFA"
      ]
     },
-    "Choco": {
-     "d": [],
-     "s": [
-      "DDS"
-     ]
-    },
     "Chop": {
      "d": [
       0,
@@ -12594,6 +12590,15 @@
      ],
      "s": [
       "FDS",
+      "DDS"
+     ]
+    },
+    "Dominic": {
+     "d": [
+      0
+     ],
+     "s": [
+      "CEU",
       "DDS"
      ]
     },
@@ -14011,12 +14016,6 @@
      ],
      0
     ],
-    "Dominic 🇲🇽": [
-     "K-Oz",
-     "escena",
-     null,
-     0
-    ],
     "Dominick": [
      "Lizeninn",
      "revancha",
@@ -14097,9 +14096,14 @@
      0
     ],
     "El felpudo 974 🇨🇫": [
-     "Choco",
-     "escena",
-     null,
+     "Dominic",
+     "revancha",
+     [
+      652,
+      "DDS",
+      "16/11",
+      "cuartos"
+     ],
      0
     ],
     "El felpudo 🇨🇳": [
@@ -14529,7 +14533,7 @@
      0
     ],
     "K-Oz": [
-     "Sosa",
+     "Dominic",
      "escena",
      null,
      0
@@ -14581,7 +14585,7 @@
      0
     ],
     "Kaotico": [
-     "K-Oz",
+     "Afinnpapa",
      "escena",
      null,
      0
@@ -19689,12 +19693,6 @@
       "16/11",
       "semifinales"
      ],
-     0
-    ],
-    "Dominic 🇲🇽": [
-     "Sosa",
-     "escena",
-     null,
      0
     ],
     "Dominick": [
@@ -38294,7 +38292,7 @@
      0
     ],
     "El Retiro": [
-     0,
+     1,
      1,
      2,
      0,
@@ -38441,7 +38439,7 @@
      0
     ],
     "Masino": [
-     1,
+     2,
      0,
      1,
      0,
@@ -38655,7 +38653,7 @@
     "Dcet": 600,
     "Deuxs": 600,
     "EIDP": 900,
-    "El Retiro": 1600,
+    "El Retiro": 2900,
     "Erian": 1000,
     "Gocho": 1000,
     "Guess": 1300,
@@ -38808,7 +38806,7 @@
   "Eber": 900,
   "Eclipsito": 4200,
   "Efimero": 600,
-  "El Retiro": 1600,
+  "El Retiro": 2900,
   "El Wachin": 600,
   "Elias": 300,
   "Eliot": 2900,

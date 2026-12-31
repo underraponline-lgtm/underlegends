@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T21:06:33+00:00",
+ "cuando": "2026-12-31T21:21:49+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9725,6 +9725,15 @@
   {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
+   "tit": "Feliz año nuevo y denle amor al mejor video del año",
+   "tx": "aparecen nuestros raperos",
+   "cuando": "2026-12-31T21:16:53",
+   "msg_id": "1588304965728997568",
+   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1588304965728997568"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
    "tit": "Esta es su chance para probar la nueva pagina, dar su feedback y obtener el PASE PREMIUM T",
    "tx": "",
    "cuando": "2026-12-31T08:46:06",
@@ -9874,15 +9883,6 @@
    "cuando": "2026-12-28T16:37:44",
    "msg_id": "1587147553500303514",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1587147553500303514"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "🏆 PARK JI SUNG ES EL CAMPEÓN DE LA PRIMERA EDICIÓN DE HEINEKEN FREE 🇰🇷",
-   "tx": "¡Felicitaciones a por consagrarse campeón de la primera edición de HEINEKEN FREE! Con 63 puntos, aseguró matemáticamente el primer puesto de la tabla general. Las dos fechas restantes se llevarán a cabo con normalidad pa",
-   "cuando": "2026-12-27T17:29:46",
-   "msg_id": "1586798260922614005",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1586798260922614005"
   },
   {
    "servidor": "KUR",

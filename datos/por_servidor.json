@@ -5134,6 +5134,15 @@
    }
   },
   "Dominic": {
+   "CEU": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 6000,
+    "racha": "0/0"
+   },
    "DDS": {
     "duelos": "2/3",
     "ev": 1,
@@ -5141,17 +5150,6 @@
     "ovr": 44,
     "pod": 1,
     "pts": 9900,
-    "racha": "0/0"
-   }
-  },
-  "Dominic 🇲🇽": {
-   "CEU": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4000,
     "racha": "0/0"
    }
   },
