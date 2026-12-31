@@ -55,7 +55,7 @@ if _D:
     _t.localtime = lambda s=None: _l(_t.time() if s is None else s)
     _t.strftime = lambda f, x=None: _s(f, _t.localtime() if x is None else x)
 '''
-JS = '''const D = Number(process.env.UL_RELOJ_MAS || 0) * 1000, R = Date, real = R.now.bind(R);
+JS = '''const D = Math.round(Number(process.env.UL_RELOJ_MAS || 0) * 1000), R = Date, real = R.now.bind(R);
 let ahora = () => real() + D;   // una prueba que pone su hora (Date.now = …) manda: sin esto se la corríamos y daba 22 rojos falsos
 if (D) globalThis.Date = new Proxy(R, {
   construct: (T, a, N) => Reflect.construct(T, a.length ? a : [real() + D], N),
