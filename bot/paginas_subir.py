@@ -282,35 +282,132 @@ def sello_publicado(requests, h, cid):
         return ''
 
 
-def mas_nueva_en_origin():
+NO_SE = 'no pude preguntarle a GitHub si hay una página más nueva: no publico a ciegas (se reintenta en la próxima)'
+VIEJA = ('origin/main tiene %s más nuevo(s) en bot/paginas/ que esta copia: no piso la página '
+         'publicada con una más vieja (la sube quien tiene la nueva, o la próxima corrida)')
+
+
+def mas_nueva_en_origin(base=BASE):
     """El motivo para NO desplegar, o `''`: que GitHub ya tenga una versión más nueva de la página que esta copia.
 
     🔴 EL CICLO PISABA UNA PÁGINA MÁS NUEVA CON UNA VIEJA (03/10/2026): arma su copia al arrancar (12:52 AM), yo subí la
     2.04 y la desplegué (12:55), y al terminar el ciclo desplegó la de su copia —la de antes— porque su sello
     (`datos/web_sello.json`) no sabía nada de mi despliegue. La página volvió a la 2.03 media hora, sin fallar.
 
-    ⚠️ Se pregunta por los commits de `origin/main` que tocan `bot/paginas/` y esta copia no tiene. Sin git o sin red no se
-    frena nada: es una protección, no una condición para desplegar.
+    🔴 Y VOLVIÓ A PASAR EL 31/12/2026, POR EL «SI NO SÉ, SIGO». La copia del ciclo es recortada (un solo commit), y el
+    `git fetch` entero de una unión de ramas le hacía bajar historia vieja: pasó los 60 segundos, esto contestó «no hay
+    nada más nuevo» y el ciclo publicó la página de una hora antes encima de la nueva (12:04 PM; repuesta 12:08). Ahora:
+      · se pregunta liviano: `ls-remote` primero (no baja nada) y, en una copia recortada, un solo commit (`--depth=1`);
+      · **si no se pudo comprobar, no se publica** (`NO_SE`): sale con error, no se sella, y la próxima corrida lo repite.
+    En una copia recortada HEAD siempre salió de main, así que si `bot/paginas/` es distinta, la de main es la nueva.
     """
     import subprocess
 
-    def git(*a):
-        return subprocess.run(['git'] + list(a), cwd=BASE, capture_output=True, text=True, timeout=60)
+    def git(*a, tope=60):
+        return subprocess.run(['git'] + list(a), cwd=base, capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', timeout=tope)
     try:
-        if git('fetch', '-q', 'origin', 'main').returncode != 0:
+        yo = git('rev-parse', 'HEAD')
+        if yo.returncode != 0:
+            return ''                       # una copia sin git: no hay con qué comparar
+        alla = ''
+        for _i in range(3):
+            try:
+                r = git('ls-remote', 'origin', 'refs/heads/main', tope=30)
+            except subprocess.TimeoutExpired:
+                continue
+            if r.returncode == 0 and r.stdout.strip():
+                alla = r.stdout.split()[0]
+                break
+        if not alla:
+            return NO_SE
+        if alla == yo.stdout.strip():
             return ''
+        if git('rev-parse', '--is-shallow-repository').stdout.strip() == 'true':
+            if git('fetch', '-q', '--depth=1', 'origin', 'main', tope=180).returncode != 0:
+                return NO_SE
+            d = git('diff', '--quiet', 'HEAD', 'FETCH_HEAD', '--', 'bot/paginas', tope=120).returncode
+            if d not in (0, 1):
+                return NO_SE
+            return VIEJA % 'una versión' if d else ''
+        if git('fetch', '-q', 'origin', 'main', tope=180).returncode != 0:
+            return NO_SE
         r = git('log', '--oneline', 'HEAD..origin/main', '--', 'bot/paginas')
-        if r.returncode == 0 and r.stdout.strip():
-            n = len(r.stdout.strip().splitlines())
-            return ('origin/main tiene %d commit(s) más nuevo(s) en bot/paginas/ que esta copia: no piso la página '
-                    'publicada con una más vieja (la sube quien tiene la nueva, o la próxima corrida)' % n)
+        if r.returncode != 0:
+            return NO_SE
+        n = len(r.stdout.strip().splitlines())
+        return VIEJA % ('%d commit(s)' % n) if n else ''
     except (OSError, subprocess.SubprocessError):
-        return ''
-    return ''
+        return NO_SE
+
+
+def _auto():
+    """El control de arriba, contra repos de verdad en una carpeta temporal: lo que hace el ciclo con su copia recortada"""
+    import shutil
+    import subprocess
+    import tempfile
+    d = tempfile.mkdtemp()
+    mal = []
+
+    def g(donde, *a):
+        r = subprocess.run(['git', '-c', 'user.name=p', '-c', 'user.email=p@p', '-c', 'commit.gpgsign=false'] + list(a), cwd=donde,
+                           capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60)
+        if r.returncode:
+            raise RuntimeError(' '.join(a) + ': ' + r.stderr[-200:])
+        return r.stdout.strip()
+
+    def ok(si, que):
+        print('  %s %s' % ('✅' if si else '❌', que))
+        if not si:
+            mal.append(que)
+
+    def pon(ruta, txt, msj):
+        p = os.path.join(yo, *ruta.split('/'))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        io.open(p, 'w', encoding='utf-8').write(txt)
+        g(yo, 'add', '-A')
+        g(yo, 'commit', '-q', '-m', msj)
+    try:
+        origen, yo = os.path.join(d, 'origen.git'), os.path.join(d, 'yo')
+        g(d, 'init', '-q', '--bare', '-b', 'main', origen)
+        g(d, 'clone', '-q', origen, yo)
+        g(yo, 'checkout', '-q', '-B', 'main')
+        pon('bot/paginas/index.html', 'uno', 'uno')
+        pon('datos/a.json', '1', 'dos')
+        g(yo, 'push', '-q', 'origin', 'main')
+        url = 'file:///' + origen.replace(os.sep, '/').lstrip('/')
+        def corrida(n):
+            c = os.path.join(d, 'corrida%d' % n)
+            g(d, 'clone', '-q', '--depth=1', url, c)
+            return c
+        a, b = corrida(1), corrida(2)
+        ok(mas_nueva_en_origin(a) == '', 'la misma versión que en main: se publica')
+        pon('datos/a.json', '2', 'sólo datos')
+        g(yo, 'push', '-q', 'origin', 'main')
+        ok(mas_nueva_en_origin(a) == '', 'main tiene datos nuevos y la misma página: se publica')
+        # una unión con una rama que sale de antes del recorte, como las de la página nueva
+        g(yo, 'checkout', '-q', '-b', 'rama', 'HEAD~2')
+        pon('bot/paginas/index.html', 'nueva', 'la página nueva')
+        g(yo, 'checkout', '-q', 'main')
+        g(yo, 'merge', '-q', '--no-ff', '-m', 'unión', 'rama')
+        g(yo, 'push', '-q', 'origin', 'main')
+        ok('más nuevo' in mas_nueva_en_origin(b), 'main tiene una página más nueva, por una unión: NO se publica')
+        ok(mas_nueva_en_origin(yo) == '', 'quien tiene la última la publica')
+        g(yo, 'reset', '-q', '--hard', 'HEAD~1')
+        ok('más nuevo' in mas_nueva_en_origin(yo), 'una copia entera pero atrasada: NO se publica')
+        os.rename(origen, origen + '_')
+        ok(mas_nueva_en_origin(b) == NO_SE, 'sin poder preguntar: NO se publica')
+        ok(mas_nueva_en_origin(d) == '', 'una carpeta sin git no se frena')
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    print('\n%s\n' % ('🔴 %d mal' % len(mal) if mal else '✅ una página vieja no pisa a una nueva'))
+    return 1 if mal else 0
 
 
 def main():
     import requests
+    if '--auto' in sys.argv:
+        return _auto()
     aplicar = '--aplicar' in sys.argv
     rama = sys.argv[sys.argv.index('--rama') + 1] if '--rama' in sys.argv[:-1] else ''
     e = env()
@@ -343,8 +440,8 @@ def main():
         return 0
     viejo = mas_nueva_en_origin()
     if viejo:
-        print('   ⏭️ %s\n' % viejo)
-        return 0
+        print('   %s %s\n' % ('🔴' if viejo == NO_SE else '⏭️', viejo))
+        return 1 if viejo == NO_SE else 0
     # 🔑 LO MISMO NO SE SUBE DOS VECES (ver `sello()`): la publicada ya es esta. `--forzar` la sube igual
     s = sello(fs)
     if not rama and '--forzar' not in sys.argv and sello_publicado(requests, h, cid) == s:
