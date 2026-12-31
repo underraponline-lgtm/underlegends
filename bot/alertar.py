@@ -237,7 +237,7 @@ def resuelto(clave, texto):
     return False
 
 
-def acceso(ok, mal, nombres=None):
+def acceso(ok, mal, nombres=None, afuera=()):
     """🔒 EL BOT PERDIÓ EL ACCESO A UN SERVIDOR QUE SÍ VEÍA (29/11/2026, la revisión de pendientes: el 02/11 FVS dejó de
     verse —sus canales contestaban 403— y nada avisó; se notó porque faltaban sus eventos). Lo llama `anuncios.py` en cada
     corrida con los servidores que leyó (`ok`) y los que no pudo (`mal`).
@@ -245,7 +245,9 @@ def acceso(ok, mal, nombres=None):
     · Sólo avisa de los que alguna vez se leyeron (`acceso_visto`): un servidor que nunca dejó entrar al bot no es una
       novedad, y avisar de los 6 que hoy no lo tienen sería una pared de mensajes.
     · UN DM cuando se pierde y UNO cuando vuelve (`resuelto`). A diferencia de `alertar()`, no repite cada 6 h: un canal
-      cerrado no se arregla solo y repetirlo no ayuda. Devuelve `(perdidos, vueltos)`."""
+      cerrado no se arregla solo y repetirlo no ayuda. Devuelve `(perdidos, vueltos)`.
+    · `afuera`: de los que no pudo, en los que el bot YA NO ESTÁ (lo sacaron). El DM lo dice: ahí no hay permiso que
+      devolver, hay que volver a invitarlo (31/12/2026, Cypherhood: dos días afuera sin que nadie lo supiera)."""
     d = _leer()
     visto = set(d.get('acceso_visto') or [])
     perdidos = sorted(c for c in set(mal) - set(ok) if c in visto and ('acceso:' + c) not in d)
@@ -256,8 +258,10 @@ def acceso(ok, mal, nombres=None):
         _guardar(d)
     for c in perdidos:
         n = (nombres or {}).get(c) or c
-        if dm('🔴 **El bot dejó de ver los canales de %s**: Discord contesta que no tiene permiso. Sus eventos e '
-              'inscripciones no entran hasta que le devuelvan el acceso (el rol del bot, o los permisos de esos canales).' % n):
+        if dm(('🔴 **El bot ya no está en %s**: lo sacaron del servidor. Sus eventos e inscripciones no entran hasta que '
+               'lo vuelvan a invitar. Quién lo sacó sólo se ve en el registro de auditoría de ellos.' if c in (afuera or ()) else
+               '🔴 **El bot dejó de ver los canales de %s**: Discord contesta que no tiene permiso. Sus eventos e '
+               'inscripciones no entran hasta que le devuelvan el acceso (el rol del bot, o los permisos de esos canales).') % n):
             d = _leer()
             d['acceso:' + c] = {'t': _ahora().isoformat(), 'texto': 'sin acceso a ' + c}
             _guardar(d)
@@ -686,6 +690,9 @@ def _self_check():
         a3 = acceso({'FFA'}, {'FVS'})
         a4 = acceso({'FFA', 'FVS'}, set())
         aok = a1 == ([], []) and a2 == (['FVS'], []) and a3 == ([], []) and a4 == ([], ['FVS']) and len(dms) == 2
+        # 🚪 y si lo sacaron, lo dice con el nombre del servidor
+        a5 = acceso({'FFA'}, {'FVS'}, nombres={'FVS': 'Vieja Escuela'}, afuera={'FVS'})
+        aok = aok and a5 == (['FVS'], []) and len(dms) == 3 and 'ya no está en Vieja Escuela' in dms[-1] and 'permiso' in dms[0]
     finally:
         ESTADO, dm = viejo_e, viejo_dm
     print('  %s el acceso a los canales: un DM al perderlo, uno al volver, nada de los que nunca se vieron'

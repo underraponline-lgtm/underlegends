@@ -1226,6 +1226,8 @@ def canales(s):
     sin_acceso = 0
     #: 🔒 cuáles: ver `alertar.acceso()` (29/11/2026)
     canales.sin_acceso_sv = set()
+    #: 🚪 y de ésos, los que ya no tienen al bot adentro (los demás son un permiso)
+    canales.afuera_sv = set()
     # 🎛️ sin los que tienen apagado `calendario` en el Dashboard (`bot/tiers.py`, 20/10/2026): sus eventos no se promocionan
     try:
         import tiers as _TI
@@ -1243,11 +1245,15 @@ def canales(s):
             continue
         r = s.get('https://discord.com/api/v10/guilds/%s/channels' % g,
                   timeout=25)
-        if r.status_code != 200:
+        # 🔴 UN 200 CON CERO CANALES TAMPOCO ES ESTAR ADENTRO (31/12/2026): a un bot que sacaron de un servidor público
+        # (Cypherhood, el 29/12) Discord le contesta `200 []` y no 404, así que nadie se enteró en dos días
+        cs = r.json() if r.status_code == 200 else None
+        if not cs:
             sin_acceso += 1
             canales.sin_acceso_sv.add(cod)
+            if not esta_adentro(s, g):
+                canales.afuera_sv.add(cod)
             continue
-        cs = r.json()
         # 🔴 NI LOS DE UNA CATEGORÍA DE STAFF: FFS LEAGUE (28/09/2026) tiene
         # «𝔸ℕ𝕌ℕℂ𝕀𝕆𝕊» adentro de «𝒜𝒟𝑀𝐼𝒩𝐼𝒮𝒯𝑅𝒜𝒞𝐼𝒪𝒩», y el canal no dice
         # «staff». Ver `escuchar.categorias_staff()`.
@@ -1289,6 +1295,15 @@ def canales(s):
     return out
 
 
+def _nombres_sv():
+    """`{código: nombre}` de los servidores, para que el aviso diga «Cypherhood» y no «CH»."""
+    try:
+        with io.open(os.path.join(BASE, 'datos', 'servidores.json'), encoding='utf-8') as f:
+            return {k: x.get('nombre') or k for k, x in json.load(f)['servidores'].items() if isinstance(x, dict)}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def del_setup(cs, d, cod, g, fuera, ya):
     """🧭 Los canales que el servidor eligió en su /setup (`canales_setup`, 19/11/2026: `an` anuncios, `in`
     inscripciones) y el nombre no encontró: se SUMAN, nunca reemplazan. Sólo si el canal existe, es de texto y no está
@@ -1308,6 +1323,17 @@ def del_setup(cs, d, cod, g, fuera, ya):
 
 canales.sin_acceso = 0
 canales.sin_acceso_sv = set()
+canales.afuera_sv = set()
+
+
+def esta_adentro(s, g):
+    """¿El bot sigue en ese servidor? `False` sólo si Discord lo dice claro (404 al pedir su propia ficha, o 403 con
+    «Missing Access»); con cualquier otra cosa, `True`: no se le dice a Dlx que lo sacaron por un corte de red."""
+    try:
+        r = s.get('https://discord.com/api/v10/guilds/%s/members/%s' % (g, BOT_ID), timeout=25)
+        return not (r.status_code == 404 or (r.status_code == 403 and (r.json() or {}).get('code') == 50001))
+    except Exception:                                    # noqa: BLE001
+        return True
 
 
 def marca_inscripcion(txt):
@@ -1833,6 +1859,35 @@ def _self_check():
     print('\n  anuncios.py — self-check\n')
     mal = 0
 
+    # 🚪 UN SERVIDOR PÚBLICO QUE SACÓ AL BOT contesta «200, cero canales» (Cypherhood, 29/12/2026): está afuera, no vacío
+    class _R:
+        def __init__(self, cod, j):
+            self.status_code, self._j = cod, j
+
+        def json(self):
+            return self._j
+
+    class _S:
+        def get(self, url, **_k):
+            g = url.split('/guilds/')[1].split('/')[0]
+            if '/members/' in url:
+                return _R(404, {'code': 10004}) if g == '1074328197400887388' else _R(200, {'roles': []})
+            if g == '1074328197400887388':
+                return _R(200, [])
+            if g == '1468472442925092958':
+                return _R(403, {'code': 50001})
+            return _R(200, [{'id': '1', 'name': 'anuncios', 'type': 0, 'parent_id': None}])
+    antes = (canales.sin_acceso, canales.sin_acceso_sv, canales.afuera_sv)
+    try:
+        leidos = {x[2] for x in canales(_S())}
+        ok = (canales.sin_acceso_sv == {'CH', 'FFA'} and canales.afuera_sv == {'CH'} and 'DRA' in leidos
+              and not leidos & {'CH', 'FFA'} and _nombres_sv().get('CH') == 'Cypherhood')
+    finally:
+        canales.sin_acceso, canales.sin_acceso_sv, canales.afuera_sv = antes
+    mal += not ok
+    print('   %s un servidor público que sacó al bot (200 sin canales) cuenta como afuera, y uno sin permiso no'
+          % ('✅' if ok else '🔴'))
+
     # 🔴 LAS DOS FORMAS DEL CAMPO, con los dos anuncios reales de FFA.
     a = parsear({'content': REAL_A, 'id': '1', 'timestamp': '2026-09-23T01:30:00'},
                 'FFA', 'eventos')
@@ -2268,7 +2323,8 @@ def main():
     try:
         import alertar as _AL
         _AL.acceso(set(getattr(leer, 'ok_sv', set())),
-                   set(getattr(canales, 'sin_acceso_sv', set())) | (set(getattr(leer, 'mal_sv', set())) - set(getattr(leer, 'ok_sv', set()))))
+                   set(getattr(canales, 'sin_acceso_sv', set())) | (set(getattr(leer, 'mal_sv', set())) - set(getattr(leer, 'ok_sv', set()))),
+                   nombres=_nombres_sv(), afuera=set(getattr(canales, 'afuera_sv', set())))
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude mirar el acceso a los canales (%s)' % str(e)[:80])
     for a in anuncios[:12]:
