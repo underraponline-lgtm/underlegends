@@ -57,10 +57,7 @@ jobs:
             ~/.cache/torch
           key: m-modelos-v1
       # 🌐 el Chromium guardado, la misma clave que el ciclo: piezas_auto.py dibuja las piezas del VS con Playwright
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-v1
+      - uses: ./.github/actions/chromium
       - name: preparar la máquina
         run: |
           sudo apt-get update -qq > /dev/null 2>&1

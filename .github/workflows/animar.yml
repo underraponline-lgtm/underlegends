@@ -49,10 +49,7 @@ jobs:
         with:
           creds_json: ${{ secrets.CREDS_JSON }}
           env_file: ${{ secrets.ENV_FILE }}
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-v1
+      - uses: ./.github/actions/chromium
       - name: la máquina
         run: |
           sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version > /dev/null && echo "ffmpeg listo"
