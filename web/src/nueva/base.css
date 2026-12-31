@@ -81,6 +81,9 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .gr{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.005em}
 :where(.nv) button,:where(.nv) input,:where(.nv) a{font:inherit;color:inherit}
 :where(.nv) button{border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0;touch-action:manipulation}
+/* 🔗 un enlace que ocupa el lugar de un botón (enlace.jsx): lo que el navegador le pone solo a un botón y no a un enlace */
+:where(.nv) a.enl{display:inline-flex;align-items:center;cursor:pointer;text-align:left;touch-action:manipulation;letter-spacing:normal;text-shadow:none;-webkit-user-drag:none}
+:where(.nv) .meg li a.enl{display:grid;align-content:center;align-items:stretch}
 :where(.nv) img{display:block;max-width:100%}
 :where(.nv) :focus-visible{outline:3px solid #111!important;outline-offset:0;box-shadow:0 0 0 6px var(--a)!important}
 :where(.nv) [tabindex="-1"]:focus{outline:0!important;box-shadow:none!important}
@@ -116,7 +119,7 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .cab .ma{display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:118%;font-size:19px;line-height:1;margin-right:12px}
 .cab .ma img{height:44px;width:auto;flex:none}
 .cab nav{display:flex;gap:24px;margin-right:auto;font-weight:800}
-.cab nav button,.men{min-height:48px;font-weight:800;transition:color .15s}
+.cab nav :is(button,a),.men{min-height:48px;font-weight:800;transition:color .15s}
 .men{display:none;padding:0 6px;min-width:48px;flex:none}
 .nvprb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;background:var(--m);font-weight:900;transition:background-color .15s,color .15s}
 .nvprb,.ico b,.env{color:#fff}
@@ -134,7 +137,7 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .nv:has(#lis) :is(.nvv,.cab .ula.ula-lob),.nv:has(.ulb-bu) .nvv{display:none}
 .lis .gr{font-size:min(16vw,10svh,96px);line-height:1;min-height:48px;transition:color .15s,translate .2s var(--sale)}
 @media(hover:hover){
-.cab nav button:hover,.ico:hover{color:var(--v)}
+.cab nav :is(button,a):hover,.ico:hover{color:var(--v)}
 .lis .gr:hover{color:var(--v);translate:10px 0}
 }
 .bar2{height:8px;background:var(--m);margin:6px 0;position:relative}
@@ -216,18 +219,18 @@ footer svg polygon{fill:#f6f6f6}
 .cab .an{gap:4px 10px!important}
 }
 .cab nav{gap:4px}
-.cab nav button{padding:0 11px;transition:background-color .15s,color .15s}
+.cab nav :is(button,a){padding:0 11px;transition:background-color .15s,color .15s}
 .cab nav [aria-expanded=true],.cab nav [aria-expanded=true]:hover{background:var(--b);color:#111}
 .meg{position:absolute;left:0;right:0;top:100%;background:#0b0b0d;color:#fff;border-top:3px solid #2a2a2e;box-shadow:0 14px 0 rgba(3,3,4,.55);animation:baja .22s var(--sale)}
 @keyframes baja{from{opacity:0;translate:0 -10px}}
 .meg .mg{width:min(1360px,100%);margin:auto;padding:26px clamp(18px,3vw,40px) 30px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center}
 .meg img{width:100%;max-height:210px;object-fit:contain;rotate:-3deg}
 .meg ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:4px 22px}
-.meg li button{width:100%;text-align:left;padding:10px 0;min-height:70px;font-size:16px;line-height:1.3;transition:translate .18s var(--sale)}
+.meg li :is(button,a){width:100%;text-align:left;padding:10px 0;min-height:70px;font-size:16px;line-height:1.3;transition:translate .18s var(--sale)}
 .meg .gr{display:block;font-size:33px;line-height:1}
 @media(hover:hover){
-.meg li button:hover{translate:6px 0}
-.meg li button:hover .gr{color:#ff4d97}
+.meg li :is(button,a):hover{translate:6px 0}
+.meg li :is(button,a):hover .gr{color:#ff4d97}
 }
 .lis nav{display:block;width:100%}
 #h-yo dd small{font-size:.6em}
@@ -236,7 +239,7 @@ footer svg polygon{fill:#f6f6f6}
 .lis [aria-expanded=true]:after{rotate:225deg;translate:0 5px}
 .lis ul{padding:2px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .lis ul[hidden]{display:none}
-.lis li button{min-height:48px;width:100%;text-align:left;font-weight:800;font-size:19px;border-top:2px solid #333338}
+.lis li :is(button,a){min-height:48px;width:100%;text-align:left;font-weight:800;font-size:19px;border-top:2px solid #333338}
 .nv-hoja{border:0;padding:0;color:#fff;background:#0f0f12;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
 .nv-hoja h2.gr{font-size:62px;line-height:.92;padding-right:50px;overflow-wrap:anywhere}
 .nv-hoja h3{font-weight:900;font-size:19px;margin:22px 0 4px;color:var(--a)}
@@ -395,10 +398,10 @@ footer svg polygon{fill:#f6f6f6}
 @media(prefers-reduced-motion:reduce){
 :where(.nv) *,:where(.nv) *:before,:where(.nv) *:after{animation:none!important;transition:none!important}
 }
-#nav button{white-space:nowrap}
+#nav :is(button,a){white-space:nowrap}
 @media(max-width:1440px){
 #nav{gap:2px}
-#nav button{padding-inline:8px}
+#nav :is(button,a){padding-inline:8px}
 }
 #lin [aria-expanded]:after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;margin:0 2px 3px 8px;transition:rotate .2s var(--sale),translate .2s}
 #lin [aria-expanded=true]:after{rotate:225deg;translate:0 4px}
@@ -533,7 +536,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 @media(max-width:740px){.nv-rp-e,.nv-rp-r{grid-template-columns:minmax(0,1fr)}.nv-rp-e li{min-height:0}}
 
 /* ── la barra de arriba y la de abajo, con el movimiento de la maqueta (une.js de final_27): ver barra.jsx ── */
-@media(min-width:1320px) and (max-width:1440px){.cab .an{gap:8px 7px}#nav>button{font-size:16px}.cab .ma{flex:none;margin-right:4px;font-size:17px}.cab .ma img{max-width:none}}
+@media(min-width:1320px) and (max-width:1440px){.cab .an{gap:8px 7px}#nav>:is(button,a){font-size:16px}.cab .ma{flex:none;margin-right:4px;font-size:17px}.cab .ma img{max-width:none}}
 @media(min-width:741px){
 /* las palabras y Premium, juntas, al medio de la PANTALLA y siempre en el mismo sitio (Dlx, 28, 29 y 30/12/2026).
    `--cbx` lo pone barra.jsx: cuánto hay que correrlas desde el medio del hueco, sin pisar a nadie */
@@ -542,12 +545,12 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab .nvprb{position:relative;left:var(--cbx,0px);margin-right:auto}
 .cab .ma,.cab.cbq1 .ma{margin-right:0!important}
 .cab .an{flex-wrap:nowrap}
-.cab .an>*,#nav button{flex:none}
+.cab .an>*,#nav :is(button,a){flex:none}
 .cab .men{display:none}
 .cab.cbq2 .men{display:block}
-.cab #nav button{padding-inline:clamp(8px,1vw,16px);position:relative;transition:color .15s}
+.cab #nav :is(button,a){padding-inline:clamp(8px,1vw,16px);position:relative;transition:color .15s}
 .cab #nav:has(.sob) button:not(.sob):not([aria-expanded=true]){color:#b9b9bf}
-.cab.cbq1 #nav button{padding-inline:8px}
+.cab.cbq1 #nav :is(button,a){padding-inline:8px}
 .cab.cbq1 .an{column-gap:14px}
 .cab.cbq2 #nav [data-p=Plazas],.cab.cbq3 #nav [data-m="6"]{display:none}
 .cab.cbq4 .ma{font-size:0!important;gap:0}
@@ -557,7 +560,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab.cbq6 .nvprb{display:none}
 .cab.cbq7 #nav [data-m="5"]{display:none}
 .cab.cbq8 .an{column-gap:7px}
-.cab.cbq9 #nav button{padding-inline:5px;font-size:16px}
+.cab.cbq9 #nav :is(button,a){padding-inline:5px;font-size:16px}
 .cab.cbq9 .men{margin-left:4px}.cab.cbq9 .ico{width:44px}.cab.cbq10 #nav [data-m="3"]{display:none}.cab.cbq10 .an{column-gap:3px}
 .abh{display:none}
 }

@@ -1,0 +1,22 @@
+name: chromium
+description: El Chromium de Playwright, guardado entre corridas. La versión de Playwright va en la clave.
+
+# 🔴 LA CLAVE LLEVA LA VERSIÓN (31/12/2026). Era `playwright-chromium-Linux-v1`, fija, en diez lugares: la copia era del
+# 12/10 y Playwright se actualizó solo después. Cada versión busca SU navegador, no lo encontraba y lo bajaba de nuevo
+# (39 s en `escuchar`, 27 en `dibujar`), y como la clave ya existía, GitHub nunca guardaba el nuevo. Con la versión en
+# la clave, el día que Playwright cambia se baja una vez y queda.
+#
+# ⚠️ Va DESPUÉS del checkout y de instalar los requisitos. Si Playwright no está, lo instala (web.yml y reloj.yml).
+# No baja el navegador: eso lo pide quien va a dibujar (`bot/navegador.py`).
+runs:
+  using: composite
+  steps:
+    - id: v
+      shell: bash
+      run: |
+        python -c "import playwright" 2>/dev/null || pip install -q playwright
+        echo "v=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-chromium-${{ runner.os }}-${{ steps.v.outputs.v }}

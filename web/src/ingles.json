@@ -13827,5 +13827,17 @@
 "Campeón del Competitivo, Temporada {n}": "Competitive Champion, Season {n}",
 "Top {n} de la Temporada {n}, puesto {n}": "Season Top {n}, Season {n}, place {n}",
 "Top {n} del Competitivo, puesto {n}": "Competitive Top {n}, place {n}",
-"Equipo de la Liga, Temporada {n}": "League team, Season {n}"
+"Equipo de la Liga, Temporada {n}": "League team, Season {n}",
+"¿Qué mide cada uno?": "What does each one measure?",
+"Qué mide cada ranking": "What each ranking measures",
+"Cuánto hiciste. Cada evento te suma.": "How much you did. Every event adds up.",
+"Qué tan lejos llegas cuando compites, no cuántas veces vas.": "How far you get when you compete, not how many times you show up.",
+"A quién le ganas. Vencer a alguien mejor vale más.": "Who you beat. Beating someone better is worth more.",
+"Tú, sin puesto": "You, unranked",
+"Tú, {n}.º": "You, #{n}",
+"{n}.º {p}": "#{n} {p}",
+"{p} va primero en la Temporada: compitió en {n} eventos. En el Competitivo es el {n}.º: ahí cuenta qué tan lejos llegas, no cuántas veces vas.": "{p} is first in the Season with {n} events. In Competitive they're #{n}: what counts there is how far you get, not how many times you show up.",
+"{p} va primero en la Temporada: compitió en {n} eventos. En el Competitivo todavía no está: ahí cuenta qué tan lejos llegas, no cuántas veces vas.": "{p} is first in the Season with {n} events. They're not in Competitive yet: what counts there is how far you get, not how many times you show up.",
+"**En Ranking**, toca **¿Qué mide cada uno?** y mira la Temporada, el Competitivo y el ELO lado a lado: qué cuenta cada uno, quién va primero y dónde estás tú.": "**In Ranking**, tap **What does each one measure?** and see Season, Competitive and ELO side by side: what each one counts, who's in first and where you are.",
+"**Los perfiles, las comunidades y los rankings ya se abren en otra pestaña** si dejas el dedo apretado o usas la rueda del mouse.": "**Profiles, communities and rankings now open in a new tab** if you press and hold or use the mouse wheel."
 }

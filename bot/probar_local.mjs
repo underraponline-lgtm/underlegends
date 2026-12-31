@@ -2932,6 +2932,19 @@ console.log('\n🔗 LA VISTA PREVIA DE CADA PERFIL\n');
     r = await ver('/freestyle-rap/competencia/fms-espana', DISCORD);
     ok('la competencia FMS España: su nombre, 2 títulos de 2 campeones y 3 podios', r.j && r.j.title === 'FMS España · Ranking global de freestyle'
       && /^2 títulos de 2 campeones y 3 podios/.test(r.j['meta[property="og:description"]'] || ''), JSON.stringify(r.j && [r.j.title, r.j['meta[property="og:description"]']]));
+    // 🔎 lo que ven Google, Bing y las IA de lo que no tenía nada propio (31/12/2026)
+    r = await ver('/freestyle-rap/entrada', DISCORD);
+    ok('la Entrada: su título, su canónica y a dónde seguir sin JavaScript', r.j && /^Dónde rapear online en español/.test(r.j.title)
+      && /rel="canonical" href="https:\/\/underlegends\.pages\.dev\/freestyle-rap\/entrada"/.test(r.j.head || '')
+      && (String(r.j.body).match(/<li><a href=/g) || []).length >= 10, JSON.stringify(r.j && r.j.title));
+    r = await ver('/freestyle-rap/ranking/competitivo', DISCORD);
+    const rT = await ver('/freestyle-rap/ranking/temporada', DISCORD);
+    ok('cada pestaña del Ranking, con su título y su canónica', r.j && rT.j && /^Ranking competitivo/.test(r.j.title) && /^Ranking de la temporada/.test(rT.j.title)
+      && /freestyle-rap\/ranking\/competitivo">/.test(r.j.head || ''), JSON.stringify([r.j && r.j.title, rT.j && rT.j.title]));
+    r = await ver('/en', DISCORD);
+    ok('/en es la portada, no otra página', r.j && /rel="canonical" href="https:\/\/underlegends\.pages\.dev\/freestyle-rap\/"/.test(r.j.head || ''), String(r.j && r.j.head).slice(0, 160));
+    r = await ver('/freestyle-rap/cuenta', DISCORD);
+    ok('Tu cuenta tiene una sola dirección: la de la raíz', !r.j || /href="https:\/\/underlegends\.pages\.dev\/cuenta"/.test(r.j.head || ''), String(r.j && r.j.head).slice(0, 160));
     r = await ver('/freestyle-rap/competencia/no-existe', DISCORD);
     ok('una competencia que no conocemos: la del Ranking global', r.j && r.j.title === 'Ranking global de freestyle 2026 · Liga Global de Freestyle', JSON.stringify(r.j && r.j.title));
     // 🎬 la de un reel (24/11/2026): quiénes, de qué batalla y de qué canal, con la miniatura de YouTube y SUS medidas

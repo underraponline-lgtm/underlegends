@@ -1,0 +1,88 @@
+# ☁️ Dibujar un animado en los robots de GitHub, sin la PC de Dlx (aprobado el 27/12/2026, probado el 31/12). El video se reparte
+# en tramos, uno por robot, y al final se une y se le pone el audio.
+#
+# 🤐 El registro es público: aquí sólo se ve `id`, doce letras de una firma. El paquete, los tramos y el video viajan por R2 con el
+# nombre firmado. Nada se guarda como artefacto (en un repo público los baja cualquiera). No publica nada: el video lo baja la PC con
+# `nube_lleva.py traer` y lo ve Dlx.
+name: animar
+
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: la firma corta del video, required: true, type: string}
+      pagina: {description: la página que dibuja, required: true, default: d_plaza.html, type: string}
+      # 12 y no más: GitHub da 20 a la vez para todo, y el ciclo de la Liga usa hasta 5 cada media hora
+      robots: {description: cuántos robots a la vez (hasta 16), required: false, default: '12', type: string}
+      navegadores: {description: cuántos por robot, required: false, default: '2', type: string}
+      cuadros: {description: 'a-b, vacío = entero', required: false, type: string}
+
+concurrency:
+  group: animar-${{ inputs.id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tramos: ${{ steps.p.outputs.tramos }}
+    steps:
+      - id: p
+        env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', ROBOTS: '${{ inputs.robots }}', CUADROS: '${{ inputs.cuadros }}', NAV: '${{ inputs.navegadores }}'}
+        run: |
+          [[ "$ID" =~ ^[0-9a-f]{12}$ && "$PAGINA" =~ ^[a-z0-9_]+\.html$ && "$ROBOTS" =~ ^[0-9]+$ && "$NAV" =~ ^[1-8]$ && "$CUADROS" =~ ^([0-9]+-[0-9]+)?$ ]] || { echo "✗ pedido mal escrito"; exit 1; }
+          python3 -c "import json; print('tramos=' + json.dumps(list(range(max(1, min(16, int('$ROBOTS')))))))" >> "$GITHUB_OUTPUT"
+
+  tramo:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.tramos) }}
+    env: {ID: '${{ inputs.id }}', PAGINA: '${{ inputs.pagina }}', CUADROS: '${{ inputs.cuadros }}', T: '${{ matrix.t }}', DE: '${{ strategy.job-total }}', NAVEGADORES: '${{ inputs.navegadores }}', PYTHONUTF8: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: ./.github/actions/chromium
+      - name: la máquina
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version > /dev/null && echo "ffmpeg listo"
+          python -c "import sys; sys.path.insert(0, 'bot'); import navegador; navegador.hace_falta()" > /dev/null 2>&1 && echo "navegador listo"
+      - name: el paquete
+        run: python herramientas/nube_r2.py baja paquete "$RUNNER_TEMP/p.tgz" && mkdir -p "$RUNNER_TEMP/v" && tar -xzf "$RUNNER_TEMP/p.tgz" -C "$RUNNER_TEMP/v"
+      - name: dibujar
+        run: |
+          cd "$RUNNER_TEMP/v/p/dos5d"; export PUB="$RUNNER_TEMP/v/pub" POSES="$RUNNER_TEMP/v/poses" ESTRICTO=1
+          python nube.py "$PAGINA" "$RUNNER_TEMP/v/b" "$RUNNER_TEMP/t.mp4" "$T/$DE/$CUADROS" 2>&1 | grep -aE "^(listo|🔴|· )" ; exit ${PIPESTATUS[0]}
+      - name: guardar el tramo
+        run: python herramientas/nube_r2.py sube "tramo$T" "$RUNNER_TEMP/t.mp4"
+
+  junta:
+    needs: tramo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: {ID: '${{ inputs.id }}', ROBOTS: '${{ inputs.robots }}', CUADROS: '${{ inputs.cuadros }}', PYTHONUTF8: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - name: unir y ponerle el audio
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          R=$(( ROBOTS > 16 ? 16 : ROBOTS )); V="$RUNNER_TEMP/v"; mkdir -p "$V"; L=()
+          python herramientas/nube_r2.py baja paquete "$V.tgz" && tar -xzf "$V.tgz" -C "$V"
+          for i in $(seq 0 $((R - 1))); do python herramientas/nube_r2.py baja "tramo$i" "$RUNNER_TEMP/t$i.mp4"; L+=("$RUNNER_TEMP/t$i.mp4"); done
+          python "$V/p/dos5d/nube.py" --junta "$V/b" "$RUNNER_TEMP/video.mp4" "${CUADROS%%-*}" "${L[@]}"
+          python herramientas/nube_r2.py sube video "$RUNNER_TEMP/video.mp4"
+          for i in $(seq 0 $((R - 1))); do python herramientas/nube_r2.py borra "tramo$i"; done
+          python herramientas/nube_r2.py borra paquete

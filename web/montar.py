@@ -50,7 +50,7 @@ html.sin-pagina #inicio-nuevo,html.sin-pagina #lg-carga{display:none!important}
 #sin-pagina{display:none}
 html.sin-pagina #sin-pagina{display:grid;min-height:100vh;min-height:100dvh;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #sin-pagina img{width:72px;height:72px}
-#sin-pagina h1{font:900 24px/1.15 Archivo,system-ui,sans-serif;font-stretch:118%;color:#F6F6F6;text-wrap:balance}
+#sin-pagina .tit{max-width:none;font:900 24px/1.15 Archivo,system-ui,sans-serif;font-stretch:118%;color:#F6F6F6;text-wrap:balance}
 #sin-pagina p{max-width:34em;color:#9CAAA7;font-size:16px}
 #sin-pagina button{margin-top:4px;padding:12px 22px;border:0;background:#E41373;color:#F6F6F6;font:800 15px/1 Archivo,system-ui,sans-serif;
   letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
@@ -333,6 +333,14 @@ SELECTOR = """(function () {
       var x = document.createElement('link');
       x.rel = 'modulepreload'; x.href = '/nueva/nueva-' + N.pz.n[i] + '.js';
       document.head.appendChild(x);
+    });
+    // 🚪 la Entrada empieza con una foto a todo el ancho, y el navegador no la pedía hasta tener el código entero: va junto con él
+    // (31/12/2026: en un teléfono de gama media la portada tardaba 12,5 s en verse completa)
+    if (C === 'nueva' && tramo() === 'entrada') ['mano-corte', 'mano-fondo'].forEach(function (n, i) {
+      var f = document.createElement('link');
+      f.rel = 'preload'; f.as = 'image'; f.href = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/web/' + n + '.webp';
+      if (!i) f.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(f);
     });
   } catch (e) {}
   // 🔀 una página que la otra app tiene: se recarga y abre la correcta. La dirección ya cambió cuando sale `lg:dir`, así
@@ -919,7 +927,7 @@ def script():
     var p = document.getElementById('sin-pagina-por');
     if (p && c.contains('lg-en')) {   // en inglés no se dice cuál de los motivos fue: llegan escritos en español
       p.textContent = 'The page isn’t answering. Try again in a while.';
-      p.parentNode.querySelector('h1').textContent = 'I couldn’t load the data';
+      p.parentNode.querySelector('.tit').textContent = 'I couldn’t load the data';
       document.getElementById('sin-pagina-otra').textContent = 'Try again';
     } else if (p && por) p.textContent = por + ' Prueba de nuevo en un rato.';
     c.add('sin-pagina');
@@ -971,10 +979,11 @@ def script():
 
 
 #: ⚠️ SIN DATOS NO HAY PÁGINA EN BLANCO: el aviso (lo enciende `__sinPagina()`, del script del principio). El texto «No
-#: pude cargar los datos» es el que busca herramientas/web_en_borde.py
+#: pude cargar los datos» es el que busca herramientas/web_en_borde.py. Es un `<p>` y no un `<h1>` desde el 31/12/2026: va
+#: escondido en todas las páginas, y era el único título que leía un buscador que no corre JavaScript
 SIN_PAGINA = """<div id="sin-pagina" role="alert">
   <img src="/ul.png" alt="" width="72" height="72">
-  <h1>No pude cargar los datos</h1>
+  <p class="tit" role="heading" aria-level="1">No pude cargar los datos</p>
   <p id="sin-pagina-por">La página no contestó. Prueba de nuevo en un rato.</p>
   <button type="button" id="sin-pagina-otra">Reintentar</button>
 </div>

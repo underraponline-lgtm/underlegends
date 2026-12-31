@@ -22,6 +22,7 @@ import { Escudo, escudoDe } from '../../escudo.jsx';
 import { useCompetencias } from '../../competencias_datos.js';
 import { enlace, usePerfiles } from '../../piezas.jsx';
 import Semana from './ranking_semana.jsx';
+import Tres from './ranking_tres.jsx';
 import QueDice from './ranking_tarjeta.jsx';
 import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
@@ -29,6 +30,7 @@ import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 import { vuelve } from '../../../../bot/pretemporada.js';
 import { useAltoDe } from '../alto.jsx';
+import { Enlace } from '../enlace.jsx';
 import { PorPartes, useLuego } from '../partes.jsx';
 import { loDeLigas, tablasDeLigas } from './ranking_ligas.js';
 
@@ -416,6 +418,8 @@ const cerro = (r, liga) => !!liga.pre && CIERRAN.includes(r);
 
 const PCAT = [['tem', 'Temporada'], ['com', 'Competitivo'], ['elo', 'ELO'], ['glo', 'Global']];
 const SIGLA_CARTA = { temporada: 'PTS', competitivo: 'EFI', servidor: 'cada ícono' };
+// ❓ los tres que la gente confunde, en una línea cada uno (ranking_tres.jsx)
+const DICE3 = { tem: 'Cuánto hiciste. Cada evento te suma.', com: 'Qué tan lejos llegas cuando compites, no cuántas veces vas.', elo: 'A quién le ganas. Vencer a alguien mejor vale más.' };
 const LETRA_CARTA = { temporada: 't', competitivo: 'c', servidor: 's' };
 
 // un grupo de botones de adentro de la pregunta (`botes()` del artifact)
@@ -438,7 +442,7 @@ function tablaDe(r, c) {
   return m.get(r);
 }
 
-function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
+function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica, tres }) {
   const L = reyes(tablaDe(r, c));
   const cargando = r.carga && r.carga(c);
   const expl = !cargando && L.length ? r.e(L, c) : '';
@@ -494,7 +498,8 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
       <ul className={cuenta ? 've' : undefined}>{como.map((x) => <li key={x}>{x}</li>)}</ul>
       <div className="kpi">
         <button type="button" className="lk kcb" aria-expanded={cuenta} onClick={() => setCuenta(!cuenta)}>{cuenta ? 'Listo' : '¿Cómo se cuenta?'}</button>
-        {!g0 && rk !== 'glo' && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
+        {!g0 && rk !== 'glo' && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '') + (DICE3[rk] ? ' kq3' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
+        {DICE3[rk] ? <button type="button" className="lk" onClick={tres}>¿Qué mide cada uno?</button> : null}
       </div>
     </div>
   );
@@ -740,10 +745,12 @@ function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica, compartir, dij
 function Fila({ r, rk, c, f, i, w, mia, tuya, sel, alTocar, fondo, children }) {
   const g0 = de(r.g0, c);
   const chico = r.chico ? r.chico(f, c) : '';
+  // un toque la elige, como siempre; el enlace a su perfil es para Google y para abrirlo en otra pestaña (enlace.jsx)
+  const va = destino(f), Q = va ? Enlace : 'button';
   const quien = !f.p ? 'Todavía sin puesto' : g0 ? '' : [f.sv && !f.cr ? siglaDe(f.sv) : '', f.crew && c.liga.crewDe ? limpio((c.liga.crewDe(f) || {}).crew || '') : ''].filter(Boolean).join(', ');
   return (
     <li className={mia ? 'mia' : undefined} style={{ '--i': Math.min(i, 9) }} data-k={idDe(f)}>
-      <button type="button" className={'kfl' + (fondo ? ' cf' : '')} aria-pressed={sel} onClick={alTocar}>
+      <Q {...(va ? { a: va, role: 'button' } : { type: 'button' })} className={'kfl' + (fondo ? ' cf' : '')} aria-pressed={sel} onClick={alTocar}>
         <b className={f.p && f.p < 4 && !mia ? 'p' + f.p : undefined}>{f.p || '–'}</b>
         <Quien f={f} />
         <span className="no2">
@@ -759,7 +766,7 @@ function Fila({ r, rk, c, f, i, w, mia, tuya, sel, alTocar, fondo, children }) {
         {w.map(([n, v], j) => <span key={n} className={'co x' + (j + 1)}>{v(f, c)}</span>)}
         <span className={'va' + (de(r.l, c) ? ' l' : '')}>{r.v(f, c)}{chico ? <small>{chico}</small> : null}</span>
         {fondo ? <i className={'fo' + (/gradient/.test(fondo) ? ' cw' : '')} style={{ backgroundImage: fondo }} aria-hidden="true" /> : null}
-      </button>
+      </Q>
       {children}
     </li>
   );
@@ -901,9 +908,9 @@ export default function Ranking({ liga, ruta, ir }) {
     }, 60);
     setTimeout(() => setLuz(false), 2000);
   };
-  const elegir = (id) => ir('ranking/' + RUTA[id]);
   const pon = (x) => setE(Object.assign({}, e, x));
   const tocar = (f) => setSel(angosto && sel === idDe(f) ? '' : idDe(f));
+  const [tres, setTres] = useState(false);
   const explica = (letra) => {
     setTj(letra);
     const va = (n) => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); else if (n) setTimeout(() => va(n - 1), 80); };
@@ -955,25 +962,25 @@ export default function Ranking({ liga, ruta, ir }) {
             {CUATRO.filter(hay).map((id) => {
               const x = R[id], p = primeros[id];
               return (
-                <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)} style={{ '--k': TONO[x.c][0], '--kt': TONO[x.c][1] }}>
+                <Enlace key={id} role="button" a={'ranking/' + RUTA[id]} aria-pressed={id === rk} style={{ '--k': TONO[x.c][0], '--kt': TONO[x.c][1] }}>
                   <b className="gr">{x.t}</b>
                   <small>{p ? (cerro(x, liga) ? 'Terminó primero ' : 'Va primero ') + p.nn : x.s}</small>
                   <i>{p ? <Quien f={p} t={56} /> : null}</i>
-                </button>
+                </Enlace>
               );
             })}
           </div>
           <div className="kmw">
             <button type="button" className="kfa" aria-label="Rankings de antes" tabIndex={-1} hidden={!flechas[0]} onClick={() => mas.current && mas.current.scrollBy({ left: -mas.current.clientWidth * 0.7, behavior: quieto() ? 'auto' : 'smooth' })}><i /></button>
             <div className="kma" role="group" aria-label="Más rankings" ref={mas} onScroll={kf}>
-              {MAS.filter(hay).map((id) => <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>)}
+              {MAS.filter(hay).map((id) => <Enlace key={id} role="button" a={'ranking/' + RUTA[id]} aria-pressed={id === rk}>{R[id].t}</Enlace>)}
             </div>
             <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: quieto() ? 'auto' : 'smooth' })}><i /></button>
           </div>
           <div className="kgr" ref={ponGrilla}>
             {luego ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
             {luego && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
-            <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
+            <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} tres={() => setTres(true)} />
             {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg + est.rq + est.aq} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
             {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : <div className="kpe" />}
@@ -1022,6 +1029,8 @@ export default function Ranking({ liga, ruta, ir }) {
           </div>
         </div>
       </section>
+
+      {tres ? <Tres yoK={yoK} alCerrar={() => setTres(false)} filas={['tem', 'com', 'elo'].filter(hay).map((id) => ({ id, t: R[id].t, a: 'ranking/' + RUTA[id], dice: DICE3[id], tono: TONO[R[id].c], L: reyes(tablaDe(R[id], c)) }))} /> : null}
 
       <PorPartes primero={0}>
         <QueDice c={c} yo={yoF && liga.T[yoF.k] ? liga.T[yoF.k] : null} tj={tj} setTj={setTj} perf={perf} ir={ir} alRef={abajo} />

@@ -15,6 +15,7 @@ import { Salas } from './entrada_pasos.jsx';
 import { Barra, usePortada } from './entrada_portada.jsx';
 import { quieto as sinMover } from '../../anima.js';
 import { alMedir } from '../medida.js';
+import { Enlace } from '../enlace.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 
@@ -41,10 +42,10 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
   const rapean = llamadas.reduce((n, x) => n + (Number(x.p) || 0), 0);
   const svs = [];
   llamadas.forEach((x) => { if (x.sv && !svs.includes(x.sv) && svs.length < 2) svs.push(x.sv); });
-  // el próximo evento, si es hoy
+  // el próximo evento, si es hoy. Un «Duelo» no va: son dos ya elegidos, y a quien recién llega no lo podemos invitar a eso (31/12/2026)
   const hoy = useMemo(() => {
     const t0 = liga.ahora || Date.now();
-    const xs = ((liga.d && liga.d.calendario) || []).filter((e) => e && e.t && !e.jugado && utc(e.t) > t0).sort((p, q) => utc(p.t) - utc(q.t));
+    const xs = ((liga.d && liga.d.calendario) || []).filter((e) => e && e.t && !e.jugado && e.mod !== 'Duelo' && utc(e.t) > t0).sort((p, q) => utc(p.t) - utc(q.t));
     const d = xs[0] ? liga.dia(xs[0].t) : '';
     return /^hoy /.test(d) ? d : '';
   }, [liga]);
@@ -76,7 +77,7 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
           {rapean || hoy ? (
             <p className="vio">
               {svs.length ? <span className="lgs" aria-hidden="true">{svs.map((s) => <Escudo key={s} sv={s} t={38} />)}</span> : null}
-              <span>{rapean ? <b>{num(rapean)} rapeando ahora. </b> : null}{hoy ? <span className="hh">Evento {hoy}</span> : null}</span>
+              <span>{rapean ? <b>{num(rapean)} rapeando ahora. </b> : null}{hoy ? <Enlace className="hh" a="eventos">Evento {hoy}</Enlace> : null}</span>
             </p>
           ) : null}
           <div className="acc"><Boton onClick={sigue}>{dc ? 'Ir al Lobby' : 'Entrar gratis'}</Boton>{P.boton}</div>
@@ -155,13 +156,13 @@ function Puertas({ liga, ir }) {
       <h2>¿Qué quieres hacer?</h2>
       <ul className="ops" ref={lista}>{P.map(([k, r, t, x], i) => (
         <li key={k} className={on === i ? 'on' : undefined}>
-          <button type="button" className="op" onClick={() => ir(r)} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+          <Enlace a={r} className="op" onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
             <Foto src={img(liga, PUERTA[k][0] + '.webp')} className="fo" style={{ '--p': PUERTA[k][1] }} />
             {quieto || !img(liga, 'x') ? null : <video className={suena[k] ? 've' : undefined} muted loop playsInline preload="none" tabIndex={-1} style={{ '--p': PUERTA[k][1] }} data-src={img(liga, PUERTA[k][0] + '.mp4')} onPlaying={() => setSuena((x) => (x[k] ? x : { ...x, [k]: true }))} />}
             {k === 'competir' && mejor ? <Tarjeta k={mejor.k} chica className="tar" /> : null}
             <i aria-hidden="true" />
             <span><b className="gr">{t}</b><small>{x}</small></span>
-          </button>
+          </Enlace>
         </li>
       ))}</ul>
     </div></section>
@@ -298,9 +299,9 @@ function Comunidades({ liga, ir }) {
       <h2>{mas ? 'Más de ' + num(mas) + ' raperos de ' + svs.length + ' comunidades ya están dentro' : svs.length + ' comunidades ya están dentro'}</h2>
       <ul className="soc">{svs.map((s, i) => (
         <li key={s.sv} style={{ '--pc': empieza(i, svs.length, 11), '--ce': empieza(i, svs.length, 5), '--g': GIROS[i % GIROS.length] + 'deg', '--y': ((i % 3) - 1) * 8 + 'px' }}>
-          <button type="button" onClick={() => ir('sv/' + encodeURIComponent(s.sigla || s.sv))} aria-label={s.nombre || s.sigla || s.sv} title={s.nombre || undefined}>
+          <Enlace a={'sv/' + encodeURIComponent(s.sigla || s.sv)} aria-label={s.nombre || s.sigla || s.sv} title={s.nombre || undefined}>
             <Escudo sv={s.sv} t={0} />
-          </button>
+          </Enlace>
         </li>
       ))}</ul>
     </div><i className="ras ab am" /></section>

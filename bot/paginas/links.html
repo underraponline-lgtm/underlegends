@@ -290,7 +290,7 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
     if (!L) return;
     var ahora = Date.now(), vivoMs = (Number(L.vivo_min) || 90) * 60000, hoy = new Date().toDateString();
     // los que un servidor nombró «RED BULL…» no van: en una página de la marca se leen como oficiales (la regla de los shorts, 8.91)
-    var evs = (L.calendario || []).map(function (e) { return { n: limpio(e.n), t: Date.parse(e.t), sh: e.sh, ya: e.jugado }; })
+    var evs = (L.calendario || []).map(function (e) { return { n: limpio(e.n), t: Date.parse(e.t), sh: e.sh, ya: e.jugado || e.mod === 'Duelo' }; })
       .filter(function (x) { return x.n && !x.ya && !/red\s*bull|sin t[ií]tulo/i.test(x.n) && !isNaN(x.t) && x.t + (x.sh ? 0 : vivoMs) > ahora; })
       .sort(function (a, b) { return a.t - b.t; });
     var e = evs[0], el = document.getElementById('t-eventos');

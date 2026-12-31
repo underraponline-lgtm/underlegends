@@ -703,9 +703,15 @@ const MARCA = { '@type': 'Organization', '@id': WEB + '/#marca', name: 'Under Le
 
 /** La dirección canónica de lo que se pidió: la portada es una sola, y sin barra final ni consulta */
 function canonica(url) {
-  const p = url.pathname.replace(/\/+$/, '');
+  const p = url.pathname.replace(/\/+$/, '').replace(/^\/en$/, '');   // `/en` es la portada: el inglés se pone en el navegador
   return WEB + (p === '' || p === '/freestyle-rap' ? '/freestyle-rap/' : p);
 }
+
+// 🔗 a dónde seguir para quien no corre JavaScript (Bing a veces, las IA siempre): hasta el 31/12/2026 había un solo enlace
+const ENLACES = [['entrada', 'Dónde rapear online'], ['eventos', 'Eventos y torneos de esta semana'], ['ranking/temporada', 'Ranking de la temporada'],
+  ['ranking/global', 'Ranking global de freestyle 2026'], ['ranking/competitivo', 'Ranking competitivo'], ['videos', 'Videos de batallas'], ['plazas', 'Plazas de freestyle cerca de ti'],
+  ['ligas', 'Ligas'], ['socios', 'Servidores de rap online'], ['crews', 'Crews'], ['guia', 'Guía: puntos, rangos y formatos']]
+  .map(([r, t]) => '<li><a href="' + WEB + '/freestyle-rap/' + r + '">' + t + '</a></li>').join('');
 
 /** Le suma a una vista la canónica, sus datos estructurados y el texto para quien no corre JavaScript.
  *  `v`: `{titulo, desc, tipo ('inicio' | 'perfil' | 'pagina'), nombre?, img?, mas?: [líneas], can?}`. `can`, cuando la
@@ -727,7 +733,7 @@ function seo(rw, url, v) {
   const cuerpo = '<noscript><main><h1>' + escH(v.titulo) + '</h1><p>' + escH(v.desc) + '</p>'
     + (v.mas || []).filter(Boolean).map((x) => '<p>' + escH(x) + '</p>').join('')
     + '<p><a href="' + WEB + '/freestyle-rap/">Liga Global de Freestyle</a>: batallas de rap y freestyle online en español, '
-    + 'de Under Legends. <a href="' + WEB + '/freestyle-rap/ranking/global">Ranking global de freestyle 2026</a>.</p></main></noscript>';
+    + 'de Under Legends.</p><ul>' + ENLACES + '</ul></main></noscript>';
   return rw.on('head', { element(el) { el.append(cab, { html: true }); } })
     .on('body', { element(el) { el.prepend(cuerpo, { html: true }); } });
 }
@@ -904,8 +910,10 @@ const PAGINAS = {
   tag: ['Tu tag', 'Tu nombre con tu propia letra.'],
   votar: ['Votar', 'Las votaciones abiertas de la Liga.'],
   reels: ['Videos', 'Los mejores momentos de las batallas de freestyle, con quién es quién.'],
+  // 🚪 la Entrada, a donde llega quien es nuevo (31/12/2026): era la única importante sin título, texto ni canónica propios
+  entrada: ['Dónde rapear online en español', 'Freestyle por voz, en vivo y gratis: entra a rapear, compite en los eventos de la semana o sólo escucha las batallas.'],
 };
-const SIN_PNG = new Set(['competencias', 'invitar', 'inventario', 'reels', 'comunidad', 'rival', 'avisos', 'soporte', 'colabora', 'postula', 'tag', 'votar']);
+const SIN_PNG = new Set(['competencias', 'invitar', 'inventario', 'reels', 'comunidad', 'rival', 'avisos', 'soporte', 'colabora', 'postula', 'tag', 'votar', 'entrada']);
 // los nombres viejos de algunas páginas, que siguen abriendo lo mismo: la misma vista previa
 const ALIAS = { mundo: 'socios', duelos: 'ranking', videos: 'reels', postulaciones: 'postula' };
 // `/cuenta` y `/cambios` son de toda la marca y viven en la raíz (`EN_RAIZ` de web/montar.py); el resto, en /freestyle-rap
@@ -952,7 +960,7 @@ async function vistaLiga(req, env, id, url) {
 // 🏆 LA DE CADA LLAVE (`/freestyle-rap/llave/<n>`): el nombre del evento, su servidor, la fecha, cuántos jugaron y el
 // campeón, con la imagen del servidor. Las del lobby primero; las viejas, de `/llaves`. Las en vivo (`v:…`) no: cambian
 async function vistaLlave(req, env, n, url) {
-  if (!/^\d{1,6}$/.test(n)) return null;
+  if (!/^\d{1,9}$/.test(n)) return null;   // 9 cifras: el registro de una llave de un servidor que no suma
   const L = await pedirJson('/lobby?json=1', req);
   let x = L && (L.llaves || {})[n];
   if (!x) { const T = await pedirJson('/llaves', req); x = T && T[n]; }
@@ -1105,7 +1113,20 @@ async function conVista(req, env, url, v) {
 const SUBPAGINAS = { 'socios/sumar': ['Suma tu servidor', 'Debuta en el Tier 3 y asciende jugando: agrega el bot, escribe /setup y tus eventos suman a la tabla de la Liga.'],
   // 🔎 con lo que se escribe en Google: «ranking freestyle 2026», «ranking freestyle mundial» (autocompletado, 21/11/2026)
   'ranking/global': ['Ranking global de freestyle 2026', 'Los pros de FMS, Red Bull Batalla y God Level, las plazas y el freestyle '
-    + 'online en una sola tabla, con sus batallas de la temporada. Se actualiza cada lunes.'] };
+    + 'online en una sola tabla, con sus batallas de la temporada. Se actualiza cada lunes.'],
+  // 📊 las doce pestañas del Ranking decían todas lo mismo (31/12/2026): para Google eran doce copias de una página
+  'ranking/temporada': ['Ranking de la temporada', 'Quién va primero en la temporada: los puntos, los eventos y los títulos de cada rapero, en todos los servidores.'],
+  'ranking/competitivo': ['Ranking competitivo', 'Qué tan lejos llega cada rapero cuando compite: su Score de 0 a 100 y su rango, de la E a la SSS.'],
+  'ranking/divisiones': ['Ranking por ELO', 'Sube si le ganas a alguien mejor que tú: la tabla que mide a quién le ganas.'],
+  'ranking/servidores': ['Ranking de servidores de rap', 'Las comunidades de rap online en español, ordenadas por lo que hace su gente.'],
+  'ranking/duelos': ['Ranking de duelos', 'Quién gana más batallas uno contra uno.'],
+  'ranking/podios': ['Ranking de podios', 'Quién termina más veces entre los tres primeros.'],
+  'ranking/rachas': ['Ranking de rachas', 'Quién lleva más eventos seguidos llegando lejos.'],
+  'ranking/eventos': ['Quién compite más', 'Los raperos con más eventos en la temporada.'],
+  'ranking/paises': ['Ranking de países', 'Argentina, Chile, Colombia, México y el resto: los puntos que suma la gente de cada país.'],
+  'ranking/crews': ['Ranking de crews', 'Las crews de rap, por lo que suma su gente.'],
+  'ranking/mw': ['Most Wanted', 'Los más buscados de la semana y quién los cazó.'],
+  'ranking/ascensos': ['Ascensos y descensos', 'Las comunidades que suben y bajan de Tier según sus eventos.'] };
 
 async function vistaPagina(req, env, pagina, url, sub) {
   const [nombre, desc] = (sub && SUBPAGINAS[pagina + '/' + sub]) || PAGINAS[pagina];
@@ -1115,7 +1136,8 @@ async function vistaPagina(req, env, pagina, url, sub) {
   // (21/11/2026, el sondeo de ese día): su canónica es la de la página madre, así Google no junta copias infinitas. Se
   // queda la suya sólo lo que parece una pestaña de verdad (una palabra: `ranking/global`, `competencias/mini`)
   const madre = WEB + (EN_RAIZ_VISTA.has(pagina) ? '/' : '/freestyle-rap/') + pagina;
-  const can = sub && !SUBPAGINAS[pagina + '/' + sub] && !/^[a-z0-9-]{1,30}$/.test(String(sub)) ? madre : undefined;
+  // y la misma página por dos direcciones (`/freestyle-rap/cuenta` y `/cuenta`) es una sola: la de su lugar (31/12/2026)
+  const can = sub && (SUBPAGINAS[pagina + '/' + sub] || /^[a-z0-9-]{1,30}$/.test(String(sub))) ? madre + '/' + sub : madre;
   return conVista(req, env, url, { tab: nombre + ' · Liga Global de Freestyle', titulo: nombre + ' · Liga Global de Freestyle', desc,
     img, alt: nombre + ' en la Liga Global de Freestyle', can });
 }
@@ -1250,7 +1272,7 @@ export default {
 
     // 🖼️ la vista previa de cada página, sólo para los bots: una liga, una llave o un país tienen la suya; las demás, la de
     // su página (ver `vistaPagina()` y las tres de arriba)
-    if (req.method === 'GET' && BOTS_VISTA.test(ua) && /^\/(?:freestyle-rap\/?)?$/.test(url.pathname)) {
+    if (req.method === 'GET' && BOTS_VISTA.test(ua) && /^\/(?:freestyle-rap\/?|en\/?)?$/.test(url.pathname)) {
       const v = await vistaInicio(req, env, url).catch(() => null);
       if (v) return v;
     }

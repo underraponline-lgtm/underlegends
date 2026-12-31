@@ -17,6 +17,7 @@ import { Abajo, useBarra } from './barra.jsx';
 import { useYendo } from './mueve.js';
 import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
+import { Enlace } from './enlace.jsx';
 import { quiereCamino } from './una_dia.js';
 import { cambiarIdioma, enIngles } from '../idioma.js';
 import { elegi } from '../sync_cuenta.js';
@@ -153,8 +154,8 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
         <nav aria-label="Páginas" id="nav" {...barra.nav}>
           {/* con el mouse, el menú ya se abrió al pasar por encima: tocar la palabra lleva a su página. Con el dedo o el teclado, lo abre */}
           {MENU.map(([t, r, sub], i) => (sub
-            ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} onClick={(e) => { if (e.detail && e.nativeEvent.pointerType === 'mouse') va(r); else setMega(mega === i ? -1 : i); }}>{t}{t === 'Eventos' && enVivo ? <i className="vvo" title="Hay algo en vivo" /> : null}</button>
-            : <button key={t} type="button" data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t === 'Lobby' && !dc ? 'Inicio' : t}</button>))}
+            ? <Enlace key={t} a={r} role="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} onClick={(e) => { if (e.detail && e.nativeEvent.pointerType === 'mouse') va(r); else setMega(mega === i ? -1 : i); }}>{t}{t === 'Eventos' && enVivo ? <i className="vvo" title="Hay algo en vivo" /> : null}</Enlace>
+            : <Enlace key={t} a={r} data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t === 'Lobby' && !dc ? 'Inicio' : t}</Enlace>))}
           <i className="cbl" aria-hidden="true" />
         </nav>
         {/* sin cuenta no sale Premium arriba (así está en el dibujo): lo primero es entrar */}
@@ -175,7 +176,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
       </div>
       {G && G[2] ? (
         <div className={'meg' + (saleG ? ' sale' : '')} id="meg" {...barra.menu}><div className="mg"><DibujoMenu key={G[0]} liga={liga} t={G[0]} /><ul>
-          {G[2].map(([a, r, x]) => <li key={a + r}><button type="button" onClick={() => va(r)}><b className="gr">{a}</b>{x}</button></li>)}
+          {G[2].map(([a, r, x]) => <li key={a + r}><Enlace a={r} onClick={() => va(r)}><b className="gr">{a}</b>{x}</Enlace></li>)}
         </ul></div></div>
       ) : null}
       <BarraTema liga={liga} />
@@ -207,9 +208,9 @@ function MenuEntero({ abierto, dc, ir, onCerrar, onPremium, conUlaya }) {
       {MENU.filter((x) => x[1]).map(([t, r, sub]) => (sub ? (
         <div key={t} className="nv-lin-g">
           <button type="button" className="gr" aria-expanded={cual === t} onClick={() => setCual(cual === t ? '' : t)}>{t}</button>
-          {cual === t ? <ul>{sub.map(([a, rr]) => <li key={a}><button type="button" onClick={() => va(rr)}>{a}</button></li>)}</ul> : null}
+          {cual === t ? <ul>{sub.map(([a, rr]) => <li key={a}><Enlace a={rr} onClick={() => va(rr)}>{a}</Enlace></li>)}</ul> : null}
         </div>
-      ) : <button key={t} type="button" className="gr" onClick={() => va(r)}>{t}</button>))}
+      ) : <Enlace key={t} a={r} className="gr" onClick={() => va(r)}>{t}</Enlace>))}
       <button type="button" className="gr nv-lin-pre" aria-haspopup="dialog" onClick={onPremium}>Premium</button>
       {conUlaya ? (
         <button type="button" className="lul" onClick={() => { onCerrar(); W.dispatchEvent(new Event('lg:ulaya')); }}>
@@ -326,7 +327,7 @@ function Pie({ liga, ir, onRedes, ruta, quieta }) {
     // el pie dice «el 3 de enero», sin el día de la semana (así lo escribe la maqueta)
     if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t.replace(/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo),? /, ''));
   }
-  const bo = (a, t) => <button type="button" onClick={() => ir(a)}>{t}</button>;
+  const bo = (a, t) => <Enlace a={a}>{t}</Enlace>;
   // sin nada en los próximos días, el calendario; mientras baja, el lugar vacío del mismo alto
   const sin = <div className="px px-t"><p><b className="gr">Los eventos</b><span>Los de toda la semana</span></p><button type="button" className="gr" onClick={() => ir('eventos')}>Verlos</button></div>, espera = <div className="px" />;
   const ancha = ['dashboard', 'mods'].includes(ruta.pagina) ? ' pie-to' : PIE_ANGOSTO.includes(ruta.pagina) ? ' pie-an' : '';

@@ -17,6 +17,9 @@ Disallow: /vincular/
 Disallow: /freestyle-rap/socio$
 Disallow: /freestyle-rap/socio/
 Disallow: /freestyle-rap/inventario
+Disallow: /freestyle-rap/cuenta
+Disallow: /freestyle-rap/ajustes
+Disallow: /freestyle-rap/dashboard
 Disallow: /freestyle-rap/mods
 
 Sitemap: https://underlegends.pages.dev/sitemap.xml

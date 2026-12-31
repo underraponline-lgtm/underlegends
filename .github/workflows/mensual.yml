@@ -51,10 +51,7 @@ jobs:
           repository: underraponline-lgtm/motor
           ssh-key: ${{ secrets.MOTOR_KEY }}
           path: m
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-v1
+      - uses: ./.github/actions/chromium
       - name: preparar la máquina
         run: |
           sudo apt-get update -qq > /dev/null 2>&1

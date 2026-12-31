@@ -7,7 +7,7 @@ Under Legends es la marca; la Liga Global de Freestyle es su competencia princip
 ## Qué hay
 
 - [Inicio](https://underlegends.pages.dev/freestyle-rap/): lo que se juega hoy, lo último que pasó y la tabla.
-- [Ranking de la temporada](https://underlegends.pages.dev/freestyle-rap/ranking/temporada): los puntos de cada uno en la temporada en curso (la T1 va del 22/09/2026 al 31/12/2026).
+- [Ranking de la temporada](https://underlegends.pages.dev/freestyle-rap/ranking/temporada): los puntos de cada uno en la temporada en curso (la T1 va del 22/09/2026 al 3/01/2027).
 - [Ranking global de freestyle 2026](https://underlegends.pages.dev/freestyle-rap/ranking/global): los profesionales (FMS, Red Bull Batalla, God Level), las plazas y la Liga en una sola tabla. Cuentan las 10 mejores batallas de cada uno en la temporada y sus 3 mejores títulos. Se actualiza cada lunes.
 - [Ranking competitivo](https://underlegends.pages.dev/freestyle-rap/ranking/competitivo): la calidad (el Score de 0 a 100 y el rango, de E a SSS). Pide 10 eventos.
 - [Eventos](https://underlegends.pages.dev/freestyle-rap/eventos): el calendario de todos los servidores, con la llave en vivo.

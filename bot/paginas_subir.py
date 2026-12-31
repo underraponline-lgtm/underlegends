@@ -104,7 +104,8 @@ def version_corta(fs):
 WEB = 'https://underlegends.pages.dev'
 #: las páginas fijas del mapa del sitio. Sin las de cada cuenta o del dueño (Mi cuenta, el Dashboard, el panel del socio,
 #: el Inventario): no tienen nada que buscar, y `robots.txt` les dice que no
-PAGINAS_MAPA = ('/freestyle-rap/', '/freestyle-rap/eventos', '/freestyle-rap/tarjetas', '/freestyle-rap/ligas',
+PAGINAS_MAPA = ('/freestyle-rap/', '/freestyle-rap/entrada', '/freestyle-rap/plazas', '/freestyle-rap/comunidad',
+                '/freestyle-rap/colabora', '/freestyle-rap/postula', '/freestyle-rap/eventos', '/freestyle-rap/tarjetas', '/freestyle-rap/ligas',
                 '/freestyle-rap/ligas/clausura', '/freestyle-rap/ligas/competitivo', '/freestyle-rap/pase',
                 '/freestyle-rap/tienda', '/freestyle-rap/publicaciones', '/freestyle-rap/socios',
                 '/freestyle-rap/socios/sumar', '/freestyle-rap/guia', '/freestyle-rap/salon', '/freestyle-rap/crews',
@@ -121,6 +122,23 @@ def _rankings():
         return re.findall(r"'([a-z]+)'", m.group(1)) if m else []
     except OSError:
         return []
+
+
+def _slug_comp(n):
+    """como `slugComp` de bot/paginas/_worker.js: la dirección de una competencia del Ranking global"""
+    import re
+    import unicodedata
+    s = ''.join(c for c in unicodedata.normalize('NFD', str(n or '')) if not unicodedata.category(c).startswith('M')).lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:80]
+
+
+def _competencias():
+    """🏆 las competencias de los pros (31/12/2026): sus páginas ya tenían título y texto propios, y nadie las enlazaba."""
+    try:
+        H = json.load(io.open(os.path.join(BASE, 'bot', 'paginas', 'global_historia.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    return sorted({_slug_comp(t[1]) for h in (H.get('p') or {}).values() for t in (h or {}).get('t') or [] if len(t) > 1} - {''})
 
 
 #: el bucket público (los videos del archivo)
@@ -163,7 +181,8 @@ def sitemap(requests):
     except Exception as e:                                   # noqa: BLE001
         print('   ⚠️ el mapa del sitio: no pude leer la página publicada (%s)' % str(e)[:80])
         L, P, G = {}, {}, {}
-    claves = {str(f.get('k')) for f in (L.get('tabla') or []) if f and f.get('k')} | set(P)
+    # sin los perfiles de quien todavía no compitió (31/12/2026): están vacíos, y Google mira cuántas páginas valen la pena
+    claves = {str(f.get('k')) for f in (L.get('tabla') or []) if f and f.get('k')} | {k for k, x in P.items() if (x or {}).get('ev')}
     if L and claves:
         de = 'la página publicada'
         rutas += ['/freestyle-rap/sv/' + s['sv'] for s in (L.get('svs') or []) if s and s.get('sv')]
@@ -180,6 +199,7 @@ def sitemap(requests):
         # lobby y las de los videos del archivo de 30 días (`reels/archivo.json`, el de la página); cada video, con su
         # dirección propia (`/videos/ul-…`, que el proxy arma con su portada). Un video vencido sale solo del mapa
         rutas += ['/freestyle-rap/llave/' + quote(str(n), safe='') for n in sorted(L.get('llaves') or {}, key=str)]
+        rutas += ['/freestyle-rap/competencia/' + c for c in _competencias()]
         try:
             ar = requests.get(R2 + '/reels/archivo.json', timeout=40)
             ar = ar.json() if ar.status_code == 200 else []

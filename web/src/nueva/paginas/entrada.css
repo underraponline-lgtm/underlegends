@@ -42,7 +42,7 @@
 .en .bar img{height:46px;width:auto}
 .en .bar .ma{display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:118%;font-size:19px;line-height:1;margin-right:12px}
 .en .bar nav{display:flex;gap:26px;margin-right:auto;font-weight:800}
-.en .bar nav button{min-height:48px;transition:color .15s}
+.en .bar nav :is(button,a){min-height:48px;transition:color .15s}
 /* al medio de la pantalla, como en las demás páginas (Dlx, 30/12/2026) */
 @media(min-width:981px){.en .bar nav{position:absolute;left:50%;margin:0;transform:translateX(-50%)}.en .bar .ent{margin-left:auto}}
 .en .bar .ent{flex:none;text-align:center;min-height:48px;padding:0 18px;background:var(--b);color:#111;font-weight:900}
@@ -135,7 +135,7 @@
 .en .pase{background:#fff}
 .en .bar .ma-n{line-height:1.05;white-space:nowrap}
 .en .bar .ma-n b{display:block;font-weight:600;font-stretch:100%;font-size:16px;margin-top:3px}
-.en .vio .hh{white-space:nowrap}
+.en .vio .hh{white-space:nowrap;display:inline;text-shadow:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @keyframes en-acerca{to{transform:scale(1.05)}}
 @keyframes en-acerca2{to{transform:scale(1.022)}}
 @property --q{syntax:"<number>";inherits:false;initial-value:0}
@@ -143,7 +143,7 @@
 @keyframes en-sube{from{transform:translateY(105%)}}
 @keyframes en-entra{from{transform:translateY(26px) scale(1.025)}}
 @media(hover:hover){
-.en .bar nav button:hover{color:var(--v)}
+.en .bar nav :is(button,a):hover{color:var(--v)}
 .en .bar .ent:hover{background:var(--v)}
 }
 @media(min-width:1100px) and (max-height:710px){
@@ -289,7 +289,7 @@
 .en .par p{font-size:17px;line-height:1.38;font-weight:600;max-width:22ch}
 .en .soc{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:12px 0;margin-inline:-6px}
 .en .soc li{margin-inline:-3px;grid-column:var(--pc,auto)/span 2}
-.en .soc button{display:block;width:100%;aspect-ratio:1;border-radius:50%;rotate:var(--g);translate:0 var(--y);transition:rotate .22s var(--sale),scale .22s var(--sale)}
+.en .soc :is(button,a){display:block;width:100%;aspect-ratio:1;border-radius:50%;rotate:var(--g);translate:0 var(--y);transition:rotate .22s var(--sale),scale .22s var(--sale)}
 .en .soc .log{width:100%!important;height:100%!important;border-width:6px;object-fit:cover;box-shadow:3px 5px 0 rgba(3,3,4,.3);font-size:18px!important;display:grid;place-items:center;color:#111}
 
 /* El muro, las comunidades, el cable y los bordes rotos: las reglas de la maqueta, tal cual */
@@ -431,7 +431,7 @@
 
 @media(hover:hover){
 .en .cam button:hover{background:var(--m)}
-.en .soc button:hover{rotate:0deg;scale:1.08}
+.en .soc :is(button,a):hover{rotate:0deg;scale:1.08}
 .en .fil>*{transition:translate .25s var(--sale)}
 .en .fil>*:hover{translate:0 -10px}
 }

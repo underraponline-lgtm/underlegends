@@ -115,11 +115,17 @@ class Aislada extends Component {
 
 const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
 
-const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
+// 🔎 el título que ve Google es el que queda DESPUÉS de cargar (31/12/2026): el servidor mandaba «Batallas de rap online en español» y la
+// página lo cambiaba por «Under Legends». La portada y la Entrada dicen lo que la gente escribe; el Ranking, cuál es
+const TITULOS = { lobby: 'Batallas de rap online en español', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
   comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores', plazas: 'Plazas', colabora: 'Colabora', postula: 'Postulaciones',
-  entrada: 'Under Legends', guia: 'Guía', cambios: 'Changelog', tarjetas: 'Tarjetas', votar: 'Votar', avisos: 'Avisos', sueltas: 'Soporte' };
+  entrada: 'Dónde rapear online en español', guia: 'Guía', cambios: 'Changelog', tarjetas: 'Tarjetas', votar: 'Votar', avisos: 'Avisos', sueltas: 'Soporte' };
 
-const TITULOS_EN = { Eventos: 'Events', 'Tu cuenta': 'Your account', Perfil: 'Profile', Llave: 'Bracket', Ligas: 'Leagues', Comunidad: 'Community', Tienda: 'Store', Pase: 'Pass', Servidores: 'Servers', Plazas: 'Cyphers',
+const T_RK = { global: 'Ranking global de freestyle 2026', competitivo: 'Ranking competitivo', divisiones: 'Ranking por ELO', servidores: 'Ranking de servidores', duelos: 'Ranking de duelos', podios: 'Ranking de podios',
+  rachas: 'Ranking de rachas', eventos: 'Ranking de eventos', paises: 'Ranking de países', crews: 'Ranking de crews', mw: 'Ranking Most Wanted', ascensos: 'Ascensos y descensos' };
+
+const TITULOS_EN = { 'Batallas de rap online en español': 'Online rap battles in Spanish', 'Dónde rapear online en español': 'Rap online in Spanish', 'Ranking global de freestyle 2026': 'Global freestyle ranking 2026', 'Ranking competitivo': 'Competitive ranking', 'Ranking por ELO': 'ELO ranking',
+  'Ranking de servidores': 'Server ranking', 'Ranking de duelos': 'Duels ranking', 'Ranking de podios': 'Podium ranking', 'Ranking de rachas': 'Streak ranking', 'Ranking de eventos': 'Events ranking', 'Ranking de países': 'Country ranking', 'Ranking de crews': 'Crew ranking', 'Ranking Most Wanted': 'Most Wanted ranking', 'Ascensos y descensos': 'Promotions and relegations', Eventos: 'Events', 'Tu cuenta': 'Your account', Perfil: 'Profile', Llave: 'Bracket', Ligas: 'Leagues', Comunidad: 'Community', Tienda: 'Store', Pase: 'Pass', Servidores: 'Servers', Plazas: 'Cyphers',
   Colabora: 'Collaborate', Postulaciones: 'Applications', 'Guía': 'Guide', Tarjetas: 'Cards', Votar: 'Vote', Avisos: 'Notifications', Soporte: 'Support' };
 
 export default function App() {
@@ -310,7 +316,7 @@ export default function App() {
 
   // el título de la pestaña (un perfil pone el suyo)
   // el título de la pestaña vive fuera de lo que traduce ingles.js
-  useEffect(() => { const t = TITULOS[ruta.nombre]; if (t) document.title = t === 'Under Legends' ? t : ((enIngles() && TITULOS_EN[t]) || t) + ' · Under Legends'; }, [ruta.nombre]);
+  useEffect(() => { const t = (ruta.nombre === 'ranking' && T_RK[ruta.partes[0]]) || TITULOS[ruta.nombre]; if (t) document.title = ((enIngles() && TITULOS_EN[t]) || t) + ' · Under Legends'; }, [ruta.nombre, ruta.partes[0]]);
 
   // una ruta que la página nueva todavía no tiene: la abre la de hoy. Normalmente lo resuelve el primer script antes de
   // llegar aquí; esto es la red por si se llegó igual

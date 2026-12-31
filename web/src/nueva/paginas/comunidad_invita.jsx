@@ -22,6 +22,7 @@ const premioTx = (pr) => {
 const premioSub = (pr) => ({ drop: 'Un premio sorpresa.', titulo: 'Sale debajo de tu nombre.', marco: 'Sólo se consigue así.', pdt: 'Para la Tienda.' }[(pr || [])[0]] || '');
 /** «el 3 de enero», del fin de la temporada que trae el servidor; `''` si no lo dice o ya pasó */
 function hastaCuando(liga) {
+  if (liga.pre) return ''; // 🌙 cerrada la temporada a medianoche, la fecha ya pasó aunque en UTC siga siendo «hoy»
   const fin = liga.d && liga.d.fase && liga.d.fase.termina;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fin || ''));
   if (!m || Date.parse(fin + 'T23:59:59Z') < liga.ahora - 86400000) return '';

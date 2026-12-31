@@ -56,7 +56,7 @@ export function useBarra(caja, mega, setMega, marcada, pagina) {
       if (!nav || !nav.offsetWidth) return 0;
       const z = nav.getBoundingClientRect().width / nav.offsetWidth || 1, a = an.getBoundingClientRect(), aire = (cab.classList.contains('cbq9') ? 6 : 12) * z;
       const pre = cab.querySelector('.nvprb'), fin = pre && pre.offsetWidth ? pre : nav;
-      const L = [...nav.querySelectorAll('button')].filter((b) => b.offsetWidth), pad = L.length ? parseFloat(getComputedStyle(L[0]).paddingLeft) * z : 0;
+      const L = [...nav.querySelectorAll('button,a')].filter((b) => b.offsetWidth), pad = L.length ? parseFloat(getComputedStyle(L[0]).paddingLeft) * z : 0;
       const n0 = nav.getBoundingClientRect().left + pad, n1 = fin.getBoundingClientRect().right - (fin === nav ? pad : 0);
       const vecino = (e, lado) => { let x = e[lado]; while (x && (!x.offsetWidth || getComputedStyle(x).position === 'fixed')) x = x[lado]; return x; };
       const iz = vecino(nav, 'previousElementSibling'), de = vecino(fin, 'nextElementSibling');
@@ -77,7 +77,7 @@ export function useBarra(caja, mega, setMega, marcada, pagina) {
     // si al guardar palabras quedó lugar, el nombre vuelve
     if (cab.classList.contains('cbq4')) {
       cab.classList.remove('cbq4');
-      const ma = cab.querySelector('.ma'), b1 = [...cab.querySelectorAll('#nav button')].find((b) => b.offsetWidth);
+      const ma = cab.querySelector('.ma'), b1 = [...cab.querySelectorAll('#nav button,#nav a')].find((b) => b.offsetWidth);
       const pegado = () => ma && b1 && b1.getBoundingClientRect().left - ma.getBoundingClientRect().right < 20;
       if (!cabe() || Math.abs(centra()) > 3 || pegado()) { cab.classList.add('cbq4'); centra(); }
     }
@@ -86,7 +86,7 @@ export function useBarra(caja, mega, setMega, marcada, pagina) {
   const sobreQue = useCallback((b) => {
     sobre.current = b;
     const cab = caja.current;
-    if (cab) cab.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('sob', x === b));
+    if (cab) cab.querySelectorAll('#nav button,#nav a').forEach((x) => x.classList.toggle('sob', x === b));
     pon(b || activa(), true);
   }, [caja, pon, activa]);
 
@@ -121,7 +121,7 @@ export function useBarra(caja, mega, setMega, marcada, pagina) {
 
   const entra = (e) => {
     if (e.pointerType !== 'mouse') return;
-    const b = e.target.closest && e.target.closest('button');
+    const b = e.target.closest && e.target.closest('button,a');
     if (!b) return;
     sobreQue(b);
     clearTimeout(espera.current);

@@ -101,10 +101,10 @@
 .tt .red a{width:auto;height:auto;aspect-ratio:1}
 .tt .red svg{width:54%;height:54%}
 }
-.tt #nav button{white-space:nowrap}
+.tt #nav :is(button,a){white-space:nowrap}
 @media(max-width:1440px){
 .tt #nav{gap:2px}
-.tt #nav button{padding-inline:8px}
+.tt #nav :is(button,a){padding-inline:8px}
 }
 .tt #nav [data-m]:after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;margin:0 2px 3px 8px;transition:rotate .2s var(--sale),translate .2s}
 .tt #nav [aria-expanded=true]:after{rotate:225deg;translate:0 4px}
@@ -123,11 +123,11 @@
 .tt #rec .gr{font-size:clamp(34px,11.4vw,50px)!important}
 }
 @media(min-width:1320px) and (max-width:1440px){
-.tt #nav button{padding-inline:9px;font-size:17px}
+.tt #nav :is(button,a){padding-inline:9px;font-size:17px}
 .tt #nav [data-m]:after{width:7px;height:7px;margin-left:6px}
 .tt .prb{padding:0 12px 0 8px}
 .tt #nav{gap:2px}
-.tt #nav>button{flex:none;font-size:16px}
+.tt #nav>:is(button,a){flex:none;font-size:16px}
 .tt #nav [data-m]:after{margin-left:6px}
 }
 .tt.tt.tt button,.tt.tt.tt select{cursor:pointer}

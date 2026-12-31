@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { quieto } from '../../anima.js';
 import { alMedir } from '../medida.js';
+import { Enlace } from '../enlace.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 // el aro del botón de pausa avanza con `--q`: dentro de la raíz aparte, `@property` no se registra desde el CSS
@@ -45,11 +46,11 @@ export function Barra({ dc, ir, entrar }) {
     <>
       <div className={'an bar' + (baja || abre ? ' ll' : '')}>
         <span className="ma"><img src="/ul-blanco.png" alt="" width="57" height="46" /><span className="ma-n">Under Legends<b>Rap en español</b></span></span>
-        <nav aria-label="Páginas">{MENU.map(([t, r]) => <button key={r} type="button" onClick={() => va(r)}>{t}</button>)}</nav>
+        <nav aria-label="Páginas">{MENU.map(([t, r]) => <Enlace key={r} a={r} onClick={() => va(r)}>{t}</Enlace>)}</nav>
         <button ref={boton} type="button" className="men" aria-expanded={abre} aria-controls="en-lis" onClick={() => setAbre((v) => !v)}>{abre ? 'Cerrar' : 'Menú'}</button>
         <button type="button" className="ent" onClick={dc ? () => va('') : entrar}>{dc ? 'Lobby' : 'Entrar'}</button>
       </div>
-      <div className="lis" id="en-lis" ref={lista} hidden={!abre}><nav aria-label="Menú">{TODO.map(([t, r]) => <button key={r} type="button" className="gr" onClick={() => va(r)}>{t}</button>)}</nav></div>
+      <div className="lis" id="en-lis" ref={lista} hidden={!abre}><nav aria-label="Menú">{TODO.map(([t, r]) => <Enlace key={r} a={r} className="gr" onClick={() => va(r)}>{t}</Enlace>)}</nav></div>
     </>
   );
 }
