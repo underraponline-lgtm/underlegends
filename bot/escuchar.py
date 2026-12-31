@@ -5700,6 +5700,12 @@ def escuchar(s, forzar=None, por_canal=25):
     out, n_ch, n_msg = barrer(s, por_canal=por_canal,
                               solo=None if completo else dict(extra, **mem['canales']),
                               guilds=guilds, hondo=hon, extra=extra)
+    # 📋 las que alguien copió de un servidor donde el bot no está (`datos/llaves_copiadas.json`): sin ese archivo, nada
+    try:
+        import llaves_copiadas
+        out += llaves_copiadas.hallazgos({h['msg_id'] for h in out})
+    except Exception as e:                               # noqa: BLE001 — una copia mala no frena a las de verdad
+        print('   ⚠️ las llaves copiadas: %s' % type(e).__name__)
     # ⚠️ SE ANOTA LA LISTA DE HOY, también si se fue alguno: si el bot
     # sale de un servidor y vuelve, vuelve a ser nuevo.
     if guilds is not None:
