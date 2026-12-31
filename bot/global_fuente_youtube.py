@@ -489,7 +489,14 @@ def _canal(canal, videos, exacta, hoy, desde, hasta, conocidos):
             if not any(v['x']['motivo'] is None for v in g['v']) or all(v.get('ex') for v in g['v']):
                 continue
             viejo = min(g['v'], key=lambda v: (v['hi'], v['lo']))
-            if viejo.get('ex') or viejo['hi'] < desde or viejo['lo'] > hasta:
+            if viejo.get('ex'):
+                # 🗓️ uno ya tiene su día y otro del mismo evento sigue en «hace 3 meses»: ése puede ser anterior, y si no
+                # se pregunta corre el evento entero fuera de la temporada (31/12/2026: 7 eventos de septiembre)
+                antes = [v for v in g['v'] if not v.get('ex') and _punto(v) < viejo['ex']]
+                if not antes:
+                    continue
+                viejo = min(antes, key=lambda v: (v['hi'], v['lo']))
+            if viejo['hi'] < desde or viejo['lo'] > hasta:
                 continue
             duda = viejo['lo'] < desde <= viejo['hi'] or viejo['lo'] <= hasta < viejo['hi']
             cola.append((0 if duda else 1, -viejo['hi'].toordinal(), viejo, g))
@@ -799,7 +806,7 @@ def correr(desde='2026-09-22', hasta='2026-12-31', red=True, solo=None, fechas=N
     dan = {b['id'][3:] for b in unicas}
     for _c, vs, _e, _h in leidos if red else ():
         for v in vs:
-            if v['v'] in dan and v.get('ex') and not v.get('derivada'):
+            if v['v'] in dan and v.get('ex'):               # también el que tomó el día de los que subieron con él
                 sabidas[v['v']] = v['ex'].isoformat()
     sabidas.update(preguntadas)
     sabidas = {v: d for v, d in sabidas.items() if d >= (d0 - dt.timedelta(days=60)).isoformat()}
@@ -919,6 +926,18 @@ def _self_check():
         ok(not any('Perú' in b['evento']['nombre'] or 'Plazas' in b['evento']['nombre'] for b in bs
                    if b['evento']['id'].startswith('yt-redbull-')), 'el nacional de Perú fue antes de la ventana')
         ok(resumen['redbull']['exactas'] <= MAX_EXACTAS, 'no pide más fechas exactas que el tope')
+    # 🗓️ uno con su día sabido y los demás en «hace 3 meses»: se pregunta por ellos y el evento de septiembre no se cae
+    vs = [{'v': 'v%d' % i, 't': t, 'rel': 'hace 3 meses', 'ex': None} for i, t in enumerate(
+        ['ANA vs LEO | FINAL | FECHA 1', 'ANA vs SOL | SEMIFINAL | FECHA 1', 'LEO vs MAR | SEMIFINAL | FECHA 1'])]
+    vs[2]['ex'] = dt.date(2026, 9, 27)
+    for v in vs:
+        v['x'] = leer_titulo(v['t'])
+    pedidos = []
+    bs2, _r = _canal({'slug': 'x', 'nombre': 'X', 'tipo': 'plaza', 'pais': 'uy'}, vs,
+                     lambda v: pedidos.append(v) or dt.date(2026, 9, 27), dt.date(2026, 12, 31), dt.date(2026, 9, 22),
+                     dt.date(2027, 1, 3), set())
+    ok(len(bs2) == 3 and len(pedidos) == 1 and all(b['evento']['fecha'] == '2026-09-27' for b in bs2),
+       'un evento con un solo día sabido pregunta por los demás y queda en la temporada')
     if 'dem-peru' in resumen:
         ok(not any('Halloween' in b['evento']['nombre'] for b in bs), 'el Halloween de DEM Perú es de equipos')
         s = una('GINO', 'PIER CDH', 'semifinal')
