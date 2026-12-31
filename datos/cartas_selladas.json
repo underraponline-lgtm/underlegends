@@ -824,8 +824,8 @@
    "temporada": "9867eb0cacd6:a2f271582eab"
   },
   "Gus": {
-   "competitivo": "c05679af0991:3ecd57e98763",
-   "pais": "6e50750cf972:8e42e041cfae",
+   "competitivo": "70c4c0074606:3ecd57e98763",
+   "pais": "cc828d9ef9fb:8e42e041cfae",
    "servidor": "2f3b63d3857c:3c7f4a9186a5:43d041",
    "temporada": "17590e49da46:a2f271582eab"
   },
@@ -936,7 +936,7 @@
   },
   "Izaya": {},
   "J.M.A.R.": {
-   "servidor": "4c395e86ee92:3c7f4a9186a5:055f77"
+   "servidor": "fb8756d5375f:3c7f4a9186a5:15af16"
   },
   "J.r": {
    "competitivo": "06eaac6f7e39:3ecd57e98763",
@@ -1667,8 +1667,8 @@
   "Nox": {},
   "Noxvell": {},
   "Number": {
-   "competitivo": "a76e9e1000b0:3ecd57e98763",
-   "pais": "14fb4c182a35:8e42e041cfae",
+   "competitivo": "e2d09fae3e22:3ecd57e98763",
+   "pais": "4bbe4fdcdc83:8e42e041cfae",
    "servidor": "8c45615f010e:3c7f4a9186a5:0a428e",
    "temporada": "0a9994ed332f:a2f271582eab"
   },
@@ -1896,7 +1896,7 @@
   },
   "RaphoneMC": {
    "servidor": "067372d33058:3c7f4a9186a5:055f77",
-   "temporada": "ee7e11aff1e5:a2f271582eab"
+   "temporada": "fdefc7098c7f:a2f271582eab"
   },
   "Raul": {
    "servidor": "e4f237bd84f7:3c7f4a9186a5:055f77"
@@ -2742,5 +2742,5 @@
    "servidor": "7f8885a35a6d:3c7f4a9186a5:71cf5a"
   }
  },
- "cuando": "2026-12-30T22:20:16+00:00"
+ "cuando": "2026-12-31T00:11:41+00:00"
 }
