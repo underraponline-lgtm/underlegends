@@ -13,6 +13,18 @@
   ],
   "cambios": [
     {
+      "version": "9.82",
+      "dia": "2026-12-31",
+      "cuando": "2026-12-31T03:40:00-05:00",
+      "titulo": "Los eventos, por hora",
+      "items": [
+        "**Vuelven las horas.** En Eventos, toca **Horas** y mira la semana con cada evento a su hora. En los días que vienen te dice también a qué horas suele haber. Los días, el mes y la semana siguen igual.",
+        "**En el celular**, cada día es ahora una línea de horas: a qué hora fue cada evento, uno debajo del otro, y dónde vas tú si es hoy.",
+        "**El examen de la prueba trae un repaso.** Antes de empezar ves qué páginas mirar, y se abren con un toque. Tienes hasta el lunes 4 de enero.",
+        "**Al escuchar un evento en Comunidad**, el botón de cerrar se queda a la vista aunque bajes."
+      ]
+    },
+    {
       "version": "9.81",
       "dia": "2026-12-30",
       "cuando": "2026-12-30T16:09:00-05:00",

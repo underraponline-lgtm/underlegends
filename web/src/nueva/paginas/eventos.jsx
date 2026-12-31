@@ -19,10 +19,13 @@ import { AltoFijo } from '../alto.jsx';
 import { PorPartes, cuandoEste } from '../partes.jsx';
 import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
+import { Horas } from './eventos_horas.jsx';
+import { useAncha } from './comunidad_util.jsx';
 
 const Flecha = ({ izq }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={izq ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} /></svg>;
 const cuposDe = (c) => (c.px ? parseInt((/\d+/.exec(String(c.px.cupos || '')) || [''])[0], 10) || 0 : 0);
 const multTxt = (m) => (!m || !(m.x > 1) ? '' : m.x === 2 ? 'Tus puntos valen el doble' : m.x === 3 ? 'Tus puntos valen el triple' : 'Tus puntos valen ×' + String(m.x).replace('.', ','));
+const VER = 'lg:ev-ver';
 const idEv = (c) => idMsg(c.link) || c.sv + '|' + c.t + '|' + c.n;
 
 /** Lo que falta para que empiece, corriendo */
@@ -190,7 +193,9 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
 function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnotar, abrirLlave, alDeHoy, bajarA }) {
   const hoyK = liga.diaClave(liga.ahora);
   const movil = () => !!(W.matchMedia && W.matchMedia('(max-width:820px)').matches);
-  const [ver, setVer] = useState(() => (movil() ? 'd' : 'm'));
+  // 🕒 en la compu se acuerda de cómo lo miras: quien usa las horas entra directo a las horas
+  const [ver, setVer] = useState(() => { let v = ''; try { v = localStorage.getItem(VER) || ''; } catch (e) { /* el mes */ } return movil() ? 'd' : ['m', 's', 'h'].includes(v) ? v : 'm'; });
+  const ancha = useAncha(1181);
   const [dia, setDia] = useState(() => (/^\d{4}-\d\d-\d\d$/.test(diaRuta || '') ? diaRuta : hoyK));
   const [ym, setYm] = useState(() => dia.slice(0, 7));
   const [sem, setSem] = useState(() => lunesDe(dia));
@@ -228,7 +233,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
   const puedeAtras = ver === 'm' ? ym > primero.slice(0, 7) : sem > lunesDe(primero);
   const puedeSig = ver === 'm' ? ym < ultimo.slice(0, 7) : sem < lunesDe(ultimo);
   const mueve = (n) => { if (ver === 'm') setYm(ymMas(n)); else setSem(diaMas(sem, (D2 ? 14 : 7) * n)); anima(n); };
-  const cambiaVer = (v) => { if (v === ver) return; if (v === 'm') setYm((D2 || ver === 's' ? diaMas(sem, 3) : dia).slice(0, 7)); else setSem(lunesDe(dia)); setVer(v); };
+  const cambiaVer = (v) => { if (v === ver) return; if (v === 'm') setYm((ver !== 'm' ? diaMas(sem, 3) : dia).slice(0, 7)); else if (!(/[sh]/.test(ver) && /[sh]/.test(v))) setSem(lunesDe(dia)); setVer(v); if (!movil()) try { localStorage.setItem(VER, v); } catch (e) { /* sin almacenamiento */ } };
   const rango = (a, b) => (fd(a).getUTCMonth() === fd(b).getUTCMonth() ? fd(a).getUTCDate() + ' al ' + fd(b).getUTCDate() + ' ' + mes3(b) : fd(a).getUTCDate() + ' ' + mes3(a) + ' al ' + fd(b).getUTCDate() + ' ' + mes3(b));
   const titulo = ver === 'm' ? MESES[Number(ym.slice(5)) - 1] : D2 ? rango(diaMas(sem, -7), diaMas(sem, 6)) : rango(sem, diaMas(sem, 6));
 
@@ -278,12 +283,14 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     if (d) W.open(d.url, '_blank', 'noopener');
   };
   const oyb = (c) => (grabN(c) ? <button type="button" className="oy" aria-label={'Escuchar ' + tituloDe(liga, c) + ', ' + pl(grabN(c), 'batalla')} onClick={() => abrirLlave(c.ll)}><span className="pl" aria-hidden="true" /><span>Escuchar</span></button> : null);
+  const horaDe = (c) => (est(c) === 'vivo' ? 'En vivo' : c.sh && est(c) === 'prox' ? 'Sin hora' : hora(est.cuando(c)));
+  // 🕒 la lista de un día es una línea de horas (`ln`): la hora va delante y la línea une los eventos. En el buscador, con su fecha
   const fila = (c, conFecha) => (
-    <div className="ev-fi" key={idEv(c)}>
+    <div className={'ev-fi' + (conFecha ? '' : ' ln')} key={idEv(c)}>
       <button type="button" className={est(c) === 'cancelado' ? 'xno' : ''} onClick={() => tocar(c)}>
         <Escudo sv={c.sv} t={48} className="ev-log" />
-        <span><b>{tituloDe(liga, c, true)}</b><small>{grabN(c) ? (conFecha ? hBus(c) : hora(c.t)) + ', ' : ''}{detalle(c)}</small></span>
-        {grabN(c) ? null : <time>{conFecha ? hBus(c) : hora(est.cuando(c))}</time>}
+        <span>{conFecha ? null : <time>{horaDe(c)}</time>}<b>{tituloDe(liga, c, true)}</b><small>{conFecha && grabN(c) ? hBus(c) + ', ' : ''}{detalle(c)}</small></span>
+        {conFecha && !grabN(c) ? <time>{hBus(c)}</time> : null}
       </button>
       {oyb(c)}
     </div>
@@ -292,9 +299,9 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     const ll = llaveDe(liga, c), camp = conPuesto(liga, ll, 'Campeón');
     const conTj = camp.filter((x) => x.k && liga.cartaUrl(x.k, 'temporada')).slice(0, 3);
     return (
-      <div className={'ev-pq' + (uno ? ' uno' : '')} key={idEv(c)} style={conEscena(c.sv)}>
+      <div className={'ev-pq' + (uno ? ' uno' : ' ln')} key={idEv(c)} style={conEscena(c.sv)}>
         <button type="button" className={est(c) === 'cancelado' ? 'xno' : ''} onClick={() => tocar(c)}>
-          <span><time>{est(c) === 'vivo' ? 'En vivo' : hora(est.cuando(c))}</time><b className="ev-tg">{tituloDe(liga, c, true)}</b><small>{detalle(c)}</small></span>
+          <span><time>{horaDe(c)}</time><b className="ev-tg">{tituloDe(liga, c, true)}</b><small>{detalle(c)}</small></span>
           {conTj.length ? <span className="ev-tq">{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span>
             : camp.length ? <span className="cq">{camp.slice(0, 3).map((x, i) => <Cara key={i} k={x.k} n={x.n} t={58} className="ev-k" />)}</span>
               : <Escudo sv={c.sv} t={48} className="ev-log" />}
@@ -341,11 +348,18 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
       : L.length ? pl(vivos.length, 'evento') + (gr && !sog ? ', ' + pl(gr, 'grabado') : '') + (ser ? (m ? '. ' + m + ' esta semana' : ' en ' + nombreSv(liga, ser)) : '')
         : sog ? 'Ese día no se grabó' : 'Ese día no hubo' + (ser ? ' en ' + nombreSv(liga, ser) : ' eventos');
     const dc = diaCorto(dia, hoyK);
+    // «Ahora», entre lo que ya pasó y lo que falta: sólo hoy, y con algo de los dos lados
+    const enLinea = (l) => {
+      const o = l.map((c) => (l.length < 4 ? carta(c, l.length < 2) : fila(c)));
+      const i = dia === hoyK ? l.findIndex((c) => utc(est.cuando(c)) > liga.ahora) : -1;
+      if (i > 0) o.splice(i, 0, <p className="ev-ah" key="ahora"><b>Ahora</b>{hora(liga.ahora)}</p>);
+      return o;
+    };
     panel = (
       <>
         <div className="ev-pt" style={conEscena(ser || (L[0] || T[0] || {}).sv)}><b className="ev-tg">{/^(Hoy|Ayer|Mañana)$/.test(dc) ? dc + ', ' + fd(dia).getUTCDate() : dc}</b><span>{s}</span></div>
         <div className="ev-li">
-          {L.length ? L.map((c) => (L.length < 4 ? carta(c, L.length < 2) : fila(c))).concat(L.length === 1 ? [solo(L[0])] : [])
+          {L.length ? enLinea(L).concat(L.length === 1 ? [solo(L[0])] : [])
             : dia >= hoyK ? (
               <div className="na">
                 <p>Casi todos se anuncian unos quince minutos antes.{sueleUl(dia, 3) ? ' Los ' + DIAS_PLURAL[fd(dia).getUTCDay()] + ' suele haber a estas horas:' : ''}</p>
@@ -384,7 +398,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
       </div>
     );
   });
-  const M = ver !== 's' || !!bus;
+  const M = !/[sh]/.test(ver) || !!bus;
   return (
     <section className="ev-ca" id="evca" aria-labelledby="evc1">
       <div className="ev-an">
@@ -407,7 +421,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
             <button type="button" aria-label={ver === 'm' ? 'Mes siguiente' : D2 ? 'Dos semanas después' : 'Semana siguiente'} disabled={!puedeSig} onClick={() => mueve(1)}><Flecha /></button>
           </div>
           <div className="ev-vi" role="group" aria-label="Cómo verlo">
-            {[['d', 'Días'], ['m', 'Mes'], ['s', 'Semana']].map(([v, t]) => <button type="button" key={v} data-v={v} aria-pressed={ver === v} onClick={() => cambiaVer(v)}>{t}</button>)}
+            {[['d', 'Días'], ['m', 'Mes'], ['s', 'Semana'], ['h', 'Horas']].map(([v, t]) => <button type="button" key={v} data-v={v} aria-pressed={ver === v} onClick={() => cambiaVer(v)}>{t}</button>)}
             {Object.keys(grab).length ? <button type="button" id="evso" aria-pressed={sog} onClick={() => setSog(!sog)}><i className="gm" aria-hidden="true" />Grabados</button> : null}
             <button type="button" data-hoy onClick={() => irDia(hoyK)}>Hoy</button>
           </div>
@@ -415,7 +429,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
         <div className={'ev-cu' + (D2 ? ' dd' : '')} ref={cuRef}>
           {M ? <div className="ev-me" id="evme" style={{ '--nf': nf }}>{['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map((x) => <span key={x}>{x}</span>)}{celdas.map(celda)}</div> : null}
           {M ? <div className="ev-pa" id="evpa" role="status">{panel}</div> : null}
-          {M ? null : <div className="ev-se" id="evse">{semana}</div>}
+          {M ? null : ver === 'h' ? <Horas liga={liga} sem={sem} hoyK={hoyK} J={J} ser={ser} DE={DE} pasa={pasa} est={est} tocar={tocar} grabN={grabN} ancha={ancha} /> : <div className="ev-se" id="evse">{semana}</div>}
         </div>
       </div>
     </section>

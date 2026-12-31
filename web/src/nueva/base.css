@@ -740,3 +740,5 @@ footer.pi{padding:28px 0 calc(156px + var(--sb,0px))}
 @media(max-width:350px){#h-yo .yod .gra span+span:before{display:none}}
 /* la Entrada no lleva barra ni botones flotantes: su pie no guarda lugar para ellos (30/12/2026) */
 @media(max-width:1080px){footer.pi.pie-en{padding-bottom:44px}}
+/* «En 56 min» se salía de su botón en los teléfonos más angostos (31/12/2026) */
+@media(max-width:350px){.aba.aba button[data-p="lo de hoy"]{font-stretch:66%}}

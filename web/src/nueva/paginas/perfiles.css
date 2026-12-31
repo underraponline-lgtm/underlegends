@@ -1308,3 +1308,5 @@ button.pf-zga{width:100%;height:100%}
 /* y la tabla deja libre la columna de los botones flotantes */
 @media(min-width:800px) and (max-width:1080px){.pf-cta:not(.pf-mio) .pf-zhg{grid-template-columns:minmax(364px,1fr) minmax(0,310px);padding-right:calc(clamp(18px,3vw,40px) + 72px)}}
 .pf-zhg .pf-zqu dd,.pf-zhg dl dd{white-space:nowrap}
+/* una sola tarjeta va al centro; varias siguen corriendo de costado (31/12/2026) */
+.pf-ztj figure:only-child{margin-inline:auto}

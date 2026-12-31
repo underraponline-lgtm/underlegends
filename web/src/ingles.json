@@ -12885,5 +12885,10 @@
 "Te faltaron {n}": "You were {n} short",
 "Falta lo último: {n} preguntas": "One last thing: {n} questions",
 "Con {n} bien te llevas un Pase Premium; con menos, un Baúl, un Nido o un Star Dragon. Nadie se va sin premio.": "Get {n} right and you win a Premium Pass; with fewer, a Chest, a Nest or a Star Dragon. Nobody leaves without a prize.",
-"Vas por la {n} de {n}: con {n} bien te llevas un Pase Premium; con menos, un Baúl, un Nido o un Star Dragon. Nadie se va sin premio.": "You're on {n} of {n}: get {n} right and you win a Premium Pass; with fewer, a Chest, a Nest or a Star Dragon. Nobody leaves without a prize."
+"Vas por la {n} de {n}: con {n} bien te llevas un Pase Premium; con menos, un Baúl, un Nido o un Star Dragon. Nadie se va sin premio.": "You're on {n} of {n}: get {n} right and you win a Premium Pass; with fewer, a Chest, a Nest or a Star Dragon. Nobody leaves without a prize.",
+"Horas": "Hours",
+"Sin hora": "No time yet",
+"La semana, por hora": "The week, hour by hour",
+"Con borde: a esa hora suele haber, todavía sin anunciar": "Outlined: there's usually one at that time, not announced yet",
+"Sin eventos en {p}": "No events in {p}"
 }

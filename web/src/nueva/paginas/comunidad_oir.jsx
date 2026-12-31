@@ -25,6 +25,8 @@ function Ventana({ alCerrar, children }) {
   }, []);
   return (
     <dialog ref={d} className="cm-rep" aria-label="Reproductor" onClose={alCerrar} onClick={(e) => { if (e.target === d.current) alCerrar(); }}>
+      {/* fuera del contenido: así no se va al bajar por la lista (31/12/2026) */}
+      <button type="button" className="x" aria-label="Cerrar" onClick={alCerrar}><Equis /></button>
       {children}
     </dialog>
   );
@@ -59,7 +61,6 @@ export function OirEvento({ liga, ll, sv, nombre, alCerrar }) {
       <div className="ev">
         <div className="ta">
           <Img src={escena(svk)} /><div className="so" />
-          <button type="button" className="x" aria-label="Cerrar" onClick={alCerrar}><Equis /></button>
           <div className="ti">
             {svk ? <Img src={liga.logo(svk)} /> : null}
             <div><h2 className="gr">{titulo}</h2><p>{xs.length ? (NUM[xs.length] || xs.length + ' batallas') + ', seguidas' : svk ? nombreSv(liga, svk) : ''}</p></div>
@@ -127,7 +128,6 @@ export function VerVideo({ lista, i, nota, alCambiar, alCerrar }) {
             : <><ImgVideo it={it} />{u ? <div className="yt"><Boton href={u}>{it.vid ? 'Verlo en YouTube' : 'Abrirlo'}</Boton></div> : null}</>}
         </div>
         <div className="lado">
-          <button type="button" className="x" aria-label="Cerrar" onClick={alCerrar}><Equis /></button>
           <div><h2 className="gr">{x.ti}</h2>{x.p ? <p>{x.p}</p> : null}</div>
           {nota ? <p className="pie" role="status">{nota}</p> : null}
           {sig ? (

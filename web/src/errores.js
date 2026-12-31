@@ -9,7 +9,7 @@
 const YA = new Set();
 let mandados = 0;
 /** Lo que inyectan las extensiones y los navegadores del teléfono: billeteras, Firefox y Chrome de iOS, Zalo */
-const AJENOS = /window\.ethereum|__firefox__|__gCrWeb|webkit\.messageHandlers|zaloJSV2|instantSearchSDKJSBridge/i;
+const AJENOS = /window\.ethereum|__firefox__|__gCrWeb|webkit\.messageHandlers|zaloJSV2|instantSearchSDKJSBridge|ResizeObserver loop/i;
 
 // 🤖 LO QUE NO ES GENTE NO SE MANDA (23/11/2026). De los cinco errores del informe de 7 días, tres (`tienda`, `mods` y
 // `cuenta`) venían de código que nunca se publicó: sus líneas y columnas no existen en ningún build commiteado. Eran
