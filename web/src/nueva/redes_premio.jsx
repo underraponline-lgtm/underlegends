@@ -15,7 +15,8 @@ const E = { d: null, p: null, oyen: new Set() };
 const avisar = () => E.oyen.forEach((f) => f(E.d));
 const pon = (j) => { if (j && j.ok && Array.isArray(j.escalones)) { E.d = j; avisar(); } return j; };
 const pedir = (cuerpo, ya) => fetch('/api/redes-premio' + (ya ? '?r=' + Date.now() : ''), cuerpo
-  ? { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }
+  // `keepalive`: en el celular, tocar «Seguir» abre la app de esa red y la página queda dormida con el pedido a medias
+  ? { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }
   : { credentials: 'same-origin', headers: { accept: 'application/json' } })
   .then((r) => r.json().catch(() => null)).catch(() => null);
 
@@ -40,7 +41,8 @@ const ERRORES = {
   apagado: 'Esto no está disponible ahora.',
   ya: 'Ese ya lo cobraste.',
   todavia: 'Todavía no se puede cobrar. Prueba en un rato.',
-  red: 'Esa red no está en la lista.',
+  no_esta: 'Eso ya no está en la lista.',
+  red: 'No hay conexión con la Liga ahora. Prueba en un minuto.',
 };
 const CUANTAS = (n) => (n === 1 ? 'Con una red' : 'Con ' + n + ' redes');
 
@@ -87,7 +89,7 @@ export function RedesPremio({ abierta, alCerrar, ir }) {
           ))}</ol>
           {msg ? <p className="nv-rp-m" role="status">{msg}</p> : null}
           {d.sin ? <Boton chico onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>Entrar</Boton>
-            : d.verificado === false && ir ? <Boton chico onClick={() => { alCerrar(); ir('cuenta/verificar'); }}>Verificar mi cuenta</Boton> : null}
+            : !d.verificado && ir ? <Boton chico onClick={() => { alCerrar(); ir('cuenta/verificar'); }}>Verificarme</Boton> : null}
           <ul className="nv-rp-r">{d.redes.filter((r) => r && /^https:\/\//.test(String(r.url || ''))).map((r) => (
             <li key={r.id}>
               <b>{RED_NOMBRE[r.id] || r.id}</b>
