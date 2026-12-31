@@ -89,3 +89,6 @@
 .tt .l-carta.po3 .pv{place-items:center;padding:0}.tt .l-carta.po3 .vc{width:72%}
 /* cada ficha se acomoda sola: cambiar doce no hace medir el resto de la Tienda (de 200 a 60 ms por página, 31/12/2026) */
 .tt .tpz{contain:layout style}.tt .tpz .pv{contain:layout paint style}
+/* el nombre de cada pieza, en una línea también en el celular: con dos, la grilla cambiaba de alto al filtrar y movía lo de abajo (31/12/2026) */
+@media(max-width:740px){.tt .td-gd .tpz>b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-stretch:80%}}
+@media(max-width:350px){.tt .td-gd .tpz>b{font-stretch:70%}}
