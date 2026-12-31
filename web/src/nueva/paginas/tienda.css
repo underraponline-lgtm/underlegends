@@ -92,3 +92,5 @@
 /* el nombre de cada pieza, en una línea también en el celular: con dos, la grilla cambiaba de alto al filtrar y movía lo de abajo (31/12/2026) */
 @media(max-width:740px){.tt .td-gd .tpz>b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-stretch:80%}}
 @media(max-width:350px){.tt .td-gd .tpz>b{font-stretch:70%}}
+/* lo de arriba mide lo mismo con cualquier pieza, y la fila de filtros, lo mismo con filtros o sin ellos */
+@media(max-width:740px){.tt .td-hg .td-yo{min-height:318px}.tt .td-su{min-height:100px;justify-content:flex-end}}

@@ -73,12 +73,14 @@ const versiones = (S, id) => {
 
 /** El probador. `k`: `h` arriba, `c` en el catálogo, `b` abajo, para lo que tocas lejos */
 export function Yo({ T, k }) {
-  const { S, X, liga, sel, combo, gde, setGde } = T;
+  const { S, X, liga, sel, combo, gde, setGde } = T, caja = useRef(null);
+  // el de arriba no se achica con la pieza siguiente: en el iPhone eso movía el catálogo que estabas tocando
+  useNoBaja(caja, sel);
   const p = S.cat.piezas[sel];
   if (!p) return <div className="td-yo" />;
   const a = accion(T, sel), V = versiones(S, sel), f = conFondo(X, sel), en = combo[ranuraDe(p)] === sel, g = k === 'c' && gde;
   return (
-    <div className={'td-yo' + (k === 'c' ? ' td-pe' : k === 'b' ? ' td-ba' : '') + (g ? ' gde' : '')} data-yo={k} {...(k === 'b' ? { id: 'tdba', role: 'group', 'aria-label': 'La pieza que tocaste, puesta en ti' } : {})}>
+    <div className={'td-yo' + (k === 'c' ? ' td-pe' : k === 'b' ? ' td-ba' : '') + (g ? ' gde' : '')} ref={k === 'h' ? caja : null} data-yo={k} {...(k === 'b' ? { id: 'tdba', role: 'group', 'aria-label': 'La pieza que tocaste, puesta en ti' } : {})}>
       <div className={'yv' + (p.c === 'carta' ? ' ycarta' : '') + (T.brilla ? ' nva' : '')}>{f ? <div className="ybk" aria-hidden="true"><Html h={f} /></div> : null}
         <div className="yv2"><Vis X={X} S={S} id={sel} g /></div>
         {V.length ? <div className="yver" role="group" aria-label="Versiones">{V.map((i) => <button type="button" key={i} aria-pressed={i === sel} onClick={() => T.elige(i)}>{FLG[i] ? <Bandera cc={FLG[i]} /> : null}{S.cat.piezas[i].n.split(' · ')[1] || 'La primera'}</button>)}</div> : null}</div>
