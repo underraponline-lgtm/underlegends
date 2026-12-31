@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-31T19:46:21Z",
+ "cuando": "2026-12-31T20:19:43Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 436.2,
+ "dur_s": 883.3,
  "pasos": [
   {
    "n": "2f",
@@ -15,7 +15,7 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.5
+   "s": 1.1
   },
   {
    "n": "2f3",
@@ -27,61 +27,61 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 24.0
+   "s": 23.0
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 210.1
+   "s": 27.5
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 1 persona(s)",
+   "que": "tanda 1 de 2 · 40 persona(s)",
    "ok": true,
-   "s": 41.0
+   "s": 672.9
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 81.8
+   "s": 90.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 74.9
+   "s": 64.7
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "868",
-  "nombre": "RANDOM BATTLES 2 LLAVES",
+  "n": "869",
+  "nombre": "(sin titulo)",
   "sv": "WOF",
-  "dia": "2026-12-11"
+  "dia": "2026-12-30"
  },
  "cuotas": {
   "kv": {
-   "write": 400,
-   "read": 41159
+   "write": 426,
+   "read": 43019
   },
   "objeto": {
-   "leidas": 2621299,
-   "escritas": 50362,
-   "pedidos": 31951
+   "leidas": 2679212,
+   "escritas": 52798,
+   "pedidos": 33204
   },
   "worker": {
-   "pedidos": 33187,
+   "pedidos": 33167,
    "errores": 0,
-   "sub": 42934,
+   "sub": 42863,
    "cortados": 0,
    "p50_ms": 1.25,
-   "p99_ms": 21.43,
+   "p99_ms": 21.36,
    "cpu": {
-    "total": 75988,
-    "objeto_10": 2861,
-    "worker_10": 2479
+    "total": 75812,
+    "objeto_10": 2827,
+    "worker_10": 2450
    }
   },
   "r2": {
