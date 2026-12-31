@@ -71,6 +71,7 @@ FUENTES = (('fms', 'global_fuente_fms'), ('fstats', 'global_fuente_fstats'), ('y
            ('urbanstreet', 'global_fuente_urbanstreet'), ('liga', 'global_fuente_liga'))
 AFUERA = {'fms', 'fstats', 'youtube', 'urbanstreet', 'pro'}  # las de fuera de la Liga: se unen solas por el nombre
 # Las que fechan aproximado: YouTube por el día en que se SUBIÓ el video, UrbanStreet a veces por el día de la nota.
+DE_LLAVE = ('32avos', '16avos', 'octavos', 'cuartos', 'semifinal', 'final')     # las rondas en que dos no se cruzan dos veces
 FECHA_APROX = {'youtube', 'urbanstreet'}
 
 # Lo que pesa cada evento (Dlx, 20/11/2026).
@@ -289,8 +290,13 @@ def deduplicar(batallas, de_id=None):
             if otra['fuente'] == b['fuente'] or not (d and d2):
                 continue
             # Una ronda que una fuente no sabe (None) no separa: es la misma batalla si lo demás coincide.
+            # Y dos rondas distintas de la llave, el mismo día y en la misma clase de evento, tampoco: una de las dos se
+            # equivocó y manda la preferida. UrbanStreet llamó «final» a la semi de Chang contra Dafp en Red Bull
+            # Sudamérica (31/12/2026): contaba dos veces y le daba el título que ganó Black Code.
             if otra.get('ronda') and b.get('ronda') and otra['ronda'] != b['ronda']:
-                continue
+                if not ({otra['ronda'], b['ronda']} <= set(DE_LLAVE) and abs((d - d2).days) <= 1
+                        and _familia(otra['evento'].get('tipo')) == _familia(b['evento'].get('tipo'))):
+                    continue
             # Con una fuente de fecha aproximada se pide además la misma familia de evento, y hasta 30 días. Familia y
             # no tipo: UrbanStreet marca «independiente» lo que no reconoce, y para YouTube ese mismo evento es «plaza».
             aprox = bool(FECHA_APROX & {otra['fuente'], b['fuente']})
@@ -1059,6 +1065,15 @@ def _self_check():
     j2 = deduplicar([con2, sin2])
     if len(j2) != 1 or j2[0]['gana'] != 'b':
         mal.append('el ganador que llega de otra fuente con los lados al revés se da vuelta: %r' % [j['gana'] for j in j2])
+    # La misma batalla con otra ronda en la otra fuente: una sola, con la ronda de la preferida
+    semi = _b('fstats', 'fs-z', 'rb_nacional', '2026-11-27', 'semifinal', 'Gema', 'Hugo', 'a')
+    mal_puesta = _b('urbanstreet', 'us-z', 'rb_nacional', '2026-11-27', 'final', 'Gema', 'Hugo', 'a')
+    j3 = deduplicar([semi, mal_puesta])
+    if [j['ronda'] for j in j3] != ['semifinal']:
+        mal.append('una semi que otra fuente llama final no es otra batalla: %r' % [j['ronda'] for j in j3])
+    otro_dia = _b('urbanstreet', 'us-w', 'rb_nacional', '2026-11-30', 'final', 'Gema', 'Hugo', 'a')
+    if len(deduplicar([semi, otro_dia])) != 2:
+        mal.append('los mismos dos en otra ronda y otro día son dos batallas')
     dups = [b for b in deduplicar(bs) if _par(b) == frozenset(('rival1', 'rival2'))]
     if len(dups) != 1 or dups[0]['fuentes'] != ['fms', 'fstats']:
         mal.append('la misma batalla en FMS y Freestylestats es una sola, con las dos fuentes: %r'
