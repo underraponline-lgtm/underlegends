@@ -12040,8 +12040,8 @@
   "n": 183862140,
   "nombre": "PRIMERA DEL AÑO Y NO HABLO DE COMPETENCIAS",
   "ns": 1,
-  "participantes": 13,
-  "personas": 11,
+  "participantes": 14,
+  "personas": 12,
   "rondas": [
    {
     "b": [
@@ -12066,6 +12066,27 @@
      ]
     ],
     "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah, Sankabel",
+       "Konan, Erian"
+      ],
+      "Makmah, Sankabel",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo, GARZI",
+       "MaYeuTyK, Senticide"
+      ],
+      "Cinexfilo, GARZI",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
    }
   ],
   "sv": "EFS",
@@ -12076,8 +12097,48 @@
     0
    ],
    [
+    "Cinexfilo",
+    "Semifinal",
+    0
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    0
+   ],
+   [
+    "GARZI",
+    "Semifinal",
+    0
+   ],
+   [
+    "Konan",
+    "Semifinal",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    0
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    0
+   ],
+   [
     "Matioo",
     "Cuartos",
+    0
+   ],
+   [
+    "Sankabel",
+    "Semifinal",
+    0
+   ],
+   [
+    "Senticide",
+    "Semifinal",
     0
    ],
    [

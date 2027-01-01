@@ -15752,6 +15752,42 @@
    "ganador": "ERIAN",
    "votos": "1–0",
    "lec": 2
+  },
+  "1588455813041623093": {
+   "id": "1588455813041623093",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798787777911,
+   "a": "MAKMA",
+   "b": "MARTYNEZ",
+   "ganador": "MAKMA",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1588456162779599030": {
+   "id": "1588456162779599030",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798787861295,
+   "a": "MAKMA",
+   "b": "MARTYNEZ",
+   "ganador": "MAKMA",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1588456958053187665": {
+   "id": "1588456958053187665",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798788050903,
+   "a": "GARZI",
+   "b": "MAKMA",
+   "ganador": "MAKMA",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -16968,8 +17004,8 @@
    "g": "1403986527431954482",
    "canal": "1441177844662141130",
    "pub": 1798784909965,
-   "ed": 1798786393709,
-   "texto": "`[ CUARTOS ]`\n⌞SANKABEL⌝ 🆚 ⌞MAKMA⌝ 🆚 ⌞GARZI⌝\n`[ SEMIFINALES ]`\n⌞KONAN - ERIAN⌝ 🆚 ⌞MAKMA - SANKBEL⌝",
+   "ed": 1798788102077,
+   "texto": "`[ CUARTOS ]`\n⌞SANKABEL⌝ 🆚 ⌞MAKMA⌝ 🆚 ⌞GARZI⌝\n`[ SEMIFINALES ]`\n⌞KONAN ( c )  - ERIAN⌝ 🆚 ⌞MAKMA ( c )  - SANKBEL⌝\n⌞No⌝ 🆚 ⌞2 xd⌝\n`[ FINAL ]`\n⌞EQUIPO MAKMA⌝ 🆚 ⌞EQUIPO GARZI⌝\n⌞KONAN⌝ 🆚 ⌞CINEXFILO⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞GARZI⌝ 🆚 ⌞MAKMA⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -16985,11 +17021,71 @@
     [
      "SEMIFINALES",
      [
-      "KONAN - ERIAN",
-      "MAKMA - SANKBEL"
+      "KONAN ( c )  - ERIAN",
+      "MAKMA ( c )  - SANKBEL"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "No",
+      "2 xd"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "EQUIPO MAKMA",
+      "EQUIPO GARZI"
      ],
      null,
      "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "KONAN",
+      "CINEXFILO"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MAKMA",
+      "MARTYNEZ"
+     ],
+     "MAKMA",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MAKMA",
+      "MARTYNEZ"
+     ],
+     "MAKMA",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "GARZI",
+      "MAKMA"
+     ],
+     "MAKMA",
+     "veredicto",
      []
     ]
    ]

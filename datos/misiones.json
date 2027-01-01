@@ -6336,6 +6336,13 @@
      0,
      0
     ],
+    "Number": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
     "Number Laden 🇸🇦": [
      0,
      0,
@@ -6345,7 +6352,7 @@
     ],
     "Number VE": [
      1,
-     4,
+     2,
      0,
      0,
      0
@@ -7054,6 +7061,7 @@
     "NXUZ": 900,
     "Neo": 300,
     "Nerick": 600,
+    "Number": 600,
     "Number VE": 900,
     "OG": 900,
     "OKAM": 900,
@@ -7967,8 +7975,15 @@
      0,
      0
     ],
-    "Number VE": [
+    "Number": [
+     1,
+     0,
      8,
+     0,
+     0
+    ],
+    "Number VE": [
+     7,
      0,
      4,
      0,
@@ -10742,11 +10757,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Number VE",
+     "Gánale un duelo a Geoka",
      "caza",
      1,
      800,
-     "Number VE"
+     "Geoka"
     ],
     [
      "dorado",
@@ -11022,7 +11037,7 @@
      0,
      1,
      4,
-     0,
+     1,
      0
     ],
     "Deuxs": [
@@ -12263,7 +12278,7 @@
     "Colesito": 900,
     "Cronox": 1300,
     "DarkoMC": 600,
-    "Deko": 600,
+    "Deko": 1400,
     "Deuxs": 1300,
     "Dios": 1200,
     "Dominic": 600,
@@ -15256,7 +15271,7 @@
      0
     ],
     "Number VE": [
-     "Shadow",
+     "Mathhias",
      "escena",
      null,
      0
@@ -24018,6 +24033,16 @@
       "LKR"
      ]
     },
+    "Colesito": {
+     "d": [
+      3,
+      5
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
     "Corvo": {
      "d": [],
      "s": [
@@ -24548,16 +24573,6 @@
      "s": [
       "FRZ",
       "DDS"
-     ]
-    },
-    "Number VE": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "ACAD",
-      "DDF"
      ]
     },
     "OG": {
@@ -27178,9 +27193,14 @@
      0
     ],
     "Walker": [
-     "Number VE",
-     "escena",
-     null,
+     "Colesito",
+     "revancha",
+     [
+      664,
+      "CH",
+      "19/11",
+      "cuartos"
+     ],
      0
     ],
     "XEBITA": [
@@ -28904,6 +28924,12 @@
       "WOF"
      ]
     },
+    "JJ": {
+     "d": [],
+     "s": [
+      "FVS"
+     ]
+    },
     "Jaber": {
      "d": [
       0,
@@ -28912,6 +28938,16 @@
      "s": [
       "FFA",
       "KUR"
+     ]
+    },
+    "Julda": {
+     "d": [
+      1,
+      4
+     ],
+     "s": [
+      "FFA",
+      "CH"
      ]
     },
     "KZAONE": {
@@ -29628,7 +29664,7 @@
      0
     ],
     "Carlosmo": [
-     "Saiko",
+     "JJ",
      "escena",
      null,
      0
@@ -30717,13 +30753,13 @@
      0
     ],
     "Number": [
-     "Rbk",
+     "Julda",
      "escena",
      null,
      0
     ],
     "Number VE": [
-     "Dynoco",
+     "Keider",
      "cerca",
      null,
      0
@@ -34149,7 +34185,7 @@
      0
     ],
     "Number": [
-     "Rbk",
+     "Julda",
      "escena",
      null,
      0
@@ -38788,7 +38824,7 @@
   "DarnBless": 4900,
   "David": 300,
   "Dcet": 600,
-  "Deko": 900,
+  "Deko": 1700,
   "Delux": 3400,
   "Denik": 300,
   "Desio": 600,
@@ -39009,7 +39045,7 @@
   "Noa": 1000,
   "Noone": 1200,
   "Nova": 300,
-  "Number": 3800,
+  "Number": 4400,
   "Number VE": 1200,
   "OCTUBRE": 300,
   "OG": 16900,

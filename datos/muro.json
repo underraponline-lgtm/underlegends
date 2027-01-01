@@ -844,19 +844,11 @@
 "temporada"
 ]
 },
-"numberve": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "sosaatr": {
 "rg": "D",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -914,6 +906,14 @@
 "temporada"
 ]
 },
+"number": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "xervoe": {
 "rg": "",
 "c": [
@@ -923,10 +923,11 @@
 "temporada"
 ]
 },
-"number": {
-"rg": "",
+"numberve": {
+"rg": "D",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -3089,24 +3090,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-12T03:15:31Z",
-"quien": [
-"MaYeuTyK"
-],
-"rg": "D",
-"primero": true
-},
-{
-"tipo": "rango",
-"t": "2026-11-12T03:15:31Z",
-"quien": [
-"VR"
-],
-"rg": "D",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-12T03:15:31Z",
@@ -6757,6 +6740,23 @@
 "Lalox"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2027-01-01T07:35:57Z",
+"quien": [
+".SosaATR"
+],
+"carta": "pais"
+},
+{
+"tipo": "rango",
+"t": "2027-01-01T07:35:57Z",
+"quien": [
+"Number"
+],
+"rg": "C",
+"primero": true
 }
 ],
 "noche_antes": {
