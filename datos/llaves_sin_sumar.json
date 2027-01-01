@@ -8467,6 +8467,125 @@
    ]
   ]
  },
+ "158716786": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588458439858716786",
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588446467083862140"
+  ],
+  "n": 158716786,
+  "nombre": "PRIMERA DEL AÑO Y NO HABLO DE COMPETENCIAS",
+  "ns": 1,
+  "participantes": 14,
+  "personas": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Konan",
+       "Erian",
+       "CIHR"
+      ],
+      "Konan, Erian",
+      "triple (3 bandas, pasan 2); también pasa: erian"
+     ],
+     [
+      [
+       "GARZI",
+       "Cinexfilo",
+       "THAI",
+       "Matioo"
+      ],
+      "GARZI, Cinexfilo",
+      "triple (4 bandas, pasan 2); también pasa: CINEXFILO 🇻🇪"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah, Sankabel",
+       "Konan, Erian"
+      ],
+      "Makmah, Sankabel",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo, GARZI",
+       "MaYeuTyK, Senticide"
+      ],
+      "Cinexfilo, GARZI",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Erian",
+    "Semifinal",
+    0
+   ],
+   [
+    "Konan",
+    "Semifinal",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    0
+   ],
+   [
+    "Senticide",
+    "Semifinal",
+    0
+   ],
+   [
+    "CIHR",
+    "Cuartos",
+    0
+   ],
+   [
+    "Cinexfilo",
+    "Semifinal",
+    0
+   ],
+   [
+    "GARZI",
+    "Semifinal",
+    0
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    0
+   ],
+   [
+    "Matioo",
+    "Cuartos",
+    0
+   ],
+   [
+    "Sankabel",
+    "Semifinal",
+    0
+   ],
+   [
+    "THAI",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "159278377": {
   "dia": "2026-10-07",
   "escala": "4-7",
