@@ -2,7 +2,7 @@
  "cartas": {
   ".SosaATR": {
    "competitivo": "1d4430d5320d:80f3998a1d45",
-   "pais": "10df50f63729:3da57c9f368f",
+   "pais": "990e87269afb:3da57c9f368f",
    "servidor": "864514427f6f:ff92c9978b23:d74c6b",
    "temporada": "97526eeebf55:7fd7c9fe956c"
   },
@@ -509,7 +509,7 @@
    "competitivo": "e9ff835ae600:80f3998a1d45",
    "pais": "e78744128a66:3da57c9f368f",
    "servidor": "862fce0504cc:ff92c9978b23:948362",
-   "temporada": "f21a34e93b70:7fd7c9fe956c"
+   "temporada": "e2797546015e:7fd7c9fe956c"
   },
   "Delux": {
    "competitivo": "20517f55d771:80f3998a1d45",
@@ -1668,14 +1668,14 @@
   "Nox": {},
   "Noxvell": {},
   "Number": {
-   "competitivo": "acd0b800037d:80f3998a1d45",
-   "pais": "84eccb11dff4:3da57c9f368f",
+   "competitivo": "2d0767e6b2a0:80f3998a1d45",
+   "pais": "9c92998cfd71:3da57c9f368f",
    "servidor": "796fc40e5331:ff92c9978b23:0a428e",
-   "temporada": "aeecd1e119b4:7fd7c9fe956c"
+   "temporada": "5bebc3a1d4d5:7fd7c9fe956c"
   },
   "Number VE": {
-   "competitivo": "43ebe918967a:80f3998a1d45:850248",
-   "pais": "5c6302938471:3da57c9f368f",
+   "competitivo": "c8efe018f3a5:80f3998a1d45:850248",
+   "pais": "96306ae98d95:3da57c9f368f",
    "servidor": "878872bbb990:ff92c9978b23:9d9b02",
    "temporada": "c280ce19629b:7fd7c9fe956c:850248"
   },
@@ -2742,5 +2742,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-01T08:52:54+00:00"
+ "cuando": "2027-01-01T08:56:47+00:00"
 }
