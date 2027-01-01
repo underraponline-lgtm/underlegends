@@ -17494,6 +17494,39 @@
      []
     ]
    ]
+  },
+  "1588701188348715049": {
+   "id": "1588701188348715049",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798846279943,
+   "ed": 1798846650066,
+   "texto": "`[ CUARTOS ]`\n⌞Martynez 🇺🇾⌝ 🆚 ⌞Agustin 🇺🇾⌝ 🆚 ⌞Trot 🇪🇸⌝\n⌞Force 🇲🇽⌝ 🆚 ⌞Mateo 🇲🇽⌝ 🆚 ⌞Dominic 🇨🇴⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Martynez 🇺🇾",
+      "Agustin 🇺🇾",
+      "Trot 🇪🇸"
+     ],
+     "Agustin 🇺🇾",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Force 🇲🇽",
+      "Mateo 🇲🇽",
+      "Dominic 🇨🇴"
+     ],
+     "Force 🇲🇽",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }

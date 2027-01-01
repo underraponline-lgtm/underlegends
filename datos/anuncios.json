@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T23:25:55+00:00",
+ "cuando": "2027-01-01T23:40:12+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9911,6 +9911,48 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1257834603906072590",
+   "msg_id": "1588701049311592469",
+   "cuando": "2027-01-01T23:30:46"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1228547913240547338",
+   "msg_id": "1588700789898092596",
+   "cuando": "2027-01-01T23:29:44"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1071915431696277504",
+   "msg_id": "1588700549921116161",
+   "cuando": "2027-01-01T23:28:47"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1283642314517909517",
+   "msg_id": "1588700547811381364",
+   "cuando": "2027-01-01T23:28:47"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1588700334195347557",
+   "cuando": "2027-01-01T23:27:56"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "884190151180447744",
+   "msg_id": "1588699745495420949",
+   "cuando": "2027-01-01T23:25:35"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -37868,48 +37910,6 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1572067291921776723",
    "cuando": "2026-11-17T01:54:09"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1317231402697363507",
-   "msg_id": "1572067272283918417",
-   "cuando": "2026-11-17T01:54:05"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1572067272061755523",
-   "cuando": "2026-11-17T01:54:05"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "817387658656874536",
-   "msg_id": "1572067258132472060",
-   "cuando": "2026-11-17T01:54:01"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1168982381156388998",
-   "msg_id": "1572067243549007943",
-   "cuando": "2026-11-17T01:53:58"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1494178897908990136",
-   "msg_id": "1572067232874500178",
-   "cuando": "2026-11-17T01:53:55"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1494178897908990136",
-   "msg_id": "1572057811997827123",
-   "cuando": "2026-11-17T01:16:29"
   }
  ]
 }
