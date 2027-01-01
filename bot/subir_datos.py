@@ -497,6 +497,12 @@ def sellos_img(hoy=None, est=None):
 _SELLOS_IMG = {}
 
 
+def sin_hoy():
+    """¿Esta corrida todavía no calculó los sellos de hoy? (la subida de antes de dibujar, `--sin-dibujar`). El objeto se
+    queda entonces con los que tenía: ver `conSellosDe()` en bot/avisos.js."""
+    return not os.path.exists(os.path.join(BASE, 'salida_og', 'sellos_img.json'))
+
+
 def armar():
     import construir_padron as PAD
     _LIGA_CARTAS.clear()
@@ -1493,7 +1499,8 @@ def subir_personas(pares_p):
     if not k:
         print('  ⚠️ sin DISCORD_TOKEN: las personas no van al objeto')
         return None
-    cuerpo = json.dumps({'pares': [[p['key'], p['value']] for p in pares_p], 'completo': True}, ensure_ascii=False)
+    cuerpo = json.dumps({'pares': [[p['key'], p['value']] for p in pares_p], 'completo': True,
+                         'sin_hoy': sin_hoy()}, ensure_ascii=False)
     try:
         r = requests.post(WORKER + '/avisos/personas-ciclo', data=cuerpo.encode('utf-8'),
                           headers={'x-lg-ciclo': k, 'content-type': 'application/json'}, timeout=60)

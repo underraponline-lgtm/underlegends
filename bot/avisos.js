@@ -7430,6 +7430,23 @@ export function cookieSesion(ses, segundos) {
 }
 
 /**
+ * 🖼️ La ficha `v` con los sellos de HOY que tenía `vieja`. `im` es `perfil de hoy.perfil hecha.vitrina de hoy.vitrina hecha`
+ * (`sellos_img()` en bot/subir_datos.py). El ciclo sube las fichas dos veces, y la primera todavía no sabe qué imagen quedó
+ * vieja: las daba a todas por buenas y la segunda lo corregía. Eran unas 500 escrituras por vuelta para quedar igual, y
+ * entre una y otra /perfil mostraba la imagen vieja como si fuera la de hoy (31/12/2026). Si la imagen se rehízo en el
+ * medio (cambió la «hecha»), lo de hoy es la nueva. Pura
+ */
+export function conSellosDe(vieja, v) {
+  try {
+    const a = JSON.parse(vieja), b = JSON.parse(v);
+    const x = String(a.im || '').split('.'), y = String(b.im || '').split('.');
+    if (x.length !== 4 || y.length !== 4) return v;
+    const im = [0, 2].flatMap((i) => [x[i] && x[i + 1] === y[i + 1] ? x[i] : y[i], y[i + 1]]).join('.');
+    return im === b.im ? v : v.replace(JSON.stringify(b.im), JSON.stringify(im));
+  } catch (e) { return v; }
+}
+
+/**
  * 🔴 «NO HAY SESIÓN» NO ES «EL OBJETO NO CONTESTÓ» (27/12/2026). Las dos daban `null` acá, así que con el objeto caído
  * todos los que tenían su sesión buena recibían 401: la página los mandaba a Discord otra vez, y al volver tampoco se
  * podía abrir la sesión nueva. Ahora lo segundo es esta falla: `quienPide()` la contesta como 503, y las rutas que
@@ -25368,7 +25385,7 @@ export class Avisos {
   /**
    * Lo que manda el ciclo: `{pares: [[k, v], …], completo}`. Escribe sólo lo que cambió (una fila igual no se toca),
    * y con `completo` borra a quien ya no está —salvo que falte más de la mitad: eso no es gente que se fue, es el
-   * ciclo, el mismo freno que los niveles del Pase (`bot/pase.py`)—.
+   * ciclo, el mismo freno que los niveles del Pase (`bot/pase.py`)—. Con `sin_hoy`, ver `conSellosDe()`.
    */
   personasCiclo(d) {
     if (!d || typeof d !== 'object' || !Array.isArray(d.pares)) return { error: 'faltan datos' };
@@ -25384,6 +25401,13 @@ export class Avisos {
       return { error: 'freno', hay, vienen: vienen.size };
     }
     let escritas = 0, borradas = 0;
+    // 🖼️ la subida de antes de dibujar no calculó qué imágenes quedaron viejas (`d.sin_hoy`): se queda con lo que ya se sabía
+    if (d.sin_hoy) {
+      for (const [k, v] of vienen) {
+        const r = v.includes('"im"') ? this.sql.exec('SELECT v FROM persona WHERE k = ?', k).toArray()[0] : null;
+        if (r) vienen.set(k, conSellosDe(r.v, v));
+      }
+    }
     for (const [k, v] of vienen) {
       escritas += this.sql.exec('INSERT INTO persona (k, v, t) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, ' +
         't = excluded.t WHERE persona.v <> excluded.v', k, v, ahora).rowsWritten || 0;

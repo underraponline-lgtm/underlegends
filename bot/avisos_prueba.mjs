@@ -4164,6 +4164,17 @@ const ok = (cond, que, det) => {
     pc = o.personasCiclo({ pares: otra.slice(0, 10), completo: true });
     ok(pc.error === 'freno' && o.persona('p:r20') !== null,
       'una lista con menos de la mitad no borra a nadie: es el ciclo, no gente que se fue', JSON.stringify(pc));
+    // 🖼️ la subida de antes de dibujar no pisa qué imagen está vieja (31/12/2026)
+    const S = (c) => c.repeat(10), fi = (im, ev) => JSON.stringify({ n: 'Ñ "x"', ev, im: im.map(S).join('.') });
+    o.personasCiclo({ pares: [['p:im', fi(['a', 'b', 'c', 'c'], 1)]] });
+    const im1 = o.personasCiclo({ pares: [['p:im', fi(['b', 'b', 'c', 'c'], 1)]], sin_hoy: true });
+    ok(im1.escritas === 0 && o.persona('p:im') === fi(['a', 'b', 'c', 'c'], 1), 'sin los sellos de hoy no se escribe nada de nuevo', o.persona('p:im'));
+    o.personasCiclo({ pares: [['p:im', fi(['d', 'd', 'c', 'c'], 2)]], sin_hoy: true });
+    ok(o.persona('p:im') === fi(['d', 'd', 'c', 'c'], 2), 'si la imagen se rehízo, la de hoy es la nueva; y lo demás cambia igual', o.persona('p:im'));
+    o.personasCiclo({ pares: [['p:im', fi(['b', 'd', 'c', 'c'], 2)]] });
+    ok(o.persona('p:im') === fi(['b', 'd', 'c', 'c'], 2), 'y con los sellos de hoy manda lo que llega', o.persona('p:im'));
+    ok(o.personasCiclo({ pares: [['p:nu', fi(['e', 'e', 'f', 'f'], 1)], ['p:sin', '{"n":"x"}']], sin_hoy: true }).escritas > 0, 'quien es nuevo o no tiene imagen entra igual');
+    o.sql.exec("DELETE FROM persona WHERE k IN ('p:im', 'p:nu', 'p:sin')");
     ok(o.personasCiclo({ pares: [['d:1', 'x'], ['p:ok', '{}']] }).total === 1 && o.persona('p:ok') === '{}'
       && Object.keys(o.personasLeer(['p:r1', 'p:r2', 'p:nadie']).personas).join() === 'p:r1,p:r2',
       'sólo claves p: (una d: no entra), y varias a la vez para el ciclo');
