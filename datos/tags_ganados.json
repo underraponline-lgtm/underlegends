@@ -3999,6 +3999,13 @@
   }
  },
  "catarsis": {
+  "pais": {
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1798837603757
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
@@ -8538,6 +8545,11 @@
     "👥 FUNDADOR DE CREW",
     "t1",
     1796596940918
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798837603757
    ]
   }
  },
@@ -10734,6 +10746,11 @@
  },
  "jupiter": {
   "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1798837603757
+   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
@@ -11190,6 +11207,11 @@
  },
  "konan": {
   "temporada": {
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1798837603757
+   ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
     "t1",

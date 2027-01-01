@@ -764,6 +764,15 @@
 "temporada"
 ]
 },
+"jupiter": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "richard": {
 "rg": "E",
 "c": [
@@ -817,15 +826,6 @@
 "jj": {
 "rg": "C",
 "c": []
-},
-"jupiter": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "eclipsito": {
 "rg": "C",
@@ -1192,6 +1192,14 @@
 "temporada"
 ]
 },
+"konan": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "bastyretro": {
 "rg": "",
 "c": [
@@ -1266,14 +1274,6 @@
 ]
 },
 "zetryko": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"konan": {
 "rg": "",
 "c": [
 "pais",
@@ -8899,22 +8899,22 @@
 ],
 "suben": [
 {
-"n": "Catarsis",
-"k": "catarsis",
-"de": 135,
-"a": 124
-},
-{
 "n": "Konan",
 "k": "konan",
 "de": 139,
-"a": 128
+"a": 121
+},
+{
+"n": "Catarsis",
+"k": "catarsis",
+"de": 135,
+"a": 125
 },
 {
 "n": "Paup",
 "k": "",
 "de": 223,
-"a": 217
+"a": 213
 }
 ],
 "sorpresas": [

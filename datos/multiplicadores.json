@@ -2958,6 +2958,11 @@
      1
     ],
     [
+     "dxg",
+     18,
+     1
+    ],
+    [
      "efe",
      18,
      1
@@ -2980,7 +2985,7 @@
    ],
    "semillero": {
     "nuevos": {
-     "URBF": 2,
+     "URBF": 4,
      "DW": 2,
      "FFA": 3,
      "WOF": 2,
@@ -2989,13 +2994,13 @@
     "gente": {
      "DDF": 9,
      "WOF": 15,
-     "URBF": 18,
+     "URBF": 32,
      "KUR": 8,
      "FFA": 26,
      "FVS": 7,
      "DW": 11
     },
-    "gana": "FFA"
+    "gana": "URBF"
    },
    "meta_va": {
     "ACAD": 0,
@@ -3013,7 +3018,7 @@
     "SGR": 0,
     "SR": 0,
     "UFLUC": 0,
-    "URBF": 18,
+    "URBF": 32,
     "WOF": 15
    }
   }
