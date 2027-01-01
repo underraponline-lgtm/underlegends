@@ -276,7 +276,7 @@ ok(py.includes("CANAL_REGRESO = '" + RG.CANAL_REGRESO + "'") && py.includes("IMG
 {
   const enc = (/ENCENDIDO = \{([^}]*)\}/.exec(py) || [])[1] || '';
   const prendidas = [...enc.matchAll(/'(\w+)': True/g)].map((m) => m[1]).sort().join();
-  ok(prendidas === 'nostalgia,push,revancha', 'en regreso.py, prendidas sólo la nostalgia, la revancha y «a tu hora»', prendidas);
+  ok(prendidas === 'crew,nostalgia,push,revancha', 'en regreso.py, prendidas la nostalgia, la revancha, «Tu crew te reclama» (01/01/2027) y «a tu hora»', prendidas);
 }
 
 Date.now = relojReal;
