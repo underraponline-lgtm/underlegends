@@ -1566,6 +1566,17 @@
    "vence": "2026-12-14T03:31:49+00:00",
    "vencido": true
   },
+  "ERIC KARMA .": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-19T04:06:54+00:00",
+   "did": "",
+   "evento": "HUZZ",
+   "n": 811,
+   "sv": "FFA",
+   "vence": "2026-12-26T04:06:54+00:00",
+   "vencido": true
+  },
   "Eber": {
    "avisado": "2026-11-28",
    "avisado_cumplido": "2026-11-30",
@@ -1745,15 +1756,15 @@
   "Eric": {
    "avisado": "2026-12-25",
    "avisado_cumplido": "2026-12-27",
-   "con": 827,
-   "cumplido": "2026-12-20T00:49:05+00:00",
-   "debut": "2026-12-19T04:06:54+00:00",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-20T00:49:05+00:00",
    "did": "",
-   "evento": "HUZZ",
-   "n": 811,
+   "evento": "Anything Goes",
+   "n": 827,
    "sv": "FFA",
-   "vence": "2026-12-26T04:06:54+00:00",
-   "vencido": false
+   "vence": "2026-12-27T00:49:05+00:00",
+   "vencido": true
   },
   "Eskerry": {
    "avisado": "2026-12-15",
