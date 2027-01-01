@@ -229,8 +229,10 @@ else {
   ok(!r.error && P.tuyo(o, DANI).ex.e === 'pronto' && P.tuyo(o, DANI).ex.d === '2099-01-03' && (await yo(DANI, 'examen')).error === 'no_va' && (await exa({ abre: '2027-13-40' })).error, 'antes del día que abre se ve cuándo es y no se rinde; un día que no existe, no');
   await exa({ abre: '' });
   ok(JSON.stringify(P.tuyo(o, DANI).ex.s) === '[15,15]', 'y dice entre cuántos segundos tiene cada una', P.tuyo(o, DANI).ex);
-  // ⏱️ una a la vez, con su reloj. `T` es la hora de la prueba
-  let T = Date.now();
+  // ⏱️ una a la vez, con su reloj. `T` es la hora de la prueba: el mediodía de hoy. Con la hora de verdad, después de las 11 PM el examen
+  // (dura más de una hora) terminaba al día siguiente y «mañana» era el mismo día (rojo en GitHub el 31/12/2026, 11:57 PM)
+  const T0 = Date.parse(hoy + 'T17:00:00Z');
+  let T = T0;
   const pide = (op, r2) => { const j = P.responder(o, { quien: DANI, op, r: r2 }, T); o.probFreno = null; return Object.assign({ er: j.error || '' }, (j.prob || {}).ex); };
   const cual = (e, bien) => { const b = e.x.ops.findIndex((y) => y.startsWith('buena')); return bien ? b : (b + 1) % 4; };
   let e = pide('examen');
@@ -253,7 +255,7 @@ else {
   ok(e.e === 'manana' && e.bien === 6 && e.n === 10 && pide('examen').er === 'no_va' && pide('responder', [9, 0]).er === 'no_va', 'con seis no pasa, y ni repite hoy ni corrige lo ya contestado', e);
   ok(vistas.size === 10 && donde.size > 1, 'diez distintas y con las opciones mezcladas', [vistas.size, [...donde]]);
   const vales = () => o.sql.exec("SELECT * FROM premium_vale WHERE origen LIKE 'examen:%'").toArray();
-  const man = Date.now() + DIA;
+  const man = T0 + DIA;
   ok(!vales().length && P.tuyo(o, DANI, man).ex.e === 'rendir' && P.tuyo(o, DANI, man + 6 * DIA).e === 'paso', 'mañana puede otra vez aunque su grupo ya cerró; una semana después, no');
   T = man; e = pide('examen'); const it = e.intento; let nuevas = 0;
   for (let i = 0; i < 9; i++) { if (!vistas.has(e.x.t)) nuevas += 1; e = pide('responder', [i, cual(e, i < 7)]); }
