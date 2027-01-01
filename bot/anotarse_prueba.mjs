@@ -82,6 +82,16 @@ else {
   o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('5', ?, '', 'FFA', ?, 'bea', ?, 1, 'Bea 🇨🇱')", C_IN, BEA, Date.now());
   const r3 = await a(BEA, EV1);
   ok(r3.ya === 1 && !r3.web && !dc.length, 'si ya te anotaste en Discord, no te pone otra vez', r3);
+  // 🕐 un anuncio sin hora: se puede, hasta tres horas después de publicado (4 de los 6 eventos del 31/12 a la noche)
+  const EV7 = sf(Date.now() - 2 * H1 + 17), EV8 = sf(Date.now() - 4 * H1); poner(EV7, 'FFA', null); poner(EV8, 'FFA', null);
+  const r7 = await a(ANA, EV7), p7 = dc.filter((x) => x[0] === 'POST').length;
+  ok(r7.ok && r7.ini === null && p7 === 1 && (await a(ANA, EV8)).error === 'empezo', 'sin hora en el anuncio también se anota, y a las tres horas ya no', [r7, dc]);
+  o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('8', ?, '', 'FFA', '700000000000000012', 'leo', ?, 1, 'Leo 🇵🇪')", C_IN, Date.now());
+  o.sql.exec('UPDATE avisos SET estado = 2 WHERE id = ?', EV1);
+  const r8 = await a('700000000000000012', EV7, { aka: 'Leo', cc: 'pe' });
+  ok(r8.ya === 1 && !r8.web, 'y si ya lo escribiste en Discord, tampoco te pone dos veces', r8);
+  o.sql.exec('UPDATE avisos SET estado = 1 WHERE id = ?', EV1); o.sql.exec("DELETE FROM inscritos WHERE id = '8' OR ev = ?", EV7); o.sql.exec('DELETE FROM avisos WHERE id IN (?, ?)', EV7, EV8); o.sql.exec('DELETE FROM anot_web WHERE ev = ?', EV7);
+  if (o.rutaOlvidar) o.rutaOlvidar('insc:FFA'); dc.length = 0;
   // 🔴 un servidor que no está en `meta.inscribir` y sí tiene su canal (EFS, MOB, WOF…)
   const EV9 = sf(Date.now() - 2 * H1 + 13); poner(EV9, 'EFS', Date.now() + H1);
   ok((await a(ANA, EV9)).error === 'sin_canal', 'sin canal conocido, lleva al anuncio');

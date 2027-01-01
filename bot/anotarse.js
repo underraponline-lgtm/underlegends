@@ -18,6 +18,9 @@ export const APP = '1550026808404217926';
 export const DIA_MAX = 6;
 //: hasta cuándo se puede después de la hora del evento: a esa hora todavía están armando la llave
 export const TARDE_MS = 10 * 60000;
+//: 🕐 y un anuncio que no dice la hora («inicia al llenarse»), hasta tres horas después de publicado: lo mismo que la página lo muestra
+//: como próximo (`sinHora` de `hacerEstado()`, web/src/nueva/paginas/eventos_util.jsx). Antes contestaba «ese evento ya no está»
+export const SIN_HORA_MS = 3 * 3600000;
 const QUIEN = /^[0-9]{15,22}$/, EV = /^[0-9]{15,22}$/;
 const DC = 'https://discord.com/api/v10', UA = 'DiscordBot (https://underlegends.pages.dev, 1)', DIA_MS = 86400000;
 const todos = (o, q, ...p) => o.sql.exec(q, ...p).toArray();
@@ -128,8 +131,10 @@ const evento = (o, id) => {
   const r = EV.test(String(id || '')) ? una(o, 'SELECT id, estado, cuerpo FROM avisos WHERE id = ?', String(id)) : null;
   let c = null;
   try { c = r && Number(r.estado) !== 2 ? JSON.parse(r.cuerpo) : null; } catch (e) { c = null; }
-  if (!c || c.tipo !== 'evento' || c.ini == null || !c.sv || una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', String(id))) return null;
-  return { id: String(id), sv: String(c.sv), ini: Number(c.ini), url: String(c.url || ''), n: String(c.t || ''), g: (/\/channels\/(\d+)\//.exec(String(c.url || '')) || [])[1] || '' };
+  if (!c || c.tipo !== 'evento' || !c.sv || una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', String(id))) return null;
+  const ini = c.ini == null ? null : Number(c.ini), pub = Number(BigInt(String(id)) >> 22n) + 1420070400000;
+  // `fin`: hasta cuándo se puede
+  return { id: String(id), sv: String(c.sv), ini, fin: ini == null ? pub + SIN_HORA_MS : ini + TARDE_MS, url: String(c.url || ''), n: String(c.t || ''), g: (/\/channels\/(\d+)\//.exec(String(c.url || '')) || [])[1] || '' };
 };
 const pedirDc = (o, ruta, metodo = 'GET', cuerpo) => fetch(DC + ruta, { method: metodo, body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': UA, 'Content-Type': 'application/json' } });
@@ -148,7 +153,7 @@ export async function anotar(o, d, ahora = Date.now()) {
   const e = evento(o, d.ev);
   if (!e) return { error: 'no_existe' };
   if (st.no.includes(e.sv)) return { error: 'sin_canal', url: e.url };
-  if (ahora > e.ini + TARDE_MS) return { error: 'empezo', url: e.url };
+  if (ahora > e.fin) return { error: 'empezo', url: e.url };
   if (o.esBaja && o.esBaja(quien)) return { error: 'baja' };
   const callado = silenciado(o, quien, ahora);
   if (callado) return { error: 'silenciado', hasta: callado };
@@ -208,7 +213,7 @@ export async function anotar(o, d, ahora = Date.now()) {
 /** ¿Ya lo escribiste tú en Discord, para ESE evento? Hablar en el canal no es anotarse, y quien anotó a otros todavía puede anotarse. */
 function escrita(o, e, quien, aka, pub, ahora) {
   if (!o.anotadosEn) return false;
-  const l = o.anotadosEn({ id: e.id, sv: e.sv, ini: e.ini, pub, ids: [e.id] }, ahora).filter((y) => y.autor === quien);
+  const l = o.anotadosEn({ id: e.id, sv: e.sv, ini: e.ini == null ? e.fin : e.ini, pub, ids: [e.id] }, ahora).filter((y) => y.autor === quien);
   const n = String(aka || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   return l.length === 1 || l.some((y) => y.n === n);
 }
