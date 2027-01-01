@@ -1245,6 +1245,10 @@
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/derates/sv-ffa.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/derates/sv-sr.webp"
  },
+ "derek": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/derek/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/derek/sv-dra.webp"
+ },
  "descalzo": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/descalzo/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/descalzo/sv-acad.webp",
