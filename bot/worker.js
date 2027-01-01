@@ -2569,6 +2569,8 @@ export async function cuentaVerificar(req, env, ctx) {
     if (!dg.rol && await darMiembro(env, P, u.id, 'Liga Global: se verificó en la página (en DRA + país)', miembro.nick)) {
       dimos = true;
       dg = Object.assign({}, dg, { rol: true });
+      // 👋 y la bienvenida en el chat de DRA, como quien se verifica en el panel (`VD.recibir()`): la página no la espera
+      luego(ctx, VD.recibir(env, { id: u.id, cc: dg.paises[0], nick: miembro.nick, nombre: u.global_name || u.username }).catch(() => false));
     }
     anotar(env, ctx, u.id, miembro.nick || '', u.username || '', u.global_name || '', P.guild, 'yo');
     // ▶️ Y EL CICLO EN ESE MOMENTO (13/11/2026, Dlx: «yinn se verificó pero no aparece que se ha verificado… creo que

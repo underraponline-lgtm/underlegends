@@ -2499,26 +2499,27 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
 {
   // 🔑 Dlx, 01/10/2026: «que te entres a DRA automáticamente», el país elegido
   // en la página (su «A») y el Miembro, del ciclo (su otra «A»).
+  // (IDs de 15 cifras, como los de Discord: los mensajes del chat piden un ID de verdad)
   const P = { guild: G.DRA, rol: MIEMBRO_DRA, paises: { R_AR: 'ar', R_US: 'us', R_CL: 'cl' },
-              revisa: ['700699'] };
+              revisa: ['700000000700699'] };
   // un Discord de mentira: de quién es cada permiso, quién está en DRA y todo lo que se le pidió
   const USUARIOS = {
-    permisoNuevo1234567890: { id: '700601', username: 'nuevo', global_name: 'Nuevo' },
-    permisoChile1234567890: { id: '700602', username: 'chileno', global_name: 'Chileno' },
-    permisoDosBand12345678: { id: '700603', username: 'dos', global_name: 'Dos 🇦🇷🇨🇱' },
-    permisoRevisa123456789: { id: '700699', username: 'revisado', global_name: 'Revisado' },
+    permisoNuevo1234567890: { id: '700000000700601', username: 'nuevo', global_name: 'Nuevo' },
+    permisoChile1234567890: { id: '700000000700602', username: 'chileno', global_name: 'Chileno' },
+    permisoDosBand12345678: { id: '700000000700603', username: 'dos', global_name: 'Dos 🇦🇷🇨🇱' },
+    permisoRevisa123456789: { id: '700000000700699', username: 'revisado', global_name: 'Revisado' },
     permisoKonan1234567890: { id: '999111', username: 'konan', global_name: 'Konan' },
-    permisoBaja12345678901: { id: '700650', username: 'baja', global_name: 'Baja' },
-    permisoLleno1234567890: { id: '700660', username: 'lleno', global_name: 'Lleno' },
+    permisoBaja12345678901: { id: '700000000700650', username: 'baja', global_name: 'Baja' },
+    permisoLleno1234567890: { id: '700000000700660', username: 'lleno', global_name: 'Lleno' },
   };
   const DRA = {
-    700602: { roles: ['R_CL'], pending: false, user: { id: '700602', username: 'chileno' } },
-    700603: { roles: [], pending: false, nick: '', user: { id: '700603', username: 'dos', global_name: 'Dos 🇦🇷🇨🇱' } },
-    700699: { roles: [], pending: false, user: { id: '700699', username: 'revisado' } },
+    700000000700602: { roles: ['R_CL'], pending: false, user: { id: '700000000700602', username: 'chileno' } },
+    700000000700603: { roles: [], pending: false, nick: '', user: { id: '700000000700603', username: 'dos', global_name: 'Dos 🇦🇷🇨🇱' } },
+    700000000700699: { roles: [], pending: false, user: { id: '700000000700699', username: 'revisado' } },
   };
   const LLAMADAS = [];
   let entrarDa = null;   // lo que contesta el PUT de entrar, cuando no es lo normal
-  let usuariosDa = 200;
+  let usuariosDa = 200, chatDa = 200;
   const antes = globalThis.fetch;
   globalThis.fetch = async (url, opc = {}) => {
     const u = String(url), m = String(opc.method || 'GET').toUpperCase(), hs = opc.headers || {};
@@ -2532,6 +2533,8 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
       const app = tok.startsWith('otra') ? '999999999999999999' : APP_ID;
       return new Response(JSON.stringify(u.endsWith('/oauth2/@me') ? { application: { id: app }, user: yo } : yo), { status: 200 });
     }
+    if (/\/guilds\/\d+\?with_counts=true$/.test(u)) return new Response('{"approximate_member_count":3096}', { status: 200 });
+    if (/\/channels\/\d+\/messages$/.test(u)) return new Response(chatDa === 200 ? '{"id":"1"}' : '{}', { status: chatDa });
     const mr = u.match(/\/guilds\/(\d+)\/members\/(\d+)(?:\/roles\/(\w+))?$/);
     if (!mr) return new Response('{}', { status: 404 });
     const [, , id, rol] = mr;
@@ -2559,6 +2562,8 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     try { j = JSON.parse(await r.text()); } catch (e) { j = null; }
     return { status: r.status, json: j || {} };
   };
+  const { CANAL_BIENVENIDA: CHAT, HILO_VERIF: HILO } = await import('./verificar_dc.js');
+  const enCanal = (c, id) => LLAMADAS.filter((l) => l.m === 'POST' && l.u.endsWith('/channels/' + c + '/messages') && JSON.stringify(l.body).includes(id));
   const pusoRol = (id) => LLAMADAS.filter((l) => l.m === 'PUT' && l.u.indexOf('/members/' + id + '/roles/') >= 0);
   try {
     let r = await ver({ token: 'corto' });
@@ -2569,7 +2574,7 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     // 1 · quien no está en DRA: el bot lo mete, y entra pendiente
     LLAMADAS.length = 0;
     r = await ver({ token: 'permisoNuevo1234567890' });
-    const entro = LLAMADAS.find((l) => l.m === 'PUT' && /\/members\/700601$/.test(l.u));
+    const entro = LLAMADAS.find((l) => l.m === 'PUT' && /\/members\/700000000700601$/.test(l.u));
     ok('fuera de DRA: el bot lo mete, con su permiso', r.status === 200 && r.json.entro === true && entro &&
        entro.body.access_token === 'permisoNuevo1234567890' && /^Bot /.test(entro.hs.Authorization),
        JSON.stringify(r.json));
@@ -2583,15 +2588,16 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     LLAMADAS.length = 0;
     r = await ver({ token: 'permisoNuevo1234567890', pais: 'ar' });
     ok('🔴 pendiente: el país NO se pone (un rol puede saltearse las reglas de DRA)',
-       r.status === 200 && r.json.pendiente && !r.json.puso && !pusoRol('700601').length, JSON.stringify(r.json));
+       r.status === 200 && r.json.pendiente && !r.json.puso && !pusoRol('700000000700601').length, JSON.stringify(r.json));
     ok('ni se lo vuelve a meter: ya está', !LLAMADAS.some((l) => l.m === 'PUT'));
     await esperarSeguimientos();
-    ok('y pendiente no se anota: el ciclo no lo busca todavía', !PUESTO['reg:700601']);
+    ok('y pendiente no se anota: el ciclo no lo busca todavía', !PUESTO['reg:700000000700601']);
+    ok('👋 ni se le da la bienvenida todavía', !enCanal(CHAT, '700000000700601').length && !enCanal(HILO, '700000000700601').length);
     // 3 · aceptó las reglas: ahora sí
-    DRA['700601'].pending = false;
+    DRA['700000000700601'].pending = false;
     r = await ver({ token: 'permisoNuevo1234567890' });
     ok('aceptó las reglas y no tiene país: lo pide', !r.json.pendiente && !r.json.paises.length &&
-       !r.json.completo && !pusoRol('700601').length, JSON.stringify(r.json));
+       !r.json.completo && !pusoRol('700000000700601').length, JSON.stringify(r.json));
     // ▶️ al completarse, el ciclo en ese momento (13/11/2026): de día sí, de madrugada no
     const CICLOS = [];
     const avisos0 = env.AVISOS;
@@ -2609,13 +2615,19 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     const dePais = (id) => pusoRol(id).filter((l) => /\/roles\/R_/.test(l.u));
     ok('elige Argentina: el bot le pone ESE rol de DRA, y una sola vez',
        r.json.puso === 'ar' && r.json.paises.join() === 'ar' && r.json.completo === true &&
-       dePais('700601').length === 1 && /\/roles\/R_AR$/.test(dePais('700601')[0].u), JSON.stringify(r.json));
+       dePais('700000000700601').length === 1 && /\/roles\/R_AR$/.test(dePais('700000000700601')[0].u), JSON.stringify(r.json));
     ok('✅ y con todo completo, el Miembro en el momento (Dlx, 12/10/2026: «A»)',
-       r.json.dimos === true && r.json.rol === true && deMiembro('700601').length === 1, JSON.stringify(r.json));
+       r.json.dimos === true && r.json.rol === true && deMiembro('700000000700601').length === 1, JSON.stringify(r.json));
     await esperarSeguimientos();
-    const reg = JSON.parse(PUESTO['reg:700601'] || '{}');
+    const bvW = enCanal(CHAT, '700000000700601'), lvW = enCanal(HILO, '700000000700601');
+    ok('👋 quien se verifica en la página tiene la bienvenida del panel, una vez: lo menciona sólo a él y trae «Saludar»', bvW.length === 1
+      && JSON.stringify(bvW[0].body.allowed_mentions) === '{"users":["700000000700601"]}' && /#3096/.test(JSON.stringify(bvW[0].body))
+      && PZ(bvW[0].body, 2).some((x) => x.custom_id === 'vdc:hola:700000000700601'), JSON.stringify(bvW.map((l) => l.body)).slice(0, 300));
+    ok('… y su renglón en LIGA GLOBAL ID, con el país y sin que suene nadie', lvW.length === 1
+      && /^\|\|LIGAID\|Nuevo\|[^|]+\|700000000700601\|web\|\|$/.test(lvW[0].body.content) && !lvW[0].body.allowed_mentions.parse.length, lvW[0] && lvW[0].body.content);
+    const reg = JSON.parse(PUESTO['reg:700000000700601'] || '{}');
     ok('completo: queda anotado como «yo», así la vuelta del ciclo lo encuentra',
-       reg.id === '700601' && reg.por === 'yo' && reg.sv === 'DRA', JSON.stringify(reg));
+       reg.id === '700000000700601' && reg.por === 'yo' && reg.sv === 'DRA', JSON.stringify(reg));
     ok('y dice cuándo es esa vuelta', /^\d{4}-\d\d-\d\dT\d\d:(22|52):00/.test(r.json.vuelta || ''), r.json.vuelta);
     RELOJ = proxima(9);   // 4 AM ET: madrugada
     r = await ver({ token: 'permisoNuevo1234567890', pais: 'cl' });
@@ -2623,12 +2635,14 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     ok('🌙 completo de madrugada: no larga el ciclo (ahí no hay), queda la vuelta de las 11:22',
        r.json.corre === false && CICLOS.length === 1 && /T16:22:00/.test(r.json.vuelta || ''), JSON.stringify([r.json.corre, r.json.vuelta, CICLOS]));
     env.AVISOS = avisos0;
+    ok('👋 y volver a tocar «Verificarme» no repite la bienvenida', enCanal(CHAT, '700000000700601').length === 1 && enCanal(HILO, '700000000700601').length === 1);
     ok('con rol de país ya puesto, otro país no se pone: cambiarlo es cosa de DRA (y el Miembro, una sola vez)',
-       dePais('700601').length === 1 && deMiembro('700601').length === 1 && r.json.paises.join() === 'ar' && !r.json.puso);
+       dePais('700000000700601').length === 1 && deMiembro('700000000700601').length === 1 && r.json.paises.join() === 'ar' && !r.json.puso);
 
     // 4 · los que ya estaban en DRA
-    LLAMADAS.length = 0;
+    LLAMADAS.length = 0; chatDa = 403;   // y si DRA no deja escribir en el chat, verificarse vale igual
     r = await ver({ token: 'permisoChile1234567890', pais: 'ar' });
+    await esperarSeguimientos(); chatDa = 200;
     ok('ya en DRA con su rol de Chile: no se lo mete ni se le toca el país; el Miembro, sí',
        r.json.entro === false && r.json.paises.join() === 'cl'
        && !LLAMADAS.some((l) => l.m === 'PUT' && !l.u.endsWith('/roles/' + P.rol)) && r.json.dimos === true,
@@ -2642,9 +2656,10 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     r = await ver({ token: 'permisoRevisa123456789', pais: 'ar' });
     await esperarSeguimientos();
     ok('a quien revisa un admin: el país sí, pero no se anota ni se le promete nada',
-       r.json.revisa === true && !r.json.completo && !PUESTO['reg:700699'], JSON.stringify(r.json));
+       r.json.revisa === true && !r.json.completo && !PUESTO['reg:700000000700699'], JSON.stringify(r.json));
+    ok('👋 ni bienvenida', !enCanal(CHAT, '700000000700699').length);
     ok('🔴 y a quien revisa un admin la página no le da el Miembro nunca',
-       !LLAMADAS.some((l) => l.u.endsWith('/members/700699/roles/' + P.rol)));
+       !LLAMADAS.some((l) => l.u.endsWith('/members/700000000700699/roles/' + P.rol)));
     r = await ver({ token: 'permisoChile1234567890', pais: 'zz' });
     ok('un país que DRA no tiene: 400, sin tocar nada', r.status === 400 && r.json.error === 'pais');
 
@@ -2653,11 +2668,11 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     r = await ver({ token: 'permisoKonan1234567890' });
     ok('quien ya está cargado (`d:`): «listo», sin mirar DRA', r.json.listo === true &&
        !LLAMADAS.some((l) => /\/guilds\//.test(l.u)));
-    PUESTO['olvido:700650'] = '1';
+    PUESTO['olvido:700000000700650'] = '1';
     r = await ver({ token: 'permisoBaja12345678901' });
     ok('quien borró sus datos no vuelve con un toque: ni entra a DRA', r.json.olvido === true &&
-       !LLAMADAS.some((l) => /\/members\/700650/.test(l.u)));
-    delete PUESTO['olvido:700650'];
+       !LLAMADAS.some((l) => /\/members\/700000000700650/.test(l.u)));
+    delete PUESTO['olvido:700000000700650'];
     entrarDa = { status: 400, cuerpo: { code: 30001, message: 'Maximum number of guilds reached (100)' } };
     r = await ver({ token: 'permisoLleno1234567890' });
     ok('con el máximo de servidores lo dice («lleno»)', r.status === 403 && r.json.error === 'lleno');

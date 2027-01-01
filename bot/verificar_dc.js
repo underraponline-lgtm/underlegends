@@ -595,6 +595,30 @@ export async function confirmar(i, env, ctx, h, yo) {
   return finalMsg({ aka: x.aka, comp: x.comp, ya, madrugada });
 }
 
+/**
+ * 👋 QUIEN SE VERIFICA EN LA PÁGINA TAMBIÉN TIENE SU BIENVENIDA (01/01/2027, Dlx: «me gusta»). El panel la mandaba desde el
+ * 28/11 y la página no: el rol llegaba igual, pero la persona entraba a DRA en silencio, sin el «Saludar» del chat ni su
+ * renglón en LIGA GLOBAL ID. Son los dos mensajes de `confirmar()`, tal cual. La llama `cuentaVerificar()` (worker.js) sólo
+ * cuando recién le dio el Miembro, así que no se repite. `x` = `{id, cc, nick, nombre}`. Si falla, la verificación vale igual.
+ * ⚠️ Sin AKA elegido ni «¿Planeas competir?»: la página no los pregunta. Va el nombre con el que se ve en DRA
+ */
+export async function recibir(env, x) {
+  const id = String((x && x.id) || '');
+  if (!env || !env.DISCORD_TOKEN || !SNOW.test(id)) return false;
+  const limpio = (t) => String(t || '').replace(/[|`*_~\n\r]/g, ' ').replace(/\s+/g, ' ').trim();
+  const nombre = [limpio(String(x.nick || '').split(' | ').pop()), limpio(x.nombre)].find((t) => t) || 'Alguien nuevo';
+  let n = 0;
+  try {
+    const r = await fetch(`${API}/guilds/${GUILD_DRA}?with_counts=true`, { headers: bot(env) });
+    if (r.ok) n = Number((await r.json()).approximate_member_count) || 0;
+  } catch (e) { n = 0; }
+  const post = (canal, cuerpo) => fetch(`${API}/channels/${canal}/messages`, { method: 'POST',
+    headers: bot(env, { 'content-type': 'application/json' }), body: JSON.stringify(cuerpo) }).catch(() => null);
+  const [, r] = await Promise.all([post(HILO_VERIF, logVerifMsg({ aka: [...nombre].slice(0, 32).join(''), cc: x.cc, comp: 'web' }, id)),
+    post(CANAL_BIENVENIDA, bienvenidaMsg(id, n || '?', ''))]);
+  return !!(r && r.ok);
+}
+
 /** Los roles: el del país (y fuera los de otro país), el Miembro, fuera el Invitado. Devuelve el error o '' */
 async function rolesDe(env, base, roles, rolPais) {
   const pedir = async (metodo, rol) => {
