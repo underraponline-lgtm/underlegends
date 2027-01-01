@@ -1400,10 +1400,10 @@
    "servidor": "1d30af9dba7a:ff92c9978b23:980594"
   },
   "MaYeuTyK": {
-   "competitivo": "702df0499782:80f3998a1d45",
-   "pais": "e6024587c973:3da57c9f368f",
+   "competitivo": "e55c7c438586:80f3998a1d45:850248",
+   "pais": "0b996add2f9b:3da57c9f368f",
    "servidor": "cd279239c9a8:ff92c9978b23:318ba8",
-   "temporada": "0a825e3fdc6a:7fd7c9fe956c"
+   "temporada": "ccbe72915b94:7fd7c9fe956c:850248"
   },
   "Macd": {
    "servidor": "a8c5dc82c8d3:ff92c9978b23:055f77"
@@ -2745,5 +2745,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-01T17:07:49+00:00"
+ "cuando": "2027-01-01T19:39:39+00:00"
 }
