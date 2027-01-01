@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T22:56:37+00:00",
+ "cuando": "2027-01-01T23:25:55+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -2413,6 +2413,51 @@
    "categoria_id": "867553625508282369"
   },
   {
+   "nombre": "AQUI ESTA TU CARIÑITO VOL.1",
+   "servidor": "URBF",
+   "canal": "⋆🏆│Eventos",
+   "msg_id": "1588698987471573015",
+   "cuando": "2027-01-01T23:22:35",
+   "canal_id": "1511963470956990494",
+   "guild_id": "1467763447117778989",
+   "organizador": "tokio y catarsis",
+   "orgs": [
+    {
+     "n": "tokio",
+     "id": ""
+    },
+    {
+     "n": "catarsis",
+     "id": ""
+    }
+   ],
+   "autor_h": "df0d073530241a52",
+   "cupos_texto": "12",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "(2k puntos de ascenso al primero y un campeonato)",
+   "modalidad": "1vs1",
+   "horario": "cuando se llenen inscripciones",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "Valen..."
+    ],
+    "host": [
+     "Valen..."
+    ],
+    "dj": [
+     "tokio"
+    ]
+   },
+   "autor": "Tokio💤",
+   "staff_cuentas": {
+    "Valen...": "554330098812059679"
+   },
+   "categoria_id": "1511963280128868504"
+  },
+  {
    "nombre": "200 SEGUIDORES EN INSTAGRAM",
    "servidor": "URBF",
    "canal": "⋆🏆│Eventos",
@@ -2451,9 +2496,7 @@
    "staff_cuentas": {
     "dxg": "1223701976655859805"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "100 SEGUIDORES EN INSTAGRAM",
@@ -2494,9 +2537,7 @@
    "staff_cuentas": {
     "dxg": "1223701976655859805"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "REVIVIENDO URBAN",
@@ -2537,9 +2578,7 @@
    "staff_cuentas": {
     "efe": "1320135304916762695"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "SERVER MUERTO EQUISDE",
@@ -2578,9 +2617,7 @@
    },
    "autor": "Erian 恵理久",
    "staff_cuentas": {},
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "UnderFree",
@@ -2604,9 +2641,7 @@
    "staff": {},
    "autor": "SartMC",
    "staff_cuentas": {},
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE DEMASIADO MAÑANERA",
@@ -2647,9 +2682,7 @@
    "staff_cuentas": {
     "❤️‍🔥예수-Jesus-예수❤️‍🔥": "817387658656874536"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE CHILL V.3",
@@ -2690,9 +2723,7 @@
    "staff_cuentas": {
     "Erian 恵理久": "1055474244089286706"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE MAÑANERA",
@@ -2733,9 +2764,7 @@
    "staff_cuentas": {
     "❤️‍🔥예수-Jesus-예수❤️‍🔥": "817387658656874536"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "Rayos y Centellas",
@@ -2776,9 +2805,7 @@
    "staff_cuentas": {
     "Agustin51k": "1114241587262783631"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE CHILL V.2",
@@ -2819,9 +2846,7 @@
    "staff_cuentas": {
     "Erian 恵理久": "1055474244089286706"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE CHILL 🥡 || (esta no la cancelo)",
@@ -2862,9 +2887,7 @@
    "staff_cuentas": {
     "Erian 恵理久": "1055474244089286706"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "FF Freestyle Clasico VOL. 1",
@@ -2906,9 +2929,7 @@
     "⁺‧₊˚ ཐིNeisMCཋྀ ˚₊‧": "1344825963669749804",
     "Tokio💤": "1249980492951060561"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE CHILL",
@@ -2949,9 +2970,7 @@
    "staff_cuentas": {
     "Erian 恵理久": "1055474244089286706"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "POESÍA CRUDA",
@@ -2993,9 +3012,7 @@
     "MTZ": "794733304729436212",
     "⁺‧₊˚ ཐིNeisMCཋྀ ˚₊‧": "1344825963669749804"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE CHILL DE FASO",
@@ -3036,9 +3053,7 @@
    "staff_cuentas": {
     "FASOO": "1071915431696277504"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "CCFF V.3",
@@ -3079,9 +3094,7 @@
    "staff_cuentas": {
     "Carlos": "734172184737480745"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE DEL VACILE T2 #1",
@@ -3120,9 +3133,7 @@
    },
    "autor": "❤️‍🔥예수-Jesus-예수❤️‍🔥",
    "staff_cuentas": {},
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE NOCTURNA",
@@ -3163,9 +3174,7 @@
    "staff_cuentas": {
     "Guty": "766366997117141022"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "CCFF V.2",
@@ -3206,9 +3215,7 @@
    "staff_cuentas": {
     "Carlos": "734172184737480745"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "COMPE SOLO 4X4",
@@ -3249,9 +3256,7 @@
    "staff_cuentas": {
     "Guty": "766366997117141022"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "CCFF V.1",
@@ -3292,9 +3297,7 @@
    "staff_cuentas": {
     "Carlos": "734172184737480745"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "PNC V.15",
@@ -3335,52 +3338,7 @@
    "staff_cuentas": {
     "Carlos": "734172184737480745"
    },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
-  },
-  {
-   "nombre": "COMPE NOCTURNA",
-   "servidor": "URBF",
-   "canal": "⋆🏆│Eventos",
-   "msg_id": "1547817925870755883",
-   "cuando": "2026-09-11T03:55:50",
-   "canal_id": "1511963470956990494",
-   "guild_id": "1467763447117778989",
-   "organizador": "@Guty",
-   "orgs": [
-    {
-     "n": "Guty",
-     "id": "766366997117141022"
-    }
-   ],
-   "autor_h": "39e7b5d06eab058a",
-   "cupos_texto": "4, si hay mas gente 8",
-   "inscriptos": 4,
-   "cupo_total": 8,
-   "rango": "",
-   "modalidad": "1vs1",
-   "horario": "Cuando se llene",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "Guty"
-    ],
-    "host": [
-     "Guty"
-    ],
-    "dj": [
-     "Guty"
-    ]
-   },
-   "autor": "Guty",
-   "staff_cuentas": {
-    "Guty": "766366997117141022"
-   },
-   "categoria_id": "1511963280128868504",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511963280128868504"
   },
   {
    "nombre": "ULTIMA OPORTUNIDAD INTERNACIONAL RED BULL CABRANA",
@@ -3404,9 +3362,7 @@
    "staff": {},
    "autor": "dxg",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "FINAL NACIONAL ANDES RED BULL CABRANA",
@@ -3430,9 +3386,7 @@
    "staff": {},
    "autor": "dxg",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "FINAL NACIONAL PLAZAS RED BULL CABRANA",
@@ -3456,9 +3410,7 @@
    "staff": {},
    "autor": "dxg",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "REGIONAL TRICOLOR RED BULL CABRANA",
@@ -3482,9 +3434,7 @@
    "staff": {},
    "autor": "❤️‍🔥예수-Jesus-예수❤️‍🔥",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "PINCHE MTZ Y FORCE OJALÁ TE ASALTEN LA TIENDA",
@@ -3508,9 +3458,7 @@
    "staff": {},
    "autor": "Christopher",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "RED BULL CABRANA 5 VIDAS ESTA DE VUELTA",
@@ -3534,9 +3482,7 @@
    "staff": {},
    "autor": "Christopher",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "¡LA BÚSQUEDA DEL MEJOR MC COMIENZA AHORA!",
@@ -3560,9 +3506,7 @@
    "staff": {},
    "autor": "Deleted User",
    "staff_cuentas": {},
-   "categoria_id": "1511961628500037662",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511961628500037662"
   },
   {
    "nombre": "¡LA BÚSQUEDA DEL MEJOR MC COMIENZA AHORA!",
@@ -3586,9 +3530,7 @@
    "staff": {},
    "autor": "Deleted User",
    "staff_cuentas": {},
-   "categoria_id": "1511961628500037662",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511961628500037662"
   },
   {
    "nombre": "SPECIAL WEEKS X TFC CHAMPIONS UNDER",
@@ -3617,9 +3559,7 @@
    "staff": {},
    "autor": "Valen...",
    "staff_cuentas": {},
-   "categoria_id": "1511964043647123527",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511964043647123527"
   },
   {
    "nombre": "REGIONAL TRICOLOR CARACAS",
@@ -3643,9 +3583,7 @@
    "staff": {},
    "autor": "❤️‍🔥예수-Jesus-예수❤️‍🔥",
    "staff_cuentas": {},
-   "categoria_id": "1511967903329812651",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2027-01-01T22:20:19"
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "Dos barras",
@@ -8074,7 +8012,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá☁️",
+   "autor": "AFi",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8146,7 +8084,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá☁️",
+   "autor": "AFi",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8170,7 +8108,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá☁️",
+   "autor": "AFi",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8194,7 +8132,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá☁️",
+   "autor": "AFi",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8266,7 +8204,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá☁️",
+   "autor": "AFi",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9976,6 +9914,83 @@
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
+   "discord_id": "1413305434881658960",
+   "msg_id": "1588699402552475662",
+   "cuando": "2027-01-01T23:24:14"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1588699332968718387",
+   "cuando": "2027-01-01T23:23:57"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1571555875334922423",
+   "msg_id": "1588699263070773390",
+   "cuando": "2027-01-01T23:23:40"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "595648807920861205",
+   "msg_id": "1588699248617070763",
+   "cuando": "2027-01-01T23:23:37"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1588699244792123454",
+   "cuando": "2027-01-01T23:23:36"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "896609871460442142",
+   "msg_id": "1588699242963403016",
+   "cuando": "2027-01-01T23:23:36"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "826494792556871751",
+   "msg_id": "1588699240346165429",
+   "cuando": "2027-01-01T23:23:35"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "756958777126682674",
+   "msg_id": "1588699238672638157",
+   "cuando": "2027-01-01T23:23:35"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "522777983921029162",
+   "msg_id": "1588694364966625374",
+   "cuando": "2027-01-01T23:04:13"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "754749179410251847",
+   "msg_id": "1588693641143263264",
+   "cuando": "2027-01-01T23:01:20"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "645308964141137952",
+   "msg_id": "1588692377986404476",
+   "cuando": "2027-01-01T22:56:19"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
    "discord_id": "1271260378654969947",
    "msg_id": "1588692254669676585",
    "cuando": "2027-01-01T22:55:49"
@@ -10046,15 +10061,15 @@
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
-   "discord_id": "1071915431696277504",
-   "msg_id": "1588683441703223377",
+   "discord_id": "554330098812059679",
+   "msg_id": "1588683440503398411",
    "cuando": "2027-01-01T22:20:48"
   },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
-   "discord_id": "554330098812059679",
-   "msg_id": "1588683440503398411",
+   "discord_id": "1071915431696277504",
+   "msg_id": "1588683441703223377",
    "cuando": "2027-01-01T22:20:48"
   },
   {
@@ -37895,83 +37910,6 @@
    "discord_id": "1494178897908990136",
    "msg_id": "1572057811997827123",
    "cuando": "2026-11-17T01:16:29"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1572056523910156311",
-   "cuando": "2026-11-17T01:11:22"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "950011515434573824",
-   "msg_id": "1572056040764211281",
-   "cuando": "2026-11-17T01:09:27"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1393987541929169056",
-   "msg_id": "1572052329413214279",
-   "cuando": "2026-11-17T00:54:42"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "853130894663745549",
-   "msg_id": "1572052236564045978",
-   "cuando": "2026-11-17T00:54:20"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1393987541929169056",
-   "msg_id": "1572052120297807976",
-   "cuando": "2026-11-17T00:53:52"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1572052072931790959",
-   "cuando": "2026-11-17T00:53:41"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1393987541929169056",
-   "msg_id": "1572051963590213663",
-   "cuando": "2026-11-17T00:53:15"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1572051879486038097",
-   "cuando": "2026-11-17T00:52:55"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1572051258636767396",
-   "cuando": "2026-11-17T00:50:27"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "645308964141137952",
-   "msg_id": "1572050952855494797",
-   "cuando": "2026-11-17T00:49:14"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "846870712950194196",
-   "msg_id": "1572050766187859991",
-   "cuando": "2026-11-17T00:48:29"
   }
  ]
 }

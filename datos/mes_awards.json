@@ -20456,6 +20456,36 @@
      "cuentas": {
       "dxg": "1223701976655859805"
      }
+    },
+    "1588698987471573015": {
+     "sv": "URBF",
+     "nombre": "AQUI ESTA TU CARIÑITO VOL.1",
+     "mo": "2027-01-01T23:22:35Z",
+     "staff": {
+      "jurado": [
+       "Valen..."
+      ],
+      "host": [
+       "Valen..."
+      ],
+      "dj": [
+       "tokio"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "tokio",
+       "id": ""
+      },
+      {
+       "n": "catarsis",
+       "id": ""
+      }
+     ],
+     "organizador": "tokio y catarsis",
+     "cuentas": {
+      "Valen...": "554330098812059679"
+     }
     }
    },
    "ver": {
@@ -21200,5 +21230,5 @@
    ]
   ]
  },
- "staff_leido": "2027-01-01T22:59:26Z"
+ "staff_leido": "2027-01-01T23:28:31Z"
 }
