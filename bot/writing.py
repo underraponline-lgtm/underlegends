@@ -488,7 +488,7 @@ def tienda(d=None, temp=None):
 
     🔑 LA CLAVE ES FECHA + PERSONA: una sola vez por fecha, y el objeto la reemplaza entera en cada corrida (`wr:`,
     en `resolverPrecios()` de `bot/avisos.js`). Sólo la temporada de ahora: con la siguiente, lo de ésta deja de
-    mandarse y el objeto lo borra, como el Most Wanted (`precios.tienda_mw()`)."""
+    mandarse y el objeto lo deja como está (`piso` de `precios.para_objeto()`), como el Most Wanted."""
     import multiplicadores as MU
     d = leer() if d is None else d
     temp = MU.temporada_actual() if temp is None else temp

@@ -5163,7 +5163,22 @@ const ok = (cond, que, det) => {
     kv = JSON.stringify({ v: 'a5', r: {}, wr: {} });
     await o.resolverPrecios(t2 + 5);
     ok(sigue === 4 && filas().length === 0 && cobrado(LVEL) === 1000,
-      'sin `wr` queda lo que había; vacío (otra temporada) se borra, y el debut sigue', JSON.stringify([sigue, filas()]));
+      'sin `wr` queda lo que había; vacío se borra, y el debut sigue', JSON.stringify([sigue, filas()]));
+    // 💰 LA TEMPORADA NUEVA NO SE LLEVA LO DE LA ANTERIOR (Dlx, 01/01/2027: «que conserve lo suyo»). El ciclo manda `piso`, el
+    // arranque de la T2, y sólo los premios de la T2: lo de la T1 sigue en la billetera, y lo de la T2 se sigue corrigiendo
+    const piso = Date.parse('2027-02-01T05:00:00Z'), t3 = piso + 86400000;
+    const mw = { ['2026-10-05:Bea:Lvel']: [LVEL, 950, t2] }, div = { ['2026-10-05:Lvel']: [LVEL, 400, t2] };
+    kv = JSON.stringify({ v: 'b1', r: {}, wr, mw, div });
+    await o.resolverPrecios(t3);
+    const deT1 = o.saldo(LVEL, 0, 5000);
+    kv = JSON.stringify({ v: 'b2', r: {}, piso, wr: { ['t2:f1:' + LVEL]: [LVEL, 50, t3] }, mw: {}, div: {}, deb: {}, mes: {}, comp: {} });
+    await o.resolverPrecios(t3);
+    const conT2 = o.saldo(LVEL, 0, 5000);
+    kv = JSON.stringify({ v: 'b3', r: {}, piso, wr: {}, mw: {}, div: {}, deb: {}, mes: {}, comp: {} });
+    await o.resolverPrecios(t3);
+    ok(deT1 === 5000 + 1000 + 800 + 950 + 400 && conT2 === deT1 + 50 && o.saldo(LVEL, 0, 5000) === deT1,
+      '💰 al arrancar la T2 cada uno conserva lo que juntó en la T1, y un premio de la T2 que se corrige sí se saca',
+      JSON.stringify([deT1, conT2, o.saldo(LVEL, 0, 5000)]));
   }
 }
 

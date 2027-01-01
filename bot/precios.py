@@ -36,7 +36,9 @@ LAS REGLAS (los números, acá arriba: Dlx va a rebalancear al final)
   `GRACIA_H` horas después de que termina: una llave del domingo a la noche
   se procesa el lunes a las 11:22.
 - Nadie ve quién puso un precio: se ve cuánto vale cada cabeza.
-- Con la temporada las billeteras arrancan de nuevo: lo de la prueba se borra.
+- 💰 LA BILLETERA NO SE REINICIA CON LA TEMPORADA (Dlx, 01/01/2027: *«que conserve lo suyo»*): cada uno sigue con lo que
+  juntó. Hasta ese día decía lo contrario, y en la T2 todos volvían a 5.000. Son dos cosas: `config()` ya no manda el
+  arranque, y `para_objeto()` manda `piso` para que el objeto no borre lo que pagó una temporada cerrada.
 
 DÓNDE VIVE CADA COSA
 - La billetera y los precios: el Durable Object de `bot/avisos.js` (tablas
@@ -151,6 +153,9 @@ def discords(pool):
 def config(ahora=None, pool=None):
     """Lo que lee el Worker: `{cabezas, yo, fin, desde, inicial, min, paso, tope}`.
 
+    💰 `desde` VA VACÍO A PROPÓSITO: es desde cuándo cuenta la billetera, y cuenta desde siempre. Con el arranque de la
+    temporada ahí, el primer día de la T2 todos volvían a `INICIAL` y perdían lo suyo.
+
     ⚠️ CON DISCORD IDs (`yo`, para que nadie se ponga precio a sí mismo): va
     sólo a KV, nunca al payload de la página.
     """
@@ -158,9 +163,8 @@ def config(ahora=None, pool=None):
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     pool = _pool() if pool is None else pool
     _pid, _ini, fin = MU.periodo(ahora)
-    a = _arranque()
     return {'cabezas': cabezas(pool), 'yo': {d: r for r, d in discords(pool).items()},
-            'fin': _iso(fin), 'desde': _iso(a) if a else '', 'inicial': INICIAL,
+            'fin': _iso(fin), 'desde': '', 'inicial': INICIAL,
             'min': MINIMO, 'paso': PASO, 'tope': TOPE_CABEZA}
 
 
@@ -362,8 +366,8 @@ def tienda_mw(mw, dids):
 
     🔑 Dlx, 28/09/2026: *«b»*. Al que caza, el `most_wanted.TIENDA` de lo que
     cobró; al que sobrevive, lo mismo de lo que se llevó. Sólo la temporada
-    del período de ahora (`most_wanted.periodos()`): con la T1, lo de la
-    prueba deja de mandarse y el objeto lo borra.
+    del período de ahora (`most_wanted.periodos()`): con la temporada nueva, lo
+    de la anterior deja de mandarse y el objeto lo deja como está (`piso`).
 
     ⚠️ SE MANDA ENTERO EN CADA CORRIDA Y EL OBJETO LO REEMPLAZA ENTERO: una
     llave corregida cambia quién cazó, y así nadie cobra dos veces.
@@ -387,7 +391,8 @@ def tienda_mw(mw, dids):
     return out
 
 
-def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None, rch=None, mis=None):
+def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None, rch=None, mis=None,
+                piso=0):
     """Lo que lee el objeto: `{v, r: {id: {e, t, por: [[discord_id, parte]]}}, mw: {…}, jugo, rcfg}`.
 
     Sólo lo resuelto (cazado o devuelto). Quien cazó sin Discord conocido no
@@ -401,6 +406,10 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
 
     🏟️ `div` es lo que pagan las subidas de división (`divisiones.tienda()`):
     entero en cada corrida, como el MW.
+
+    💰 `piso` es cuándo arrancó la temporada en curso (ms), o 0 en la T1: lo pagado antes es de una temporada cerrada y
+    el objeto no lo borra aunque ya no venga en la lista (`tiendaIgualar()` de bot/avisos.js). Sin esto, el primer día
+    de la T2 se iba de la billetera lo que pagaron el Most Wanted, las piedras y el Writing de la T1.
     """
     r = {}
     for x in res:
@@ -416,7 +425,7 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
     v = hashlib.sha1(json.dumps([r, m, jugo, rcfg, div] + ([deb] if deb is not None else [])
                                 + ([wr] if wr is not None else []) + ([mes] if mes else [])
                                 + ([comp] if comp else []) + ([evg] if evg else [])
-                                + ([mis] if mis else []), sort_keys=True,
+                                + ([mis] if mis else []) + ([{'piso': piso}] if piso else []), sort_keys=True,
                                 ensure_ascii=False).encode()).hexdigest()[:16]
     out = {'v': v, 'r': r, 'mw': m}
     if jugo is not None:
@@ -445,6 +454,8 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
     # 🎯 y quién cumplió una misión (`misiones.cumplidas()`), para «qué lleva a qué» (bot/pasos.js): acá no se paga nada
     if mis:
         out['mis'] = mis
+    if piso:
+        out['piso'] = piso
     return out
 
 
@@ -567,7 +578,8 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
             mis = None
         idos = {x['id'] for x in viejos}
         _subir(para_objeto([x for x in res if x['id'] not in idos], dids, MW.leer(), jugo, RA.config(o, MU.temporada_actual(ahora)),
-                           DV.tienda(DV.leer(), libros), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis),
+                           DV.tienda(DV.leer(), libros), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis,
+                           piso=_ms(a) if a else 0),
                CLAVE_RES, 'lo cazado, lo devuelto, el MW, los días jugados, las divisiones, los debuts y el Writing')
     return out
 
@@ -720,7 +732,7 @@ def _self_check():
     wr = {'prueba:f2:' + D1: [D1, 500, _ms(h(3))]}
     po3, po4 = para_objeto([], {}, wr=wr), para_objeto([], {})
     ok(po3['wr'] == wr and 'wr' not in po4 and po3['v'] != po4['v'] and para_objeto([], {}, wr={})['v'] != po4['v'],
-       'el Writing viaja en `wr` y cambia la huella; sin archivo no viaja, y vacío (otra temporada) sí: el objeto lo borra')
+       'el Writing viaja en `wr` y cambia la huella; sin archivo no viaja, y vacío (otra temporada) sí')
     po5 = para_objeto([], {}, mis={D1: '2026-12-22'})
     ok(po5['mis'] == {D1: '2026-12-22'} and po5['v'] != po4['v'] and 'mis' not in para_objeto([], {}, mis={}) and para_objeto([], {}, mis={})['v'] == po4['v'],
        'quién cumplió una misión viaja en `mis` y cambia la huella; sin nadie, no viaja')
@@ -732,6 +744,13 @@ def _self_check():
     ok(c['yo'] == {'123456789012345678': 'Ana'} and c['inicial'] == INICIAL and c['tope'] == TOPE_CABEZA
        and c['fin'] == '2026-10-19T15:00:00Z',
        'el Worker recibe los números y hasta cuándo: el lunes a las 11 AM ET  (%s)' % c['fin'])
+    # 💰 la billetera no se reinicia con la temporada: con la T2 ya arrancada, `desde` sigue vacío y viaja el `piso`
+    from unittest import mock as _mk
+    with _mk.patch(__name__ + '._arranque', return_value=_de_iso('2026-10-01T04:00:00Z')):
+        ok(config(t0, pool)['desde'] == '', 'con una temporada nueva en marcha, cada uno conserva sus Puntos de Tienda')
+    pp = para_objeto([], {}, piso=1)
+    ok(pp['piso'] == 1 and pp['v'] != po4['v'] and 'piso' not in po4,
+       'y el objeto sabe qué es de una temporada cerrada; en la T1 no viaja nada nuevo')
     ok(MW.MIN_PARTICIPANTES == 8, 'la misma regla de 8 que el Most Wanted')
     _mr = _prueba_rachas()
     for x in _mr:

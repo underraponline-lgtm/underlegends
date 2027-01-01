@@ -24556,8 +24556,11 @@ export class Avisos {
    * (pasada del 19/10/2026). Antes se borraba todo con un `LIKE` —que no usa el índice de la clave: recorre la tabla
    * entera— y se volvía a escribir todo en cada corrida aunque no hubiera cambiado nada: cada fila, dos escrituras. El
    * rango `[prefijo, prefijo siguiente)` sí usa el índice, y se escribe la diferencia. Devuelve cuántas filas cambió.
+   *
+   * 💰 `piso` (ms) es cuándo arrancó la temporada en curso: lo pagado antes es de una temporada CERRADA y no se borra
+   * aunque ya no venga en el mapa (Dlx, 01/01/2027: «que conserve lo suyo»). 0 en la T1: todo se iguala, como siempre
    */
-  tiendaIgualar(prefijo, mapa, ahora) {
+  tiendaIgualar(prefijo, mapa, ahora, piso = 0) {
     const hasta = prefijo.slice(0, -1) + String.fromCharCode(prefijo.charCodeAt(prefijo.length - 1) + 1);
     const hay = new Map(this.sql.exec('SELECT id, quien, monto, t FROM tienda WHERE id >= ? AND id < ?', prefijo, hasta)
       .toArray().map((f) => [f.id, f]));
@@ -24570,8 +24573,8 @@ export class Avisos {
       quiero.set(k, [String(x[0]), x[1], Number(x[2]) || (f ? f.t : ahora)]);
     }
     let n = 0;
-    for (const id of hay.keys()) {
-      if (!quiero.has(id)) { this.sql.exec('DELETE FROM tienda WHERE id = ?', id); n++; }
+    for (const [id, f] of hay) {
+      if (!quiero.has(id) && !(f.t < piso)) { this.sql.exec('DELETE FROM tienda WHERE id = ?', id); n++; }
     }
     for (const [id, [quien, monto, t]] of quiero) {
       const f = hay.get(id);
@@ -24588,6 +24591,7 @@ export class Avisos {
     let r = null;
     try { r = JSON.parse(crudo); } catch (e) { return 0; }
     if (!r || !r.r || r.v === this.leer('precios_v')) return 0;
+    const piso = Number(r.piso) || 0; // 💰 lo de una temporada cerrada no se toca: `tiendaIgualar()`
     let cambios = 0;
     for (const [id, x] of Object.entries(r.r)) {
       const n = Number(id);
@@ -24612,7 +24616,7 @@ export class Avisos {
     // manda todo lo de la temporada y se REEMPLAZA entero, así una llave
     // corregida no hace cobrar dos veces. `ref` 0: no es un precio.
     if (r.mw && typeof r.mw === 'object') {
-      cambios += this.tiendaIgualar('mw:', r.mw, ahora);
+      cambios += this.tiendaIgualar('mw:', r.mw, ahora, piso);
       // 🎯 y quién cazó a un Buscado, y qué día, para «qué lleva a qué» (bot/pasos.js). En el mapa van también el Buscado que
       // sobrevivió y las rachas rotas (`tienda_mw()` y `tienda_rachas()` de bot/precios.py): ésos no son cazar
       for (const [id, x] of Object.entries(r.mw)) {
@@ -24624,27 +24628,27 @@ export class Avisos {
     // 🏟️ LAS SUBIDAS DE DIVISIÓN TAMBIÉN PAGAN TIENDA (`bot/divisiones.py`): enteras en cada corrida y se REEMPLAZAN,
     // como el MW, así una llave corregida no hace cobrar dos veces. `ref` 0: no es un precio
     if (r.div && typeof r.div === 'object') {
-      cambios += this.tiendaIgualar('div:', r.div, ahora);
+      cambios += this.tiendaIgualar('div:', r.div, ahora, piso);
     }
     // 🎤 EL RETO DEL DEBUT TAMBIÉN PAGA TIENDA (`bot/debutantes.py`, Dlx 12/10/2026): entero y se REEMPLAZA, como las
     // divisiones
     if (r.deb && typeof r.deb === 'object') {
-      cambios += this.tiendaIgualar('deb:', r.deb, ahora);
+      cambios += this.tiendaIgualar('deb:', r.deb, ahora, piso);
     }
     // ✍️ EL WRITING CHALLENGE DE FFA TAMBIÉN PAGA TIENDA (`bot/writing.py`, Dlx 14/10/2026): una clave por fecha y
     // persona (`<temporada>:f<N>:<discord>`), entero y se REEMPLAZA, como el debut: releer el canal no paga dos veces
     if (r.wr && typeof r.wr === 'object') {
-      cambios += this.tiendaIgualar('wr:', r.wr, ahora);
+      cambios += this.tiendaIgualar('wr:', r.wr, ahora, piso);
     }
     // 🏆 LOS MES AWARDS TAMBIÉN PAGAN TIENDA (`bot/mes_awards.py`, Dlx 16/10/2026): una clave por mes, categoría y persona,
     // entero y se REEMPLAZA, como el Writing
     if (r.mes && typeof r.mes === 'object') {
-      cambios += this.tiendaIgualar('mes:', r.mes, ahora);
+      cambios += this.tiendaIgualar('mes:', r.mes, ahora, piso);
     }
     // 💰 LOS PREMIOS DE COMPETENCIAS (`bot/competencias.py`, Dlx 27/10/2026): ligas, Copa, Rapid y mini eventos. El libro
     // entero, y se REEMPLAZA, como los MES AWARDS
     if (r.comp && typeof r.comp === 'object') {
-      cambios += this.tiendaIgualar('comp:', r.comp, ahora);
+      cambios += this.tiendaIgualar('comp:', r.comp, ahora, piso);
     }
     // ⭐ quién jugó cada evento de los últimos días (`racha.gente_reciente()`): ENTERO, se reemplaza. Lo que sale es lo que
     // ya no se puede calificar (`calificar()`)
