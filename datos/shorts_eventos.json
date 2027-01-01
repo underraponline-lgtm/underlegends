@@ -1221,15 +1221,13 @@
   },
   "1588074020585349223": {
    "t": "2026-12-31T05:59",
-   "como": "pedido",
-   "run": 52915341178,
-   "res": "mal",
-   "listos": 0,
-   "causa": "frenados",
+   "como": "reintento",
+   "run": 53081702930,
    "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": true,
    "dia": "2026-12-30",
-   "rehacer": true
+   "avisado": true,
+   "causa": "frenados",
+   "run1": 52915341178
   },
   "1588098951754686494": {
    "t": "2026-12-31T07:38",
@@ -1262,7 +1260,9 @@
   "1588330552027643954": {
    "t": "2026-12-31T22:58",
    "como": "pedido",
-   "run": 53071999216
+   "run": 53071999216,
+   "res": "bien",
+   "listos": 2
   }
  },
  "partes": {
@@ -1296,7 +1296,7 @@
   }
  },
  "motor": {
-  "run": 53068612005,
-  "sha": "3de350c2ea1500430be865def1bdbdd23696a9a9"
+  "run": 53071999216,
+  "sha": "4807df9b9d1fe5d5dcfd7ec3c193dbf45165d3af"
  }
 }
