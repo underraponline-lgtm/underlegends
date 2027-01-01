@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2027-01-01T02:00:30Z",
+ "t": "2027-01-01T02:31:02Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -11386,11 +11386,11 @@
      "2026-11-12T22:32:02Z"
     ],
     [
-     "645308964141137952",
-     "Soul B el de los ojos canábicos",
+     "846870712950194196",
+     "EXTASIS",
      0,
      1,
-     "2026-11-02T04:33:51Z"
+     "2026-11-11T21:49:59Z"
     ]
    ],
    "avisos": [
@@ -17940,7 +17940,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   },
   "efs-efs-empire-series": {
@@ -17963,7 +17963,7 @@
     "K": 23,
     "FF": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": true
   },
   "efs-efs-tricolor": {
@@ -17988,7 +17988,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   },
   "efs-efs-andes": {
@@ -18013,7 +18013,7 @@
     "FF": 0,
     "G": 1
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   },
   "efs-efs-albiceleste": {
@@ -18038,7 +18038,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   },
   "efs-efs-norteamerica": {
@@ -18063,7 +18063,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   },
   "efs-efs-lights-on": {
@@ -18087,7 +18087,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-31T20:30:57Z",
+   "probado": "2027-01-01T02:31:02Z",
    "quieta": false
   }
  },
