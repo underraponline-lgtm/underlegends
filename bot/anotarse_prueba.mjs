@@ -19,6 +19,12 @@ ok(W.nombreLimpio(' Lil  Ana 🇦🇷 ').aka === 'Lil Ana' && ['x', 'yo', 'https
 const url = 'https://discord.com/channels/' + G + '/' + C_AN + '/1';
 ok(W.canalDe(url, META.inscribir.FFA, [{ id: C_AN, p: 'cat1' }]) === C_IN && W.canalDe(url, META.inscribir.FFA, []) === C_IN2 && W.canalDe(url, META.inscribir.DRA, []) === '' && W.canalDe(url, null, null) === '',
   'el canal de su categoría, si no el primero, y nunca el del anuncio');
+const L1 = [{ id: C_AN, p: 'cat1' }], V = (id, p) => ({ id, p, sv: 'X' });
+ok(W.canalDe(url, null, L1, [V(C_IN, 'cat1')]) === C_IN && W.canalDe(url, undefined, L1, [V(C_IN2, 'otra')]) === C_IN2, 'un servidor que no está en la lista a mano: el que encontró el vigía');
+ok(W.canalDe(url, [[C_IN2, 'cat1', 'x']], L1, [V(C_IN, 'cat1')]) === C_IN, 'el de la lista ya no existe: se usa el que hay');
+ok(W.canalDe(url, META.inscribir.FFA, L1, [V(C_IN2, 'otra'), V(C_IN, 'cat1')]) === C_IN && W.canalDe(url, [[C_IN, 'cat1', 'x']], L1, [V(C_IN2, 'cat1'), V(C_IN, 'cat1')]) === C_IN, 'con varios, el que dice la lista');
+ok(W.canalDe(url, null, L1, [V(C_IN, 'cat1'), V(C_IN2, 'cat1')]) === '' && W.canalDe(url, null, L1, [V(C_IN, 'a'), V(C_IN2, 'b')]) === '' && W.canalDe(url, null, L1, [V(C_AN, 'cat1')]) === '',
+  'varios y nadie dijo cuál: no se adivina, y el del anuncio nunca');
 const x1 = [{ texto: 'INSCRIPCIONES ABIERTAS' }, { texto: 'Ana 🇦🇷' }, { texto: '¿ya cerradas las inscripciones?' }];
 ok(!W.cerradas(x1) && W.cerradas([...x1, { texto: 'INSCRIPCIONES CERRADAS' }]) && !W.cerradas([{ texto: 'inscripciones cerradas' }, { texto: 'se abren inscripciones' }]), 'cerradas: lo último que se dijo, y una pregunta no cierra');
 
@@ -76,6 +82,26 @@ else {
   o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('5', ?, '', 'FFA', ?, 'bea', ?, 1, 'Bea 🇨🇱')", C_IN, BEA, Date.now());
   const r3 = await a(BEA, EV1);
   ok(r3.ya === 1 && !r3.web && !dc.length, 'si ya te anotaste en Discord, no te pone otra vez', r3);
+  // 🕐 un anuncio sin hora: se puede, hasta tres horas después de publicado (4 de los 6 eventos del 31/12 a la noche)
+  const EV7 = sf(Date.now() - 2 * H1 + 17), EV8 = sf(Date.now() - 4 * H1); poner(EV7, 'FFA', null); poner(EV8, 'FFA', null);
+  const r7 = await a(ANA, EV7), p7 = dc.filter((x) => x[0] === 'POST').length;
+  ok(r7.ok && r7.ini === null && p7 === 1 && (await a(ANA, EV8)).error === 'empezo', 'sin hora en el anuncio también se anota, y a las tres horas ya no', [r7, dc]);
+  o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('8', ?, '', 'FFA', '700000000000000012', 'leo', ?, 1, 'Leo 🇵🇪')", C_IN, Date.now());
+  o.sql.exec('UPDATE avisos SET estado = 2 WHERE id = ?', EV1);
+  const r8 = await a('700000000000000012', EV7, { aka: 'Leo', cc: 'pe' });
+  ok(r8.ya === 1 && !r8.web, 'y si ya lo escribiste en Discord, tampoco te pone dos veces', r8);
+  o.sql.exec('UPDATE avisos SET estado = 1 WHERE id = ?', EV1); o.sql.exec("DELETE FROM inscritos WHERE id = '8' OR ev = ?", EV7); o.sql.exec('DELETE FROM avisos WHERE id IN (?, ?)', EV7, EV8); o.sql.exec('DELETE FROM anot_web WHERE ev = ?', EV7);
+  if (o.rutaOlvidar) o.rutaOlvidar('insc:FFA'); dc.length = 0;
+  // 🔴 un servidor que no está en `meta.inscribir` y sí tiene su canal (EFS, MOB, WOF…)
+  const EV9 = sf(Date.now() - 2 * H1 + 13); poner(EV9, 'EFS', Date.now() + H1);
+  ok((await a(ANA, EV9)).error === 'sin_canal', 'sin canal conocido, lleva al anuncio');
+  o.guardar('canales', { lista: [{ id: C_AN, p: 'cat1' }], inscripciones: [{ id: C_IN2, sv: 'WOF', p: 'cat1' }, { id: '810000000000000009', sv: 'EFS', p: 'cat1' }] });
+  const r9 = await a(ANA, EV9);
+  ok(r9.ok && dc.find((x) => x[0] === 'POST')[1] === '/channels/810000000000000009/messages', 'y con el que encontró el vigía, lo anota ahí', [r9, dc]);
+  const cl = Object.fromEntries((o.clicsBuf && [...o.clicsBuf.values()][0]) || []);
+  ok(cl['anotarse:quedó en la lista'] >= 1 && cl['anotarse:no, sin canal'] >= 1 && !JSON.stringify(cl).includes(ANA) && W.cuenta('/anotarse-ver', { ok: true }) === '' && A.claveClic('anotarse:no, sin canal'),
+    'y se cuenta en qué terminó cada intento, sin decir de quién', cl);
+  await W.bajar(o, { quien: ANA, ev: EV9 }); o.sql.exec('DELETE FROM anot_web WHERE ev = ?', EV9); o.guardar('canales', { lista: [{ id: C_AN, p: 'cat1' }] }); dc.length = 0;
   ok((await a(ANA, EV2)).error === 'sin_canal' && (await a(ANA, EV3)).error === 'empezo' && (await a(ANA, '123456789012345678')).error === 'no_existe' && (await a(ANA, EV1 + '9')).error && !dc.length, 'sin canal, ya empezado o que no existe: dice cuál');
   const CIRO = '700000000000000003';
   ok((await a(CIRO, EV1, { lista: false, aka: 'https://x.y' })).error === 'nombre' && (await a(CIRO, EV1, { lista: false, cc: '' })).error === 'pais' && !dc.length, 'quien no está en la Lista: un nombre de verdad y su país');

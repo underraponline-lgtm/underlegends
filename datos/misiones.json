@@ -31508,7 +31508,7 @@
      0
     ],
     "Ariaxer": [
-     1,
+     0,
      1,
      4,
      0,
@@ -31522,7 +31522,7 @@
      0
     ],
     "Bloody": [
-     1,
+     0,
      0,
      4,
      0,
@@ -31585,7 +31585,7 @@
      0
     ],
     "Crk": [
-     1,
+     0,
      2,
      2,
      1,
@@ -31613,7 +31613,7 @@
      0
     ],
     "DarnBless": [
-     1,
+     0,
      0,
      4,
      0,
@@ -31661,6 +31661,13 @@
      0,
      0
     ],
+    "ERIC KARMA .🇵🇪": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Efimero": [
      0,
      0,
@@ -31690,7 +31697,7 @@
      0
     ],
     "Eric": [
-     1,
+     0,
      0,
      8,
      0,
@@ -31816,7 +31823,7 @@
      0
     ],
     "Juasmio": [
-     1,
+     0,
      2,
      1,
      0,
@@ -31830,14 +31837,14 @@
      0
     ],
     "Jult": [
-     1,
+     0,
      1,
      4,
      0,
      0
     ],
     "Karma": [
-     1,
+     0,
      0,
      16,
      0,
@@ -31900,7 +31907,7 @@
      0
     ],
     "Lil supadrastro 🇨🇴": [
-     1,
+     0,
      0,
      16,
      0,
@@ -31935,7 +31942,7 @@
      0
     ],
     "MCO": [
-     1,
+     0,
      2,
      4,
      0,
@@ -32040,7 +32047,7 @@
      0
     ],
     "Neo": [
-     1,
+     0,
      1,
      4,
      0,
@@ -32096,7 +32103,7 @@
      0
     ],
     "Over": [
-     1,
+     0,
      4,
      1,
      1,
@@ -32145,7 +32152,7 @@
      0
     ],
     "Prosu": [
-     1,
+     0,
      1,
      4,
      0,
@@ -32250,14 +32257,14 @@
      0
     ],
     "Six": [
-     1,
+     0,
      0,
      16,
      0,
      0
     ],
     "Snow": [
-     1,
+     0,
      0,
      8,
      0,
@@ -32362,7 +32369,7 @@
      0
     ],
     "Zafeyn": [
-     1,
+     0,
      3,
      1,
      1,
@@ -32397,14 +32404,14 @@
      0
     ],
     "nueve7": [
-     1,
+     0,
      0,
      16,
      0,
      0
     ],
     "romeo": [
-     1,
+     0,
      1,
      8,
      0,
@@ -32413,45 +32420,33 @@
    },
    "pts": {
     "Adriagner": 1000,
-    "Ariaxer": 300,
-    "Bloody": 300,
     "CJ": 1000,
     "Colesito": 600,
-    "Crk": 1100,
+    "Crk": 800,
     "Céim": 1000,
-    "DarnBless": 900,
+    "DarnBless": 600,
     "Dynoco": 2400,
-    "Eric": 300,
     "Fin": 1800,
     "ForceGP": 1000,
     "Guess": 1000,
     "JOACO 🇨🇱": 1000,
-    "Juasmio": 1300,
+    "Juasmio": 1000,
     "Julda": 600,
-    "Jult": 300,
-    "Karma": 300,
     "LAST": 1000,
-    "Lil supadrastro 🇨🇴": 300,
-    "MCO": 900,
+    "MCO": 600,
     "MaYeuTyK": 600,
-    "Neo": 300,
     "OG": 1600,
     "Oasis": 600,
-    "Over": 4300,
+    "Over": 3000,
     "PRAISERIZA": 1000,
     "Panchok": 2200,
     "Player": 1600,
-    "Prosu": 300,
-    "Six": 300,
-    "Snow": 300,
     "Soulb": 1000,
     "Thaniel": 1600,
     "TøKīØ🦠🧠": 1000,
     "Walker": 1000,
-    "Zafeyn": 3700,
-    "Zanti": 1600,
-    "nueve7": 300,
-    "romeo": 300
+    "Zafeyn": 2400,
+    "Zanti": 1600
    }
   },
   "2026-12-21": {
@@ -32591,12 +32586,6 @@
       "CH"
      ]
     },
-    "Eric": {
-     "d": [],
-     "s": [
-      "FFA"
-     ]
-    },
     "Fin": {
      "d": [
       4
@@ -32685,15 +32674,6 @@
     "Jult": {
      "d": [],
      "s": [
-      "FFA"
-     ]
-    },
-    "Karma": {
-     "d": [
-      4
-     ],
-     "s": [
-      "CH",
       "FFA"
      ]
     },
@@ -33164,7 +33144,7 @@
      0
     ],
     "BDF": [
-     "Karma",
+     "Global Hustler",
      "escena",
      null,
      0
@@ -33450,6 +33430,12 @@
      null,
      0
     ],
+    "ERIC KARMA .🇵🇪": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
     "Eber": [
      "Global Hustler",
      "escena",
@@ -33492,7 +33478,7 @@
      0
     ],
     "Eric": [
-     "Karma",
+     "Sosa",
      "escena",
      null,
      0
@@ -33515,7 +33501,7 @@
      0
     ],
     "FIYU1212": [
-     "Karma",
+     "Global Hustler",
      "escena",
      null,
      0
@@ -33561,14 +33547,9 @@
      0
     ],
     "Garxzii": [
-     "Vandu",
-     "revancha",
-     [
-      595,
-      "FFA",
-      "09/11",
-      "octavos"
-     ],
+     "Meta",
+     "escena",
+     null,
      0
     ],
     "Garzxi 🇲🇽": [
@@ -34054,7 +34035,7 @@
      0
     ],
     "MetriOdin": [
-     "Eric",
+     "Sosa",
      "escena",
      null,
      0
@@ -34111,7 +34092,7 @@
      0
     ],
     "Mr Ballin🇺🇾": [
-     "Eric",
+     "Sosa",
      "escena",
      null,
      0
@@ -34269,7 +34250,7 @@
      0
     ],
     "PUNTOIKOMA": [
-     "Karma",
+     "Global Hustler",
      "escena",
      null,
      0
@@ -34825,7 +34806,7 @@
      0
     ],
     "nueve7": [
-     "Eric",
+     "Jult",
      "escena",
      null,
      0
@@ -35087,6 +35068,13 @@
      0,
      0
     ],
+    "ERIC KARMA .🇵🇪": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Eclipsito": [
      0,
      1,
@@ -35104,13 +35092,6 @@
     "Erian": [
      0,
      2,
-     0,
-     0,
-     0
-    ],
-    "Eric": [
-     0,
-     1,
      0,
      0,
      0
@@ -35242,13 +35223,6 @@
      0
     ],
     "Kalu": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
-    "Karma": [
      0,
      1,
      0,
@@ -36043,6 +36017,12 @@
       "ACAD"
      ]
     },
+    "ERIC KARMA .🇵🇪": {
+     "d": [],
+     "s": [
+      "FFA"
+     ]
+    },
     "Efimero": {
      "d": [
       2,
@@ -36051,14 +36031,6 @@
      "s": [
       "KUR",
       "WOF"
-     ]
-    },
-    "Eric": {
-     "d": [
-      5
-     ],
-     "s": [
-      "FFA"
      ]
     },
     "Fin": {
@@ -36143,15 +36115,6 @@
      "s": [
       "KUR",
       "WOF"
-     ]
-    },
-    "Karma": {
-     "d": [
-      4
-     ],
-     "s": [
-      "FFA",
-      "CH"
      ]
     },
     "Keider": {
@@ -36532,12 +36495,6 @@
      "s": [
       "FFA"
      ]
-    },
-    "romeo": {
-     "d": [],
-     "s": [
-      "FFA"
-     ]
     }
    },
    "presas": {
@@ -36647,7 +36604,7 @@
      0
     ],
     "BDF": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -36670,7 +36627,7 @@
      0
     ],
     "Benshi": [
-     "Eric",
+     "ERIC KARMA .🇵🇪",
      "escena",
      null,
      0
@@ -36687,7 +36644,7 @@
      0
     ],
     "Bohemio": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -36869,6 +36826,12 @@
      ],
      0
     ],
+    "ERIC KARMA .🇵🇪": [
+     "Brix",
+     "escena",
+     null,
+     0
+    ],
     "Eclipsito": [
      "Jobaking",
      "escena",
@@ -36888,7 +36851,7 @@
      0
     ],
     "Elinge_TIMP": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -36911,7 +36874,7 @@
      0
     ],
     "Eric": [
-     "Brix",
+     "MetriOdin",
      "escena",
      null,
      0
@@ -36950,7 +36913,7 @@
      0
     ],
     "FIYU1212": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -37158,7 +37121,7 @@
      0
     ],
     "Karma": [
-     "romeo",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -37272,7 +37235,7 @@
      0
     ],
     "Lil supadrastro 🇨🇴": [
-     "Eric",
+     "ERIC KARMA .🇵🇪",
      "escena",
      null,
      0
@@ -37479,7 +37442,7 @@
      0
     ],
     "Mr Ballin🇺🇾": [
-     "Eric",
+     "MetriOdin",
      "escena",
      null,
      0
@@ -37609,7 +37572,7 @@
      0
     ],
     "PUNTOIKOMA": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -38606,13 +38569,6 @@
      0,
      0
     ],
-    "Zeta": [
-     0,
-     0,
-     4,
-     0,
-     0
-    ],
     "Ztiven": [
      0,
      1,
@@ -38768,7 +38724,7 @@
   "Anderbarra": 300,
   "Andres": 5400,
   "Andy": 600,
-  "Ariaxer": 2400,
+  "Ariaxer": 2100,
   "Aritmetico": 300,
   "Artezzy": 600,
   "Asika": 1600,
@@ -38790,7 +38746,7 @@
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
-  "Bloody": 7700,
+  "Bloody": 7400,
   "Blue": 300,
   "Blurryface": 1000,
   "Bocto": 300,
@@ -38815,7 +38771,7 @@
   "Corvo": 2000,
   "Craxero 🇲🇽": 600,
   "CrisZJ": 5700,
-  "Crk": 5200,
+  "Crk": 4900,
   "Cronox": 5700,
   "Céim": 1600,
   "DANCOLL": 1000,
@@ -38829,7 +38785,7 @@
   "DO-C": 600,
   "Dantemx": 600,
   "DarkoMC": 900,
-  "DarnBless": 5200,
+  "DarnBless": 4900,
   "David": 300,
   "Dcet": 600,
   "Deko": 900,
@@ -38864,7 +38820,6 @@
   "Enkil": 300,
   "Eremita 🇦🇷": 300,
   "Erian": 13500,
-  "Eric": 300,
   "Erik": 2200,
   "Erizo": 300,
   "Evangeline": 2700,
@@ -38934,11 +38889,11 @@
   "Joshema": 300,
   "Joven shenlong": 300,
   "Juanpa": 600,
-  "Juasmio": 3200,
+  "Juasmio": 2900,
   "Julda": 4100,
   "Julix": 900,
   "Julix🇧🇴": 1000,
-  "Jult": 900,
+  "Jult": 600,
   "Jupiter": 2500,
   "KEIDERREALIDADALTERADA🇧🇴": 600,
   "KIRITO": 300,
@@ -38946,7 +38901,6 @@
   "KZAONE": 300,
   "KairoX": 300,
   "Kaizz": 1500,
-  "Karma": 300,
   "Karumailafmasha🇹🇼": 300,
   "Keider": 6200,
   "Keozz": 1000,
@@ -38983,7 +38937,6 @@
   "Leyenda": 1500,
   "Liam": 300,
   "Liberia": 8000,
-  "Lil supadrastro 🇨🇴": 300,
   "Lilñaño": 3000,
   "LitKunai": 900,
   "Lizeninn": 10900,
@@ -38998,7 +38951,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 6300,
-  "MCO": 18500,
+  "MCO": 18200,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -39048,7 +39001,7 @@
   "NYCO": 300,
   "NZ": 1000,
   "Nemi": 600,
-  "Neo": 4400,
+  "Neo": 4100,
   "Nerick": 600,
   "NewCharacter🇦🇷": 300,
   "Nickinicolebana 🇦🇷": 300,
@@ -39066,7 +39019,7 @@
   "ORIGI 🇦🇷": 900,
   "Oasis": 18400,
   "Ortiz": 600,
-  "Over": 15900,
+  "Over": 14600,
   "PIERR🇵🇪": 300,
   "PRAISERIZA": 10000,
   "PROMETHEUS BIB 🇨🇴": 300,
@@ -39083,7 +39036,7 @@
   "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,
-  "Prosu": 9200,
+  "Prosu": 8900,
   "Provenza": 7500,
   "Pulido": 300,
   "Puppy": 1000,
@@ -39133,9 +39086,9 @@
   "Senticide": 900,
   "Shadow": 1500,
   "Sin Limites": 5200,
-  "Six": 10500,
+  "Six": 10200,
   "Skala": 300,
-  "Snow": 8600,
+  "Snow": 8300,
   "Soneto": 300,
   "Sosa": 600,
   "Soulb": 10000,
@@ -39188,7 +39141,7 @@
   "Yeyox": 1200,
   "Yor": 1200,
   "Yunque la Ataraxia": 300,
-  "Zafeyn": 5300,
+  "Zafeyn": 4000,
   "Zaik": 900,
   "Zanti": 1600,
   "Zaza": 300,
@@ -39233,7 +39186,6 @@
   "mityar": 300,
   "nebu": 300,
   "nemmii_as": 1200,
-  "nueve7": 300,
   "odiceo": 600,
   "ojo": 300,
   "oriuz": 1200,
@@ -39245,7 +39197,7 @@
   "replisan": 300,
   "roda mc 🇵🇦": 1000,
   "rodrilp": 1500,
-  "romeo": 1800,
+  "romeo": 1500,
   "setesfifi": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,

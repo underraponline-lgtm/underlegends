@@ -13415,7 +13415,11 @@ export class Avisos {
       if (ruta.startsWith('/panelx-')) { const rp = PX.rutaObjeto(this, ruta, d || {}, socioPuede); if (rp) return json(rp); }
       if (ruta.startsWith('/extras-')) { const rx = await EX.rutaObjeto(this, ruta, d || {}); if (rx) return json(rx); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
-      if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
+      if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {});
+        // 📊 en qué terminó cada intento, sin nombres y con los toques de la página: el 30 y 31/12 cuatro personas tocaron «Anotarme», no
+        // quedó ninguna y no había dónde ver por qué
+        const q = ra && AW.cuenta(ruta, ra); if (q && !FUERA_DE_NUMEROS.has(String(d && d.quien))) this.clics({ c: { [q]: 1 } });
+        if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
       if (ruta === '/probador') return json(PB.responder(this, d));
       if (ruta === '/dueno-probadores') return json(PB.dueno(this, d, Date.now(), DUENO));

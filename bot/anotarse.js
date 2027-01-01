@@ -18,6 +18,9 @@ export const APP = '1550026808404217926';
 export const DIA_MAX = 6;
 //: hasta cuándo se puede después de la hora del evento: a esa hora todavía están armando la llave
 export const TARDE_MS = 10 * 60000;
+//: 🕐 y un anuncio que no dice la hora («inicia al llenarse»), hasta tres horas después de publicado: lo mismo que la página lo muestra
+//: como próximo (`sinHora` de `hacerEstado()`, web/src/nueva/paginas/eventos_util.jsx). Antes contestaba «ese evento ya no está»
+export const SIN_HORA_MS = 3 * 3600000;
 const QUIEN = /^[0-9]{15,22}$/, EV = /^[0-9]{15,22}$/;
 const DC = 'https://discord.com/api/v10', UA = 'DiscordBot (https://underlegends.pages.dev, 1)', DIA_MS = 86400000;
 const todos = (o, q, ...p) => o.sql.exec(q, ...p).toArray();
@@ -78,13 +81,21 @@ export function nombreLimpio(t) {
 /**
  * El canal donde se anota ese evento, o ''. La misma regla que «Inscríbete ya» (`invitacionPara()` de bot/avisos.js): el de la misma
  * categoría que el anuncio; si no, el primero del servidor. Nunca el del propio anuncio. `ops`: `[[canal, categoría, código]]`. Pura.
+ *
+ * 🔴 `vivos`: los canales de inscripciones que el vigía encuentra hoy (`canales.inscripciones`: `{id, sv, p}`). `ops` se llena a mano
+ * (`bot/invitaciones.py`) y le faltaban siete servidores con canal propio, y guardaba uno borrado de FDS: en 15 de 33 eventos de dos
+ * semanas el botón no anotaba a nadie (31/12/2026). Uno de `ops` que ya no está no se usa, y el que falta sale de `vivos`. Si hay
+ * varios y `ops` no dice cuál, no se adivina: contesta '' y la página lleva al anuncio.
  */
-export function canalDe(url, ops, lista) {
+export function canalDe(url, ops, lista, vivos) {
   const cid = (/\/channels\/\d+\/(\d+)/.exec(String(url || '')) || [])[1] || '';
   const p = String(((lista || []).find((x) => String(x.id) === cid) || {}).p || '');
   const xs = (ops || []).filter((x) => x && EV.test(String(x[0])) && String(x[0]) !== cid);
-  const o = xs.find((x) => p && String(x[1]) === p) || xs[0];
-  return o ? String(o[0]) : '';
+  const vs = (vivos || []).filter((x) => x && EV.test(String(x.id)) && String(x.id) !== cid);
+  if (!vs.length) { const o = xs.find((x) => p && String(x[1]) === p) || xs[0]; return o ? String(o[0]) : ''; }
+  const cerca = p ? vs.filter((x) => String(x.p || '') === p) : [], de = cerca.length ? cerca : vs;
+  const o = xs.find((x) => de.some((v) => String(v.id) === String(x[0])));
+  return o ? String(o[0]) : de.length === 1 ? String(de[0].id) : '';
 }
 
 /** Lo que dice un mensaje de las inscripciones: `true` cerradas, `false` abiertas, null si no habla de eso. Una pregunta no dice nada. Pura. */
@@ -120,8 +131,10 @@ const evento = (o, id) => {
   const r = EV.test(String(id || '')) ? una(o, 'SELECT id, estado, cuerpo FROM avisos WHERE id = ?', String(id)) : null;
   let c = null;
   try { c = r && Number(r.estado) !== 2 ? JSON.parse(r.cuerpo) : null; } catch (e) { c = null; }
-  if (!c || c.tipo !== 'evento' || c.ini == null || !c.sv || una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', String(id))) return null;
-  return { id: String(id), sv: String(c.sv), ini: Number(c.ini), url: String(c.url || ''), n: String(c.t || ''), g: (/\/channels\/(\d+)\//.exec(String(c.url || '')) || [])[1] || '' };
+  if (!c || c.tipo !== 'evento' || !c.sv || una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', String(id))) return null;
+  const ini = c.ini == null ? null : Number(c.ini), pub = Number(BigInt(String(id)) >> 22n) + 1420070400000;
+  // `fin`: hasta cuándo se puede
+  return { id: String(id), sv: String(c.sv), ini, fin: ini == null ? pub + SIN_HORA_MS : ini + TARDE_MS, url: String(c.url || ''), n: String(c.t || ''), g: (/\/channels\/(\d+)\//.exec(String(c.url || '')) || [])[1] || '' };
 };
 const pedirDc = (o, ruta, metodo = 'GET', cuerpo) => fetch(DC + ruta, { method: metodo, body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': UA, 'Content-Type': 'application/json' } });
@@ -140,7 +153,7 @@ export async function anotar(o, d, ahora = Date.now()) {
   const e = evento(o, d.ev);
   if (!e) return { error: 'no_existe' };
   if (st.no.includes(e.sv)) return { error: 'sin_canal', url: e.url };
-  if (ahora > e.ini + TARDE_MS) return { error: 'empezo', url: e.url };
+  if (ahora > e.fin) return { error: 'empezo', url: e.url };
   if (o.esBaja && o.esBaja(quien)) return { error: 'baja' };
   const callado = silenciado(o, quien, ahora);
   if (callado) return { error: 'silenciado', hasta: callado };
@@ -148,7 +161,7 @@ export async function anotar(o, d, ahora = Date.now()) {
   if (lim.error || !lim.aka) return { error: 'nombre' };
   if (!bandera(cc)) return { error: 'pais' };
   const meta = JSON.parse((await o.env.KV.get('meta')) || '{}') || {};
-  const canal = canalDe(e.url, (meta.inscribir || {})[e.sv], (o.leer('canales') || {}).lista);
+  const C = o.leer('canales') || {}, canal = canalDe(e.url, (meta.inscribir || {})[e.sv], C.lista, (C.inscripciones || []).filter((x) => x && x.sv === e.sv));
   if (!canal || !e.g) return { error: 'sin_canal', url: e.url };
   const pub = Number(BigInt(e.id) >> 22n) + 1420070400000;
   const dichas = todos(o, "SELECT texto, autor_id FROM inscritos WHERE canal = ? AND pub >= ? AND texto LIKE '%nscrip%' ORDER BY pub", canal, pub).filter((x) => diceCierre(x.texto) !== null);
@@ -200,7 +213,7 @@ export async function anotar(o, d, ahora = Date.now()) {
 /** ¿Ya lo escribiste tú en Discord, para ESE evento? Hablar en el canal no es anotarse, y quien anotó a otros todavía puede anotarse. */
 function escrita(o, e, quien, aka, pub, ahora) {
   if (!o.anotadosEn) return false;
-  const l = o.anotadosEn({ id: e.id, sv: e.sv, ini: e.ini, pub, ids: [e.id] }, ahora).filter((y) => y.autor === quien);
+  const l = o.anotadosEn({ id: e.id, sv: e.sv, ini: e.ini == null ? e.fin : e.ini, pub, ids: [e.id] }, ahora).filter((y) => y.autor === quien);
   const n = String(aka || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   return l.length === 1 || l.some((y) => y.n === n);
 }
@@ -218,6 +231,11 @@ export async function bajar(o, d) {
   return { ok: true, ev };
 }
 
+/** 📊 En qué terminó un intento, para contarlo: «anotarse:quedó en la lista», «anotarse:no, sin_canal». De quién, nunca. Pura. */
+export function cuenta(ruta, r) {
+  if (ruta !== '/anotarse-anotar' || !r) return '';
+  return 'anotarse:' + (r.error ? 'no, ' + String(r.error).replace(/_/g, ' ').slice(0, 30) : r.ya ? 'ya estaba' : 'quedó en la lista');
+}
 export async function rutaObjeto(o, ruta, d) {
   if (ruta === '/anotarse-anotar') return anotar(o, d);
   if (ruta === '/anotarse-bajar') return bajar(o, d);

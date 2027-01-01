@@ -1353,13 +1353,6 @@
 "rg": "",
 "c": []
 },
-"zeta": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "eliot": {
 "rg": "",
 "c": []
@@ -1447,6 +1440,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"zeta": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]

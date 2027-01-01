@@ -184,13 +184,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "9907861895f9141d",
+   "firma": "fe5cf9d710a787da",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-31T06:34:31Z",
+   "t": "2027-01-01T01:05:43Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "62e107933f628053",
+ "info_h": "6587653417f550b7",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -896,5 +896,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-01T00:08:16Z"
+ "t": "2027-01-01T01:05:44Z"
 }
