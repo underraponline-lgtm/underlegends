@@ -124,7 +124,16 @@ export default function Awards({ liga }) {
   const [svG, setSvG] = useState('');
   const [luz, setLuz] = useState('');
   const [otras, setOtras] = useState(false);
+  // 🏟️ «Tu servidor» (Tu cuenta) también vota, aunque ahí no haya competido: la boleta se abre en el suyo y no en el primero de la lista
+  const [, setMs] = useState(0);
+  useEffect(() => {
+    const f = () => setMs((n) => n + 1);
+    W.addEventListener('lg:cuentaest', f);
+    if (W.DC && W.pedirMiServidor) W.pedirMiServidor();
+    return () => W.removeEventListener('lg:cuentaest', f);
+  }, []);
   if (!S) return <Espera />;
+  const mios = [W.MISV && W.MISV.sv, liga.yo && liga.yo.sv].filter(Boolean);
   const ab = S.abierto && (svsDe(S, S.abierto).length || catsDe(S, S.abierto, LIGA).length) ? S.abierto : null;
   const viv = !ab && S.vivo ? S.vivo : null;
   const hist = S.hist || [];
@@ -138,7 +147,7 @@ export default function Awards({ liga }) {
 
   // ── la boleta del mes: por servidor (el tuyo primero) y la de toda la Liga ──
   const svsB = ab ? svsDe(S, ab).concat(catsDe(S, ab, LIGA).length ? [LIGA] : []) : [];
-  const miSv = liga.yo && liga.yo.sv && svsB.includes(liga.yo.sv) ? liga.yo.sv : '';
+  const miSv = mios.find((s) => svsB.includes(s)) || '';
   const sb = svsB.includes(svB) ? svB : miSv || svsB[0] || '';
   const vB = ab && sb && sb !== LIGA ? votosSv(enc, S, sb) : null;
   const encIdB = (c) => (ab && ab.votando ? 'mes:' + ab.mes + ':' + (sb === LIGA ? '' : sb + ':') + c : '');
@@ -146,7 +155,7 @@ export default function Awards({ liga }) {
   // ── los ganadores: mes y servidor ──
   const mg = hist.find((m) => m.mes === mesG) || hist[0] || null;
   const svsG = mg ? svsDe(S, mg) : [];
-  const sg = svsG.includes(svG) ? svG : (liga.yo && svsG.includes(liga.yo.sv) ? liga.yo.sv : svsG[0] || '');
+  const sg = svsG.includes(svG) ? svG : mios.find((s) => svsG.includes(s)) || svsG[0] || '';
   const ganaL = (m) => catsDe(S, m, LIGA).filter(([c]) => xDe(m, LIGA, c).gana);
   // los premios de toda la Liga: los del mes elegido; si ese mes no tuvo, los del último que sí
   const ml = mg && ganaL(mg).length ? mg : hist.find((m) => ganaL(m).length) || null;
