@@ -832,6 +832,10 @@ const ok = (cond, que, det) => {
     ok(!A.clavesEvento('RAP SIN GROSERIAS', t1 + 40 * 60000).buscar.includes(c1.guardar)
       && !A.clavesEvento('RAP SIN GROSERIAS 2', t1).buscar.includes(c1.guardar),
       'pero el mismo nombre 40 min después, u otro nombre, es otro evento');
+    // 🔴 31/12/2026: el `LIKE` con un nombre de más de 50 bytes tumbaba el vigía. Se busca por rango
+    const la = (x) => x >= sin.prefijo && x < sin.hasta, otra = A.clavesEvento('RAP SIN GROSERIAS 2', null).guardar;
+    ok(la(c1.guardar) && la(sin.guardar) && !la(otra) && !la(A.clavesEvento('RAP SIN GROSERIA', t1).guardar),
+      'sin hora, el rango encuentra el mismo nombre con cualquier hora, y ningún otro');
   }
   ok(A.modalidadRed('1 VS 1') === '1 vs 1' && A.modalidadRed('1V1') === '1 vs 1' && A.modalidadRed('1vs1') === '1 vs 1'
     && A.modalidadRed('2v2') === '2 vs 2' && A.modalidadRed('MULTIVERSE') === 'Multiverse' && A.modalidadRed('') === '',
@@ -1240,6 +1244,8 @@ const ok = (cond, que, det) => {
       exec(q, ...ps) {
         const t = String(q).trim();
         if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [] }; }
+        // el mismo tope que la base del objeto: acá no existe, y por eso nadie lo vio hasta que pasó de verdad (31/12/2026)
+        if (/LIKE \?/.test(t) && ps.some((x) => /%/.test(x) && Buffer.byteLength(String(x)) > 50)) throw new Error('LIKE or GLOB pattern too complex: SQLITE_ERROR');
         const st = db.prepare(t);
         if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows }; }
         st.run(...ps);
@@ -1257,6 +1263,23 @@ const ok = (cond, que, det) => {
     // apuesta («Apuestas abiertas», sus botones `ap:`) se anota en `apuestasVistas` y no en `pedidos`. La apuesta tiene su propia prueba
     const SIN_AP = {};
     o.guardar('ajustes_dueno', SIN_AP);
+    // 🔴 el anuncio de FFA del 31/12/2026 que tumbó el vigía 20 minutos: nombre larguísimo y sin hora. Y un mensaje que falla no corta a los demás
+    {
+      const hoy = Date.now(), cn = { id: '555000000000000077', g: '111', sv: 'FFA', svn: 'FFA', nombre: 'eventos' }, mal = [];
+      const de = (id, nombre, min) => ({ id, type: 0, timestamp: new Date(hoy - min * 60000).toISOString(), author: { id: '222000000000000009', username: 'x' },
+        content: `**${nombre}**\n\n**Modalidad:** 1V1\n**Cupos:** 8\n**Horario:** cuando haya equipos pares\n**Premios:** aura`, attachments: [], embeds: [] });
+      const LARGO = 'LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL MUNDO V1';
+      const real = o.anotar;
+      o.anotar = function (m, c, a) { if (m.id === '900000000000000002') throw new Error('roto'); return real.call(this, m, c, a); };
+      const n = o.anotarTodos([de('900000000000000001', LARGO, 1), de('900000000000000002', 'ESTE FALLA', 1), de('900000000000000003', 'COPA CORTA', 1),
+        de('900000000000000004', LARGO, 0)], cn, hoy, mal);
+      delete o.anotar;
+      const est = (id) => (o.sql.exec('SELECT estado FROM avisos WHERE id = ?', id).toArray()[0] || {}).estado;
+      ok(n === 2 && est('900000000000000001') !== 2 && est('900000000000000003') !== 2, 'un nombre de 58 bytes sin hora se avisa, y el que sigue también (' + n + ')');
+      ok(est('900000000000000004') === 2, 'y el mismo nombre publicado otra vez no avisa dos veces');
+      ok(mal.length === 1 && /900000000000000002.*roto/.test(mal[0]), 'un mensaje que falla queda anotado y no corta la vuelta');
+      for (const t of ['avisos', 'claves', 'repetidos', 'posts']) o.sql.exec('DELETE FROM ' + t);
+    }
     const antesF = globalThis.fetch;
     const pedidos = [], apuestasVistas = [];
     globalThis.fetch = async (u, op = {}) => {

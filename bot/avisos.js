@@ -3928,12 +3928,13 @@ function diaDe(texto) {
  * ⚠️ SE BUSCAN TAMBIÉN LAS DOS DE AL LADO, y la de sin hora (Dlx, 12/11/2026: «arregla también lo de la campana»,
  * después de que FDS anunciara «RAP SIN GROSERIAS» dos veces en 37 segundos). Redondear deja un borde: 6:44:50 y 6:45:20
  * caen en tramos distintos y eran dos avisos. Y un anuncio sin hora no se cruzaba con el mismo con hora. Sin hora,
- * busca el nombre con cualquier hora (`prefijo`)
+ * busca el nombre con cualquier hora: todo lo que empieza con `prefijo`, o sea de `prefijo` a `hasta` (`}` es la letra que sigue a `|`)
+ * 🔴 NUNCA CON `LIKE` (31/12/2026): la base del objeto no acepta patrones de más de 50 bytes, y un nombre largo sin hora tumbaba el vigía
  */
 export function clavesEvento(nombre, ini) {
   // (sin tildes: «GROSERÍAS» y «GROSERIAS» son el mismo nombre)
   const n = String(nombre || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-  if (ini == null) return { guardar: n + '|', buscar: [], prefijo: n + '|' };
+  if (ini == null) return { guardar: n + '|', buscar: [], prefijo: n + '|', hasta: n + '}' };
   const b = Math.round(ini / (10 * MIN));
   return { guardar: n + '|' + b, buscar: [n + '|' + (b - 1), n + '|' + b, n + '|' + (b + 1), n + '|'], prefijo: null };
 }
@@ -14208,7 +14209,7 @@ export class Avisos {
       if (estado === 403) { sinLeer.push(c); continue; }
       if (!msgs) { errores.push(`${c.sv} ${c.nombre}: ${estado || 'sin red'}`); continue; }
       leidos += msgs.length;
-      for (const m of msgs) if (this.anotar(m, c, ahora)) nuevos++;
+      nuevos += this.anotarTodos(msgs, c, ahora, errores);
       // ⏰ y si el organizador puso la hora por su cuenta, con lo que ya se leyó. Nunca frena
       try {
         const sin = HR.abiertas(this).filter((f) => f.estado < 2 && f.canal === String(c.id));
@@ -16925,6 +16926,19 @@ export class Avisos {
     return hubo;
   }
 
+  /**
+   * Los mensajes de un canal, uno por uno: cuántos eran nuevos.
+   * 🔴 UNO QUE FALLA NO SE LLEVA A LOS DEMÁS (31/12/2026): un anuncio de FFA con el nombre larguísimo cortaba acá la vuelta entera, y
+   * durante 20 minutos ningún servidor tuvo avisos, llaves en vivo ni turnos. Queda en `errores`: el vigía sale en rojo y se ve cuál
+   */
+  anotarTodos(msgs, c, ahora, errores) {
+    let n = 0;
+    for (const m of msgs) {
+      try { if (this.anotar(m, c, ahora)) n++; } catch (e) { errores.push(`${c.sv} ${c.nombre}: mensaje ${m && m.id}: ${String(e).slice(0, 120)}`); }
+    }
+    return n;
+  }
+
   /** ¿Hay que avisar este mensaje? Lo anota y dice si era nuevo. */
   anotar(m, c, ahora) {
     const publicado = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
@@ -16988,7 +17002,7 @@ export class Avisos {
     const ce = clavesEvento(a.nombre, ini);
     const clave = ce.guardar;
     const prev = (ce.prefijo
-      ? this.sql.exec('SELECT id FROM claves WHERE clave LIKE ? AND t > ? LIMIT 1', ce.prefijo + '%', ahora - EDAD_MAX)
+      ? this.sql.exec('SELECT id FROM claves WHERE clave >= ? AND clave < ? AND t > ? LIMIT 1', ce.prefijo, ce.hasta, ahora - EDAD_MAX)
       : this.sql.exec('SELECT id FROM claves WHERE clave IN (?, ?, ?, ?) AND t > ? LIMIT 1', ...ce.buscar, ahora - EDAD_MAX)).toArray()[0];
     if (prev) {
       // 🔴 Y SE ANOTA DE QUIÉN ES COPIA (revisión del 04/10/2026): un anuncio borrado y vuelto a publicar igual —LA
