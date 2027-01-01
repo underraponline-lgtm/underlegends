@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T04:56:38+00:00",
+ "cuando": "2027-01-01T05:26:04+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9707,6 +9707,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "EFS",
+   "canal": "『📢』ANUNCIOS",
+   "tit": "Se que aqui en mi pais no es hora pero a todos los que ya pasaron quiero desearles un feli",
+   "tx": "",
+   "cuando": "2027-01-01T05:13:00",
+   "msg_id": "1588424787053510818",
+   "link": "https://discord.com/channels/1403986527431954482/1466967075930112163/1588424787053510818"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "🏅 MICRO DE ORO 2026 / TOP 10",
@@ -9903,15 +9912,6 @@
    "cuando": "2026-12-29T01:59:12",
    "msg_id": "1587288853079658537",
    "link": "https://discord.com/channels/1403986527431954482/1466967075930112163/1587288853079658537"
-  },
-  {
-   "servidor": "EFS",
-   "canal": "『📢』ANUNCIOS",
-   "tit": "necesito un organizador que haga red bull regional tricolor por qué no voy a estar",
-   "tx": "",
-   "cuando": "2026-12-29T01:58:38",
-   "msg_id": "1587288708967563281",
-   "link": "https://discord.com/channels/1403986527431954482/1466967075930112163/1587288708967563281"
   },
   {
    "servidor": "SR",
