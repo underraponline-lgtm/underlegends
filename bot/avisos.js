@@ -10779,7 +10779,7 @@ export function textoAvisoMes(m, svs, fase, id) {
   const n = (sv) => String(((m && m.siglas) || {})[sv] || sv);
   const xs = (svs || []).map(n);
   const donde = xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : (xs[0] || '');
-  const url = 'https://underlegends.pages.dev/freestyle-rap/salon';
+  const url = 'https://underlegends.pages.dev/freestyle-rap/salon/awards/votar';
   const mes = String((m && m.nombre) || 'este mes');
   if (fase === 'ultimo') {
     return { id, titulo: '⏰ Último día para votar los MES AWARDS',
@@ -10790,14 +10790,14 @@ export function textoAvisoMes(m, svs, fase, id) {
 }
 /** 🏆 El aviso de la gala de la temporada: lo vota cualquiera; las 4 principales dan el Flight case. Pura. */
 export function textoAvisoGala(g, fase, id) {
-  const t = String((g && g.temp) || '').toUpperCase();
-  const url = 'https://underlegends.pages.dev/freestyle-rap/salon';
+  const t = String((g && g.temp) || '').replace(/^t(\d+)$/i, 'Temporada $1');
+  const url = 'https://underlegends.pages.dev/freestyle-rap/salon/awards/gala';
   if (fase === 'ultimo') {
     return { id, titulo: '⏰ Último día para votar la gala de la ' + t,
       cuerpo: 'Cierra hoy. Vota lo mejor de toda la temporada: las 4 principales te dan un Flight case.', url };
   }
   return { id, titulo: '🏆 La gala de la ' + t + ' está abierta',
-    cuerpo: 'Vota lo mejor de toda la temporada en la Liga Global. Las 4 principales te dan un Flight case.', url };
+    cuerpo: 'Vota lo mejor de toda la temporada. Las 4 principales te dan un Flight case.', url };
 }
 //: el aviso de «se abrió» sale en las primeras horas; el del último día, desde estas horas antes del cierre (11 AM ET)
 export const MES_ABRE_VENTANA = 12 * 60 * 60 * 1000;
@@ -24679,12 +24679,12 @@ export class Avisos {
         // 🙋 y a quien pidió «Avísame cuando abra» en la página: a quien ya le llegó el de arriba, no dos veces
         if (f === 'abre') {
           for (const q of Object.keys(por)) this.sql.exec("DELETE FROM quiere WHERE que = 'mes' AND quien = ?", q);
-          await EX.avisar(this, 'mes', '🏆 Abrió la votación de los MES AWARDS', 'Pediste que te avisemos: ya se vota a los mejores de ' + (m.nombre || 'este mes') + '.', '/freestyle-rap/salon', ahora);
+          await EX.avisar(this, 'mes', '🏆 Abrió la votación de los MES AWARDS', 'Pediste que te avisemos: ya se vota a los mejores de ' + (m.nombre || 'este mes') + '.', '/freestyle-rap/salon/awards/votar', ahora);
         }
       }
     }
     // 🏆 la gala de la temporada: a quien jugó en la temporada (el último día, a quien todavía no votó ninguna)
-    if (m.gala_nom) await EX.avisar(this, 'gala', '🏆 Ya salieron los nominados de la gala', 'Pediste que te avisemos: mira quiénes están y desde cuándo se vota.', '/freestyle-rap/salon', ahora);
+    if (m.gala_nom) await EX.avisar(this, 'gala', '🏆 Ya salieron los nominados de la gala', 'Pediste que te avisemos: mira quiénes están y desde cuándo se vota.', '/freestyle-rap/salon/awards/gala', ahora);
     const g = m.gala;
     if (g && /^t\d{1,3}$/.test(String(g.temp || '')) && Array.isArray(g.ids)) {
       const f = fase(Date.parse(g.abre), Date.parse(g.cierra));
