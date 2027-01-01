@@ -512,6 +512,9 @@
 .lg-bo fieldset b{font-stretch:88%;font-weight:900;font-size:20px;line-height:1.1;overflow-wrap:anywhere}
 .lg-bo fieldset small{font-size:16px;line-height:1.25}
 .lg-bo fieldset [aria-pressed=true]{background:#fff;color:#111}
+/* sin dato debajo, el nombre va al medio */
+.lg-bo fieldset button:has(>b:last-child){align-content:center}
+@media(max-width:700px){.lg-bo fieldset b:last-child{grid-row:1/3}}
 .lg-mw{background:var(--b);color:#111;padding:56px 0 60px}
 .lg-mw ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 32px;margin-top:14px;align-content:start}
 .lg-mw ul>li{display:grid;justify-items:start;align-content:start;border-top:6px solid #111;padding-top:12px}

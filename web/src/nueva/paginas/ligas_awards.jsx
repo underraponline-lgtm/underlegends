@@ -65,12 +65,12 @@ function Categorias({ liga, enc, cats, x, encId, temporada }) {
     return (
       <fieldset key={c}>
         <legend className="gr">{nombre}</legend>
-        {de ? <p className="nota">Por {temporada ? deTemporada(de).replace('puntos de Temporada de la temporada', 'puntos de la temporada') : de}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}</p> : null}
+        {de ? <p className="nota">{/^de momento/.test(de) ? cap(temporada ? deTemporada(de) : de) : 'Por ' + (temporada ? deTemporada(de).replace('puntos de Temporada de la temporada', 'puntos de la temporada') : de)}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}</p> : null}
         {est.error ? <p className="nota lg-er" role="status">{porQue(liga, est)}</p> : null}
         <div>
           {L.slice(0, 8).map((y) => {
             const t = nomTexto(liga, c, y);
-            const cuerpo = <><Quien liga={liga} cat={c} y={y} z={96} /><b>{t.n}</b><small>{dato(t.d)}</small></>;
+            const cuerpo = <><Quien liga={liga} cat={c} y={y} z={96} /><b>{t.n}</b>{/^al azar entre/.test(t.d) ? null : <small>{dato(t.d)}</small>}</>;
             return E ? <button key={y.op} type="button" aria-pressed={mio === y.op} disabled={!!est.va} aria-label={(mio === y.op ? 'Tu voto: ' : 'Votar a ') + t.n} onClick={() => enc.votar(E.id, y.op)}>{cuerpo}</button>
               : <button key={y.op} type="button" disabled aria-disabled="true">{cuerpo}</button>;
           })}
