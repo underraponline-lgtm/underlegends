@@ -315,7 +315,16 @@ SELECTOR = """(function () {
       history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search);
   } catch (e) {}
   // 🤫 las páginas quietas no llevan pantalla de carga (`quietas` de web/src/nueva/rutas.json; ver `esQuieta()` en rutas.js)
-  window.__lgQuieta = C === 'nueva' && (function () {
+  // 🚪 menos la Entrada la primerísima vez: ahí sale la pantalla con «¿Estás listo?», que es lo que le da sonido al iPhone (Dlx,
+  // 01/01/2027: «es simplemente la primera persona que entra en la portada… nunca más se debería mostrar»). A un buscador, a un
+  // programa y a quien apagó los sonidos o ahorra datos no se le pregunta: entran directo
+  window.__lgPuerta = false;
+  try {
+    window.__lgPuerta = C === 'nueva' && tramo() === 'entrada' && localStorage.getItem('lg:listo') !== '1' && !/^#(access_token|error)=/.test(location.hash) &&
+      navigator.webdriver !== true && !/bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent) &&
+      !(navigator.connection && navigator.connection.saveData) && !(JSON.parse(localStorage.getItem('lg:ajx') || 'null') || {}).callado;
+  } catch (e) {}
+  window.__lgQuieta = C === 'nueva' && !window.__lgPuerta && (function () {
     var t = tramo();
     if (t !== 'cuenta') return (N.quietas || []).indexOf(t) >= 0;
     var r = /^#\\//.test(location.hash) ? location.hash.slice(2) : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');

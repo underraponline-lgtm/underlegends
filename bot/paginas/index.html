@@ -87,7 +87,16 @@
       history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search);
   } catch (e) {}
   // 🤫 las páginas quietas no llevan pantalla de carga (`quietas` de web/src/nueva/rutas.json; ver `esQuieta()` en rutas.js)
-  window.__lgQuieta = C === 'nueva' && (function () {
+  // 🚪 menos la Entrada la primerísima vez: ahí sale la pantalla con «¿Estás listo?», que es lo que le da sonido al iPhone (Dlx,
+  // 01/01/2027: «es simplemente la primera persona que entra en la portada… nunca más se debería mostrar»). A un buscador, a un
+  // programa y a quien apagó los sonidos o ahorra datos no se le pregunta: entran directo
+  window.__lgPuerta = false;
+  try {
+    window.__lgPuerta = C === 'nueva' && tramo() === 'entrada' && localStorage.getItem('lg:listo') !== '1' && !/^#(access_token|error)=/.test(location.hash) &&
+      navigator.webdriver !== true && !/bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent) &&
+      !(navigator.connection && navigator.connection.saveData) && !(JSON.parse(localStorage.getItem('lg:ajx') || 'null') || {}).callado;
+  } catch (e) {}
+  window.__lgQuieta = C === 'nueva' && !window.__lgPuerta && (function () {
     var t = tramo();
     if (t !== 'cuenta') return (N.quietas || []).indexOf(t) >= 0;
     var r = /^#\//.test(location.hash) ? location.hash.slice(2) : location.pathname.replace(/^\/freestyle-rap/i, '').replace(/^\/+/, '');
@@ -101,7 +110,7 @@
     // piezas de la página, y con internet de celular la pantalla quedaba en negro hasta los 3,4 s
     if (C === 'nueva' && !window.__lgQuieta) [['script', 'js'], ['style', 'css']].forEach(function (x) {
       var k = document.createElement('link');
-      k.rel = 'preload'; k.as = x[0]; k.href = '/nueva/carga.' + x[1] + '?v=dc22a463'; k.setAttribute('fetchpriority', 'high');
+      k.rel = 'preload'; k.as = x[0]; k.href = '/nueva/carga.' + x[1] + '?v=45bfb54e'; k.setAttribute('fetchpriority', 'high');
       document.head.appendChild(k);
     });
     var l = document.createElement('link');
@@ -180,7 +189,7 @@
     if (window.__lgQuieta) return;
     var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
     var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
-    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=dc22a463' };
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=45bfb54e' };
     // (su código y su estilo los pidió el SELECTOR, antes que las piezas de la página)
     var lf = document.createElement('link'); lf.rel = 'preload'; lf.as = 'image'; lf.href = window.__lgCg.src; lf.setAttribute('fetchpriority', 'high'); document.head.appendChild(lf);
     return;
@@ -694,7 +703,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
   }
   // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
   if (window.__lgCual === 'nueva') {
-    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=dc22a463"><script src="/nueva/carga.js?v=dc22a463"><\/script>');
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=45bfb54e"><script src="/nueva/carga.js?v=45bfb54e"><\/script>');
     return;
   }
   try {

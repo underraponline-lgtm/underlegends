@@ -45,7 +45,7 @@
     primera = t0 - (+lee('lg:carga', 0) || 0) > 18e5;
     guarda('lg:carga', String(t0));
     if (W.__lgEstreno) primera = true;
-    var MIN = primera ? 4000 : 0;
+    var MIN = primera && !W.__lgPuerta ? 4000 : 0;
 
     var tr = W.__lgTrForzar || az(['corte', 'barrido', 'caida', 'telon', 'flash']), en = W.__lgEnForzar || az(['acerca', 'paneo', 'sube', 'golpe']);
     el.classList.add('tr-' + tr, 'en-' + en);
@@ -65,6 +65,9 @@
     // entra solo»): `lg:listo`. Desde ahí suena sola donde el navegador deja (la computadora; Android con la página instalada
     // como app) y, donde no, con el primer toque: mientras carga o en los 6 segundos de después. El iPhone pide un toque en cada
     // carga, también instalada: eso lo decide Apple y no hay forma de saltarlo
+    // 🚪 Y SÓLO EN LA PORTADA (Dlx, 01/01/2027: «es simplemente la primera persona que entra en la portada»): `__lgPuerta`, de
+    // web/montar.py. A quien le pasaron un perfil, una llave o una crew no se le pregunta nada: ve directo lo que vino a ver, y son
+    // 74 de cada 100 que llegan sin cuenta. En la portada no hay 4 segundos de espera: lo que se espera es el toque
     var ax = null, bf = {}, ya = !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false, listo = lee('lg:listo', '') === '1', suelto_ = null;
     var baja = function (k) {
       if (!bf[k]) bf[k] = fetch(G.r2 + '/web/carga-' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ax.decodeAudioData(b); }).catch(function () { return null; });
@@ -93,7 +96,7 @@
     var pide = function () {
       if (ya || !ax) return false;
       if (ax.state === 'running') { una(); return false; }
-      if (listo) { solo(); return false; }
+      if (listo || !W.__lgPuerta) { solo(); return false; }
       if (!son) {
         son = document.createElement('div'); son.className = 'lg-lis';
         son.innerHTML = EN ? '<b>Are you ready?</b><button type="button">Yes</button>' : '<b>¿Estás listo?</b><button type="button">Sí</button>';
@@ -127,7 +130,7 @@
     };
     var OIDOS = ['pointerdown', 'keydown', 'touchend', 'pointerup', 'click'];
     if (!ya) {
-      try { ax = new (W.AudioContext || W.webkitAudioContext)(); baja(G.n); } catch (e) { ax = null; ya = true; }
+      try { ax = new (W.AudioContext || W.webkitAudioContext)(); baja(G.n); } catch (e) { ax = null; ya = true; if (W.__lgPuerta) guarda('lg:listo', '1'); }
       OIDOS.forEach(function (e) { addEventListener(e, dedo, { passive: true, capture: true }); });
       if (ax) { ax.onstatechange = una; setTimeout(pide, 500); }
     }
