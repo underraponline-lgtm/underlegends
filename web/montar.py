@@ -325,6 +325,13 @@ SELECTOR = """(function () {
   window.__lgTodos = N.todos ? 1 : 0;
   // el código de la app elegida se baja ya; corre cuando la pantalla de carga entró (ver SCRIPTS)
   try {
+    // ⏳ PERO ANTES, LA PANTALLA DE CARGA (31/12/2026): es lo primero que se ve y pesa 13 KB. Se pedía detrás de las treinta y pico
+    // piezas de la página, y con internet de celular la pantalla quedaba en negro hasta los 3,4 s
+    if (C === 'nueva' && !window.__lgQuieta) [['script', 'js'], ['style', 'css']].forEach(function (x) {
+      var k = document.createElement('link');
+      k.rel = 'preload'; k.as = x[0]; k.href = '/nueva/carga.' + x[1] + '?v=@CGV@'; k.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(k);
+    });
     var l = document.createElement('link');
     l.rel = 'modulepreload'; l.href = C === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
     document.head.appendChild(l);
@@ -408,7 +415,7 @@ def cabeza_carga():
     c, _ = conf_carga()
     letras = ''.join('<link rel="preload" href="/inicio/f/%s" as="font" type="font/woff2" crossorigin>\n' % f
                      for f in FUENTES_CARGA)
-    return (letras + '<script>\n' + SELECTOR.replace('@NUEVA@', json.dumps(listas_nueva(), ensure_ascii=False)) +
+    return (letras + '<script>\n' + SELECTOR.replace('@NUEVA@', json.dumps(listas_nueva(), ensure_ascii=False)).replace('@CGV@', carga_nueva()[2]) +
             SIN_RUM.replace('@DUENO@', dueno()) + """(function () {
   // 🎲 EL FONDO, ELEGIDO YA: cada uno con la misma chance; en «La batalla», cada video con la suya (Dlx, 12/11/2026)
   var C = window.__lgC = @CONF@;
@@ -440,9 +447,8 @@ def cabeza_carga():
     var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
     var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
     window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=@CGV@' };
-    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=@CGV@'], ['style', '/nueva/carga.css?v=@CGV@']].forEach(function (x) {
-      var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
-    });
+    // (su código y su estilo los pidió el SELECTOR, antes que las piezas de la página)
+    var lf = document.createElement('link'); lf.rel = 'preload'; lf.as = 'image'; lf.href = window.__lgCg.src; lf.setAttribute('fetchpriority', 'high'); document.head.appendChild(lf);
     return;
   }
   try {
