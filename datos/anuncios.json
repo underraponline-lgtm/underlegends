@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T19:56:56+00:00",
+ "cuando": "2027-01-01T20:26:30+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9996,6 +9996,20 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONESS-RED-BUL",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1588651060556468306",
+   "cuando": "2027-01-01T20:12:08"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1266557884058046507",
+   "msg_id": "1588648682893484047",
+   "cuando": "2027-01-01T20:02:41"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -37981,20 +37995,6 @@
    "discord_id": "875841712575098920",
    "msg_id": "1571959038105624798",
    "cuando": "2026-11-16T18:44:00"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "671144112161947678",
-   "msg_id": "1571959037862486258",
-   "cuando": "2026-11-16T18:44:00"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1571959023983394869",
-   "cuando": "2026-11-16T18:43:56"
   }
  ]
 }

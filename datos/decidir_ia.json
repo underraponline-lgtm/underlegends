@@ -1,7 +1,13 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2027-01-01 3:05 PM ET",
- "listas": {},
+ "cuando": "2027-01-01 3:34 PM ET",
+ "listas": {
+  "908e936e5a": {
+   "porque": "2 noches distintas con una prueba firme de Marcos, y ninguna de otra persona",
+   "r": "Es Marcos (en este evento)",
+   "regla": "R40"
+  }
+ },
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -281,6 +287,10 @@
   "5c1a4c414f": {
    "porque": "su mensaje de hoy dice campeón «Panchok» y subcampeón «1200», pero la final no se leyó bien: mira la llave",
    "r": "Ganó Panchok 🇨🇱"
+  },
+  "f6f05e28f6": {
+   "porque": "la cuenta de Marcos se anotó sola como «MARCOCAS» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
   }
  },
  "uso": {

@@ -3484,6 +3484,30 @@
       ],
       "MaYeuTyK",
       ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "DYZZE"
+      ],
+      "Cinexfilo",
+      ""
+     ],
+     [
+      [
+       "Sankabel",
+       "Paup"
+      ],
+      "Sankabel",
+      ""
+     ],
+     [
+      [
+       "Sosa",
+       "Yeyox"
+      ],
+      "Sosa",
+      ""
      ]
     ],
     "r": "Cuartos"
@@ -3493,6 +3517,21 @@
   "tabla": [
    [
     "Brix",
+    "Cuartos",
+    0
+   ],
+   [
+    "DYZZE",
+    "Cuartos",
+    0
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    0
+   ],
+   [
+    "Yeyox",
     "Cuartos",
     0
    ]
