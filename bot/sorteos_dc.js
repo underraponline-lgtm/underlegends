@@ -126,7 +126,7 @@ export function encuestasMsg(lista, sigla, mas = 0) {
     ...(mas ? [V.T('Hay **' + mas + '** más para votar en la página.')] : []),
   ], filas: [...lista.map((e, k) => ({ type: 1, components: [{ type: 3, custom_id: 'enc:v-' + k, placeholder: tituloEnc(e, sigla).slice(0, 100),
     min_values: 1, max_values: 1, options: e.op.slice(0, 25).map((op) => ({ label: opNombre(op, sigla), value: String(op).slice(0, 100) })) }] })),
-    ...(mas ? [{ type: 1, components: [V.enlace('Votar las demás', V.PAGINAS + '/freestyle-rap/salon', '🏆')] }] : [])] });
+    ...(mas ? [{ type: 1, components: [V.enlace('Votar las demás', V.PAGINAS + '/freestyle-rap/salon/awards', '🏆')] }] : [])] });
 }
 
 /** La respuesta a un voto (lo que contestó la validación o el objeto). Pura. */

@@ -5852,8 +5852,9 @@ const ok = (cond, que, det) => {
     ok(ult.length === 2 && !ult.find((x) => x.quien === S) && ult.find((x) => x.quien === Q).cuerpo.includes(' en SNK y ') &&
       ult[0].titulo === '⏰ Último día para votar los MES AWARDS',
     'el último día, sólo a quien no votó, y con los servidores donde todavía no votó', JSON.stringify(ult));
-    ok(A.textoAvisoMes({ nombre: 'noviembre', siglas: {} }, ['ACAD'], 'abre', 'x').url === 'https://underlegends.pages.dev/freestyle-rap/salon',
-      'el aviso lleva al Salón');
+    ok(A.textoAvisoMes({ nombre: 'noviembre', siglas: {} }, ['ACAD'], 'abre', 'x').url === 'https://underlegends.pages.dev/freestyle-rap/salon/awards/votar'
+      && A.textoAvisoGala({ temp: 't1' }, 'abre', 'x').url.endsWith('/salon/awards/gala') && A.textoAvisoGala({ temp: 't1' }, 'abre', 'x').titulo === '🏆 La gala de la Temporada 1 está abierta',
+      'el aviso lleva a la boleta, no al Salón');
     // 🏆 la gala: a quien jugó en la temporada; el último día, a quien no votó ninguna
     const G0 = Date.UTC(2027, 0, 1, 23);
     o.guardar('mes_votan', { gala: { temp: 't9', abre: new Date(G0).toISOString(), cierra: new Date(G0 + 72 * H).toISOString(), ids: [Q, S] } });
@@ -5869,7 +5870,7 @@ const ok = (cond, que, det) => {
     o.sql.exec('INSERT INTO votos (enc, quien, op, t) VALUES (?, ?, ?, ?)', 'mes:t9:rapero', Q, 'X', G0 + 2 * H);
     await o.avisosMes(G0 + 66 * H);
     const gu = gav().filter((x) => /:ultimo:/.test(x.clave));
-    ok(ga1.length === 2 && ga1[0].titulo === '🏆 La gala de la T9 está abierta' && gu.length === 1 && gu[0].quien === S,
+    ok(ga1.length === 2 && ga1[0].titulo === '🏆 La gala de la Temporada 9 está abierta' && gu.length === 1 && gu[0].quien === S,
       'la gala: un aviso al abrir a quien jugó en la temporada, y el último día sólo a quien no votó', JSON.stringify([ga1, gu]));
     // ⚔️ las libres: Q es «ana», S es «beto»
     o.sql.exec('INSERT INTO idk (id, k, t) VALUES (?, ?, ?), (?, ?, ?)', Q, 'ana', 1, S, 'beto', 1);
