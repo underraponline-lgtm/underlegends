@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import { limpio, siglaDe } from '../../liga.js';
-import { escenaDe } from '../../fondos.js';
+import { escenaCel } from '../../fondos.js';
 import { tres } from '../tres.js';
 import { Copa, fechaL, grande, nomEvento, tuSu } from './perfiles_util.jsx';
 import { Camino } from './perfiles_abajo.jsx';
@@ -41,7 +41,7 @@ export default function Vitrina({ liga, D, nombre, esYo, ir }) {
     motor.current.pon({ t: grande(e.gente), m, nombre: limpio(nombre).toUpperCase(), linea: nom + ', ' + fechaL(e.t), logo: lo ? lo + (lo.includes('?') ? '&' : '?') + '3d' : '', sigla: siglaDe(e.sv) || e.sv });
   }, [con3D, sel]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!e) return null;
-  const es = escenaDe(e.sv), nom = nomEvento(liga, e);
+  const es = escenaCel(e.sv), nom = nomEvento(liga, e);
   const elige = (n) => {
     setSel(n);
     // en el celular la copa está arriba de la repisa: que se vea la que tocó

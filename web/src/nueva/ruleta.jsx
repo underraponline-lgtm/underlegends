@@ -9,6 +9,7 @@ import css from './ruleta.css?inline';
 import { RC, RD } from './ruleta_partes.js';
 import { quieto } from '../anima.js';
 import { mudo } from '../sonidos.js';
+import { fotoWeb } from '../cel.js';
 
 const pt = (a, q) => { const w = (a * Math.PI) / 180; return (128 + q * Math.sin(w)).toFixed(1) + ' ' + (128 - q * Math.cos(w)).toFixed(1); };
 // con «Sonidos» apagado en Ajustes no suena, y el botón de acá lo dice
@@ -86,7 +87,7 @@ export function Ruleta({ liga, R, alCerrar, alDrop }) {
   const sigue = (e) => { if (!cobro) { gira(); return; } const el = v === 0 && alDrop ? e.currentTarget : null; cerrar(); if (el) alDrop(el); };
   return (
     <dialog className="gw cnv" ref={d} aria-label="La ruleta de hoy" onClose={alCerrar} onClick={(e) => { if (e.target === d.current) cerrar(); }}>
-      {r2 ? <img className="gw-f" alt="" src={r2 + '/web/escena.webp'} /> : null}
+      {r2 ? <img className="gw-f" alt="" src={fotoWeb(r2, 'escena')} /> : null}
       <div className="gw-c" style={{ gridTemplateRows: 'auto minmax(0,1fr)' }}>
         <div className="gw-h"><span />
           <button type="button" className="gw-so" aria-pressed={so} aria-label="Sonido" onClick={sonido}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M4 9v6h4l6 5V4L8 9z" fill="currentColor" stroke="none" />{so ? <path d="M17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}</svg></button>

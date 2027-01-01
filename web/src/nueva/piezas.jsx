@@ -8,6 +8,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { limpio, siglaDe, utc } from '../liga.js';
 import { siluetaDe } from '../sin_foto.js';
 import { temaPuesto } from './extras.js';
+import { fotoWeb } from '../cel.js';
 import { TEMAS } from './temas.js';
 import { despide } from './mueve.js';
 
@@ -36,6 +37,7 @@ export function escena(liga, k) {
   // 🎨 con un tema puesto, la escena de la página es la suya (temas.js)
   const te = k === 'escena' && r2 ? temaPuesto() : '';
   if (te) return r2 + '/web/' + TEMAS[te][2] + '.webp';
+  if (r2 && (k === 'muro' || k === 'escena')) return fotoWeb(r2, k);
   return r2 && ESCENAS[k] ? r2 + '/' + ESCENAS[k] : '';
 }
 /** Las de `ESCENAS` como variables CSS (`--i-papel`…), para ponerlas en la raíz: el CSS las pide con `var()` */

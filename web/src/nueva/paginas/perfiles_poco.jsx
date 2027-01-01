@@ -4,7 +4,7 @@
 // solo evento, así que es el perfil que más se abre de alguien nuevo.
 import { useState } from 'react';
 import { Escudo, Hoja } from '../piezas.jsx';
-import { escenaDe } from '../../fondos.js';
+import { escenaCel } from '../../fondos.js';
 import { limpio, num } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
 import { Notas, useNotas } from './perfiles_coment.jsx';
@@ -59,7 +59,7 @@ function Noche({ liga, k, D, esYo, ir }) {
   const e = D.evs[0];
   const x = D.porEv[e.n] || { gano: [], cayo: '' };
   const w = [...x.gano, ...(x.cayo ? [x.cayo] : [])].slice(0, 5);
-  const es = escenaDe(e.sv);
+  const es = escenaCel(e.sv);
   return (
     <div className="pf-zno2">
       {es ? <img className="pf-zn1" alt="" src={es} loading="lazy" /> : null}

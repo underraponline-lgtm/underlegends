@@ -21,7 +21,7 @@ import { Boton, Vacio, escena } from '../piezas.jsx';
 import { DUENO, quienMira } from '../../liga.js';
 import { useRoles } from '../../roles.js';
 import { useSocio } from '../../panelsocio.js';
-import { escenaDe } from '../../fondos.js';
+import { escenaCel } from '../../fondos.js';
 import { W, entrar, useCuentaEst } from './cuenta_util.jsx';
 import LoTuyo from './cuenta_inicio.jsx';
 import { perezosa } from '../perezosa.js';
@@ -125,7 +125,7 @@ function TuCuenta({ liga, ruta, ir }) {
     document.title = ({ inv: 'Inventario', aju: 'Ajustes', tag: 'Tu tag', ver: 'Verificarme' }[v] || 'Tu cuenta') + ' · Under Legends';
   }, [v]);
 
-  const svEsc = yo && yo.sv ? escenaDe(yo.sv) : '';
+  const svEsc = yo && yo.sv ? escenaCel(yo.sv) : '';
   const pide = v === 'tuy' || v === 'per' || v === 'inv' || v === 'tag';
   let cuerpo;
   if (!dc && pide) cuerpo = <Entra liga={liga} error={est.ENTRAR_ERR} />;

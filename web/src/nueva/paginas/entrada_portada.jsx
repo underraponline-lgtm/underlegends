@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { quieto } from '../../anima.js';
 import { alMedir } from '../medida.js';
 import { Enlace } from '../enlace.jsx';
+import { fotoWeb } from '../../cel.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 // el aro del botón de pausa avanza con `--q`: dentro de la raíz aparte, `@property` no se registra desde el CSS
@@ -100,13 +101,27 @@ function Letra({ a, b, gira, pal }) {
   return <div className="let gr" ref={ref} aria-hidden="true"><span>{a}</span><span className="tu" ref={pal}>{b}</span></div>;
 }
 
+/** 🚪 La portada fija que `portada_fija()` (web/montar.py) pinta en el celular mientras baja el código: se va cuando la de verdad ya
+ *  está puesta. `true`: estaba, y entonces la de verdad entra quieta (con sus animaciones se vería dos veces lo mismo) */
+export function useFija() {
+  const [fija] = useState(() => !!document.getElementById('lg-por'));
+  useLayoutEffect(() => {
+    const p = document.getElementById('lg-por');
+    if (!p) return undefined;
+    let r = requestAnimationFrame(() => { r = requestAnimationFrame(() => p.classList.add('ya')); });
+    const t = setTimeout(() => p.remove(), 400);
+    return () => { cancelAnimationFrame(r); clearTimeout(t); p.remove(); };
+  }, []);
+  return fija;
+}
+
 /**
  * Las fotos y la letra. `quieta`: ya escribió su nombre (se queda la primera foto y la letra dice su nombre).
  * Devuelve lo de atrás, la figura de adelante y el botón de pausa, para que la portada los ponga en su sitio.
  */
 export function usePortada({ liga, nombre, dice, escribe }) {
   const r2 = (liga && liga.d && liga.d.r2) || '';
-  const de = (n) => (r2 ? r2 + '/web/' + n + '.webp' : '');
+  const de = (n) => fotoWeb(r2, n);
   const [n, setN] = useState(0);
   const [para, setPara] = useState(() => quieto());
   const [cerca, setCerca] = useState(true);

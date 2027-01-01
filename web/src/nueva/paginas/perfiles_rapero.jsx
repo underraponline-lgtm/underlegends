@@ -17,7 +17,7 @@ import { diaCorto } from './eventos_util.jsx';
 import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx';
 import { datosV10, eloDe, pu, sinB } from '../../perfil_datos.js';
 import { usePerfilExtra } from '../../perfil_extra.js';
-import { escenaDe, fondoEn, fondoPropio, posDe, useFondos } from '../../fondos.js';
+import { escenaCel, fondoEn, fondoPropio, posDe, useFondos } from '../../fondos.js';
 import { svDicho, useElegidos } from '../../elegidos.js';
 import { pasePost, refrescarPases, usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
@@ -315,7 +315,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const crew = liga.crewDe(f);
   const eleg = useElegidos();
   const fo = (useFondos() || {})[k];
-  const fondo = urlDe(fondoEn(fo, 'perfil', { cc: f.cc, sv: f.sv })) || (poco && (f.nv ? escena(liga, 'ia-callejon') : escenaDe(f.sv))) || escena(liga, 'escena');
+  const fondo = urlDe(fondoEn(fo, 'perfil', { cc: f.cc, sv: f.sv })) || (poco && (f.nv ? escena(liga, 'ia-callejon') : escenaCel(f.sv))) || escena(liga, 'escena');
   const cp0 = (pub && pub.cp && pub.cp[k]) || '';
   const cs = ORDEN.filter((c) => (f.c || []).includes(c) && liga.cartaUrl(k, c)).sort((a, b) => (b === cp0) - (a === cp0));
   const rg = rangoDe(liga, f);
@@ -710,7 +710,7 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
       {mn ? (
         <div className="pf-zr3">
           <AltoFijo justo className="pf-zno2" aria-live="polite" otras={noches.length > 1 ? noches.map((e) => <><div className="pf-zn2" />{noche(e, true)}</>) : []}>
-            {escenaDe(mn.sv) ? <img className="pf-zn1" alt="" src={escenaDe(mn.sv)} loading="lazy" /> : null}
+            {escenaCel(mn.sv) ? <img className="pf-zn1" alt="" src={escenaCel(mn.sv)} loading="lazy" /> : null}
             <div className="pf-zn2"><Tj liga={liga} k={k} carta="temporada" />
               {otro ? <img className="pf-zn9" src={liga.cartaUrl(otro.k, 'temporada', true)} alt={'Tarjeta de ' + limpio(otro.n)} loading="lazy" /> : null}</div>
             {noche(mn)}
@@ -790,7 +790,7 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const bx = (cc) => { const c = String(cc || '').toLowerCase(); return !/^[a-z]{2}$/.test(c) ? '' : r2 && BX.indexOf(c) >= 0 ? r2 + '/web/bx-' + c + '.webp' : '/banderas/g/' + c + '.webp'; };
   const ult = L.length ? E[L[L.length - 1][0]] : null;
   const b1 = urlDe(fondoPropio(fo, 'perfil', { cc: f.cc, sv: f.sv })) || bx(f.cc) || escena(liga, 'escena');
-  const b2 = bx(rf && rf.cc) || (ult && escenaDe(ult.sv)) || escena(liga, 'escena');
+  const b2 = bx(rf && rf.cc) || (ult && escenaCel(ult.sv)) || escena(liga, 'escena');
   return (
     <section className="pf-zri" aria-label="Rivales">
       <div className="pf-zrb" aria-hidden="true">{b1 ? <Foto className="pf-zb1" src={b1} /> : null}{b2 ? <Foto className="pf-zb2" src={b2} /> : null}</div>

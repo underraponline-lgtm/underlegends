@@ -129,6 +129,8 @@
 .en .let span+span{animation-delay:.09s}
 .en .fig{animation:en-entra 1.1s var(--sale) both}
 .en .pie>*{animation:en-llega .6s .35s var(--sale) both}
+/* venía la portada fija (web/montar.py): la de verdad entra quieta, en el mismo lugar */
+.en.fija :is(.let span,.fig),.en.fija .pie>div:first-child{animation:none}
 .en .pie>.hoj{animation:en-pega .42s .7s var(--sale) both}
 .en .fac{background:linear-gradient(rgba(41,178,152,.84),rgba(41,178,152,.88)),var(--i-muro, none) center/cover}
 .en .fac:before{display:none}

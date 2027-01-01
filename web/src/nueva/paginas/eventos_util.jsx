@@ -6,13 +6,13 @@ import { useEffect, useRef, useState } from 'react';
 import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, siglaDe, utc } from '../../liga.js';
 import { quieto } from '../../anima.js';
 export { quieto };
+import { fotoSv } from '../../cel.js';
 
 // las escenas de cada servidor que ya están publicadas (`bot/paginas/escenas/`). Sin la suya, queda el color plano
 export const ESCENAS = {
-  base: '/escenas/',
   con: ['acad', 'ceu', 'ch', 'chz', 'ddf', 'dds', 'dra', 'dw', 'fds', 'ffa', 'ffs', 'fms', 'fre', 'frz', 'fvs', 'lkr', 'sgr', 'sr', 'ufluc', 'urbf', 'wof'],
 };
-export const escena = (sv) => { const k = String(sv || '').toLowerCase(); return ESCENAS.con.includes(k) ? ESCENAS.base + k + '.webp' : ''; };
+export const escena = (sv) => { const k = String(sv || '').toLowerCase(); return ESCENAS.con.includes(k) ? fotoSv(k) : ''; };
 /** `style` con la escena de fondo, o nada */
 export const conEscena = (sv, antes = '') => { const e = escena(sv); return e ? { backgroundImage: antes + "url('" + e + "')" } : undefined; };
 

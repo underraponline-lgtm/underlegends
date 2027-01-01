@@ -12,10 +12,11 @@ import { limpio, normNombre, num, quienMira, utc } from '../../liga.js';
 import { useAhora } from '../../ahora_mismo.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, escena } from '../piezas.jsx';
 import { Salas } from './entrada_pasos.jsx';
-import { Barra, usePortada } from './entrada_portada.jsx';
+import { Barra, useFija, usePortada } from './entrada_portada.jsx';
 import { quieto as sinMover } from '../../anima.js';
 import { alMedir } from '../medida.js';
 import { Enlace } from '../enlace.jsx';
+import { fotoWeb } from '../../cel.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 
@@ -201,7 +202,7 @@ function Facil({ liga, nombre }) {
         <li><span className="gr">Eliges sala</span><p>{salas.length ? 'Suenan las 24 horas. Toca una y oye su ritmo.' : 'Hay salas con beat a toda hora. Entras a la que quieras.'}</p>
           {salas.length ? <div className="obj"><Salas salas={salas} /></div> : null}</li>
         <li><span className="gr">Tomas el micro</span><p>O te quedas a escuchar. Nadie te obliga el primer día.</p>
-          <div className="obj"><Foto src={img(liga, 'micro-corte.webp')} className="mi" /></div></li>
+          <div className="obj"><Foto src={fotoWeb(liga.d.r2, 'micro-corte')} className="mi" /></div></li>
       </ol>
     </div></section>
   );
@@ -360,6 +361,7 @@ function Preguntas() {
 
 export default function Entrada({ liga, ir }) {
   usarCss('n-entrada', css);
+  const fija = useFija();
   const dc = quienMira().dc || null;
   const [nombre, setNombre] = useState('');
   useEffect(() => { if (!dc && W.pasoEntrar) W.pasoEntrar('ent_ve'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -370,7 +372,7 @@ export default function Entrada({ liga, ir }) {
     if (vuelve && dc && dc.id) ir('');
   }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <main className="en">
+    <main className={'en' + (fija ? ' fija' : '')}>
       <Portada liga={liga} dc={dc} ir={ir} nombre={nombre} setNombre={setNombre} />
       <Puertas liga={liga} ir={ir} />
       <div className="cor"><i className="ras vd" /></div>

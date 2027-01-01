@@ -7,7 +7,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import { FRASE_MAX, errorPerfilTx, guardarPerfilMio } from '../../perfil_extra.js';
-import { POS_PORTADA, eleccion, escenaDe, pedirMiFondo, ponerFondoPerfil, ponerPosPortada, urlFondo } from '../../fondos.js';
+import { POS_PORTADA, eleccion, escenaCel, pedirMiFondo, ponerFondoPerfil, ponerPosPortada, urlFondo } from '../../fondos.js';
 import { escena } from '../piezas.jsx';
 import { abrirPremium } from '../premium.jsx';
 import { W, useCuentaEst } from './cuenta_util.jsx';
@@ -42,7 +42,7 @@ export default function Editar({ liga, k, f, fo, frase, redes, svg, foco, alEscr
   // ── tu fondo ──
   const pu = (mio && mio.puede) || {}, mf = (mio && mio.fondo) || null, mia = urlDe(urlFondo((mf && (mf.pend || mf.url)) || (fo && fo[0])));
   const e = eleccion(fo, 'perfil'), hay = !!(fo && urlFondo(fo[0])), on = (e === 'mia' && !hay) || e === 'auto' ? (hay && fo[1] ? 'mia' : 'auto') : e;
-  const ops = [['auto', 'El de la Liga', escena(liga, 'escena')], ['bandera', 'Tu bandera', f.cc ? '/banderas/g/' + String(f.cc).toLowerCase() + '.webp' : ''], ['servidor', 'Tu servidor', escenaDe(f.sv)], ['mia', 'Tu imagen', mia || escena(liga, 'ia-callejon')]].filter((x) => x[2]);
+  const ops = [['auto', 'El de la Liga', escena(liga, 'escena')], ['bandera', 'Tu bandera', f.cc ? '/banderas/g/' + String(f.cc).toLowerCase() + '.webp' : ''], ['servidor', 'Tu servidor', escenaCel(f.sv)], ['mia', 'Tu imagen', mia || escena(liga, 'ia-callejon')]].filter((x) => x[2]);
   const elige = async (op) => {
     if (oc) return;
     if (op === 'mia' && !hay) { const i = caja.current.querySelector('#pf-zfi9'); if (pu.si && i) i.click(); else noPuede(); return; }

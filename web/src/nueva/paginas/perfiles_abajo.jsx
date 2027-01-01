@@ -8,7 +8,7 @@ import { AltoFijo, Medida } from '../alto.jsx';
 import { ksDe, limpio, num, rachaDe, siglaDe } from '../../liga.js';
 import { accion, nombrePais } from '../../piezas.jsx';
 import { sinB } from '../../perfil_datos.js';
-import { escenaDe } from '../../fondos.js';
+import { escenaCel } from '../../fondos.js';
 import { TEMAS } from '../ajustes_nueva.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { useCompetencias } from '../../competencias_datos.js';
@@ -276,7 +276,7 @@ function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
   const carteles = (g) => new Set(!mio ? g.map((x) => x.it) : pubs.filter((x) => ['campeon', 'caza', 'rango'].indexOf(x.it.tipo) >= 0).slice(0, CON_ARTE).map((x) => x.it));
   const arte = (it) => {
     if (it.tipo === 'rango') return <b className="pf-gr pf-zrs">{it.rg}</b>;
-    const es = escenaDe(liga.svDe(it) || '');
+    const es = escenaCel(liga.svDe(it) || '');
     const fondo = es ? <img className="pf-zpf" alt="" src={es} loading="lazy" /> : null;
     if (it.tipo === 'caza') {
       const q = it.a ? liga.quien(it.a) : null;
@@ -427,7 +427,7 @@ function Eventos({ liga, k, D, esYo, ir }) {
         <div>
           <ul className="pf-zli" ref={lista} style={evs.length > PP ? { minHeight: 'calc(var(--li,86px)*' + PP + ')' } : undefined}>
             {L.slice(pg * PP, pg * PP + PP).map((e) => {
-              const es = escenaDe(e.sv);
+              const es = escenaCel(e.sv);
               return (
                 <li key={e.n}>
                   <button type="button" aria-pressed={!movil && elegido && elegido.n === e.n} className={e.pu === 'Campeón' ? 'pf-or' : /Subc|Terc/.test(e.pu) ? 'pf-pl' : undefined}

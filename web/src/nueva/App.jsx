@@ -289,6 +289,9 @@ export default function App() {
     if (c.contains('sin-pagina') && W.__sinPorPlazo && !W.__sinDatos) { c.remove('sin-pagina'); c.add('lg-sale', 'lg-fuera'); }
   }, [!!liga]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // la portada fija de la Entrada (web/montar.py), si se terminó abriendo otra página
+  useLayoutEffect(() => { const p = ruta.pagina === 'entrada' ? null : document.getElementById('lg-por'); if (p) p.remove(); }, [ruta.pagina]);
+
   // cada página abre arriba (el perfil va a su lugar solo)
   const lugar = ruta.pagina + '/' + (ruta.pagina === 'r' || ruta.pagina === 'ranking' || ruta.pagina === 'eventos' ? '' : ruta.partes[0] || '');
   // ⚠️ `instant`: la página lleva `scroll-behavior: smooth`, y viniendo de abajo se veía subir rodando la que recién entraba (30/12/2026)

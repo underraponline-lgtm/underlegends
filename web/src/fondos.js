@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { escudoDe } from './escudo.jsx';
 import { alCambiar } from './al_dia.js';
 import { limpio, srcLogo } from './liga.js';
+import { fotoSv } from './cel.js';
 
 let fondos = null, fondosT = 0, fondosP = null;
 const fondosE = esperaTrasFallo();
@@ -97,6 +98,8 @@ export const urlFondo = (u) => (/^https:\/\/pub-[a-z0-9]+\.r2\.dev\/fondos\/[a-f
 // `bot/paginas/escenas/`). Sin la suya, el fondo de antes. La usan el escenario del Inicio (arriba.jsx) y «Tus fondos»
 const ESCENAS = new Set(['acad', 'ch', 'ddf', 'dds', 'dra', 'fds', 'ffa', 'ffs', 'frz', 'fvs', 'lkr', 'sr', 'urbf']);
 export const escenaDe = (sv) => { const k = String(sv || '').toLowerCase(); return ESCENAS.has(k) ? '/escenas/' + k + '.webp' : ''; };
+/** La misma, en chico si estás en el celular (cel.js): para lo que no ocupa la pantalla entera ni se comparte como imagen */
+export const escenaCel = (sv) => { const k = String(sv || '').toLowerCase(); return ESCENAS.has(k) ? fotoSv(k) : ''; };
 
 // ═══ 🖼️ TUS FONDOS POR LUGAR (17/11/2026, la tanda 2 del remake de Tu cuenta). Dlx: «Tus fondos debería tener más
 // significado… el del VS, el de escenario donde aparece la tarjeta, el fondo de mi perfil», y de los lugares nuevos «el
@@ -129,7 +132,7 @@ export function fondoOpcion(fo, op, quien) {
   const q = quien || {};
   if (op === 'mia') return fo ? urlFondo(fo[0]) : '';
   if (op === 'bandera') return banderaFondo(String(q.cc || '').toLowerCase());
-  if (op === 'servidor') { const e = escenaDe(q.sv); return e ? 'url("' + e + '")' : ''; }
+  if (op === 'servidor') { const e = escenaCel(q.sv); return e ? 'url("' + e + '")' : ''; }
   if (op === 'crew') return fondoCrew(q.cw);
   return '';
 }

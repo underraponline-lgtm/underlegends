@@ -179,6 +179,10 @@ def escena(sv):
     os.makedirs(ESCENAS, exist_ok=True)
     dst = os.path.join(ESCENAS, sv.lower() + '.webp')
     Image.open(src).convert('RGB').save(dst, 'WEBP', quality=80, method=6)
+    # 📱 y su copia chica, la que baja el celular
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fotos_cel
+    fotos_cel.una(sv)
     return dst
 
 

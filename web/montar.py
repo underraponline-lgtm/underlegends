@@ -338,7 +338,8 @@ SELECTOR = """(function () {
     // (31/12/2026: en un teléfono de gama media la portada tardaba 12,5 s en verse completa)
     if (C === 'nueva' && tramo() === 'entrada') ['mano-corte', 'mano-fondo'].forEach(function (n, i) {
       var f = document.createElement('link');
-      f.rel = 'preload'; f.as = 'image'; f.href = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/web/' + n + '.webp';
+      f.rel = 'preload'; f.as = 'image'; // en el celular, la copia chica: la misma dirección que arma `fotoWeb()` (web/src/cel.js), o se baja dos veces
+      f.href = (window.matchMedia && matchMedia('(max-width:700px)').matches ? '/escenas/cel/' : 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/web/') + n + '.webp';
       if (!i) f.setAttribute('fetchpriority', 'high');
       document.head.appendChild(f);
     });
@@ -982,7 +983,7 @@ def script():
 #: pude cargar los datos» es el que busca herramientas/web_en_borde.py. Es un `<p>` y no un `<h1>` desde el 31/12/2026: va
 #: escondido en todas las páginas, y era el único título que leía un buscador que no corre JavaScript
 SIN_PAGINA = """<div id="sin-pagina" role="alert">
-  <img src="/ul.png" alt="" width="72" height="72">
+  <img src="/ul-192.webp" alt="" width="72" height="72">
   <p class="tit" role="heading" aria-level="1">No pude cargar los datos</p>
   <p id="sin-pagina-por">La página no contestó. Prueba de nuevo en un rato.</p>
   <button type="button" id="sin-pagina-otra">Reintentar</button>
@@ -1068,6 +1069,69 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
 @media (max-width:899.98px){#lg-carga .lg-velo{box-shadow:inset 0 0 70px 12px #030304}}"""
 
 
+#: 📐 los mismos números que `.en` en el celular (web/src/nueva/paginas/entrada.css, «max-width:680px»): si allá se mueve algo, acá
+#: también, o la portada salta al llegar la de verdad. Lo mide herramientas/portada_fija.py
+CSS_PORTADA = """#lg-por{position:fixed;inset:0;z-index:40;overflow:hidden;background:#040405;color:#f6f6f6;font:400 17px/1.42 Archivo,Arial,sans-serif;
+  --u:min(1vw,.5svh);--an:calc(158*var(--u));--ar:calc(76px + 28.5*var(--u));transition:opacity .16s}
+#lg-por.ya{opacity:0;pointer-events:none}
+#lg-por .fon,#lg-por .fig{position:absolute;top:var(--ar);left:calc(50vw - 95*var(--u));width:var(--an);max-width:none;height:calc(var(--an)*.6675);rotate:-12deg}
+#lg-por .fon{scale:1.25;opacity:.95;-webkit-mask-image:linear-gradient(transparent 2%,#000 22%,#000 70%,transparent 96%),linear-gradient(90deg,transparent 4%,#000 24%,#000 84%,transparent 98%);
+  mask-image:linear-gradient(transparent 2%,#000 22%,#000 70%,transparent 96%),linear-gradient(90deg,transparent 4%,#000 24%,#000 84%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect}
+#lg-por .let{position:absolute;left:0;right:0;top:86px;text-align:center;white-space:nowrap;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.005em;word-spacing:.1em;font-size:calc(34*var(--u));visibility:hidden}
+#lg-por .let.le{visibility:visible}
+#lg-por .let :is(i,b){display:table;margin-inline:auto;font-style:normal;font-weight:inherit}
+#lg-por .let b{color:#29b298}
+#lg-por .som{position:absolute;inset:calc(var(--ar) + 46*var(--u)) 0 0;background:linear-gradient(transparent,#030304 calc(34*var(--u)))}
+#lg-por .ma{position:absolute;top:11px;left:max(18px,3vw);height:46px;width:auto}
+#lg-por .tx{position:absolute;left:max(18px,3vw);right:max(18px,3vw);top:calc(var(--ar) + 74*var(--u))}
+#lg-por .tx b{display:block;font-weight:900;font-size:8.7vw;font-stretch:108%;line-height:1.02;letter-spacing:-.015em}
+#lg-por .tx p{margin:10px 0 0;color:#e9e9e6}
+html.sin-pagina #lg-por{display:none}"""
+
+
+def portada_fija():
+    """🚪 LA PORTADA DE LA ENTRADA, DESDE EL PRIMER SEGUNDO (31/12/2026). La Entrada no lleva pantalla de carga, y quien llegaba con
+    un celular modesto e internet de celular veía la pantalla NEGRA seis segundos: el código tiene que bajar y armarse antes de
+    pintar nada. Es la puerta de la gente nueva. Esto pinta lo mismo que va a aparecer —la letra, la foto, el título— con puro
+    HTML, y se va cuando la de verdad está lista (`useFija()`, web/src/nueva/paginas/entrada_portada.jsx).
+
+    Los textos se leen de la página misma, así nunca dicen otra cosa. Sólo en el celular: en una pantalla grande la página ya
+    abre en menos de un segundo. `aria-hidden`: quien escucha la página espera la de verdad, y un buscador no lee el título dos veces."""
+    import json
+    lee = lambda *p: io.open(os.path.join(WEB, 'src', *p), encoding='utf-8').read()
+    en, por, ing = lee('nueva', 'paginas', 'entrada.jsx'), lee('nueva', 'paginas', 'entrada_portada.jsx'), json.loads(lee('ingles.json'))
+    h1 = re.search(r'<h1>([^<>{}]+)<br />([^<>{}]+)</h1>\s*<p className="su">([^<>{}]+)</p>', en)
+    esc = re.search(r"const ESC = (\[\[.+\]\]);", por)
+    let = re.findall(r"\['([^']+)', '", esc.group(1)) if esc else []
+    if not h1 or not let or "'¿Quién'" not in por:
+        raise SystemExit('🔴 la Entrada cambió: `portada_fija()` de web/montar.py ya no encuentra su título o su letra')
+    es = [h1.group(1), h1.group(2), h1.group(3), '¿Quién'] + let
+    otro = [ing.get(x) for x in es]
+    if not all(otro):
+        raise SystemExit('🔴 a la portada fija le falta en inglés: ' + ', '.join(x for x, y in zip(es, otro) if not y))
+    return ('<style>' + CSS_PORTADA + '</style>\n<script>\n'
+            '(function () {\n'
+            "  if (window.__lgCual !== 'nueva' || !/^\\/freestyle-rap\\/entrada\\/?$/.test(location.pathname) || !(window.matchMedia && matchMedia('(max-width:680px)').matches)) return;\n"
+            "  if (/^#(access_token|error)=/.test(location.hash)) return;\n"
+            "  var t = document.documentElement.classList.contains('lg-en') ? " + json.dumps(otro, ensure_ascii=False) + ' : ' + json.dumps(es, ensure_ascii=False) + ';\n'
+            "  document.body.insertAdjacentHTML('beforeend', '<div id=\"lg-por\" aria-hidden=\"true\"><img class=\"fon\" src=\"/escenas/cel/mano-fondo.webp\" alt=\"\"><div class=\"let\"><i>' + t[3] + '</i><b>' + t[4] + "
+            "'</b></div><i class=\"som\"></i><img class=\"fig\" src=\"/escenas/cel/mano-corte.webp\" alt=\"\"><img class=\"ma\" src=\"/ul-blanco.png\" alt=\"\"><div class=\"tx\"><b>' + t[0] + '<br>' + t[1] + '</b><p>' + t[2] + '</p></div></div>');\n"
+            # 🔤 la letra se mide igual que `Letra` (entrada_portada.jsx): cada renglón, al ancho de la pantalla; el segundo, con la palabra más
+            # larga de las cuatro en español (así lo mide la de verdad, también en inglés). Hasta que llega la fuente no se muestra: con la del sistema se salía de la pantalla
+            "  var L = document.querySelector('#lg-por .let'), a = L.firstChild, b = L.lastChild;\n"
+            "  function pon() {\n"
+            "    if (!L.isConnected) return;\n"
+            "    [a, b].forEach(function (x) { x.style.fontSize = '100px'; });\n"
+            "    var w = [a.offsetWidth || 1, 1], o = b.textContent, q = 100 * (document.documentElement.clientWidth - 24);\n"
+            "    " + json.dumps(let, ensure_ascii=False) + ".forEach(function (p) { b.textContent = p; w[1] = Math.max(w[1], b.offsetWidth); });\n"
+            "    b.textContent = o;\n"
+            "    [a, b].forEach(function (x, i) { x.style.fontSize = 'min(' + q / w[i] + 'px,calc(35*var(--u)))'; });\n"
+            "    L.classList.add('le');\n"
+            "  }\n"
+            "  if (document.fonts && document.fonts.load) document.fonts.load('900 100px Archivo').then(pon, pon); else pon();\n"
+            '})();\n</script>\n')
+
+
 def cabeza(html):
     """El `<head>` de index.html hasta las fuentes: título, metas para Discord, manifiesto. Se conserva tal cual."""
     marca = '<link rel="preconnect" href="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev" crossorigin>\n'
@@ -1086,7 +1150,7 @@ def pagina(html):
             '<script>\n' + script() + '\n</script>\n</head>\n' +
             html_carga() +
             '\n<!-- 🛠️ acá se monta la página (web/src/main.jsx) -->\n'
-            '<div id="inicio-nuevo"></div>\n\n' +
+            '<div id="inicio-nuevo"></div>\n\n' + portada_fija() + '\n' +
             SIN_PAGINA + '\n' + SCRIPTS + '</body>\n</html>\n')
 
 

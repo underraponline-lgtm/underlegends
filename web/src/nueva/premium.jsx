@@ -12,6 +12,7 @@ import { cargarMano } from './letras/mano.js';
 import { cargarMuestras } from './letras/muestras.js';
 import { pasePost, pedirPase, usePase } from '../pase.js';
 import { entrar } from './entrar.js';
+import { fotoWeb } from '../cel.js';
 
 const W = window;
 export const PRUEBA_DIAS = 14;
@@ -116,6 +117,6 @@ function Adentro({ liga, dc, ir, cerrar }) {
 
 export function VentanaPremium({ liga, dc, ir, abierta, alCerrar }) {
   usarCss('n-premium', css);
-  const muro = liga && liga.d && liga.d.r2 ? liga.d.r2 + '/web/muro.webp' : 'negro';
+  const muro = liga && liga.d && liga.d.r2 ? fotoWeb(liga.d.r2, 'muro') : 'negro';
   return <Hoja abierta={abierta} alCerrar={alCerrar} etiqueta="Premium" className="v-pre" fondo={muro}>{abierta ? <Adentro liga={liga} dc={dc} ir={ir} cerrar={alCerrar} /> : null}</Hoja>;
 }

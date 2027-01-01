@@ -87,5 +87,9 @@ jobs:
       - name: la página nueva abre
         run: python herramientas/nueva_abre.py --auto
 
+      # la copia quieta de la Entrada (celular) cae en el mismo lugar que la de verdad
+      - name: la portada no salta
+        run: python herramientas/portada_fija.py --auto
+
       - name: medir el tutorial
         run: python herramientas/tuto_medir.py --auto
