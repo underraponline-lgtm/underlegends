@@ -14234,5 +14234,6 @@
 "Listo: +{n} Puntos.": "Done: +{n} Points.",
 "Se actualiza solo, cada media hora. De {n} a {n} de la mañana, hora del este, descansa.": "It updates on its own, every half hour. From {n} to {n} in the morning, Eastern time, it rests.",
 "Cada semana se vota a quién buscar en la siguiente. Si hay {n} votos o más, el más votado es El Elegido. Vota quien tiene su cuenta hace más de {n} días, y nadie se vota a sí mismo.": "Every week people vote who goes on Most Wanted next. With {n} votes or more, the most voted is The Chosen One. You can vote if your account is more than {n} days old, and nobody votes for themselves.",
-"**¿Recién llegas?** Volvieron **Tus primeros {n} días** al Lobby: un paso por día, y cada uno te paga Puntos.": "**New here?** **Your first {n} days** are back in the Lobby: one step a day, and each one pays you Points."
+"**¿Recién llegas?** Volvieron **Tus primeros {n} días** al Lobby: un paso por día, y cada uno te paga Puntos.": "**New here?** **Your first {n} days** are back in the Lobby: one step a day, and each one pays you Points.",
+"El anuncio no dice la hora. Suele empezar cuando se llena la lista.": "The post doesn't say what time. It usually starts when the list fills up."
 }
