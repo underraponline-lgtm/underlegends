@@ -144,10 +144,22 @@
     "cond": "uno",
     "cond_t": "sólo cae en un 1 contra 1",
     "mult": 1.2,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7250
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 7250,
+    "caza": {
+     "n": 872,
+     "evento": "100 SEGUIDORES EN INSTAGRAM",
+     "sv": "URBF",
+     "t": "2027-01-01T19:11:12Z",
+     "por": [
+      {
+       "n": "Konan",
+       "cobra": 14500
+      }
+     ]
+    }
    },
    {
     "n": "Bloody",
@@ -307,10 +319,22 @@
     "o": 406,
     "sv": "FFA",
     "cc": "ar",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Octavos",
+    "valor": 5000,
+    "caza": {
+     "n": 872,
+     "evento": "100 SEGUIDORES EN INSTAGRAM",
+     "sv": "URBF",
+     "t": "2027-01-01T19:11:12Z",
+     "por": [
+      {
+       "n": "Jupiter",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Lilñaño",

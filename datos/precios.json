@@ -1723,15 +1723,15 @@
  "rachas": {
   "activas": [
    {
+    "cabeza": "Panchok",
+    "racha": 6,
+    "maxima": 11,
+    "monto": 4600
+   },
+   {
     "cabeza": "Juanpa",
     "racha": 6,
     "maxima": 6,
-    "monto": 3900
-   },
-   {
-    "cabeza": "Panchok",
-    "racha": 5,
-    "maxima": 11,
     "monto": 3900
    },
    {

@@ -3511,10 +3511,28 @@
      ]
     ],
     "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Cinexfilo"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
    }
   ],
   "sv": "EFS",
   "tabla": [
+   [
+    "Cinexfilo",
+    "Semifinal",
+    0
+   ],
    [
     "Brix",
     "Cuartos",

@@ -90352,5 +90352,302 @@
    ]
   ],
   "v": 2
+ },
+ "872": {
+  "antes": {
+   "AGUSTÍN51K": [
+    115,
+    149,
+    false
+   ],
+   "Catarsis": [
+    135,
+    187,
+    false
+   ],
+   "Dominick": [
+    33,
+    36,
+    false
+   ],
+   "Fin": [
+    80,
+    101,
+    false
+   ],
+   "Forza": [
+    199,
+    359,
+    false
+   ],
+   "Jupiter": [
+    84,
+    106,
+    false
+   ],
+   "Konan": [
+    139,
+    197,
+    false
+   ],
+   "Kyron": [
+    619,
+    546,
+    true
+   ],
+   "Leyenda": [
+    351,
+    130,
+    true
+   ],
+   "MaYeuTyK": [
+    29,
+    31,
+    false
+   ],
+   "Panchok": [
+    4,
+    4,
+    false
+   ],
+   "Paup": [
+    223,
+    412,
+    false
+   ],
+   "SAIDEM": [
+    454,
+    320,
+    true
+   ],
+   "Vandu": [
+    14,
+    15,
+    false
+   ],
+   "Yeyox": [
+    118,
+    152,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Jupiter",
+    "Paup",
+    "Jupiter"
+   ],
+   [
+    "MaYeuTyK",
+    "Kyron",
+    "MaYeuTyK"
+   ],
+   [
+    "Vandu",
+    "Garxziii 🇦🇿🎸🇲🇽",
+    "Vandu"
+   ],
+   [
+    "Konan",
+    "Leyenda",
+    "Konan"
+   ],
+   [
+    "Forza",
+    "AGUSTÍN51K",
+    "Forza"
+   ],
+   [
+    "Panchok",
+    "Dominick",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "SAIDEM",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "YEYOX🇲🇽 SAKDI🇲🇽",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "AGUSTÍN51K",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "Fin",
+    "Panchok"
+   ],
+   [
+    "Catarsis",
+    "Yeyox",
+    "Catarsis"
+   ],
+   [
+    "Joseliyo",
+    "SAIDEM",
+    "Joseliyo"
+   ],
+   [
+    "MaYeuTyK",
+    "Jupiter",
+    "MaYeuTyK"
+   ],
+   [
+    "Konan",
+    "Vandu",
+    "Konan"
+   ],
+   [
+    "Catarsis",
+    "Forza",
+    "Catarsis"
+   ],
+   [
+    "Panchok",
+    "Joseliyo",
+    "Panchok"
+   ],
+   [
+    "Konan",
+    "MaYeuTyK",
+    "Konan"
+   ],
+   [
+    "Catarsis",
+    "Panchok",
+    "Catarsis"
+   ],
+   [
+    "Konan",
+    "Catarsis",
+    "Konan"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 10,
+   "Catarsis": 3,
+   "Dominick": 82,
+   "Fin": 16,
+   "Forza": 1,
+   "Jupiter": 20,
+   "Konan": 4,
+   "Kyron": 2,
+   "Leyenda": 28,
+   "MaYeuTyK": 52,
+   "Panchok": 52,
+   "Paup": 3,
+   "SAIDEM": 3,
+   "Vandu": 67,
+   "Yeyox": 6
+  },
+  "fecha": "01/01",
+  "noche": true,
+  "nombre": "100 SEGUIDORES EN INSTAGRAM",
+  "num": 872,
+  "participantes": 20,
+  "sello": {
+   "Konan": "e626a8c37010:7fd7c9fe956c"
+  },
+  "sv": "URBF",
+  "t": "2027-01-01T20:39:44Z",
+  "tabla": [
+   [
+    "Konan",
+    "Campeón",
+    10000
+   ],
+   [
+    "Catarsis",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Forza",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Joseliyo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "SAIDEM",
+    "Octavos",
+    1875
+   ],
+   [
+    "Paup",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kyron",
+    "Octavos",
+    1250
+   ],
+   [
+    "Garxziii 🇦🇿🎸🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leyenda",
+    "Octavos",
+    1250
+   ],
+   [
+    "AGUSTÍN51K",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "YEYOX🇲🇽 SAKDI🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Fin",
+    "Octavos",
+    1250
+   ],
+   [
+    "Yeyox",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

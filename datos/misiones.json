@@ -35342,13 +35342,6 @@
      0,
      0
     ],
-    "MARCOCAS🇪🇸": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "MAT MC": [
      0,
      2,
@@ -35414,7 +35407,7 @@
     ],
     "Marcos": [
      0,
-     6,
+     7,
      3,
      0,
      0
@@ -36271,8 +36264,8 @@
       5
      ],
      "s": [
-      "FFA",
-      "KUR"
+      "KUR",
+      "FFA"
      ]
     },
     "MetriOdin": {
@@ -37300,12 +37293,6 @@
      null,
      0
     ],
-    "MARCOCAS🇪🇸": [
-     "alvarz",
-     "escena",
-     null,
-     0
-    ],
     "MAT MC": [
      "Rbk",
      "escena",
@@ -37622,7 +37609,7 @@
       "18/12",
       "semifinales"
      ],
-     0
+     1
     ],
     "Panchok 🇨🇱  afinpapa 🇪🇸": [
      "alvarz",
@@ -38192,6 +38179,13 @@
      0,
      0
     ],
+    "AGUSTÍN51K": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Adriagner": [
      0,
      0,
@@ -38262,6 +38256,13 @@
      0,
      0
     ],
+    "Catarsis": [
+     3,
+     0,
+     2,
+     0,
+     0
+    ],
     "Craxero 🇲🇽": [
      0,
      1,
@@ -38297,6 +38298,13 @@
      0,
      0
     ],
+    "Dominick": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Drakm": [
      0,
      1,
@@ -38325,6 +38333,27 @@
      0,
      0
     ],
+    "Fin": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
+    "Forza": [
+     1,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Garxziii 🇦🇿🎸🇲🇽": [
+     0,
+     1,
+     16,
+     0,
+     0
+    ],
     "Gocho": [
      0,
      0,
@@ -38350,6 +38379,13 @@
      0,
      0,
      1,
+     0,
+     0
+    ],
+    "Joseliyo": [
+     1,
+     1,
+     8,
      0,
      0
     ],
@@ -38382,9 +38418,9 @@
      0
     ],
     "Konan": [
+     3,
      1,
      1,
-     8,
      0,
      0
     ],
@@ -38399,6 +38435,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "Kyron": [
+     0,
+     1,
+     16,
      0,
      0
     ],
@@ -38439,6 +38482,13 @@
     ],
     "MCO": [
      0,
+     0,
+     4,
+     0,
+     0
+    ],
+    "MaYeuTyK": [
+     2,
      0,
      4,
      0,
@@ -38522,9 +38572,16 @@
      0
     ],
     "Panchok": [
-     0,
+     1,
      0,
      1,
+     0,
+     0
+    ],
+    "Paup": [
+     0,
+     1,
+     16,
      0,
      0
     ],
@@ -38556,6 +38613,13 @@
      0,
      0
     ],
+    "SAIDEM": [
+     0,
+     1,
+     16,
+     0,
+     0
+    ],
     "Saiko": [
      0,
      0,
@@ -38584,6 +38648,13 @@
      0,
      0
     ],
+    "Vandu": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Verc": [
      0,
      0,
@@ -38595,6 +38666,13 @@
      0,
      1,
      8,
+     0,
+     0
+    ],
+    "YEYOX🇲🇽 SAKDI🇲🇽": [
+     0,
+     1,
+     16,
      0,
      0
     ],
@@ -38685,6 +38763,7 @@
     "Brix": 600,
     "CJ": 1000,
     "Campoy": 2900,
+    "Catarsis": 1300,
     "Craxero 🇲🇽": 600,
     "Dcet": 600,
     "Deuxs": 600,
@@ -38692,15 +38771,20 @@
     "EIDP": 900,
     "El Retiro": 2900,
     "Erian": 1000,
+    "Forza": 300,
+    "Garxziii 🇦🇿🎸🇲🇽": 600,
     "Gocho": 1000,
     "Guess": 1300,
     "Hassan": 1000,
     "Jaber": 1600,
+    "Joseliyo": 900,
     "Jupiter": 300,
     "KEIDERREALIDADALTERADA🇧🇴": 600,
-    "Konan": 900,
+    "Konan": 2900,
+    "Kyron": 600,
     "Leyenda": 300,
     "MCNadie": 2900,
+    "MaYeuTyK": 300,
     "Makmah": 1300,
     "Masino": 1900,
     "Motera": 1300,
@@ -38708,14 +38792,17 @@
     "Oasis": 1600,
     "Over": 1000,
     "PRAISERIZA": 1000,
-    "Panchok": 1000,
+    "Panchok": 1900,
+    "Paup": 600,
     "Prosu": 2900,
     "Rojax": 600,
+    "SAIDEM": 600,
     "Six": 1000,
     "TommyHighfier🇩🇪": 600,
     "Trot": 2900,
     "Verc": 1000,
     "Walker": 600,
+    "YEYOX🇲🇽 SAKDI🇲🇽": 600,
     "Yeyox": 300,
     "Ztiven": 1600,
     "_Mateo": 600,
@@ -38796,7 +38883,7 @@
   "Campoy": 3200,
   "Carlosmo": 2500,
   "Carlosss": 9400,
-  "Catarsis": 900,
+  "Catarsis": 2200,
   "Cesar": 600,
   "Chase": 2200,
   "Chente": 600,
@@ -38874,10 +38961,11 @@
   "Flow real": 300,
   "Focox": 300,
   "ForceGP": 1000,
-  "Forza": 600,
+  "Forza": 900,
   "Fritz": 600,
   "GHV": 600,
   "Gamma": 300,
+  "Garxziii 🇦🇿🎸🇲🇽": 600,
   "Garzxi": 300,
   "Gcnehitor": 300,
   "Geoka": 8500,
@@ -38922,6 +39010,7 @@
   "Jaber": 1900,
   "Jobaking": 1200,
   "Jose": 600,
+  "Joseliyo": 900,
   "Joshema": 300,
   "Joven shenlong": 300,
   "Juanpa": 600,
@@ -38944,7 +39033,7 @@
   "Kminant": 900,
   "Kochi": 300,
   "Kochi2011": 2900,
-  "Konan": 1200,
+  "Konan": 3200,
   "Koppakidd": 300,
   "Korey": 300,
   "Kourier": 1800,
@@ -38955,7 +39044,7 @@
   "Kun Z": 300,
   "Kuni": 600,
   "Kusoh": 900,
-  "Kyron": 300,
+  "Kyron": 900,
   "Kyss": 3500,
   "LAST": 6400,
   "LEITAN": 1000,
@@ -38992,7 +39081,7 @@
   "METRO": 300,
   "MHS": 300,
   "MTZ": 2800,
-  "MaYeuTyK": 5900,
+  "MaYeuTyK": 6200,
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
@@ -39060,8 +39149,9 @@
   "PRAISERIZA": 10000,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
-  "Panchok": 15500,
+  "Panchok": 16400,
   "Paria": 2400,
+  "Paup": 600,
   "Pcyka": 2500,
   "Personality": 300,
   "PichulaMc": 11300,
@@ -39100,7 +39190,7 @@
   "Ryuk": 300,
   "SAELMK 🇩🇴": 300,
   "SAEVA": 300,
-  "SAIDEM": 3200,
+  "SAIDEM": 3800,
   "SC": 600,
   "SINTEXT": 600,
   "SOL": 1000,
@@ -39172,6 +39262,7 @@
   "Xervoe": 3700,
   "Xplicit": 1200,
   "Xubaru": 4500,
+  "YEYOX🇲🇽 SAKDI🇲🇽": 600,
   "YIN-SON 🇺🇸": 1000,
   "YOUNG VLAD": 1300,
   "Yeyox": 1200,

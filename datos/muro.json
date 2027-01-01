@@ -248,19 +248,19 @@
 "temporada"
 ]
 },
+"mayeutyk": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "molusco": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"mayeutyk": {
-"rg": "C",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1229,6 +1229,14 @@
 "rg": "",
 "c": []
 },
+"catarsis": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "ceim": {
 "rg": "",
 "c": []
@@ -1258,6 +1266,14 @@
 ]
 },
 "zetryko": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
+"konan": {
 "rg": "",
 "c": [
 "pais",
@@ -1362,14 +1378,6 @@
 "rg": "",
 "c": []
 },
-"catarsis": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "joshu": {
 "rg": "",
 "c": []
@@ -1414,14 +1422,6 @@
 "leiter": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"konan": {
-"rg": "",
-"c": [
-"pais",
 "servidor",
 "temporada"
 ]
@@ -7844,97 +7844,6 @@
 }
 },
 "noches": {
-"2026-12-18": {
-"tipo": "resnoche",
-"t": "2026-12-19T08:00:00Z",
-"dia": "2026-12-18",
-"eventos": 3,
-"part": 35,
-"campeones": [
-{
-"ev": "(sin titulo)",
-"sv": "FRZ",
-"ll": 808,
-"quien": [
-[
-"Dynoco",
-"dynoco"
-]
-]
-},
-{
-"ev": "FACTS O NO FACTS",
-"sv": "UFLUC",
-"ll": 810,
-"quien": [
-[
-"Joaco🇨🇱",
-""
-]
-]
-},
-{
-"ev": "HUZZ",
-"sv": "FFA",
-"ll": 811,
-"quien": [
-[
-"Zafeyn",
-"zafeyn"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Sanito",
-"k": "sanito",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "MCO",
-"k": "mco",
-"pts": 7750,
-"ev": 2
-},
-{
-"n": "Dynoco",
-"k": "dynoco",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Joaco🇨🇱",
-"k": "",
-"de": 951,
-"a": 442
-},
-{
-"n": "Perrin",
-"k": "",
-"de": 285,
-"a": 234
-},
-{
-"n": "Juasmio",
-"k": "juasmio",
-"de": 106,
-"a": 64
-}
-],
-"sorpresas": [
-{
-"n": "Joaco🇨🇱",
-"k": "",
-"que": "primer",
-"ev": "FACTS O NO FACTS",
-"desde": 951
-}
-]
-},
 "2026-12-19": {
 "tipo": "resnoche",
 "t": "2026-12-20T08:00:00Z",
@@ -8948,6 +8857,75 @@
 }
 ],
 "sorpresas": []
+},
+"2027-01-01": {
+"tipo": "resnoche",
+"t": "2027-01-02T08:00:00Z",
+"dia": "2027-01-01",
+"eventos": 1,
+"part": 20,
+"campeones": [
+{
+"ev": "100 SEGUIDORES EN INSTAGRAM",
+"sv": "URBF",
+"ll": 872,
+"quien": [
+[
+"Konan",
+"konan"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Konan",
+"k": "konan",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "Catarsis",
+"k": "catarsis",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "MaYeuTyK",
+"k": "mayeutyk",
+"pts": 5250,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Catarsis",
+"k": "catarsis",
+"de": 135,
+"a": 124
+},
+{
+"n": "Konan",
+"k": "konan",
+"de": 139,
+"a": 128
+},
+{
+"n": "Paup",
+"k": "",
+"de": 223,
+"a": 217
+}
+],
+"sorpresas": [
+{
+"n": "Konan",
+"k": "konan",
+"que": "primer",
+"ev": "100 SEGUIDORES EN INSTAGRAM",
+"desde": 139
+}
+]
 }
 },
 "extra": {
@@ -9039,7 +9017,7 @@
 "six": 1,
 "verc": 1,
 "vandu": 0,
-"panchok": 5,
+"panchok": 6,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 2,
@@ -9085,7 +9063,7 @@
 "dominick": 0,
 "mathhias": 0,
 "tøkiø": 1,
-"mayeutyk": 0,
+"mayeutyk": 1,
 "dyzz": 0,
 "mats": 0,
 "numberve": 0,
@@ -9159,7 +9137,7 @@
 "eliot": 2,
 "carlosmo": 5,
 "hotaruadeyemi": 1,
-"catarsis": 0,
+"catarsis": 1,
 "ezze": 0,
 "bastyretro": 0,
 "lilnano": 0,
@@ -9283,7 +9261,7 @@
 "lizeninn": 0,
 "molt": 0,
 "jaber": 0,
-"konan": 0,
+"konan": 1,
 "hvnzo": 0,
 "xplicit": 0
 },

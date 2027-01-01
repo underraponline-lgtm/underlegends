@@ -2330,6 +2330,20 @@
   [870, "31/12", "FFA", "cuartos", "Masino", "Assuan", "Masino", "Assuan"],
   [870, "31/12", "FFA", "semifinales", "El Retiro", "NC", "El Retiro", "NC"],
   [870, "31/12", "FFA", "semifinales", "Masino", "Lalox", "Masino", "Lalox"],
-  [870, "31/12", "FFA", "final", "Masino", "El Retiro", "Masino", "El Retiro"]
+  [870, "31/12", "FFA", "final", "Masino", "El Retiro", "Masino", "El Retiro"],
+  [872, "01/01", "URBF", "octavos", "Jupiter", "Paup", "Jupiter", "Paup"],
+  [872, "01/01", "URBF", "octavos", "MaYeuTyK", "Kyron", "MaYeuTyK", "Kyron"],
+  [872, "01/01", "URBF", "octavos", "Vandu", "Garxziii 🇦🇿🎸🇲🇽", "Vandu", "Garxziii 🇦🇿🎸🇲🇽"],
+  [872, "01/01", "URBF", "octavos", "Konan", "Leyenda", "Konan", "Leyenda"],
+  [872, "01/01", "URBF", "octavos", "Forza", "AGUSTÍN51K", "Forza", "AGUSTÍN51K"],
+  [872, "01/01", "URBF", "octavos", "Catarsis", "Yeyox", "Catarsis", "Yeyox"],
+  [872, "01/01", "URBF", "octavos", "Joseliyo", "SAIDEM", "Joseliyo", "SAIDEM"],
+  [872, "01/01", "URBF", "cuartos", "MaYeuTyK", "Jupiter", "MaYeuTyK", "Jupiter"],
+  [872, "01/01", "URBF", "cuartos", "Konan", "Vandu", "Konan", "Vandu"],
+  [872, "01/01", "URBF", "cuartos", "Catarsis", "Forza", "Catarsis", "Forza"],
+  [872, "01/01", "URBF", "cuartos", "Panchok", "Joseliyo", "Panchok", "Joseliyo"],
+  [872, "01/01", "URBF", "semifinales", "Konan", "MaYeuTyK", "Konan", "MaYeuTyK"],
+  [872, "01/01", "URBF", "semifinales", "Catarsis", "Panchok", "Catarsis", "Panchok"],
+  [872, "01/01", "URBF", "final", "Konan", "Catarsis", "Konan", "Catarsis", "ganador según #veredictos"]
  ]
 }

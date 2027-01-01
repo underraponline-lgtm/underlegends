@@ -1,10 +1,10 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2027-01-01 3:34 PM ET",
+ "cuando": "2027-01-01 3:51 PM ET",
  "listas": {
-  "908e936e5a": {
-   "porque": "2 noches distintas con una prueba firme de Marcos, y ninguna de otra persona",
-   "r": "Es Marcos (en este evento)",
+  "2d978c10b1": {
+   "porque": "2 noches distintas con una prueba firme de Garxzii, y ninguna de otra persona",
+   "r": "Es Garxzii (en este evento)",
    "regla": "R40"
   }
  },
@@ -226,13 +226,6 @@
    "cuando": "2026-12-19 2:37 PM ET",
    "h": "76c3d67ae03e",
    "no": "no se puede saber",
-   "porque": "",
-   "r": ""
-  },
-  "908e936e5a": {
-   "cuando": "2026-12-30 4:41 PM ET",
-   "h": "0b4a2a2363c4",
-   "no": "los dos modelos no coinciden",
    "porque": "",
    "r": ""
   },

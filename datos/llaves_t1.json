@@ -93236,7 +93236,7 @@
      [
       [
        "Dominick",
-       "K-Oz, MARCOCAS🇪🇸"
+       "K-Oz, Marcos"
       ],
       "Dominick",
       ""
@@ -93338,7 +93338,7 @@
     1000
    ],
    [
-    "MARCOCAS🇪🇸",
+    "Marcos",
     "Cuartos",
     1000
    ]
@@ -95234,6 +95234,260 @@
   ],
   "ver": {
    "min": 83,
+   "v": 1
+  }
+ },
+ "872": {
+  "dia": "2027-01-01",
+  "escala": "16+",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1588635725165887552"
+  ],
+  "n": 872,
+  "nombre": "100 SEGUIDORES EN INSTAGRAM",
+  "participantes": 20,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Jupiter",
+       "Paup"
+      ],
+      "Jupiter",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Kyron"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "Vandu",
+       "Garxziii 🇦🇿🎸🇲🇽"
+      ],
+      "Vandu",
+      ""
+     ],
+     [
+      [
+       "Konan",
+       "Leyenda"
+      ],
+      "Konan",
+      ""
+     ],
+     [
+      [
+       "Forza",
+       "AGUSTÍN51K"
+      ],
+      "Forza",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Dominick",
+       "SAIDEM",
+       "YEYOX🇲🇽 SAKDI🇲🇽",
+       "AGUSTÍN51K",
+       "Fin"
+      ],
+      "Panchok",
+      "triple (6 bandas)"
+     ],
+     [
+      [
+       "Catarsis",
+       "Yeyox"
+      ],
+      "Catarsis",
+      ""
+     ],
+     [
+      [
+       "Joseliyo",
+       "SAIDEM"
+      ],
+      "Joseliyo",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Jupiter"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "Konan",
+       "Vandu"
+      ],
+      "Konan",
+      ""
+     ],
+     [
+      [
+       "Catarsis",
+       "Forza"
+      ],
+      "Catarsis",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Joseliyo"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Konan",
+       "MaYeuTyK"
+      ],
+      "Konan",
+      ""
+     ],
+     [
+      [
+       "Catarsis",
+       "Panchok"
+      ],
+      "Catarsis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Konan",
+       "Catarsis"
+      ],
+      "Konan",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Konan",
+    "Campeón",
+    10000
+   ],
+   [
+    "Catarsis",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Forza",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Joseliyo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2500
+   ],
+   [
+    "SAIDEM",
+    "Octavos",
+    1875
+   ],
+   [
+    "AGUSTÍN51K",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Fin",
+    "Octavos",
+    1250
+   ],
+   [
+    "Garxziii 🇦🇿🎸🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kyron",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leyenda",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paup",
+    "Octavos",
+    1250
+   ],
+   [
+    "YEYOX🇲🇽 SAKDI🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Yeyox",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 71,
    "v": 1
   }
  }

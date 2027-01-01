@@ -3999,6 +3999,18 @@
   }
  },
  "catarsis": {
+  "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1798836723703
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1798836723703
+   ]
+  },
   "temporada": {
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
@@ -10783,6 +10795,11 @@
     "t1",
     1798586629815
    ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1798836723703
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -11178,6 +11195,16 @@
     "t1",
     1798586629815
    ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1798836723703
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1798836723703
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -11554,6 +11581,15 @@
     "🧳 VIAJERO",
     "t1",
     1795751718747
+   ]
+  }
+ },
+ "kyron": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798836723703
    ]
   }
  },
@@ -19505,6 +19541,15 @@
    ]
   }
  },
+ "paup": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798836723703
+   ]
+  }
+ },
  "pcyka": {
   "temporada": {
    "📈 EN ASCENSO": [
@@ -21721,6 +21766,11 @@
     "🥉 AL PODIO",
     "t1",
     1794260565889
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798836723703
    ]
   }
  },

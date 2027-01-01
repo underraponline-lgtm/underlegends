@@ -15980,6 +15980,30 @@
    "ganador": "CATARSIS🇦🇷",
    "votos": "1–0",
    "lec": 2
+  },
+  "1588655201873567879": {
+   "id": "1588655201873567879",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798835315913,
+   "a": "KONAN🇦🇷",
+   "b": "CATARSIS🇦🇷",
+   "ganador": "KONAN🇦🇷",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1588655366705774723": {
+   "id": "1588655366705774723",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798835355212,
+   "a": "CINEXFILO",
+   "b": "MARTYNEZ",
+   "ganador": "MARTYNEZ",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -17316,6 +17340,47 @@
      [
       "SOSA",
       "YEYOX"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1588653104876888268": {
+   "id": "1588653104876888268",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798834815950,
+   "ed": 1798835816185,
+   "texto": "`[ SEMIFINALES ]`\n`[ SEMIFINALES ]`\n⌞CINEXFILO⌝ 🆚 ⌞MARTYNEZ⌝\n⌞SOSA⌝ 🆚 ⌞SANKBEL⌝\n⌞SANKABEL⌝ 🆚 ⌞SOSA⌝",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "CINEXFILO",
+      "MARTYNEZ"
+     ],
+     "MARTYNEZ",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "SOSA",
+      "SANKBEL"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "SANKABEL",
+      "SOSA"
      ],
      null,
      "última ronda y no dice campeón",
