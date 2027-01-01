@@ -144,3 +144,9 @@
 @media(min-width:1001px) and (max-height:800px){.pz.pz .ps-ta0{--z:.72}.pz.pz .ps-ta0.z-pais{--z:.78}.pz .ps-ix{padding-top:18px}}
 /* las últimas preguntas quedaban debajo de la radio y la columna de flotantes (30/12/2026) */
 @media(max-width:740px){.pz .ps-pf{padding-bottom:112px}}
+/* con «Normal / De mi crew» la tarjeta baja: el interruptor le tapaba el OVR y el TAG */
+.pz.pz .ps-ix.el{padding-top:66px}
+.pz.pz .ps-ix.el .ps-ta0{--z:.72}
+@media(min-width:1001px) and (max-height:800px){.pz.pz .ps-ix.el .ps-ta0{--z:.59}}
+@media(max-width:1000px){.pz.pz .ps-ix.el{height:374px;padding-top:58px}.pz.pz .ps-ix.el .ps-ta0{--z:.56}}
+@media(max-width:740px){.pz.pz .ps-ix.el{height:300px;padding-top:54px}.pz.pz .ps-ix.el .ps-ta0{--z:.41}}

@@ -161,6 +161,11 @@ else {
   ok(lleg[0][1].quien === BEA && lleg[0][1].de === '' && lleg[0][1].n === 1, 'quién es y si está verificado lo pone el Worker, no el pedido', lleg);
   ok((await (await hit('/redes-premio', 'GET')).json()).sin === 1 && lleg[1][0] === 'redes-premio-ver', 'sin entrar se ve la lista');
   ok(/'\/api\/redes-premio'/.test(lee('./paginas/_worker.js')) && /'redes_premio\.js'/.test(lee('./desplegar.py')) && /RDP\.ruta\(/.test(lee('./worker.js')), 'la página llega a la ruta y el desplegador sube el módulo');
+  // 🪟 lo que la ventana pregunta es lo que el objeto manda: `verificado` viaja como 0 o 1, y comparado con `false` el botón
+  // «Verificarme» no salía nunca (31/12/2026)
+  const vent = lee('../web/src/nueva/redes_premio.jsx');
+  ok(!/verificado\s*[!=]==\s*(true|false)/.test(vent) && /!d\.verificado && ir/.test(vent) && typeof (await ver(BEA)).verificado === 'number',
+    'a quien no se verificó, la ventana le muestra el botón para hacerlo');
 }
 console.log(fallas ? '🔴 redes_premio_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ redes_premio_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);

@@ -258,9 +258,11 @@ function enPuntos({ x, y, w, h }, { izq, der, arriba, abajo }) {
   return d;
 }
 /** 🧑 Su foto, en la caja `r` y con la piel que eligió el Líder. Sin foto, la silueta de la Liga sobre el color del acento. */
-function Foto({ c, p, r, id, url, sil, forma, M }) {
+function Foto({ c, p, r, id, url, sil, forma, M, tag }) {
+  // la silueta llega hasta arriba de su caja: con el TAG ahí, le tapaba la cabeza. Arranca debajo de él; la foto no cambia
+  const baja = (b) => (!url && tag && tag.y < b.y + b.h * 0.4 && tag.y + tag.h > b.y && tag.x < b.x + b.w && tag.x + tag.w > b.x ? tag.y + tag.h + 4 - b.y : 0);
   const ac = '#' + c.acento, m = id + 'fm', img = (b, x) => <>{url ? null : <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={ac} {...x} />}
-    <image href={url || sil} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio={url ? 'xMidYMid slice' : 'xMidYMax meet'} {...x} /></>;
+    <image href={url || sil} x={b.x} y={b.y + baja(b)} width={b.w} height={b.h - baja(b)} preserveAspectRatio={url ? 'xMidYMid slice' : 'xMidYMax meet'} {...x} /></>;
   if (p.t === 'fondo' && ['rasgada', 'borde', 'fundida'].includes(p.piel)) {
     // de fondo, la foto termina en un papel roto, en un corte recto o en puntos
     const b = { x: 0, y: 0, w: 300, h: 300 }, borde = (y) => 'M0 0H300V' + y + Array.from({ length: 31 }, (_, i) => 'L' + (300 - i * 10) + ' ' + (y + (((i * 7919) % 13) - 6) * 0.8).toFixed(1)).join('') + 'Z';
@@ -456,7 +458,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const w = Math.min(r.w, parte(txt.toUpperCase(), aire(r, p.lado), letra, 0.74).ancho + 24);
     return { ...r, w, x: p.lado === 'izq' ? r.x : p.lado === 'der' ? r.x + r.w - w : r.x + (r.w - w) / 2 };
   };
-  const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} M={M} />;
+  const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} M={M} tag={rt} />;
   // la sombra va sólo detrás de la letra suelta: la que va sobre una placa ya se lee
   const letras = Object.keys(c.piezas).filter((q) => !['logo', 'tier', 'gente', 'foto', 'pais'].includes(q) && !['papel', 'bloque', 'cinta', 'pleno'].includes(c.piezas[q].piel)).map(caja).filter(Boolean);
   const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo' && !(q === 'foto' && c.piezas.foto.t === 'fondo')).map((q) => {

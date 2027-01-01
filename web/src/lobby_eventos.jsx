@@ -108,7 +108,10 @@ function anotarLocal(t, j) {
   }
 }
 
-function Tarjeta({ liga, dc, t, e, mio, ev, prev, enEventos }) {
+//: las clases de sus botones: las de la página de antes, o las que mande la nueva (`nueva/paginas/lobby_eventos.jsx`, 31/12/2026)
+const BOT = { ir: 'btn verde', sec: 'btn lev-sec' };
+
+function Tarjeta({ liga, dc, t, e, mio, ev, prev, enEventos, bot = BOT }) {
   useState(conCss);
   const [an, setAn] = useState(null);
   const [nota, setNota] = useState('');
@@ -169,10 +172,10 @@ function Tarjeta({ liga, dc, t, e, mio, ev, prev, enEventos }) {
             {dra && !estoy ? (
               <>
                 <p className="lev-para">Se compite en Discord Rap Español y todavía no estás ahí.</p>
-                {invita ? <a className="btn verde" href={invita} target="_blank" rel="noopener noreferrer">Entrar al servidor</a> : null}
+                {invita ? <a className={bot.ir} href={invita} target="_blank" rel="noopener noreferrer">Entrar al servidor</a> : null}
               </>
             ) : null}
-            <button type="button" className={'btn ' + (estoy || dra ? 'lev-sec' : 'verde')} aria-disabled={yendo || undefined} onClick={() => ir(!estoy)}>
+            <button type="button" className={estoy || dra ? bot.sec : bot.ir} aria-disabled={yendo || undefined} onClick={() => ir(!estoy)}>
               {yendo ? 'Un momento…' : estoy ? 'Ya no puedo' : dra ? 'Ya entré, anótame' : 'Anotarme'}</button>
             {!dc && !prev && !e.falta ? <p className="lev-con">{enEventos ? PARA[t] : 'Entras con tu cuenta de Discord.'}</p> : null}
             {estoy && !nota ? <p className="lev-con">Te lo recordamos en Discord 30 minutos antes.</p> : null}
@@ -211,26 +214,26 @@ function useEventos(dc) {
 }
 
 /** 🏠 Arriba del Inicio: la tuya, o nada */
-export function EventoLobby({ liga, dc }) {
+export function EventoLobby({ liga, dc, bot }) {
   const { E, lob, prev } = useEventos(dc);
   const mia = (t) => !!(E[t] && (E[t].falta || (lob && lob[t] && lob[t].p)));
   const t = prev || (!dc ? 'nuevos' : mia('vuelve') ? 'vuelve' : 'nuevos');
   if (!E[t] || (!prev && dc && !mia(t))) return null;
   return (
     <section className="lev-lobby" aria-label="Un evento para ti">
-      <Tarjeta key={t} liga={liga} dc={dc} t={t} e={E[t]} mio={lob && lob[t]} ev={(lob && lob.ev) || 0} prev={!!prev} />
+      <Tarjeta key={t} liga={liga} dc={dc} t={t} e={E[t]} mio={lob && lob[t]} ev={(lob && lob.ev) || 0} prev={!!prev} bot={bot} />
     </section>
   );
 }
 
 /** 📅 En Eventos: los dos, para todos */
-export function EventosParaTi({ liga, dc }) {
+export function EventosParaTi({ liga, dc, bot }) {
   const { E, lob, prev } = useEventos(dc);
   const ts = Object.keys(E);
   if (!ts.length) return null;
   return (
     <section className={'lev-evs' + (ts.length > 1 ? ' dos' : '')} aria-label="Eventos para nuevos y de regreso">
-      {ts.map((t) => <Tarjeta key={t} liga={liga} dc={dc} t={t} e={E[t]} mio={lob && lob[t]} ev={(lob && lob.ev) || 0} prev={!!prev} enEventos />)}
+      {ts.map((t) => <Tarjeta key={t} liga={liga} dc={dc} t={t} e={E[t]} mio={lob && lob[t]} ev={(lob && lob.ev) || 0} prev={!!prev} enEventos bot={bot} />)}
     </section>
   );
 }

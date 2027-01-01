@@ -230,12 +230,13 @@ export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
   const usoAro = cual === 'aro' ? v : puesto.aro, usoDeco = cual === 'deco' ? v : puesto.deco, usoNom = cual === 'nom' ? v : puesto.nom;
 
   const nadie = con && yo0 !== undefined && !tienes.length;
+  const conSwitch = !nadie && deCarta && EC && EC.prendida && car === 'temporada';        // el interruptor «Normal / De mi crew» y su lugar
   const izq = () => {
     if (nadie) return <div className="ps-ta0"><img src={img(liga, 'm-ej')} alt="La tarjeta que te espera" width="560" height="818" /></div>;
     if (deCarta) {
       return (
         <>
-          {EC && EC.prendida && car === 'temporada' ? <div className="ps-e7" role="group" aria-label="Qué Temporada enseñas">{[[false, 'Normal'], [true, 'De mi crew']].map(([si, t]) => <button type="button" key={t} aria-pressed={deCrew === si} onClick={() => usaCrew(si)}>{t}</button>)}</div> : null}
+          {conSwitch ? <div className="ps-e7" role="group" aria-label="Qué Temporada enseñas">{[[false, 'Normal'], [true, 'De mi crew']].map(([si, t]) => <button type="button" key={t} aria-pressed={deCrew === si} onClick={() => usaCrew(si)}>{t}</button>)}</div> : null}
           <div ref={esc} className={'ps-ta0 z-' + car + (lleva.marco !== 'ninguno' || (cual === 'marco' && v !== 'ninguno') ? ' mar' : '')}>{deCrew ? <Suspense fallback={tarjeta}><MiCartaCrew liga={liga} k={k} ancho={ancho} /></Suspense> : tarjeta}</div>
           <div className="ps-cs0" role="group" aria-label="Tus tarjetas">{(con ? tienes : CK.filter((c) => (fila.c || []).includes(c))).map((c) => <button type="button" key={c} aria-pressed={c === car} onClick={() => { setCar(c); setPru(null); setAnt(null); setMsg(''); }}>{CN[c]}</button>)}</div>
         </>
@@ -318,7 +319,7 @@ export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
   const falla = con && yo0 === null;
   return (
     <section className="ps-in" id="psin" aria-labelledby="psi1" ref={raiz}><h1 className="gr" id="psi1">Inventario</h1>
-      <div className="ps-iz"><div className="ps-is"><div className="ps-ix">{izq()}</div><div className="ps-iy" role="status">{dicho}</div></div></div>
+      <div className="ps-iz"><div className="ps-is"><div className={conSwitch ? 'ps-ix el' : 'ps-ix'}>{izq()}</div><div className="ps-iy" role="status">{dicho}</div></div></div>
       <div className="ps-id"><div>
         {con ? <PremiumGuardado liga={liga} dc={dc} ir={ir} /> : null}
         {falla ? <p className="ps-pv"><b>No pude traer lo tuyo.</b> <button type="button" className="lk" onClick={() => setVuelta((n) => n + 1)}>Probar de nuevo</button></p>

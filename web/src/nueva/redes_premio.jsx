@@ -9,13 +9,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { RED_NOMBRE } from '../redes_ico.jsx';
 import { Boton, Hoja } from './piezas.jsx';
 import { alCambiar } from '../al_dia.js';
+import { num } from '../liga.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const E = { d: null, p: null, oyen: new Set() };
 const avisar = () => E.oyen.forEach((f) => f(E.d));
 const pon = (j) => { if (j && j.ok && Array.isArray(j.escalones)) { E.d = j; avisar(); } return j; };
 const pedir = (cuerpo, ya) => fetch('/api/redes-premio' + (ya ? '?r=' + Date.now() : ''), cuerpo
-  ? { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }
+  // `keepalive`: en el celular, tocar «Seguir» abre la app de esa red y la página queda dormida con el pedido a medias
+  ? { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }
   : { credentials: 'same-origin', headers: { accept: 'application/json' } })
   .then((r) => r.json().catch(() => null)).catch(() => null);
 
@@ -40,9 +42,14 @@ const ERRORES = {
   apagado: 'Esto no está disponible ahora.',
   ya: 'Ese ya lo cobraste.',
   todavia: 'Todavía no se puede cobrar. Prueba en un rato.',
-  red: 'Esa red no está en la lista.',
+  no_esta: 'Eso ya no está en la lista.',
+  red: 'No hay conexión con la Liga ahora. Prueba en un minuto.',
 };
 const CUANTAS = (n) => (n === 1 ? 'Con una red' : 'Con ' + n + ' redes');
+
+/** Lo que tocó además del drop: la pieza asegurada, por su nombre, o los Puntos si ya las tenía todas */
+const toco = (dio) => (dio && dio.pieza && dio.pieza.n ? 'Te tocó «' + dio.pieza.n + '». Está en tu Inventario.'
+  : dio && dio.en_puntos ? 'Ya tenías todas las piezas: te llevaste ' + num(dio.en_puntos) + ' Puntos de Tienda.' : '');
 
 /** La ventana. `ir`: para llevar a verificarse */
 export function RedesPremio({ abierta, alCerrar, ir }) {
@@ -79,15 +86,15 @@ export function RedesPremio({ abierta, alCerrar, ir }) {
           <ol className="nv-rp-e">{d.escalones.map((x) => (
             <li key={x.n} className={x.estado === 'cobrado' ? 'ya' : x.estado === 'cobrar' ? 'ok' : undefined}>
               <small>{CUANTAS(x.n)}</small>
-              {(x.que || []).map((q, i) => (i ? <span key={i}>{q.tx}</span> : <b key={i}>{q.tx}</b>))}
-              {x.estado === 'cobrado' ? <em>Ya es tuyo</em>
+              {(x.estado === 'cobrado' && toco(x.dio) ? x.que.filter((q) => q.k !== 'pieza') : x.que || []).map((q, i) => (i ? <span key={i}>{q.tx}</span> : <b key={i}>{q.tx}</b>))}
+              {x.estado === 'cobrado' ? <><em>Ya es tuyo</em>{toco(x.dio) ? <span className="nv-rp-t">{toco(x.dio)}</span> : null}</>
                 : x.estado === 'cobrar' ? <button type="button" disabled={!!ocup} onClick={(e) => cobrar(x.n, e.currentTarget)}>{ocup === x.n ? 'Abriendo' : 'Cobrar'}</button>
                   : <em>{Math.min(n, x.n)} de {x.n}</em>}
             </li>
           ))}</ol>
           {msg ? <p className="nv-rp-m" role="status">{msg}</p> : null}
           {d.sin ? <Boton chico onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>Entrar</Boton>
-            : d.verificado === false && ir ? <Boton chico onClick={() => { alCerrar(); ir('cuenta/verificar'); }}>Verificar mi cuenta</Boton> : null}
+            : !d.verificado && ir ? <Boton chico onClick={() => { alCerrar(); ir('cuenta/verificar'); }}>Verificarme</Boton> : null}
           <ul className="nv-rp-r">{d.redes.filter((r) => r && /^https:\/\//.test(String(r.url || ''))).map((r) => (
             <li key={r.id}>
               <b>{RED_NOMBRE[r.id] || r.id}</b>

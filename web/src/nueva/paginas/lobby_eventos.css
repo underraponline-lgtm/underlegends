@@ -1,0 +1,46 @@
+/* 🏠 El evento de nuevos y el de regreso, en la página nueva (lobby_eventos.jsx): papel rasgado como lo demás, con el día en
+   grande. Pisa el vestido de la página de antes (web/src/css/lobby_eventos.css), que trae las medidas y viaja con la tarjeta */
+.levn:empty{display:none}
+.levn .lev-lobby,.levn .lev-evs{background:none;width:min(1280px,100%);margin:0 auto;padding:30px clamp(18px,3vw,40px) 34px}
+.levn .lev{position:relative;border:0;color:#0b0b0c;background:var(--c) var(--i-papel2,none) 30% 20%/1500px auto;padding:22px;gap:18px 20px;rotate:-.5deg;
+  box-shadow:0 14px 26px rgba(0,0,0,.45);clip-path:none}
+.levn .lev:nth-child(2){rotate:.5deg}
+.levn .lev:before{content:"";position:absolute;top:-14px;left:46%;width:112px;height:30px;rotate:-2deg;background:rgba(255,216,77,.93);
+  clip-path:polygon(0 0,4% 14%,0 28%,4% 44%,0 60%,4% 76%,0 100%,100% 100%,96% 84%,100% 68%,96% 52%,100% 36%,96% 18%,100% 0)}
+.levn .lev.anotado{box-shadow:0 14px 26px rgba(0,0,0,.45)}
+.levn .lev-dia{width:96px;padding:14px 0 12px;gap:0;background:var(--n);color:#fff;font:900 24px/1 Archivo,sans-serif;font-stretch:62%;letter-spacing:.02em}
+.levn .lev-dia b{font:900 76px/.86 Archivo,sans-serif;font-stretch:62%}
+.levn .lev-dia span:last-child{color:var(--a)}
+.levn .lev.anotado .lev-dia{background:#17876f}
+.levn .lev.anotado .lev-dia span:last-child{color:#fff}
+.levn .lev-tx{gap:9px}
+.levn .lev-et{font:800 16px/1.2 Archivo,sans-serif;letter-spacing:0;text-transform:none}
+.levn .lev-et span{padding:0;background:none;color:#B00A58}
+.levn .lev.anotado .lev-et span{background:none;color:#0E6B57}
+.levn .lev-et em{padding:2px 8px;font:800 14px/1.4 Archivo,sans-serif}
+.levn .lev h2{font:900 clamp(40px,4.6vw,64px)/.88 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.005em}
+.levn .lev-f{font:500 18px/1.4 Archivo,sans-serif}
+.levn .lev-f b{font-weight:900}
+.levn .lev-p{font:500 17px/1.4 Archivo,sans-serif;color:#1c1c1a}
+.levn .lev-m{font:600 16px/1.4 Archivo,sans-serif;color:#3b3b38}
+.levn .lev-tu{color:#3b3b38}
+.levn .lev-acc{justify-items:center;gap:10px}
+.levn .lev-con,.levn .lev-nota,.levn .lev-para{font:600 16px/1.4 Archivo,sans-serif;color:#2b2b28;text-wrap:balance}
+.levn .lev-nota,.levn .lev-para{color:#0b0b0c;font-weight:800}
+.levn .bt[aria-disabled]{opacity:.7;cursor:progress}
+.levn-no{color:#0b0b0c;text-decoration-color:var(--m);padding:0 12px}
+@media(min-width:900px){
+  .levn .lev-lobby,.levn .lev-evs{padding-block:40px 44px}
+  .levn .lev{padding:26px 34px 26px 26px;gap:30px}
+  .levn .lev-dia{width:150px;font-size:34px;padding:20px 0 18px}
+  .levn .lev-dia b{font-size:124px}
+  .levn .lev-evs.dos .lev{grid-template-columns:auto minmax(0,1fr)}
+  .levn .lev-evs.dos .lev h2{font-size:46px}
+  .levn .lev-evs.dos .lev-dia{width:112px;font-size:26px}.levn .lev-evs.dos .lev-dia b{font-size:88px}
+}
+@media(max-width:480px){
+  .levn .lev{padding:20px 16px 18px;gap:14px 16px}
+  .levn .lev-dia{width:78px;font-size:21px;padding:12px 0 10px}.levn .lev-dia b{font-size:62px}
+  .levn .lev h2{font-size:42px}
+  .levn .bt{font-size:24px}
+}
