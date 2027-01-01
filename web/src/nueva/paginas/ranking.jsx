@@ -31,6 +31,7 @@ import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 import { vuelve } from '../../../../bot/pretemporada.js';
+import { useAlVolver } from '../altura.js';
 import { useAltoDe } from '../alto.jsx';
 import { Enlace } from '../enlace.jsx';
 import { PorPartes, useLuego } from '../partes.jsx';
@@ -855,11 +856,13 @@ export default function Ranking({ liga, ruta, ir }) {
   }, [c]);
 
   // la tabla: buscar, filtrar, cuántas se ven y a quién tocaste
-  const [bus, setBus] = useState('');
-  const [fsv, setFsv] = useState('');
-  const [fcc, setFcc] = useState('');
-  const [ftq, setFtq] = useState('');
-  const [tope, setTope] = useState(20);
+  // (si se vuelve de un perfil, siguen como estaban: altura.js)
+  const [bus, setBus] = useAlVolver('rk-bus', '');
+  const [fsv, setFsv] = useAlVolver('rk-sv', '');
+  const [fcc, setFcc] = useAlVolver('rk-cc', '');
+  const [ftq, setFtq] = useAlVolver('rk-tq', '');
+  const [tope, setTope] = useAlVolver('rk-tope', 20);
+  const recien = useRef(true);
   const [sel, setSel] = useState('');
   const [cuenta, setCuenta] = useState(false);
   const [luz, setLuz] = useState(false);
@@ -874,7 +877,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const luego = useLuego();
   const abajo = useRef(null);
   const mas = useRef(null);
-  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg, est.rq, est.aq]);
+  useEffect(() => { if (recien.current) { recien.current = false; return; } setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg, est.rq, est.aq]);
   const suelta = !!(g0 || r.no);          // los que se dividen por dentro no llevan filtros
   const t = norm(bus.trim());
   const sigo = useMemo(() => new Set(liga.sigue || []), [liga]);

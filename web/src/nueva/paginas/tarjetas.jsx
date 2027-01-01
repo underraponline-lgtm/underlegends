@@ -2,6 +2,7 @@
 // en grande y una contra otra. El CSS es `tarjetas_maq.css`, bajo `.su`. Los números y las imágenes son los de siempre
 // (`liga.d.tabla`, `/api/perfiles`, R2); lo que falta para cada una sale de los requisitos del perfil (`req`), no se escribe aquí.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useAlVolver } from '../altura.js';
 import { usarCss } from '../../css.js';
 import maq from './tarjetas_maq.css?inline';
 import css from './tarjetas.css?inline';
@@ -178,7 +179,7 @@ function Todas({ liga, tip, setTip, por, abrir }) {
   const [fil, setFil] = useState('todas');
   const [sv, setSv] = useState('');
   const [bus, setBus] = useState('');
-  const [n, setN] = useState(9);
+  const [n, setN] = useAlVolver('tj-n', 9);
   const nuevas = useMemo(() => {
     const d = liga.desdeLunes();
     return new Set((liga.muro || []).filter((it) => it.tipo === 'tarjeta' && it.carta === tip && utc(it.t) >= d).flatMap((it) => it.ks || []));

@@ -5,6 +5,7 @@
 // ⚠️ Sin dato no hay pieza: cada sección se apaga sola. Lo que la maqueta dibuja y hoy no sale de ningún lado (quién puso
 // cada reacción, la letra del chat de cada servidor, las horas del día de un chat) no se dibuja.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAlVolver } from '../altura.js';
 import { ksDe, hora, limpio, nombreEv, num, quienMira, siglaDe, utc, DUENO } from '../../liga.js';
 import { miReaccion, reaccionesDe, useAplausos } from '../../aplausos.js';
 import { autorDe, delHilo, pjDe, useComentarios } from '../../comentarios.jsx';
@@ -627,9 +628,9 @@ export default function Publicaciones({ liga, ruta, ir }) {
   const [, setV] = useState(0);
   const redibuja = () => setV((n) => n + 1);
   const foco = /^[0-9a-f]{12}$/.test(ruta.partes[0] || '') ? ruta.partes[0] : '';
-  const [fil, setFil] = useState('');
-  const [q, setQ] = useState('');
-  const [mas, setMas] = useState(1);
+  const [fil, setFil] = useAlVolver('pu-fil', '');
+  const [q, setQ] = useAlVolver('pu-q', '');
+  const [mas, setMas] = useAlVolver('pu-mas', 1);
   const [abierta, setAbierta] = useState(foco);
   const [band, setBand] = useState('');
   const [sigoPrimero, setSigoPrimero] = useState(false);

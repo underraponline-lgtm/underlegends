@@ -2,6 +2,7 @@
 // qué países ganó y perdió, lo último de su gente y sus crews. El CSS es `pais_maq.css`, bajo `.su`.
 // Los números: `liga.d.paises` (el puesto y los puntos), la tabla (200) y los duelos de `/api/perfiles`.
 import { useMemo, useState } from 'react';
+import { useAlVolver } from '../altura.js';
 import { usarCss } from '../../css.js';
 import maq from './pais_maq.css?inline';
 import { MESES, PAIS as NOMBRES, limpio, num, srcLogo } from '../../liga.js';
@@ -22,7 +23,7 @@ const cual = (f) => ['pais', 'competitivo', 'temporada', 'servidor'].find((c) =>
 function Mandan({ liga, gente, nom, ir }) {
   const [tb, setTb] = useState('r');
   const [or, setOr] = useState('pts');
-  const [todos, setTodos] = useState(false);
+  const [todos, setTodos] = useAlVolver('pa-todos', false);
   const g = useMemo(() => [...gente].sort((a, b) => (b[or] || 0) - (a[or] || 0)), [gente, or]);
   const logo = (s) => srcLogo((liga.svs[s] || {}).logo);
   const nomSv = (s) => (liga.svs[s] || {}).nombre || s;

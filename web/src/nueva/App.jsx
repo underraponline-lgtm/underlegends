@@ -28,6 +28,7 @@ import { Probando } from './probando.jsx';
 import PuenteAperturas from './aperturas/puente.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
 import Version from './version.jsx';
+import { VUELVE, volverAlLugar } from './altura.js';
 import { Baja, Llega, sale } from './mueve.js';
 import cssMueve from './mueve.css?inline';
 import { usarCss } from '../css.js';
@@ -295,7 +296,9 @@ export default function App() {
   // cada página abre arriba (el perfil va a su lugar solo)
   const lugar = ruta.pagina + '/' + (ruta.pagina === 'r' || ruta.pagina === 'ranking' || ruta.pagina === 'eventos' ? '' : ruta.partes[0] || '');
   // ⚠️ `instant`: la página lleva `scroll-behavior: smooth`, y viniendo de abajo se veía subir rodando la que recién entraba (30/12/2026)
-  useLayoutEffect(() => { W.scrollTo({ top: 0, behavior: 'instant' }); }, [lugar]);
+  useLayoutEffect(() => { if (VUELVE.a === null) W.scrollTo({ top: 0, behavior: 'instant' }); }, [lugar]);
+  // ↩️ y si se volvió atrás, donde estaba (altura.js)
+  useLayoutEffect(() => { volverAlLugar(); }, [hash]);
 
   // qué se abre, una vez por día; y «estoy en la página»
   const seccion = seccionDe(ruta);

@@ -4,6 +4,7 @@
 // veredictos, y se dice que puede cambiar. Nada se vuelve a contar aquí.
 // ⚠️ Corregir una liga (el equipo de su servidor y los mods) sigue en el panel de hoy: aquí no se dibuja.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { VUELVE, useAlVolver } from '../altura.js';
 import { AltoFijo } from '../alto.jsx';
 import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
@@ -222,10 +223,10 @@ export function Liga({ liga, id }) {
   const ls = liga.ligas();
   const [grande, setGrande] = useState(null);
   const [video, setVideo] = useState(null);
-  const [todos, setTodos] = useState(false);
+  const [todos, setTodos] = useAlVolver('li-todos', false);
   const [copiado, setCopiado] = useState(false);
   const fPlantel = useFila(), fVid = useFila(), fOtras = useFila();
-  useEffect(() => { setTodos(false); setCopiado(false); }, [id]);
+  useEffect(() => { if (VUELVE.a === null) setTodos(false); setCopiado(false); }, [id]);
   const C = ls.find((x) => x.id === id) ? null : comp[id];
   const vieja = !!C;
   const L = useMemo(() => (C ? Object.assign({}, C, { info: (det[C.liga] || {}).info }) : conDetalle(ls.find((x) => x.id === id), det)), [C, ls, id, det]);

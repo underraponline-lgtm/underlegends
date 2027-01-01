@@ -4,6 +4,7 @@
 // secciones que están tres pantallas más abajo (30/12/2026). Acá las primeras salen juntas y las demás van entrando solas, de a una, en
 // los ratos libres, apenas se va la pantalla de carga. Con el primer toque o deslizada entran todas: nadie llega a un hueco.
 import { Children, startTransition, useEffect, useRef, useState } from 'react';
+import { VUELVE } from './altura.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 export const libre = (f) => (W.requestIdleCallback ? W.requestIdleCallback(f, { timeout: 500 }) : setTimeout(f, 60));
@@ -38,7 +39,7 @@ export function cuandoEste(busca, fn, n = 45) {
 /** `primero`: cuántas de las secciones de adentro salen de entrada. `alPoner`: se llama cuando ya entraron todas (para volver a medir) */
 export function PorPartes({ primero = 1, alPoner, children }) {
   const xs = Children.toArray(children), n = xs.length;
-  const [van, setVan] = useState(primero);
+  const [van, setVan] = useState(() => (VUELVE.a ? 1e3 : primero));      // volviendo atrás, entera: hay que bajar hasta donde estaba
   const falta = van < n;
   useEffect(() => {
     if (!falta) return undefined;
