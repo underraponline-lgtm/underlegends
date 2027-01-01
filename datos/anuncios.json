@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T02:56:06+00:00",
+ "cuando": "2027-01-01T03:26:42+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -3335,6 +3335,30 @@
     "Carlos": "734172184737480745"
    },
    "categoria_id": "1511963280128868504"
+  },
+  {
+   "nombre": "ULTIMA OPORTUNIDAD INTERNACIONAL RED BULL CABRANA",
+   "servidor": "URBF",
+   "canal": "⋆🐔│💙Eventos⋅Redbull❤️",
+   "msg_id": "1588396898438348901",
+   "cuando": "2027-01-01T03:22:11",
+   "canal_id": "1511968314992365729",
+   "guild_id": "1467763447117778989",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "d78e14906a1810bb",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "<t:1799172000:s>",
+   "fecha": "MARTES 05 DE ENERO.",
+   "premios": "",
+   "staff": {},
+   "autor": "dxg",
+   "staff_cuentas": {},
+   "categoria_id": "1511967903329812651"
   },
   {
    "nombre": "FINAL NACIONAL ANDES RED BULL CABRANA",
@@ -9683,6 +9707,33 @@
  ],
  "oficiales": [
   {
+   "servidor": "KUR",
+   "canal": "「📢」-ANUNCIOS",
+   "tit": "Y PARA TODOS LOS DE AFUERA BENDICIONES IGUAL GRACIAS POR TODAS LAS RISAS ESTE AÑO VIVA EL ",
+   "tx": "",
+   "cuando": "2027-01-01T03:15:42",
+   "msg_id": "1588395267118342176",
+   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1588395267118342176"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📢」-ANUNCIOS",
+   "tit": "Y 2 más importante regalarle una compe a teito",
+   "tx": "",
+   "cuando": "2027-01-01T03:15:04",
+   "msg_id": "1588395108972241068",
+   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1588395108972241068"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📢」-ANUNCIOS",
+   "tit": "FELIZ AÑO NUEVO QUE LA PASEN BIEN Y LO MAS IMPORTANTE LA FAMILIA Y VIVA CHILE MIERDAAAAA V",
+   "tx": "",
+   "cuando": "2027-01-01T03:14:43",
+   "msg_id": "1588395019340095520",
+   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1588395019340095520"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "MICRO DE ORO 2026 - GANADORES POR MES",
@@ -9836,15 +9887,6 @@
    "link": "https://discord.com/channels/1403986527431954482/1466967075930112163/1587288708967563281"
   },
   {
-   "servidor": "KUR",
-   "canal": "「📢」-ANUNCIOS",
-   "tit": "ANUNCIO ESTO CON EL CAMBIO DE NOMBRE DEL SRV, AHORA PUEDO HACER COMPE ME DISCULPO ESQUE ES",
-   "tx": "",
-   "cuando": "2026-12-29T00:12:03",
-   "msg_id": "1587261887232606431",
-   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1587261887232606431"
-  },
-  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🐉 🟠 SHONEN VERSE BATTLES 🟠 🐉",
@@ -9852,24 +9894,6 @@
    "cuando": "2026-12-28T16:37:44",
    "msg_id": "1587147553500303514",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1587147553500303514"
-  },
-  {
-   "servidor": "KUR",
-   "canal": "「📢」-ANUNCIOS",
-   "tit": "HABRA CAMBIO DE NOMBRE QUE SE ANUNCIARA MAÑANA ASI QUE ATENTOS MUCHAS GRACIAS ESTOY MUY FE",
-   "tx": "",
-   "cuando": "2026-12-26T23:41:05",
-   "msg_id": "1586529318287319091",
-   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1586529318287319091"
-  },
-  {
-   "servidor": "KUR",
-   "canal": "「📢」-ANUNCIOS",
-   "tit": "NOS INCLUYERON COMO SERVER EN UN PROYECTO, ES UNA LIGA DE SERVIDORES BUSCAMOS PARTICIPANTE",
-   "tx": "",
-   "cuando": "2026-12-26T23:32:36",
-   "msg_id": "1586527180509282398",
-   "link": "https://discord.com/channels/1570132805663596675/1580973855378251856/1586527180509282398"
   },
   {
    "servidor": "SR",
