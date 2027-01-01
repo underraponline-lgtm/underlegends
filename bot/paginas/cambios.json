@@ -13,6 +13,18 @@
   ],
   "cambios": [
     {
+      "version": "9.83",
+      "dia": "2027-01-01",
+      "cuando": "2027-01-01T07:18:00-05:00",
+      "titulo": "La página se abre al verificarte",
+      "items": [
+        "**Verifícate y entra a todo.** El Ranking, los eventos, los videos, las crews y los Drops son para verificados. Son dos pasos: entras con tu cuenta y eliges tu país.",
+        "**Un enlace que te pasan se ve igual.** Si un amigo te manda su perfil o una llave, la ves sin cuenta.",
+        "**En los servidores compites como siempre.** Esto es sólo para la página.",
+        "**La cabecera, mejor en celulares chicos.** La lupa ya no tapa el nombre."
+      ]
+    },
+    {
       "version": "9.82",
       "dia": "2026-12-31",
       "cuando": "2026-12-31T03:28:00-05:00",

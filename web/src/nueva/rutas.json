@@ -46,7 +46,7 @@
   },
   "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio", "dashboard", "mods"],
   "puerta": {
-    "on": false,
+    "on": true,
     "publicas": ["entrada", "colabora", "postula", "postulaciones", "guia", "soporte", "ajustes", "cuenta/verificar", "tienda/ropa", "socio", "dashboard", "mods"]
   },
   "cuenta_con_todo": ["", "publico", "tuyo", "inventario"],

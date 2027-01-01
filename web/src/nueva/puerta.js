@@ -4,7 +4,7 @@
 //   · sin verificar: lo de `puerta.publicas` de `rutas.json` (una página, o una subpágina como `tienda/ropa`)
 //   · y el link que te pasaron: esa página sola («Ve esa página sola»). Tocar cualquier otra ya es la puerta
 //
-// ⚠️ ESTÁ APAGADA (`puerta.on`): la prende Dlx. Con `?puerta=si` en la dirección se ve prendida en esa pestaña, para probarla sin
+// ✅ PRENDIDA desde el 01/01/2027 (Dlx: «desde ya»). Se apaga con `puerta.on` de `rutas.json`. Con `?puerta=si` en la dirección se ve prendida en esa pestaña, para probarla sin
 // cerrarle nada a nadie; `?puerta=no` la vuelve a apagar.
 // ⚠️ ES UNA CORTINA, NO UNA CAJA FUERTE: los datos del ranking son públicos y siguen siéndolo. Lo privado ya lo cuida el servidor.
 import TABLA from './rutas.json';
