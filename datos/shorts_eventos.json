@@ -1275,15 +1275,11 @@
    "causa": "frenados",
    "espera": "8ffe562937e4e8f01448e764b4f9a24f601bab39",
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": false,
+   "avisado": true,
    "dia": "2026-12-31"
   }
  },
  "partes": {
-  "2026-12-19": {
-   "c": "1550799370641875045",
-   "m": "1583970013638033600"
-  },
   "2026-12-23": {
    "c": "1550799370641875045",
    "m": "1585467759486173338"
@@ -1307,6 +1303,10 @@
   "2026-12-30": {
    "c": "1550799370641875045",
    "m": "1588102611343646805"
+  },
+  "2026-12-31": {
+   "c": "1550799370641875045",
+   "m": "1588593306319978517"
   }
  },
  "motor": {
