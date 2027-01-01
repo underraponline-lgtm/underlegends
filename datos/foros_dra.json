@@ -54,13 +54,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "f6696a0954948cb4",
+   "firma": "195daa1a28965173",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-31T22:56:26Z",
+   "t": "2027-01-01T21:34:43Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -80,13 +80,13 @@
    "titulo": "[FRP] Full Raper"
   },
   "Galacticos del Freestyle": {
-   "firma": "722b38b7a2b2de94",
+   "firma": "9271148367d0e0f6",
    "hilo": "1587510343297663016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-8d2c271d6a.png",
    "img_h": "8d2c271d6a",
    "mas": [],
    "msg": "1587510343297663016",
-   "t": "2026-12-30T20:08:08Z",
+   "t": "2027-01-01T21:34:47Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -184,13 +184,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "fe5cf9d710a787da",
+   "firma": "3c4558c2c54864c2",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2027-01-01T01:05:43Z",
+   "t": "2027-01-01T21:34:44Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "a649c4dd24c81ae1",
+ "info_h": "9d70dd9673602037",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -273,13 +273,13 @@
    "titulo": "[FDS] FDS Perú"
   },
   "fmh-albiceleste": {
-   "firma": "64ea0324058b7a46",
+   "firma": "7ff270d9be9e5fe3",
    "hilo": "1576364570082021447",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-2c5794f55b.png",
-   "img_h": "2c5794f55b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-3ba01db66a.png",
+   "img_h": "3ba01db66a",
    "mas": [],
    "msg": "1576364570082021447",
-   "t": "2027-01-01T16:38:47Z",
+   "t": "2027-01-01T21:34:40Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -857,13 +857,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "af15de32f78d4100",
+   "firma": "5bd1d5fbf29350d8",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2027-01-01T18:35:44Z",
+   "t": "2027-01-01T21:34:49Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -896,5 +896,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-01T20:34:27Z"
+ "t": "2027-01-01T21:34:50Z"
 }

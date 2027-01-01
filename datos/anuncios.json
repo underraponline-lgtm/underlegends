@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T21:11:04+00:00",
+ "cuando": "2027-01-01T21:26:27+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4301,7 +4301,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4316,18 +4316,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriagner"
     ],
     "host": [
-     "adriagner"
+     "Adriagner"
     ],
     "dj": [
-     "adriagner"
+     "Adriagner"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriagner",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriagner": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4709,7 +4709,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4724,18 +4724,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriagner"
     ],
     "host": [
-     "adriagner"
+     "Adriagner"
     ],
     "dj": [
-     "adriagner"
+     "Adriagner"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriagner",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriagner": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -6736,7 +6736,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCAZ",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -9973,6 +9973,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1588666713938067618",
+   "cuando": "2027-01-01T21:14:20"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -37965,13 +37972,6 @@
    "discord_id": "1542693407275614271",
    "msg_id": "1571992792161456139",
    "cuando": "2026-11-16T20:58:07"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "inscripciones🖊️",
-   "discord_id": "1415812226329346071",
-   "msg_id": "1571992780513874052",
-   "cuando": "2026-11-16T20:58:05"
   }
  ]
 }
