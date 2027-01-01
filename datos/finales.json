@@ -3977,6 +3977,13 @@
   "autor": "1320135304916762695",
   "canal": "1511963625793912892",
   "canal_pregunta": "1511963625793912892",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-31 7:10 PM ET",
+   "tot": 15
+  },
   "cuando": "2026-12-29T21:25:12.936000+00:00",
   "donde": "llave",
   "evento": "REVIVIENDO EL SERVER",
