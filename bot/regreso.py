@@ -15,7 +15,7 @@ Dlx, 28/11/2026: *«Me gustan todas las ideas, eso de nostalgia es importante»*
     python bot/regreso.py --ciclo                  lo que corre el ciclo (paso 2b8g3): sólo lo que está prendido
     python bot/regreso.py --auto                   el self-check, sin red
 
-LAS SEIS (cada una con su interruptor en `ENCENDIDO`, todas en False):
+LAS SEIS (cada una con su interruptor en `ENCENDIDO`; «Tu crew te reclama», prendida el 01/01/2027: «se tiene que encender»):
   1 · 📅 «EVENTO DE REGRESO» A SU HORA (`evento`): de la historia de cada inactivo de hoy (`retencion.filas()`, la persona de
       todo el sistema) sale el día y la hora (ET) en que más jugaba y su servidor; `horario()` recomienda el turno que le
       queda bien a más inactivos. El aviso va a «✦🔁・de-regreso» (lo ven el rol Inactivo y el staff) mencionando SÓLO al rol
@@ -68,7 +68,7 @@ for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
 # ═══ ✏️ LOS INTERRUPTORES Y LOS NÚMEROS ════════════════════════════════════════════════════════════════════════════════
 #: cada idea se prende sola, con el sí de Dlx a su vista previa. Las tres del objeto (revancha, crew, push) viajan con
 #: los datos (`--ciclo` → `/regreso/ciclo`): el objeto no hace nada que no diga esto
-ENCENDIDO = {'evento': False, 'revancha': True, 'crew': False, 'nostalgia': True, 'nostalgia_publica': False, 't2': False,
+ENCENDIDO = {'evento': False, 'revancha': True, 'crew': True, 'nostalgia': True, 'nostalgia_publica': False, 't2': False,
              'push': True}
 
 GUILD = '841017460341604382'                 # DRA
