@@ -5,7 +5,7 @@ import { esQuieta } from './rutas.js';
 import { useEffect, useState } from 'react';
 import { usarCss } from '../css.js';
 import { hayQueRecargar, leerVista, limpio, guardarVista, recargarVersion, useVersion } from '../novedad.jsx';
-import { nuevaQue } from '../liga.js';
+import { nuevaQue, quienMira } from '../liga.js';
 
 const CSS = `.nvv{position:fixed;z-index:58;left:50%;bottom:calc(24px + var(--sb,0px));translate:-50% 0;width:max-content;max-width:min(560px,calc(100vw - 28px));display:flex;align-items:center;gap:6px 18px;padding:12px 10px 12px 22px;background:var(--c);color:#0b0b0c;box-shadow:7px 8px 0 rgba(3,3,4,.75);rotate:-.5deg;animation:nvv .3s var(--sale)}
 @keyframes nvv{from{opacity:0;translate:-50% 26px}}
@@ -27,7 +27,11 @@ export default function Version({ ruta, ir }) {
   const vista = leerVista(), recargar = !!c && hayQueRecargar(c);
   // 🪟 el Lobby ya tiene su ventana del día: ahí sólo sale si hay que recargar; lo que cambió, en la página que abra después
   const sale = !!c && !esQuieta(ruta) && !['videos', 'reels'].includes(ruta.pagina) && cerrada !== c.version
-    && !(vista && !nuevaQue(c.version, vista)) && (recargar || (ruta.pagina || 'lobby') !== 'lobby');
+    && !(vista && !nuevaQue(c.version, vista)) && (recargar || (!!vista && (ruta.pagina || 'lobby') !== 'lobby'));
+  // 👋 quien entra por primera vez no vio la de antes: «La página se actualizó» no le dice nada y le tapaba el título (31/12/2026).
+  // La de hoy queda como vista, y la próxima sí se le cuenta. Con cuenta se espera a la que traiga de su otro aparato
+  const primera = c && !vista && !recargar && !quienMira().dc ? c.version : '';
+  useEffect(() => { if (primera) guardarVista(primera); }, [primera]);
   // en el celular va arriba, sobre las pestañas de la sección: lo que sólo cuenta algo se va solo a los 8 s (sigue en el
   // Changelog). El de recargar se queda: sin eso la página puede estar vieja
   const solo = sale && !recargar ? c.version : '';
