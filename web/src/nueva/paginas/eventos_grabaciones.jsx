@@ -43,16 +43,28 @@ export function FilaBatalla({ ll, titulo, xs, y, S, gano: quien = '' }) {
   );
 }
 
-/** «Bajar el audio» de tus batallas de ese evento. `G`: lo que contestó `/api/grabados?ll=`. Sin `bajar`, nada */
+/**
+ * «Bajar el audio» de tus batallas de ese evento. `G`: lo que contestó `/api/grabados?ll=`. Sin `bajar`, nada.
+ * Con varias va una sola vez «Bajar el audio» y un enlace por ronda: un botón entero por batalla no entraba en la fila y el
+ * segundo quedaba fuera de la pantalla (31/12/2026). Sin Premium es un solo botón: todos llevaban al mismo lugar
+ */
 export function BajarAudio({ G, ir }) {
-  const mias = ((G && G.batallas) || []).filter((b) => b && b.bajar);
+  const mias = ((G && G.batallas) || []).filter((b) => b && ((b.bajar === 'si' && b.baja) || b.bajar === 'premium'));
   if (!mias.length) return null;
-  return mias.map((b) => {
-    const que = 'Bajar el audio' + (mias.length > 1 && rondaTxt(b.r) ? ' de ' + String(rondaTxt(b.r)).toLowerCase() : '');
-    if (b.bajar === 'si' && b.baja) return <a key={b.k} className="ev-lk ev-bj" href={b.baja} download>{que}</a>;
-    if (b.bajar === 'premium') return <button key={b.k} type="button" className="ev-lk ev-bj" aria-label={que + ', con Premium'} onClick={() => ir('pase/premium')}>{que}<i>Premium</i></button>;
-    return null;
-  });
+  if (mias[0].bajar === 'premium') return <button type="button" className="ev-lk ev-bj" aria-label="Bajar el audio, con Premium" onClick={() => ir('pase/premium')}>Bajar el audio<i>Premium</i></button>;
+  const xs = mias.filter((b) => b.baja);
+  if (xs.length < 2) return <a className="ev-lk ev-bj" href={xs[0].baja} download>Bajar el audio</a>;
+  const ronda = (b) => rondaTxt(b.r) || 'Batalla';
+  return (
+    <div className="ev-bjs" role="group" aria-label="Bajar el audio de tus batallas">
+      <span>Bajar el audio:</span>
+      {xs.map((b) => {
+        const iguales = xs.filter((x) => ronda(x) === ronda(b));
+        const que = ronda(b) + (iguales.length > 1 ? ' ' + (iguales.indexOf(b) + 1) : '');
+        return <a key={b.k} className="ev-lk ev-bj" href={b.baja} download aria-label={'Bajar el audio de ' + que.toLowerCase()}>{que}</a>;
+      })}
+    </div>
+  );
 }
 
 const conPlato = (sv) => conEscena(sv, 'linear-gradient(90deg,rgba(3,3,4,.35),rgba(3,3,4,.86) 60%),');
