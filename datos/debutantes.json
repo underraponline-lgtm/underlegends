@@ -1138,6 +1138,7 @@
    "vencido": true
   },
   "Craxero": {
+   "avisado": "2027-01-01",
    "chat": "2026-12-31",
    "con": null,
    "cumplido": "",
@@ -2666,11 +2667,12 @@
    "vencido": true
   },
   "Joseliyo": {
+   "avisado": "2027-01-01",
    "chat": "2027-01-01",
    "con": null,
    "cumplido": "",
    "debut": "2027-01-01T19:11:12+00:00",
-   "did": "",
+   "did": "237607111973011466",
    "evento": "100 SEGUIDORES EN INSTAGRAM",
    "n": 872,
    "sv": "URBF",
@@ -5673,6 +5675,7 @@
    "vencido": true
   },
   "YEYOX SAKDI": {
+   "avisado": "2027-01-01",
    "chat": "2027-01-01",
    "con": null,
    "cumplido": "",
@@ -6063,6 +6066,7 @@
    "vencido": false
   },
   "black d": {
+   "avisado": "2027-01-01",
    "chat": "2026-12-31",
    "con": null,
    "cumplido": "",
