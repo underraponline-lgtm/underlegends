@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T16:26:10+00:00",
+ "cuando": "2027-01-01T16:56:40+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9978,6 +9978,48 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1266557884058046507",
+   "msg_id": "1588599742353383608",
+   "cuando": "2027-01-01T16:48:13"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1271260378654969947",
+   "msg_id": "1588597941223039118",
+   "cuando": "2027-01-01T16:41:03"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "483070865081237505",
+   "msg_id": "1588595653175673087",
+   "cuando": "2027-01-01T16:31:58"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1233850822459392023",
+   "msg_id": "1588594550706937959",
+   "cuando": "2027-01-01T16:27:35"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1492228152691396720",
+   "msg_id": "1588594539516657668",
+   "cuando": "2027-01-01T16:27:32"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1251535986454953986",
+   "msg_id": "1588594146136948969",
+   "cuando": "2027-01-01T16:25:59"
+  },
   {
    "servidor": "KUR",
    "canal": "「📝」-INSCRIPCIONES",
@@ -37935,48 +37977,6 @@
    "discord_id": "1455038503304827103",
    "msg_id": "1571704066805866568",
    "cuando": "2026-11-16T01:50:50"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1435531540472795240",
-   "msg_id": "1571704047872774375",
-   "cuando": "2026-11-16T01:50:45"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "817432890807156756",
-   "msg_id": "1571697431702151331",
-   "cuando": "2026-11-16T01:24:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1382553397827473428",
-   "msg_id": "1571693403069091914",
-   "cuando": "2026-11-16T01:08:27"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1571689469185105982",
-   "cuando": "2026-11-16T00:52:50"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1571689301278859419",
-   "cuando": "2026-11-16T00:52:10"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "757267093162033253",
-   "msg_id": "1571686817013698591",
-   "cuando": "2026-11-16T00:42:17"
   }
  ]
 }
