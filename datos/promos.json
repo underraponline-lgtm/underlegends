@@ -23,10 +23,22 @@
 "937392432276992010": "1586987113331822744",
 "1511963131880931338": "1582531921605300416",
 "1445948805710352514": "1530074145402912861",
-"1375099464183713823": "1587976326986342481",
+"1375099464183713823": "1588392842366161127",
 "1344154215924371508": "1510087018569404436"
 },
 "items": [
+{
+"id": "1588392842366161127-0",
+"t": "2027-01-01T03:06:04Z",
+"sv": "FVS",
+"quien": "Agente sombra",
+"url": "https://youtu.be/okXVVX6ffhY?si=iGlQBjlKmMIjBPBG",
+"plat": "yt",
+"vid": "okXVVX6ffhY",
+"tit": "Data Oculta 04 – Beat Boom Bap – 83 BPM",
+"de": "Yusgolavia",
+"img": "https://i.ytimg.com/vi/okXVVX6ffhY/hqdefault.jpg"
+},
 {
 "id": "1587976326986342481-0",
 "t": "2026-12-30T23:30:59Z",
@@ -138,6 +150,23 @@
 ],
 "liga": [
 {
+"id": "v-T47dkzUk4BE",
+"o": "liga",
+"por": "socio",
+"t": "2027-01-01T03:10:32Z",
+"sv": "FRZ",
+"quien": [
+"Itohimo",
+"Ceko"
+],
+"url": "https://www.youtube.com/watch?v=T47dkzUk4BE",
+"plat": "yt",
+"vid": "T47dkzUk4BE",
+"tit": "ITOHIMO vs CEKO | #FMSDISCORD 2026/27 | Jornada 2 - Temporada 17 | Freestyle Zone",
+"de": "",
+"img": "https://i.ytimg.com/vi/T47dkzUk4BE/hqdefault.jpg"
+},
+{
 "id": "v-qXgP1-ew49o",
 "o": "liga",
 "por": "socio",
@@ -217,22 +246,6 @@
 "tit": "DIOS NO TE QUIERE MIRAR 😳 | Maynun vs Sol #batallasderap #freestyle",
 "de": "",
 "img": "https://i.ytimg.com/vi/nJ_rSM1JbyM/hqdefault.jpg"
-},
-{
-"id": "v-1UiGbuNRKUU",
-"o": "liga",
-"por": "socio",
-"t": "2026-12-31T01:55:19Z",
-"sv": "DRA",
-"quien": [
-"Howlz"
-],
-"url": "https://www.youtube.com/watch?v=1UiGbuNRKUU",
-"plat": "yt",
-"vid": "1UiGbuNRKUU",
-"tit": "¿CON QUÉ CERRÓ DYNOCO? 👇 | Howlz vs Dynoco · batallas de rap #freestyle",
-"de": "",
-"img": "https://i.ytimg.com/vi/1UiGbuNRKUU/hqdefault.jpg"
 },
 {
 "id": "v-6DLOPlyR3wo",
@@ -931,7 +944,6 @@
 "t": "2026-12-18T20:23:31Z",
 "sv": "DRA",
 "quien": [
-"Howlz",
 "Vilca"
 ],
 "url": "https://www.youtube.com/watch?v=jWDSCsGIZik",
@@ -1225,22 +1237,6 @@
 "tit": "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle",
 "de": "",
 "img": "https://i.ytimg.com/vi/79nyrY1qg4o/hqdefault.jpg"
-},
-{
-"id": "v--1xtnDiaGDU",
-"o": "liga",
-"por": "canal",
-"t": "2026-12-15T22:00:23Z",
-"sv": "",
-"quien": [
-"Catarsis"
-],
-"url": "https://www.youtube.com/watch?v=-1xtnDiaGDU",
-"plat": "yt",
-"vid": "-1xtnDiaGDU",
-"tit": "Soñar Despierto [Video Lyric] - Catarsis - prod. By Gaxillic",
-"de": "Catarsis",
-"img": "https://i.ytimg.com/vi/-1xtnDiaGDU/hqdefault.jpg"
 },
 {
 "id": "v-HhlIbbuwYvM",
@@ -2430,6 +2426,11 @@
 "tit": "Data Oculta 01 – Beat Griselda – 71 BPM",
 "de": "Yusgolavia",
 "img": "https://i.ytimg.com/vi/Z2zTjT5hoas/hqdefault.jpg"
+},
+"https://youtu.be/okXVVX6ffhY?si=iGlQBjlKmMIjBPBG": {
+"tit": "Data Oculta 04 – Beat Boom Bap – 83 BPM",
+"de": "Yusgolavia",
+"img": "https://i.ytimg.com/vi/okXVVX6ffhY/hqdefault.jpg"
 },
 "https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
 "tit": "ACHIMEGA 21 - DJ BOOTRAX",
