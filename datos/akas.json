@@ -588,7 +588,8 @@
   "tadeo": "ALEFH",
   "juancitomco": "MCO",
   "leyfontanaprodigy": "Prodigy",
-  "llave1koz": "K-Oz"
+  "llave1koz": "K-Oz",
+  "juldaz": "Julda"
  },
  "pares": [
   [
@@ -2970,6 +2971,10 @@
   [
    "Llave 1 k-oz",
    "K-Oz"
+  ],
+  [
+   "Julda z",
+   "Julda"
   ]
  ],
  "no_confundir": [

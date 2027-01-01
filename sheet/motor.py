@@ -664,6 +664,24 @@ def juntos(nombre, resolver, otros_lados=()):
     return partes
 
 
+def _es_uno_solo(x, cambio, ys, batallas, resolver):
+    """🧍 ¿«ERIC KARMA» es UNA persona y no Eric + Karma? Sí si se partiría en dos justos, es el único lado de la llave que
+    sería un equipo —nadie más escribe «+», «y» ni nombres juntos— y ninguno de los dos compite solo en ella.
+
+    HUZZ y Hades (FFA, #811 y #846, diciembre de 2026) le pagaron a Eric y a Karma lo de «ERIC KARMA 🇵🇪», y la #853 (WOF)
+    le pagó a Zeta la mitad de lo de «Julda z», que es Julda: en las tres todos iban de a uno. Medido en las 496 llaves de la
+    T1: eran las únicas tres. Las otras dos con un solo equipo de dos (#465 y #865) son equipos de verdad, y se distinguen
+    en que sus integrantes también compiten solos ahí. Sin partir, el nombre va a `Pendientes`: no se adivina quién es."""
+    from comun.claves import clave
+    dos = cambio[x].split(' + ')
+    if len(dos) != 2:
+        return False
+    lados = {str(b.get(c) or '').strip() for b in batallas for c in ('ladoA', 'ladoB')} - {x, ''}
+    if any(y in cambio or y in ys or len(equipo(y)) > 1 for y in lados):
+        return False
+    return not {clave(resolver(y)) for y in lados} & {clave(d) for d in dos}
+
+
 def _siguio_con_otro_nombre(m, lado, b, batallas, resolver):
     """👥 ¿El integrante `m` del equipo `lado`, que ganó la batalla `b`, siguió en una ronda posterior escrito de otra
     forma? Sí si en una ronda posterior hay un lado del MISMO tamaño con todos sus compañeros (por persona) y, en el
@@ -912,6 +930,9 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # el lugar vacío y no un rapero (cobraba 1.875). Ver `equipos.con_y()`. Dlx, 12/11/2026: «Sí, arréglalo»
     from equipos import con_y, es_marcador, no_es_nadie, no_es_persona
     _ys = con_y([b.get(c) for b in batallas for c in ('ladoA', 'ladoB')])
+    # 🧍 EL ÚNICO «EQUIPO» DE DOS DE UNA LLAVE DONDE TODOS COMPITEN SOLOS ES UNA PERSONA (31/12/2026): ver `_es_uno_solo()`
+    for x in [x for x in cambio if x not in _ys and _es_uno_solo(x, cambio, _ys, batallas, resolver)]:
+        avisos.append('JUNTOS NO: «%s» no se parte en %s: en esa llave todos compiten solos' % (x, cambio.pop(x)))
     for x, e in _ys.items():
         if x not in cambio:
             cambio[x] = e
@@ -2348,6 +2369,28 @@ def _self_check():
            and 'Paria Six' not in _p593j and 'Paria' in _p593j and 'Six' in _p593j
            and any(a.startswith('JUNTOS:') for a in _e593['avisos'])
            and not any(a.startswith('JUNTOS NO:') for a in _e593['avisos']), '%s · %s' % (_p593j, _e593['avisos']))
+        # 🧍 y el único «equipo» de dos en una llave donde todos van de a uno es una persona (#811, #846 y #853, 31/12/2026)
+        _lk = dict(_lm, eric='Eric', karma='Karma')
+
+        def _rk(x):
+            return _rk.padron.get(_cl(x), str(x or '').strip())
+        _rk.padron = {_cl(k): v for k, v in _lk.items()}
+        _l846 = [{'ronda': 'semifinal', 'ladoA': 'Oasis', 'ladoB': 'ERIC KARMA .🇵🇪', 'ganador': 'Oasis'},
+                 {'ronda': 'semifinal', 'ladoA': 'Trot', 'ladoB': 'Vandu', 'ganador': 'Trot'},
+                 {'ronda': 'final', 'ladoA': 'Oasis', 'ladoB': 'Trot', 'ganador': 'Oasis'}]
+
+        def _p846(bs):
+            e = procesar(bs, num=846, fecha='26/12', servidor='FFA', participantes=12, tab={'8-15': dict(t16['16+'])}, mods=mods,
+                         resolver=_rk)
+            return {r['rapero'] for r in e['resultados']}, [a for a in e['avisos'] if a.startswith('JUNTOS')]
+        _u1, _a1 = _p846(_l846)
+        ok('#846: «ERIC KARMA» no se parte si en la llave todos compiten solos, y se avisa',
+           not {'Eric', 'Karma'} & _u1 and any('ERIC KARMA' in x for x in _u1) and len(_a1) == 1 and _a1[0].startswith('JUNTOS NO:'),
+           '%s · %s' % (sorted(_u1), _a1))
+        _u2, _a2 = _p846([_l846[0], dict(_l846[1], ladoB='Vandu + Valen')] + _l846[2:])
+        _u3, _a3 = _p846(_l846 + [{'ronda': 'cuartos', 'ladoA': 'Karma', 'ladoB': 'Dyzz', 'ganador': 'Karma'}])
+        ok('… pero sí si otro lado es un equipo, o si uno de los dos también compite solo en esa llave',
+           {'Eric', 'Karma'} <= _u2 and {'Eric', 'Karma'} <= _u3, '%s · %s' % (_a2, _a3))
         # ⚠️ y nunca el evento: la #456 (Dlx, 12/10) juega los cuartos de a uno y la final como equipo
         _l456 = [{'ronda': 'cuartos', 'ladoA': 'Guess', 'ladoB': 'Six', 'ganador': 'Guess'},
                  {'ronda': 'cuartos', 'ladoA': 'Guess', 'ladoB': 'BNA', 'ganador': 'Guess'},
