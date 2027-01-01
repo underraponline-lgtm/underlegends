@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T18:27:01+00:00",
+ "cuando": "2027-01-01T18:56:10+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -2413,6 +2413,47 @@
    "categoria_id": "867553625508282369"
   },
   {
+   "nombre": "100 SEGUIDORES EN INSTAGRAM",
+   "servidor": "URBF",
+   "canal": "⋆🏆│Eventos",
+   "msg_id": "1588630860301606916",
+   "cuando": "2027-01-01T18:51:52",
+   "canal_id": "1511963470956990494",
+   "guild_id": "1467763447117778989",
+   "organizador": "dxg",
+   "orgs": [
+    {
+     "n": "dxg",
+     "id": "1223701976655859805"
+    }
+   ],
+   "autor_h": "d78e14906a1810bb",
+   "cupos_texto": "8/12/16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "(2k puntos de ascenso al primero y un campeonato)",
+   "modalidad": "1vs1",
+   "horario": "Al llenar cupos",
+   "fecha": "",
+   "premios": "PUNTOS DE ASCENSO, ROL EXCLUSIVO, Y CUPO PARA VIDA O MUERTE DE FMH TRICOLOR",
+   "staff": {
+    "jurado": [
+     "dxg"
+    ],
+    "host": [
+     "dxg"
+    ],
+    "dj": [
+     "dxg"
+    ]
+   },
+   "autor": "dxg",
+   "staff_cuentas": {
+    "dxg": "1223701976655859805"
+   },
+   "categoria_id": "1511963280128868504"
+  },
+  {
    "nombre": "REVIVIENDO URBAN",
    "servidor": "URBF",
    "canal": "⋆🏆│Eventos",
@@ -3267,47 +3308,6 @@
     {
      "n": "Carlos",
      "id": "734172184737480745"
-    }
-   ],
-   "autor_h": "608cfa4b650ba173",
-   "cupos_texto": "4(si me dan ganas y se llena maybe de 8/16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "(2k puntos de ascenso al primero y un campeonato)",
-   "modalidad": "1vs1",
-   "horario": "Cuando se llene",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "Carlos"
-    ],
-    "host": [
-     "Carlos"
-    ],
-    "dj": [
-     "Carlos"
-    ]
-   },
-   "autor": "Carlos",
-   "staff_cuentas": {
-    "Carlos": "734172184737480745"
-   },
-   "categoria_id": "1511963280128868504"
-  },
-  {
-   "nombre": "PNC V.13",
-   "servidor": "URBF",
-   "canal": "⋆🏆│Eventos",
-   "msg_id": "1547373617619148860",
-   "cuando": "2026-09-09T22:30:19",
-   "canal_id": "1511963470956990494",
-   "guild_id": "1467763447117778989",
-   "organizador": "@carlos",
-   "orgs": [
-    {
-     "n": "carlos",
-     "id": "1494461737041399899"
     }
    ],
    "autor_h": "608cfa4b650ba173",
@@ -9978,6 +9978,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "755491477265580083",
+   "msg_id": "1588631655726194903",
+   "cuando": "2027-01-01T18:55:02"
+  },
   {
    "servidor": "KUR",
    "canal": "「📝」-INSCRIPCIONESS-RED-BUL",
@@ -37970,13 +37977,6 @@
    "discord_id": "859900348751151154",
    "msg_id": "1571707032854335619",
    "cuando": "2026-11-16T02:02:37"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1571707013770256516",
-   "cuando": "2026-11-16T02:02:32"
   }
  ]
 }
