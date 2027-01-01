@@ -8970,6 +8970,135 @@
    ]
   ]
  },
+ "160819773": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588662399160819773"
+  ],
+  "n": 160819773,
+  "nombre": "PAJAS FC VOL.1",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Brix"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "DYZZE"
+      ],
+      "Cinexfilo",
+      ""
+     ],
+     [
+      [
+       "Sankabel",
+       "Paup"
+      ],
+      "Sankabel",
+      ""
+     ],
+     [
+      [
+       "Sosa",
+       "Yeyox"
+      ],
+      "Sosa",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Cinexfilo"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "Sankabel",
+       "Sosa"
+      ],
+      "Sankabel",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sankabel",
+       "MaYeuTyK"
+      ],
+      "Sankabel",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Sankabel",
+    "Campeón",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Cinexfilo",
+    "Semifinal",
+    0
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    0
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    0
+   ],
+   [
+    "DYZZE",
+    "Cuartos",
+    0
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    0
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "161435001": {
   "dia": "2026-11-15",
   "escala": "4-7",

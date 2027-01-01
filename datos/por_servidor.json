@@ -6050,17 +6050,6 @@
     }
    }
   },
-  "El felpudo 974 🇨🇫": {
-   "DDS": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4950,
-    "racha": "0/0"
-   }
-  },
   "El felpudo 🇨🇳": {
    "CH": {
     "duelos": "0/1",
@@ -23364,6 +23353,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
+    "racha": "0/0"
+   }
+  },
+  "el felpudo": {
+   "DDS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
     "racha": "0/0"
    }
   },

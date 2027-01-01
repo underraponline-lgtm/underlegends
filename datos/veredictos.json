@@ -16017,6 +16017,18 @@
    "votos": "1–0",
    "lec": 2,
    "sup": true
+  },
+  "1588658770140078266": {
+   "id": "1588658770140078266",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798836166654,
+   "a": "MARTYNEZ",
+   "b": "SANKBEL",
+   "ganador": "SANKBEL",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -17366,7 +17378,7 @@
    "g": "1403986527431954482",
    "canal": "1441177844662141130",
    "pub": 1798834815950,
-   "ed": 1798836166654,
+   "ed": 1798836913997,
    "texto": "`[ SEMIFINALES ]`\n`[ SEMIFINALES ]`\n⌞CINEXFILO⌝ 🆚 ⌞MARTYNEZ⌝\n⌞SOSA⌝ 🆚 ⌞SANKBEL⌝\n⌞SANKABEL⌝ 🆚 ⌞SOSA⌝\n`[ FINAL ]`\n`[ FINAL ]`\n⌞MARTYNEZ⌝ 🆚 ⌞SANKBEL⌝",
    "batallas": [
     [
@@ -17405,8 +17417,8 @@
       "MARTYNEZ",
       "SANKBEL"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "SANKBEL",
+     "veredicto",
      []
     ]
    ]

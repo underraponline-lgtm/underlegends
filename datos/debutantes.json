@@ -1641,32 +1641,6 @@
    "vence": "2027-01-07T19:46:50+00:00",
    "vencido": false
   },
-  "El felpudo": {
-   "avisado": "2026-11-17",
-   "chat": "2026-11-18",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-15T19:01:05+00:00",
-   "did": "",
-   "evento": "VERSO ELITE VOL.1",
-   "n": 657,
-   "sv": "CH",
-   "vence": "2026-11-22T19:01:05+00:00",
-   "vencido": true
-  },
-  "El felpudo 974": {
-   "avisado": "2026-11-17",
-   "chat": "2026-11-16",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-16T18:48:34+00:00",
-   "did": "",
-   "evento": "SIX SEVEN STYLE 3",
-   "n": 652,
-   "sv": "DDS",
-   "vence": "2026-11-23T18:48:34+00:00",
-   "vencido": true
-  },
   "El nahuelito": {
    "avisado": "2026-12-19",
    "chat": "2026-12-19",

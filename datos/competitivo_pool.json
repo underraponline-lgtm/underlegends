@@ -4765,8 +4765,8 @@
    "fg": 1,
    "fp": 8,
    "mata": 2,
-   "riv": 51,
-   "venc": 31,
+   "riv": 50,
+   "venc": 30,
    "vengo": 2
   },
   "tg_p": {
@@ -22694,7 +22694,7 @@
   "arc_sv": 33,
   "pos_crew": "4/4",
   "tg_c": {
-   "clasico": 1,
+   "clasico": 2,
    "riv": 3
   },
   "tg_p": {
@@ -22702,7 +22702,7 @@
   },
   "nac": {
    "evn": 0,
-   "evi": 7,
+   "evi": 8,
    "com": 0
   }
  },
@@ -32243,8 +32243,8 @@
   }
  },
  {
-  "full": "El felpudo 974 🇨🇫",
-  "raw": "El felpudo 974",
+  "full": "el felpudo",
+  "raw": "el felpudo",
   "cc": "",
   "sv": "DDS",
   "crew": "",
@@ -32262,7 +32262,7 @@
   "rch_act": 0,
   "rch_max": 0,
   "duel_v": 0,
-  "duel_t": 1,
+  "duel_t": 2,
   "duel_real": true,
   "dna_v": 0,
   "dna_t": 0,
@@ -41808,7 +41808,7 @@
   "rch_act": 0,
   "rch_max": 0,
   "duel_v": 0,
-  "duel_t": 1,
+  "duel_t": 2,
   "duel_real": true,
   "dna_v": 0,
   "dna_t": 0,
