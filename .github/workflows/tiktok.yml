@@ -15,7 +15,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, borrador, ya, comentarios, medir]
+        options: [ver, borrador, ya, comentarios, medir, promo_ver, promo_ya]
       red:
         description: a qué red
         required: true
@@ -57,4 +57,6 @@ jobs:
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           if [ "$QUE" = comentarios ]; then cd m && python comentarios_buffer.py --responder --ya 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"; exit 0; fi
+          # 📣 un texto con link en Facebook, X y Threads (m/promo_link.py); promo_ver no publica
+          case "$QUE" in promo_*) cd m && python promo_link.py "--${QUE#promo_}" 4x4-2026 2>/dev/null | grep -E '^(facebook|x|threads):' || echo "promo: no anduvo"; exit 0;; esac
           cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook|x|threads):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
