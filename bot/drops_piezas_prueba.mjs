@@ -46,9 +46,15 @@ else {
   ok(conP.every((r) => inv.includes(r.pieza.id)) && new Set(conP.map((r) => r.pieza.id)).size === conP.length, 'cada una queda en el Inventario y nunca sale dos veces', inv);
   // (la de una colección completa, X3, llega por completarla, no por el Drop)
   ok(!conP.some((r) => /^X/.test(r.pieza.id)), 'nunca sale una de Premium, Navidad, colección, edición, de otro país o servidor, ni una sin estrenar', inv);
-  let sin = 0, peor = 0;
-  for (const r of R) { if (r.pieza || r.llena) sin = 0; else sin += 1; peor = Math.max(peor, sin); }
-  ok(peor < A.DROP_PIEZA_SEGURA || conP.length >= 8, 'nunca van cinco seguidos sin una mientras queden', peor);
+  // ⚠️ un título también corta la cuenta: es para tu tarjeta y ese Drop no trae pieza además (`dropAbrir()`). Sin contarlo, la prueba fallaba
+  // una de cada tantas corridas (31/12/2026: de 400 personas, 46 con cinco sin pieza y ninguna sin pieza ni título). Por eso mira a cuarenta
+  let peor = 0;
+  for (let z = 0; z < 40; z += 1) {
+    let sin = 0;
+    const q = '71000000000000' + String(1000 + z);
+    for (const r of z ? da(o, db, q, 40).map((id) => o.dropAbrir(q, id)) : R) { if (r.pieza || r.llena || r.titulo) sin = 0; else sin += 1; peor = Math.max(peor, sin); }
+  }
+  ok(peor > 0 && peor < A.DROP_PIEZA_SEGURA, 'nunca van cinco seguidos sin una pieza ni un título', peor);
   const llenas = R.filter((r) => r.llena);
   ok(llenas.length > 0 && llenas.every((r) => r.puntos + (r.sin_tope ? 1e9 : 0) >= PRECIOS[r.rareza] / 4), 'con todas las de esa rareza ya tuyas, paga un cuarto de su precio', llenas.slice(0, 2));
   const ya = o.dropAbrir(Q, R.find((r) => r.pieza).id);

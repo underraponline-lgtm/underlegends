@@ -242,7 +242,7 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None, pausas=None):
         ev['nombre'] = nom
         links = ['https://discord.com/channels/%s/%s/%s' % (h.get('guild'), h.get('canal_id'), h.get('msg_id'))
                  for h in g['llaves'] if h.get('msg_id') and h.get('canal_id')]
-        r = dict(LW.armar(ev, links, pendientes=[]), ns=1)
+        r = sin_batallas_repetidas(dict(LW.armar(ev, links, pendientes=[]), ns=1))
         if any(id(h) in dormidas for h in g['llaves']):
             r['pausa'] = 1
         # los puntos del motor ordenan la tabla (el campeón primero) y después se borran: no sumó nada
@@ -275,7 +275,7 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None, pausas=None):
     # ❤️ y los que ya estaban guardados y esta corrida no volvió a armar —Discord ya no los muestra, o #veredictos los
     # olvidó—: se quedan (ver arriba), y con el podio que se les inventó si no se les saca acá
     for k in [k for k in regs if k not in hechas]:
-        r, sin_t = vidas_sin_terminar(regs[k])
+        r, sin_t = vidas_sin_terminar(sin_batallas_repetidas(regs[k]))
         if sin_t and r != regs[k]:
             print('   ❤️ %s (%s · %s): guardado con podio y sin terminar, %d en pie: el tablero, sin podio'
                   % (r.get('nombre'), r.get('sv'), r.get('fecha'), sin_t['en_pie']))
@@ -337,6 +337,24 @@ def vidas_con_dudas(filas, dudas):
         m = re.match(r'batalla (\d+)', str(f.get('notas') or ''))
         return int(m.group(1)) if m else 0
     return sorted(list(filas) + extra, key=_n)
+
+
+def sin_batallas_repetidas(r):
+    """👯 El registro con cada batalla una sola vez por ronda. Pura.
+
+    La llave publicada en dos mensajes se junta en un grupo y cada batalla de la ronda que se repite quedaba dos veces en
+    «Ver llave» (6 de las 121 que no suman, 31/12/2026: «Cuartos» con ocho batallas que eran cuatro). Sólo se saca la
+    IDÉNTICA, con su ganador y su nota: las revanchas de un 5 vidas llevan «batalla N» en la nota y se quedan todas."""
+    rs, cambio = [], False
+    for R in (r or {}).get('rondas') or []:
+        bs = []
+        for b in R.get('b') or []:
+            if b in bs:
+                cambio = True
+            else:
+                bs.append(b)
+        rs.append(dict(R, b=bs))
+    return dict(r, rondas=rs) if cambio else r
 
 
 def vidas_sin_terminar(r):
@@ -9458,6 +9476,13 @@ def _self_check():
              'texto': '# INICIO \nMARCOS VS ADRIANEX VS GEOKA \nLVEL VS KRISH VS SHADOW \n\nSEMI FINAL\n[Marcos] VS '
                       '[Caliz] \n[Krish] VS [Geoka] \n\nFINAL\n[] VS []\n\nCAMPEON🏆\n\n\nSUB CAMPEON🥈 \n\nTERCER '
                       'PUESTO🥉\n\nMVP🌟\n\n@everyone'}
+    # 👯 la llave publicada en dos mensajes: cada batalla una vez; las revanchas de un 5 vidas, todas
+    _rp = {'n': 1, 'rondas': [{'r': 'Octavos', 'b': [[['Ana', 'Beto'], 'Ana', ''], [['Ana', 'Beto'], 'Ana', ''], [['Ana', 'Beto'], 'Beto', '']]},
+                              {'r': '5 vidas', 'b': [[['Ana', 'Beto'], 'Ana', 'batalla 1'], [['Ana', 'Beto'], 'Ana', 'batalla 2']]}]}
+    _rq = sin_batallas_repetidas(_rp)
+    ok = [len(x['b']) for x in _rq['rondas']] == [2, 2] and len(_rp['rondas'][0]['b']) == 3 and sin_batallas_repetidas(_rq) is _rq
+    mal += not ok
+    print('   %s 👯 una batalla repetida por dos mensajes sale una vez; las revanchas de un 5 vidas, todas' % ('✅' if ok else '🔴'))
     # (los dos servidores suman sólo a la Temporada, como hoy: así no depende de `datos/niveles.json`)
     _solo = {'1558611504046153750', '1513624656538636459'}
     # (y el 18/11 ya guardado con su campeón, que esta corrida no vuelve a leer: se queda, pero sin el podio)

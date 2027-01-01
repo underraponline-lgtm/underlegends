@@ -938,7 +938,8 @@
   },
   "Izaya": {},
   "J.M.A.R.": {
-   "servidor": "4c395e86ee92:ff92c9978b23:055f77"
+   "servidor": "4c395e86ee92:ff92c9978b23:055f77",
+   "temporada": "3e98f645f53f:7fd7c9fe956c"
   },
   "J.r": {
    "competitivo": "706815d09a00:80f3998a1d45",
@@ -2746,5 +2747,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-01T00:10:25+00:00"
+ "cuando": "2027-01-01T00:14:57+00:00"
 }
