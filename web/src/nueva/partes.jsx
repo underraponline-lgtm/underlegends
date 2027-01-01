@@ -28,12 +28,19 @@ export function useLuego() {
   return ya;
 }
 
-/** Hace `fn(elemento)` apenas exista: una sección que `PorPartes` todavía no puso (`#/eventos/avisos`). Devuelve cómo soltarlo */
-export function cuandoEste(busca, fn, n = 45) {
-  let t = 0;
-  const va = (q) => { const e = busca(); if (e) fn(e); else if (q) t = setTimeout(() => va(q - 1), 80); };
-  va(n);
-  return () => clearTimeout(t);
+/**
+ * Hace `fn(elemento)` apenas exista: una sección que `PorPartes` todavía no puso (`#/eventos/avisos`). Devuelve cómo soltarlo.
+ * Espera hasta 20 s: con 3,6 el enlace a una publicación —al que llevan los avisos de comentarios— dejaba arriba de todo al
+ * celular que tardaba más (31/12/2026). Si la persona ya se movió por su cuenta, se suelta: no se la lleva a otro lado
+ */
+const SE_MUEVE = ['wheel', 'touchmove', 'keydown'];
+export function cuandoEste(busca, fn, n = 250) {
+  let t = 0, q = n;
+  const suelta = () => { clearTimeout(t); for (const k of SE_MUEVE) window.removeEventListener(k, suelta, true); };
+  const va = () => { const e = busca(); if (e) { suelta(); fn(e); } else if (q > 0) { q -= 1; t = setTimeout(va, 80); } else suelta(); };
+  for (const k of SE_MUEVE) window.addEventListener(k, suelta, { capture: true, passive: true });
+  va();
+  return suelta;
 }
 
 /** `primero`: cuántas de las secciones de adentro salen de entrada. `alPoner`: se llama cuando ya entraron todas (para volver a medir) */

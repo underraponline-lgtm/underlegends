@@ -384,6 +384,9 @@
 .ev-m .ob{justify-content:flex-start}
 @media(max-width:360px){.ev-vi button{padding:0 2px;gap:4px;letter-spacing:-.02em}.ev-vi .gm{width:20px;height:20px}.ev-vi .gm:after{left:7px;top:5px;width:8px;height:10px}}
 .ev-gy .ev-bt,.ev-gy .ev-lk{white-space:nowrap;flex:none}
+.ev-gy{flex-wrap:wrap;row-gap:4px}
+.ev-bjs{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+@media(max-width:820px){.ev-gp:has(.ev-bjs){height:670px!important}}
 @media(max-width:820px){.ev-gy .ev-bt{padding:0 18px;gap:12px}}
 @media(max-width:360px){.ev-vi #evso{flex:1.9}.ev-vi #evso,.ev-vi [data-v]{font-stretch:88%}.ev-gy .ev-bt{font-size:21px;padding:0 14px}}
 .ev-d{background:none;color:#5e5e65;overflow:hidden}
@@ -466,6 +469,7 @@
 .lv-lb{flex:1 1 0;min-height:216px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#55555c transparent}
 .lv-lb .ev-gb{padding-inline:18px}
 .lv-ls>.ev-lk{align-self:flex-start;margin:4px 18px 8px}
+.lv-ls>.ev-bjs{margin:4px 18px 8px}
 .lv-w{position:relative;isolation:isolate;background:#0b0b0d}
 .lv-w.am{background:var(--a);color:#111}
 .lv-w>.ev-an{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px clamp(30px,4.5vw,66px);align-items:start;padding-block:clamp(30px,3.6vw,52px)}
