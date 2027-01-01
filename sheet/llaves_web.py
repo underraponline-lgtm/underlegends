@@ -157,6 +157,15 @@ def _nombres_llaves():
     return _NOMBRES_LLAVES[0]
 
 
+#: «SNAKE INSIGNIA 4 8» es la 4/8: el lector le saca la barra al título (31/12/2026: ocho eventos de Snake Rap)
+_FECHA_DE = re.compile(r'^(.*[^\W\d].*?) (\d{1,2}) (\d{1,2})$')
+
+
+def _con_barra(s):
+    m = _FECHA_DE.match(s)
+    return '%s %s/%s' % m.groups() if m and 1 <= int(m.group(2)) <= int(m.group(3)) <= 20 else s
+
+
 def nombre_visible(nombre, links=(), nombres=None):
     """El nombre de una llave como se MUESTRA: el de `limpio()` y, si es una plantilla sin llenar (`PLANTILLA`), el
     nombre de su anuncio guardado con su mensaje en `datos/nombres_llaves.json` (`nombre_anuncio`), o «(sin titulo)».
@@ -174,7 +183,7 @@ def nombre_visible(nombre, links=(), nombres=None):
     `armar()`— sino `subir_web.py` sobre lo que ya va a la página, como el «- L VS MOSQUI» de Dlx del 17/11."""
     s = limpio(nombre)
     if not PLANTILLA.search(s):
-        return s
+        return _con_barra(s)
     guardados = _nombres_llaves() if nombres is None else nombres
     for link in links or ():
         r = guardados.get(_id_mensaje(link)) or {}
@@ -185,7 +194,7 @@ def nombre_visible(nombre, links=(), nombres=None):
 
 def a_la_vista(regs, nombres=None):
     """`{n: nombre que se muestra}` de las llaves de `regs` cuyo nombre visible no es el de `limpio()` (ver
-    `nombre_visible()`). Vacío casi siempre: hoy son 4 de 298."""
+    `nombre_visible()`). Vacío casi siempre: 12 de 461 el 31/12/2026."""
     out = {}
     for n, r in (regs or {}).items():
         if isinstance(r, dict):
@@ -1538,6 +1547,9 @@ def _self_check():
        and nombre_visible('__ TOKYO __', _l470, _nl) == 'TOKYO'
        and nombre_visible('NOMBRE DE LA COMPETENCIA: COPA X', _l530, _nl) == 'NOMBRE DE LA COMPETENCIA: COPA X',
        'la plantilla (#470 «Inserte Nombre de la Compe», #530) se muestra con el nombre de su anuncio o sin título')
+    ok([nombre_visible(x) for x in ('SNAKE INSIGNIA 4 8', 'RAP EXHIBITION 1 8', 'DESGRACIAS EN TOKYO VOL 27', 'COPA 8 3', '7 7 7', 'GALA 2026', 'LIGA 12 2026')]
+       == ['SNAKE INSIGNIA 4/8', 'RAP EXHIBITION 1/8', 'DESGRACIAS EN TOKYO VOL 27', 'COPA 8 3', '7 7 7', 'GALA 2026', 'LIGA 12 2026'],
+       'la fecha 4 de 8 se muestra con su barra')
     _r470 = armar(dict(ev, num=470, nombre='__ Inserte Nombre de la Compe __'), _l470)
     ok(_r470['nombre'] == 'Inserte Nombre de la Compe'
        and a_la_vista({'470': _r470, '360': armar(ev, [])}, _nl) == {'470': 'FREESTYLE LEAGUE'},

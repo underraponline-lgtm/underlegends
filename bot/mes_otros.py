@@ -180,6 +180,14 @@ def _plural(n, uno, varios):
     return '%d %s' % (n, uno if n == 1 else varios)
 
 
+def _nom_ev(ev, t, n):
+    """El evento como se nombra en un nominado: sin título, por su día («un evento del 10/10») y no «(sin titulo)»."""
+    if ev and not re.match(r'\(?sin t[ií]tulo', ev, re.I):
+        return ev
+    d = _fecha_et(t) if t else ''
+    return 'un evento del %s/%s' % (d[8:10], d[5:7]) if d else '#%s' % n
+
+
 def _mil(n):
     return '{:,}'.format(int(n)).replace(',', '.')
 
@@ -298,7 +306,7 @@ def numeros(ini, fin, D, raperos=()):
         dif = pos[kg] / pos[kp] if pos[kp] else 0
         if dif > 1 and dif > bata.get(kg, {}).get('_dif', 0):
             bata[kg] = {'op': ('%s:%s' % (n, g))[:80], 'n': g, 'q': g, 'quien': [g], '_dif': dif, '_pl': pos[kp],
-                        'd': 'le ganó a %s (#%d) siendo #%d · %s' % (perd, pos[kp], pos[kg], ev or '#%s' % n)}
+                        'd': 'le ganó a %s (#%d) siendo #%d · %s' % (perd, pos[kp], pos[kg], _nom_ev(ev, t, n))}
     nom = D.get('nombre') or (lambda kq: kq)
     # 🤝 CLÁSICO: los dos que más se cruzaron en duelos ese mes
     par = {}
@@ -390,7 +398,8 @@ def numeros(ini, fin, D, raperos=()):
             dia = _fecha_et(tp)[8:10] + '/' + _fecha_et(tp)[5:7]
             x = {'op': pid[:80], 'n': (v[2] or 'su promo')[:80], 'q': qs[0] if qs else '', 'quien': qs[:2], '_v': v[0],
                  '_t': v[5], 'd': '%s · %s' % (' y '.join(qs[:2]) or 'alguien', (
-                     _plural(v[0], 'persona la abrió', 'la abrieron') if v[0] else 'la compartió el ' + dia))}
+                     # con una o dos no se presume: «1 persona la abrió» en una gala dice lo contrario de un premio
+                     _plural(v[0], 'persona la abrió', 'la abrieron') if v[0] > 2 else 'la compartió el ' + dia))}
             if len(v) > 3 and v[3]:
                 x['vid'] = v[3]
             elif len(v) > 4 and v[4]:
@@ -403,7 +412,7 @@ def numeros(ini, fin, D, raperos=()):
         es = v[4] if len(v) > 4 else 0           # ⭐ las veces que la nominaron (bot/muro_votos.js)
         if (v[0] or es) and en(_de_iso(v[3] if len(v) > 3 else '')):
             qs = [q for q in v[1] if q]
-            pu.append({'op': iid[:80], 'n': (v[2] or 'Una publicación')[:90], 'q': qs[0] if qs else '', 'quien': qs[:4],
+            pu.append({'op': iid[:80], 'n': (_campeones(v[2], qs) or 'Una publicación')[:90], 'q': qs[0] if qs else '', 'quien': qs[:4],
                        '_a': v[0] + ESTRELLA_VALE * es, 'd': ' y '.join([_plural(es, 'nominación', 'nominaciones')] * bool(es)
                                                             + [_plural(v[0], 'felicitación', 'felicitaciones')] * bool(v[0]))})
     out['publicacion'] = sorted(pu, key=lambda x: (-x['_a'], x['op']))
@@ -418,7 +427,7 @@ def numeros(ini, fin, D, raperos=()):
     random.Random('villano:' + mes).shuffle(vil)
     sho = [q for q in pool if q not in vil[:VISIBLES]]
     random.Random('showman:' + mes).shuffle(sho)
-    azar = 'al azar entre los que compitieron este mes'
+    azar = 'al azar entre los que compitieron %s' % ('esta temporada' if D.get('temporada') else 'este mes')
     out['villano'] = [{'op': q[:80], 'n': q, 'q': q, 'quien': [q], 'd': azar} for q in vil]
     out['showman'] = [{'op': q[:80], 'n': q, 'q': q, 'quien': [q], 'd': azar} for q in sho]
     mom = {}
@@ -428,7 +437,7 @@ def numeros(ini, fin, D, raperos=()):
             na, nb = nom(ka), nom(kb)
             op = ('%s:%s vs %s' % (n, na, nb))[:80]
             mom[op] = {'op': op, 'n': '%s vs %s' % (na, nb), 'q': na, 'quien': [na, nb],
-                       'd': '%s%s · al azar' % (ev or '#%s' % n, (' · ganó ' + nom(k(g))) if g else '')}
+                       'd': '%s%s · al azar' % (_nom_ev(ev, t, n), (' · ganó ' + nom(k(g))) if g else '')}
     mom = [mom[op] for op in sorted(mom)]
     random.Random('momento:' + mes).shuffle(mom)
     out['momento'] = mom
@@ -549,6 +558,19 @@ def _promos(promos=None):
         except Exception:                                # noqa: BLE001
             promos = {}
     return list((promos or {}).get('items') or []) + [x for x in (promos or {}).get('liga') or [] if x.get('por') != 'socio']
+
+
+def _campeones(txt, quien):
+    """«Volk, CJ y Kourier, campeones de INICIO DEL FIN VOL.2»: TODOS los que ganaron y el evento sin sus rayas de adorno.
+    ⚠️ El 31/12/2026, ensayando la gala de la T1, salía «Volk y CJ, campeón de…» (sin Kourier, que ganó con ellos) y
+    «campeón de - DEM BATTLES -». Vale también para lo ya guardado: el texto se escribe al publicarse y queda meses."""
+    m = re.match(r'^.*?, campeón de (.*)$', txt or '', re.S)
+    qs = [q for q in quien or [] if q]
+    if not m or not qs:
+        return txt
+    ev = re.sub(r'^[\s\-–—•·|~*_]+|[\s\-–—•·|~*_]+$', '', m.group(1)) or 'un evento'
+    return '%s, %s de %s' % (qs[0] if len(qs) == 1 else ', '.join(qs[:-1]) + ' y ' + qs[-1],
+                             'campeón' if len(qs) == 1 else 'campeones', ev)
 
 
 def que_es(it):
@@ -1082,6 +1104,16 @@ def _self_check():
     ok([(x['n'], x['d']) for x in nums['liga']] == [('LIGA UNO', '1 batalla · 2 raperos')],
        'liga: las batallas jugadas del mes (con resultado)')
     ok(not [x for xs in nums.values() for x in xs if any(a.startswith('_') for a in x)], 'lo de ordenar no viaja')
+    ok([_campeones(*x) for x in (('Volk y CJ, campeón de INICIO DEL FIN VOL.2', ['Volk', 'CJ', 'Kourier']), ('Ana, campeón de - COPA -', ['Ana']),
+                                 ('Ana, campeón de T-REX CUP', ['Ana']), ('Ana, campeón de —', ['Ana']), ('Ana subió a S', ['Ana']), ('', []))]
+       == ['Volk, CJ y Kourier, campeones de INICIO DEL FIN VOL.2', 'Ana, campeón de COPA', 'Ana, campeón de T-REX CUP',
+           'Ana, campeón de un evento', 'Ana subió a S', ''],
+       'un equipo campeón se nombra entero y en plural, y el evento va sin sus rayas de adorno')
+    _t2 = dt.datetime(2026, 10, 11, 1, tzinfo=dt.timezone.utc)
+    ok([_nom_ev('COPA', _t2, 5), _nom_ev('(sin titulo) 9:49 PM', _t2, 5), _nom_ev('', _t2, 5), _nom_ev('', None, 5)]
+       == ['COPA', 'un evento del 10/10', 'un evento del 10/10', '#5']
+       and 'esta temporada' in numeros(ini, fin, dict(D, temporada='t1'), muchos)['villano'][0]['d'],
+       'sin título se nombra por su día del este; y la gala dice «esta temporada», no «este mes»')
     # lo contado de a poco
     mes_de = lambda tt: tt.strftime('%Y-%m')  # noqa: E731
     muro = [{'id': 'x1', 'tipo': 'campeon', 'quien': ['Cid'], 'ev': 'COPA', 't': '2026-10-05T00:00:00Z'},
