@@ -23,7 +23,8 @@ const noms = (x) => (x && x.nom) || [];
 /** El nombre de un ganador para un titular: la batalla, por sus dos nombres («Zeta y Rubik»); lo demás, sin lo que viene después de «/» o «|» */
 const corto = (c, n, une) => (c === 'batalla' || / vs |🆚/.test(n) ? tituloVideo(n.replace(/(\S)\s+(\S+)\s*\|\|/, (m, a, b) => (/ vs |🆚/i.test(n) ? m : a + ' vs ' + b + ' ||')))[0].split(/\s*[/|]\s*/)[0].replace(' contra ', une) : String(n).split(/\s*[/|]\s*/)[0]);
 /** Los números de un nominado en palabras: «275.748 puntos, 10 títulos, 14 eventos» */
-const dato = (d) => String(d || '').replace(/ pts\b/g, ' puntos').replace(/\s+·\s+/g, ', ');
+// «al azar» ya lo dice la línea de arriba de la categoría
+const dato = (d) => String(d || '').replace(/ · al azar$/, '').replace(/ pts\b/g, ' puntos').replace(/\s+·\s+/g, ', ');
 const xDe = (md, sv, c) => (sv === LIGA ? (md.cats || {})[c] : (((md.sv || {})[sv] || {}).cats || {})[c]) || {};
 const catsDe = (S, md, sv) => (!md ? [] : sv === LIGA ? (S.cats || []).filter(([c]) => noms((md.cats || {})[c]).length)
   : (md.sv || {})[sv] ? (S.cats_sv || []).filter(([c]) => noms(((md.sv[sv].cats) || {})[c]).length) : []);

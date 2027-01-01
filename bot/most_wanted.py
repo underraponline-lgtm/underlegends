@@ -744,7 +744,7 @@ def elegir(pool, evs, R, inicio, excluir=(), snap=None, tipo=None, semilla='', v
                 fant.append(((vuelta[0] - previos[-1]).days, s))
     primero('fantasma', [(s['p']['raw'], 'volvió después de %d días' % d)
                          for d, s in sorted(fant, key=lambda x: -x[0])])
-    primero('viajero', [(s['p']['raw'], 'jugó en %d servidores' % (s['p'].get('srv') or 0))
+    primero('viajero', [(s['p']['raw'], 'compitió en %d servidores' % (s['p'].get('srv') or 0))
                         for s in sorted(st.values(), key=lambda s: -(s['p'].get('srv') or 0))
                         if (s['p'].get('srv') or 0) >= 3])
     primero('veterano', [(s['p']['raw'], '%d eventos en la temporada' % (s['p'].get('ev') or 0))

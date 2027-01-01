@@ -242,8 +242,9 @@ function Mes({ liga, sv, ir }) {
     </div></section>
   );
 }
+const loCazo = (L) => (L.length > 1 ? 'Lo cazaron ' + L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1] : 'Lo cazó ' + (L[0] || 'alguien'));
 function Buscados({ sv, liga, xs, ir }) {
-  const por = (b) => (b.e === 'cazado' ? 'Lo cazó ' + ((b.c || {}).por || []).map((p) => liga.aka(p.n, p.k)).join(' y ') : b.e === 'escondio' ? 'No compitió: nadie cobró'
+  const por = (b) => (b.e === 'cazado' ? loCazo(((b.c || {}).por || []).map((p) => liga.aka(p.n, p.k))) : b.e === 'escondio' ? 'No compitió: nadie cobró'
     : cap(limpio(b.cd || b.m || '').replace(/#(\d+)/, '$1.º').replace(/1 contra 1/, 'uno contra uno').replace(/jugó en/, 'compitió en')));
   return (
     <section className="px-bu" id="pfs5" aria-label="Se busca"><div className="an">

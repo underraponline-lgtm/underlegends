@@ -18,6 +18,7 @@ import { useDetalle } from './ligas_util.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { quieto } from '../../anima.js';
 import { cierreMs } from '../../../../bot/pretemporada.js';
+import { enIngles } from '../../idioma.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const mayus = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
@@ -53,7 +54,7 @@ export function UltimaHora({ liga, ir }) {
     lv.forEach((x) => out.push({ k: 'l' + x.l + x.ini + (x.e === 'terminada' ? 't' : ''), sv: x.sv, ir: 'ligas/' + x.l,
       a: x.e === 'terminada' ? (x.gana ? 'Ganó ' + punto(nom(x.gana, x.gana === x.a ? x.ka : x.gana === x.b ? x.kb : '')) : 'Terminó ' + nom(x.a, x.ka) + ' contra ' + punto(nom(x.b, x.kb))) : nom(x.a, x.ka) + ' contra ' + nom(x.b, x.kb) + ', ahora.',
       b: 'En ' + punto(limpio(x.n || 'su liga')) }));
-    liga.cancelacionesVisibles().forEach((c) => out.push({ k: 'c' + c.id, sv: c.sv, a: 'Se canceló ' + punto(limpio(c.n || 'un evento')), b: '', ir: 'eventos' }));
+    liga.cancelacionesVisibles().forEach((c) => out.push({ k: 'c' + c.id, sv: c.sv, a: enIngles() ? punto(limpio(c.n || 'An event') + ' was canceled') : 'Se canceló ' + punto(limpio(c.n || 'un evento')), b: '', ir: 'eventos' }));
     liga.pausados().forEach(({ e }) => out.push({ k: 'p' + e.link, sv: e.sv, a: punto(limpio(e.nombre || 'Un evento') + ' está en pausa'), b: '', ir: 'eventos' }));
     novedadesDe(liga).slice(0, 3).forEach((x) => out.push({ k: 'n' + limpio(x.tit), sv: '', a: punto(limpio(x.tit)), b: '', link: x.link || '' }));
     // 🏆 los MES AWARDS abren el 1 a las 6 PM ET y duran tres días; en enero de 2027, hasta el 10 (`bot/mes_awards.py`)

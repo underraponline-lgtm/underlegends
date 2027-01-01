@@ -169,7 +169,7 @@ export function Categorias({ xs, T, mia }) {
         <p>{i < ult && (T.sube || [])[i] ? <>Para subir a {T.nombres[i + 1]} hacen falta <b>{num(T.sube[i])} puntos</b> en la semana{jj ? ', y que compitan ' + (jj === 1 ? 'al menos uno' : 'al menos ' + jj) : ''}. </> : 'Es la última. De aquí sólo se puede bajar. '}
           {i && (T.baja || [])[i] ? <>Si la semana cierra con menos de <b>{num(T.baja[i])}</b>, baja a {T.nombres[i - 1]}.</> : i ? null : 'Todas empiezan aquí y no se baja más.'}
           {T.tarjeta === i && notaTarjeta() ? ' ' + notaTarjeta() : ''}</p>
-        <p className="cm-mu">{L.length ? (L.length === 1 ? 'Está ' : 'Están ') + L.map((x) => nombreCrew(x.c)).join(', ') + '.' : 'Todavía no llegó ninguna.'}</p>
+        <p className="cm-mu">{L.length ? <>{L.length === 1 ? 'Está' : 'Están'} {L.map((x) => nombreCrew(x.c)).join(', ')}.</> : 'Todavía no llegó ninguna.'}</p>
       </>
     );
   };

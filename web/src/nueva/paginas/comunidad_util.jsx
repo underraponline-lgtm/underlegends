@@ -6,6 +6,7 @@ import { achicar } from '../../imagen.js';
 import { limpio } from '../../liga.js';
 import { Escudo as EscudoDibujado, escudoDe } from '../../escudo.jsx';
 import { quieto } from '../../anima.js';
+import { enIngles } from '../../idioma.js';
 export { quieto };
 
 export const W = typeof window !== 'undefined' ? window : {};
@@ -164,7 +165,8 @@ export const tieneTarjeta = (liga, k, carta = 'temporada') => { const f = k ? li
 const PALABRA = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince',
   'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'];
 /** Un número chico, en letras: «trece». Desde el 21, en cifras */
-export const enLetras = (n) => PALABRA[n] || String(n);
+//: en inglés, el número: el diccionario tiene los números como hueco y «catorce» quedaba en español (31/12/2026)
+export const enLetras = (n) => (enIngles() ? String(n) : PALABRA[n] || String(n));
 
 /** El nombre de una crew. Lo que viene TODO en mayúsculas se baja a la inicial («VENECOMAFIA» → «Venecomafia»), menos las
  *  palabras de tres letras o menos, que suelen ser siglas («FFA Crew», «CFM») */
