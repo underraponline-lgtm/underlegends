@@ -10087,6 +10087,302 @@
     }
    ],
    "sv": "DW"
+  },
+  "1588441671996022926": {
+   "b": [
+    {
+     "c": "cuartos-makmah-vs-garzi-vs-sankabel",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "Makmah",
+      "GARZI",
+      "Sankabel"
+     ],
+     "r": "Cuartos",
+     "s": 42,
+     "voz": [
+      [
+       "897942226955563068"
+      ],
+      [],
+      [
+       "938525117296812052"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mayeutyk-vs-nyx-vs-senticide",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "MaYeuTyK",
+      "NYX",
+      "Senticide"
+     ],
+     "r": "Cuartos",
+     "s": 542,
+     "voz": [
+      [
+       "756958777126682674"
+      ],
+      [
+       "680268290962227243"
+      ],
+      [
+       "1355393300672020570"
+      ]
+     ]
+    }
+   ],
+   "sv": "EFS"
+  },
+  "1588446467083862140": {
+   "b": [
+    {
+     "c": "cuartos-cihr-vs-konan-vs-erian",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "CIHR",
+      "Konan",
+      "Erian"
+     ],
+     "r": "Cuartos",
+     "s": 122,
+     "voz": [
+      [
+       "1584273979894407230"
+      ],
+      [
+       "680268290962227243"
+      ],
+      [
+       "1055474244089286706"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-konan-erian-vs-makmah-sankabel",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "Konan + Erian",
+      "Makmah + Sankabel"
+     ],
+     "r": "Semifinales",
+     "s": 482,
+     "voz": [
+      [
+       "680268290962227243",
+       "1055474244089286706"
+      ],
+      [
+       "897942226955563068",
+       "938525117296812052"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-thai-vs-matio-vs-garzi",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "THAI",
+      "MATIO",
+      "GARZI"
+     ],
+     "r": "Cuartos",
+     "s": 20,
+     "voz": [
+      [
+       "1575227354262011967"
+      ],
+      [
+       "851821239735812096"
+      ],
+      []
+     ]
+    },
+    {
+     "c": "cuartos-mayeutyk-vs-cinexfilo-vs-senticide",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "MaYeuTyK",
+      "Cinexfilo",
+      "Senticide"
+     ],
+     "r": "Cuartos",
+     "s": 227,
+     "voz": [
+      [
+       "756958777126682674"
+      ],
+      [
+       "781971857519804417"
+      ],
+      []
+     ]
+    }
+   ],
+   "sv": "EFS"
+  },
+  "1588458439858716786": {
+   "b": [
+    {
+     "c": "cuartos-thai-vs-matio-vs-garzi-vs-cinexfilo",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "THAI",
+      "MATIO",
+      "GARZI",
+      "Cinexfilo"
+     ],
+     "r": "Cuartos",
+     "s": 199,
+     "voz": [
+      [
+       "1575227354262011967"
+      ],
+      [
+       "851821239735812096"
+      ],
+      [],
+      [
+       "781971857519804417"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-cihr-vs-konan-vs-erian-2",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "CIHR",
+      "Konan",
+      "Erian"
+     ],
+     "r": "Cuartos",
+     "s": 79,
+     "voz": [
+      [
+       "1584273979894407230"
+      ],
+      [
+       "680268290962227243"
+      ],
+      [
+       "1055474244089286706"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-konan-erian-vs-makmah-sankabel-2",
+     "g": 1,
+     "k": "53121493935",
+     "l": [
+      "Konan + Erian",
+      "Makmah + Sankabel"
+     ],
+     "r": "Semifinales",
+     "s": 138,
+     "voz": [
+      [
+       "680268290962227243",
+       "1055474244089286706"
+      ],
+      [
+       "897942226955563068",
+       "938525117296812052"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mayeutyk-vs-cinexfilo-vs-senticide-2",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "MaYeuTyK",
+      "Cinexfilo",
+      "Senticide"
+     ],
+     "r": "Cuartos",
+     "s": 32,
+     "voz": [
+      [
+       "756958777126682674"
+      ],
+      [
+       "781971857519804417"
+      ],
+      []
+     ]
+    },
+    {
+     "c": "semifinales-cinexfilo-garzi-vs-mayeutyk-senticide",
+     "g": 0,
+     "k": "53121493935",
+     "l": [
+      "Cinexfilo + GARZI",
+      "MaYeuTyK + Senticide"
+     ],
+     "r": "Semifinales",
+     "s": 100,
+     "voz": [
+      [
+       "781971857519804417"
+      ],
+      [
+       "756958777126682674"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-makmah-vs-garzi-vs-sankabel-3",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "Makmah",
+      "GARZI",
+      "Sankabel"
+     ],
+     "r": "Cuartos",
+     "s": 42,
+     "voz": [
+      [
+       "897942226955563068"
+      ],
+      [],
+      [
+       "938525117296812052"
+      ]
+     ]
+    },
+    {
+     "c": "final-garzi-cinexfilo-mayeutyk-vs-makmah-sankbel-konan",
+     "g": null,
+     "k": "53121493935",
+     "l": [
+      "GARZI + Cinexfilo + MaYeuTyK",
+      "Makmah + SANKBEL + Konan"
+     ],
+     "r": "Final",
+     "s": 750,
+     "voz": [
+      [
+       "781971857519804417",
+       "756958777126682674"
+      ],
+      [
+       "897942226955563068",
+       "680268290962227243"
+      ]
+     ]
+    }
+   ],
+   "sv": "EFS"
   }
  },
  "vistas": [
@@ -10263,6 +10559,7 @@
   "53036302633",
   "53051392343",
   "53071999216",
-  "53081702930"
+  "53081702930",
+  "53121493935"
  ]
 }

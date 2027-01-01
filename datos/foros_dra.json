@@ -197,13 +197,13 @@
    "titulo": "[ZZZ] Zeta"
   },
   "_fijo": {
-   "firma": "ebfb25e51ef7c481",
+   "firma": "9028c4aea8ce0d64",
    "hilo": "1576364746096119930",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/fijo-7e819f82b4.png",
    "img_h": "7e819f82b4",
    "mas": [],
    "msg": "1576364746096119930",
-   "t": "2026-12-25T21:05:24Z",
+   "t": "2027-01-01T16:38:49Z",
    "tags": [],
    "titulo": "📌 Cómo funcionan las crews"
   }
@@ -273,13 +273,13 @@
    "titulo": "[FDS] FDS Perú"
   },
   "fmh-albiceleste": {
-   "firma": "2bb5d4a98a10d2a6",
+   "firma": "64ea0324058b7a46",
    "hilo": "1576364570082021447",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-9aae0db509.png",
-   "img_h": "9aae0db509",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-2c5794f55b.png",
+   "img_h": "2c5794f55b",
    "mas": [],
    "msg": "1576364570082021447",
-   "t": "2026-12-31T19:36:28Z",
+   "t": "2027-01-01T16:38:47Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -409,13 +409,13 @@
    "titulo": "[FRZ] FZ League"
   },
   "kur-fms-espana": {
-   "firma": "80b55cc6577284b6",
+   "firma": "5e5aab58f093dbd8",
    "hilo": "1587675427365720097",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/kurfmsespana-8371acbdb2.png",
    "img_h": "8371acbdb2",
    "mas": [],
    "msg": "1587675427365720097",
-   "t": "2026-12-30T03:35:19Z",
+   "t": "2027-01-01T16:38:42Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -775,13 +775,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "KUR": {
-   "firma": "a0e505a10a679712",
+   "firma": "1207a94daec5597c",
    "hilo": "1587585627896156212",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/kur-3819652d63.png",
    "img_h": "3819652d63",
    "mas": [],
    "msg": "1587585627896156212",
-   "t": "2026-12-30T16:44:09Z",
+   "t": "2027-01-01T16:38:51Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -896,5 +896,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-01T07:03:42Z"
+ "t": "2027-01-01T16:38:52Z"
 }

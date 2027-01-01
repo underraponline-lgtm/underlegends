@@ -5136,6 +5136,1591 @@
     }
    },
    "cerrado": "2026-12-04T23:15:27Z"
+  },
+  "2026-12": {
+   "nominado": "2027-01-01T16:32:44Z",
+   "abre": "2027-01-01T23:00:00Z",
+   "cierra": "2027-01-10T23:00:00Z",
+   "sacar": [],
+   "cats": {},
+   "sv": {
+    "ACAD": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Kourier",
+         "n": "Kourier",
+         "pts": 25800,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "MCO",
+         "n": "MCO",
+         "pts": 16800,
+         "oro": 0,
+         "ev": 2
+        },
+        {
+         "op": "Dominick",
+         "n": "Dominick",
+         "pts": 15525,
+         "oro": 0,
+         "ev": 4
+        },
+        {
+         "op": "Player",
+         "n": "Player",
+         "pts": 15188,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "Panchok",
+         "n": "Panchok",
+         "pts": 14025,
+         "oro": 0,
+         "ev": 2
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "Frenético",
+         "n": "Frenético",
+         "pts": 5625,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "Y6MbiVqR_18",
+         "n": "Julda vs ONZASS · Opening Especial Pashion 5",
+         "sv": "ACAD",
+         "gente": [
+          "Julda",
+          "ONZASS"
+         ],
+         "vistas": 80
+        },
+        {
+         "op": "cqSkjzYlHHI",
+         "n": "TøKīØ vs DANCOLL · Red Bull Crew LATAM",
+         "sv": "ACAD",
+         "gente": [
+          "TøKīØ🦠🧠"
+         ],
+         "vistas": 46
+        },
+        {
+         "op": "Naj16Z5qPvU",
+         "n": "MCO vs Kourier · Red Bull Crew LATAM",
+         "sv": "ACAD",
+         "gente": [
+          "MCO"
+         ],
+         "vistas": 34
+        },
+        {
+         "op": "hJCWaddQgw0",
+         "n": "Lilñaño vs Lord Viruzz · Red Bull Crew LATAM",
+         "sv": "ACAD",
+         "gente": [
+          "Lilñaño"
+         ],
+         "vistas": 28
+        },
+        {
+         "op": "MeN3EcdIbVc",
+         "n": "Makmah vs Panchok · Opening Especial Pashion 4",
+         "sv": "ACAD",
+         "gente": [
+          "Makmah",
+          "Panchok"
+         ],
+         "vistas": 26
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "ARDEAN",
+         "n": "ARDEAN",
+         "q": "ARDEAN",
+         "quien": [
+          "ARDEAN"
+         ],
+         "d": "4 fechas de staff"
+        },
+        {
+         "op": "OEP",
+         "n": "OEP",
+         "q": "OEP",
+         "quien": [
+          "OEP"
+         ],
+         "d": "4 fechas de staff"
+        },
+        {
+         "op": "Leonart",
+         "n": "Leonart",
+         "q": "Leonart",
+         "quien": [
+          "Leonart"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "Adriagner",
+      "Btrece",
+      "Chuwin",
+      "Corvo",
+      "DANCOLL",
+      "DG4",
+      "Dios",
+      "Dominick",
+      "Drexx",
+      "Dynoco",
+      "EIDP",
+      "Fin",
+      "Frenético",
+      "Jobaking",
+      "Julda",
+      "Keider",
+      "Kourier",
+      "Krish",
+      "LAST",
+      "Leonart",
+      "Lilñaño",
+      "Lord Viruzz",
+      "Majiztral",
+      "Makmah",
+      "MaYeuTyK",
+      "MCO",
+      "Miniboy",
+      "NC",
+      "OG",
+      "ONZASS",
+      "Panchok",
+      "Player",
+      "TøKīØ🦠🧠",
+      "Vandu",
+      "Zanti"
+     ]
+    },
+    "CH": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Makmah",
+         "n": "Makmah",
+         "pts": 50906,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "MCO",
+         "n": "MCO",
+         "pts": 27562,
+         "oro": 0,
+         "ev": 3
+        },
+        {
+         "op": "OG",
+         "n": "OG",
+         "pts": 24656,
+         "oro": 0,
+         "ev": 4
+        },
+        {
+         "op": "linkel",
+         "n": "linkel",
+         "pts": 22500,
+         "oro": 1,
+         "ev": 1
+        },
+        {
+         "op": "Lizeninn",
+         "n": "Lizeninn",
+         "pts": 18656,
+         "oro": 0,
+         "ev": 4
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "linkel",
+         "n": "linkel",
+         "pts": 22500,
+         "oro": 1,
+         "ev": 1
+        },
+        {
+         "op": "Bohemio",
+         "n": "Bohemio",
+         "pts": 11250,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "PUNTOIKOMA",
+         "n": "PUNTOIKOMA",
+         "pts": 2812,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "9QyNHytcGW0",
+         "n": "Ariaxer vs Molt vs DarnBless · ESPECIAL NAVIDEÑO 2026",
+         "sv": "CH",
+         "gente": [
+          "Ariaxer",
+          "Molt",
+          "DarnBless"
+         ],
+         "vistas": 1066
+        },
+        {
+         "op": "MYvo44IwC74",
+         "n": "MCO vs FIYU1212 vs Sanito · ESPECIAL NAVIDEÑO 2026",
+         "sv": "CH",
+         "gente": [
+          "MCO"
+         ],
+         "vistas": 74
+        },
+        {
+         "op": "sf3pyb9FUr8",
+         "n": "Oasis vs Dynoco vs THO vs Ariaxer · ESPECIAL NAVIDEÑO 2026",
+         "sv": "CH",
+         "gente": [
+          "Oasis",
+          "Dynoco",
+          "Ariaxer"
+         ],
+         "vistas": 69
+        },
+        {
+         "op": "-ZqzHcgqFao",
+         "n": "Molt vs Ariaxer vs DarnBless · ESPECIAL NAVIDEÑO 2026",
+         "sv": "CH",
+         "gente": [
+          "Molt",
+          "Ariaxer",
+          "DarnBless"
+         ],
+         "vistas": 19
+        },
+        {
+         "op": "Xl8bE_rbaFU",
+         "n": "Dynoco vs Eber · FREESTYLE ESTELAR",
+         "sv": "CH",
+         "gente": [
+          "Dynoco"
+         ],
+         "vistas": 4
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "Bocamio",
+         "n": "Bocamio",
+         "q": "Bocamio",
+         "quien": [
+          "Bocamio"
+         ],
+         "d": "4 fechas de staff"
+        },
+        {
+         "op": "Maurolocrazy",
+         "n": "Maurolocrazy",
+         "q": "Maurolocrazy",
+         "quien": [
+          "Maurolocrazy"
+         ],
+         "d": "4 fechas de staff"
+        },
+        {
+         "op": "Dooug",
+         "n": "Dooug",
+         "q": "Dooug",
+         "quien": [
+          "Dooug"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "LEITAN",
+         "n": "LEITAN",
+         "q": "LEITAN",
+         "quien": [
+          "LEITAN"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "Improvisado",
+         "n": "Improvisado",
+         "q": "Improvisado",
+         "quien": [
+          "Improvisado"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "29 🇦🇷",
+      "Aby",
+      "Abyssus",
+      "Adriagner",
+      "Andy",
+      "Ariaxer",
+      "BDF",
+      "BLACKLIST",
+      "BNA",
+      "Bohemio",
+      "bri 🇦🇷",
+      "ccru 🇨🇦",
+      "Cesar",
+      "Chop",
+      "Cinexfilo",
+      "CURTUA",
+      "DarnBless",
+      "Dios",
+      "DIRE",
+      "Drexx",
+      "Dynoco",
+      "Eber",
+      "Elinge_TIMP",
+      "Erik",
+      "FIYU1212",
+      "Gocho",
+      "Guess",
+      "Gus",
+      "HAT 🇦🇷",
+      "Inhuman",
+      "JEIXDER",
+      "JORDYN",
+      "Jose",
+      "JUANFER 🇦🇷",
+      "Julda",
+      "KAIZ 2 🇦🇷",
+      "Kaled",
+      "kaotiko 92",
+      "Karma",
+      "Kminant",
+      "Lambroggini",
+      "Leiter",
+      "lil monja",
+      "linkel",
+      "Lizeninn",
+      "Makmah",
+      "MANEL 2 🇪🇸",
+      "MANEL 🇪🇸",
+      "MATADOR 🇨🇴",
+      "MCO",
+      "Molt",
+      "NC",
+      "Neo",
+      "Number",
+      "NUMBER TDH 🇻🇪",
+      "Oasis",
+      "OCTUBRE",
+      "OG",
+      "ORIGI 🇦🇷",
+      "Over",
+      "Pacheco",
+      "PUNTOIKOMA",
+      "Riolu",
+      "Salmón",
+      "Shadow",
+      "Soulb",
+      "Thakhedaa",
+      "THO",
+      "XEBITA",
+      "Yor",
+      "Zafeyn"
+     ]
+    },
+    "DDF": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Walker",
+         "n": "Walker",
+         "pts": 57375,
+         "oro": 3,
+         "ev": 4
+        },
+        {
+         "op": "Makmah",
+         "n": "Makmah",
+         "pts": 34762,
+         "oro": 1,
+         "ev": 3
+        },
+        {
+         "op": "Dominick",
+         "n": "Dominick",
+         "pts": 23900,
+         "oro": 0,
+         "ev": 5
+        },
+        {
+         "op": "Bloody",
+         "n": "Bloody",
+         "pts": 20875,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "Adriagner",
+         "n": "Adriagner",
+         "pts": 17900,
+         "oro": 0,
+         "ev": 2
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "K34J8WloqGI",
+         "n": "19 y JEIXDER vs Masino y Xclusivo · ULTIMO INTENTO DE DDF",
+         "sv": "DDF",
+         "gente": [
+          "Masino"
+         ],
+         "vistas": 75
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "19 FLEIVA WACK",
+         "n": "19 FLEIVA WACK",
+         "q": "19 FLEIVA WACK",
+         "quien": [
+          "19 FLEIVA WACK"
+         ],
+         "d": "4 fechas de staff"
+        },
+        {
+         "op": "Drexx",
+         "n": "Drexx",
+         "q": "Drexx",
+         "quien": [
+          "Drexx"
+         ],
+         "d": "2 fechas de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "19 FLEIVA WACK",
+      "Adriagner",
+      "Arven",
+      "Bloody",
+      "BTRX",
+      "Carlosss",
+      "Chop",
+      "Crk",
+      "Dominick",
+      "DRAKHN",
+      "Drakm",
+      "Drexx",
+      "Eclipsito",
+      "Erian",
+      "JEIXDER",
+      "Jobaking",
+      "Juasmio",
+      "JULIX",
+      "JVO",
+      "Keider",
+      "Krish",
+      "Kuni",
+      "LAST",
+      "Leiter",
+      "Leonart",
+      "lil",
+      "Makmah",
+      "Masino",
+      "MAT MC",
+      "MaYeuTyK",
+      "MCNadie",
+      "MCO",
+      "Miniboy",
+      "Number VE",
+      "OKAM",
+      "Prosu",
+      "ROBINMC",
+      "Rodas",
+      "Soulb",
+      "Vargas",
+      "Velatz",
+      "Walker",
+      "Xclusivo"
+     ]
+    },
+    "DRA": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Marcos",
+         "n": "Marcos",
+         "pts": 16500,
+         "oro": 1,
+         "ev": 1
+        },
+        {
+         "op": "ONZASS",
+         "n": "ONZASS",
+         "pts": 11000,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Lizeninn",
+         "n": "Lizeninn",
+         "pts": 8800,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Kuni",
+         "n": "Kuni",
+         "pts": 6600,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Brix",
+         "n": "Brix",
+         "pts": 4400,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "PSIKO",
+         "n": "PSIKO",
+         "pts": 4400,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Rojax",
+         "n": "Rojax",
+         "pts": 4400,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "Brix",
+      "dex",
+      "Gus",
+      "Kuni",
+      "Lalox",
+      "Lizeninn",
+      "Marcos",
+      "Meteoro",
+      "ONZASS",
+      "Paup",
+      "PSIKO",
+      "Rojax"
+     ]
+    },
+    "FFA": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Oasis",
+         "n": "Oasis",
+         "pts": 91750,
+         "oro": 7,
+         "ev": 8
+        },
+        {
+         "op": "Agus",
+         "n": "Agus",
+         "pts": 59435,
+         "oro": 2,
+         "ev": 5
+        },
+        {
+         "op": "MCO",
+         "n": "MCO",
+         "pts": 51969,
+         "oro": 1,
+         "ev": 10
+        },
+        {
+         "op": "Keider",
+         "n": "Keider",
+         "pts": 39156,
+         "oro": 2,
+         "ev": 7
+        },
+        {
+         "op": "3279 🇧🇭",
+         "n": "3279 🇧🇭",
+         "pts": 35625,
+         "oro": 1,
+         "ev": 5
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "ALEFH",
+         "n": "ALEFH",
+         "pts": 14688,
+         "oro": 0,
+         "ev": 5
+        },
+        {
+         "op": "hvnzo",
+         "n": "hvnzo",
+         "pts": 6750,
+         "oro": 0,
+         "ev": 3
+        },
+        {
+         "op": "Paup",
+         "n": "Paup",
+         "pts": 5000,
+         "oro": 0,
+         "ev": 2
+        },
+        {
+         "op": "Playazo12",
+         "n": "Playazo12",
+         "pts": 4500,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "DiegoM",
+         "n": "DiegoM",
+         "pts": 3750,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "jam4VtzuA5k",
+         "n": "Panchok vs Mate · dragon fire SHONEN VERSE BATTLES fire dragon",
+         "sv": "FFA",
+         "gente": [
+          "Panchok"
+         ],
+         "vistas": 306
+        },
+        {
+         "op": "iBROqAL8_oo",
+         "n": "Agus vs Scroleo vs Garxzii vs Kaizz vs Oasis · HEINEKEN FREE",
+         "sv": "FFA",
+         "gente": [
+          "Agus",
+          "Garxzii"
+         ],
+         "vistas": 235
+        },
+        {
+         "op": "LkSfFSNYJmY",
+         "n": "DarnBless vs MCO · dragon fire SHONEN VERSE BATTLES fire dragon",
+         "sv": "FFA",
+         "gente": [
+          "DarnBless",
+          "MCO"
+         ],
+         "vistas": 211
+        },
+        {
+         "op": "VTn9ELuGBBk",
+         "n": "EIDP vs Julda · Hades",
+         "sv": "FFA",
+         "gente": [
+          "EIDP",
+          "Julda"
+         ],
+         "vistas": 175
+        },
+        {
+         "op": "t1u-CEcr-ds",
+         "n": "Soulb vs EIDP · Hades",
+         "sv": "FFA",
+         "gente": [
+          "Soulb",
+          "EIDP"
+         ],
+         "vistas": 158
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "NC",
+         "n": "NC",
+         "q": "NC",
+         "quien": [
+          "NC"
+         ],
+         "d": "11 fechas de staff"
+        },
+        {
+         "op": "Kravitz",
+         "n": "Kravitz",
+         "q": "Kravitz",
+         "quien": [
+          "Kravitz"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "Xubaru",
+         "n": "Xubaru",
+         "q": "Xubaru",
+         "quien": [
+          "Xubaru"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "Zignos",
+         "n": "Zignos",
+         "q": "Zignos",
+         "quien": [
+          "Zignos"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "Garxzii",
+         "n": "Garxzii",
+         "q": "Garxzii",
+         "quien": [
+          "Garxzii"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "3279 🇧🇭",
+      "Abyssus",
+      "Adriagner",
+      "Afinnpapa",
+      "Agus",
+      "Akus",
+      "Akuseru",
+      "ALEFH",
+      "Andres",
+      "Andy",
+      "Ariaxer",
+      "Assuan",
+      "Basik",
+      "Benshi",
+      "Bloody",
+      "Bloody La Limerencia 🇪🇸",
+      "BNA",
+      "Brix",
+      "bruno🇦🇷",
+      "BTRX",
+      "Calíz",
+      "Cancer",
+      "Cast",
+      "cesardzz🇪🇸",
+      "Cinexfilo",
+      "Colesito",
+      "compare",
+      "Coyo 🇦🇷",
+      "crakero",
+      "Crk",
+      "Cronox",
+      "Dantemx",
+      "DarnBless",
+      "David",
+      "Deuxs",
+      "DiegoM",
+      "Dios",
+      "Drakm",
+      "Drexx",
+      "EIDP",
+      "El J",
+      "El Retiro",
+      "Elias",
+      "Erian",
+      "Eric",
+      "ERIC KARMA .🇵🇪",
+      "Eze",
+      "Gamma",
+      "Garxzii",
+      "Gcnehitor",
+      "Geoka",
+      "GHV",
+      "Gocho",
+      "Guess",
+      "Gus",
+      "Hades",
+      "Hassan",
+      "hvnzo",
+      "Inku",
+      "izxans",
+      "Jaber",
+      "Joaco Zeo",
+      "Juasmio",
+      "Julda",
+      "Jult",
+      "Kaizz",
+      "kardex",
+      "Keider",
+      "KEIDERREALIDADALTERADA🇧🇴",
+      "KSAI 🇪🇸",
+      "Kuni",
+      "Lalox",
+      "Lambroggini",
+      "LAST",
+      "Launok",
+      "Lemolia",
+      "Leonart",
+      "LEOZ",
+      "lil monja",
+      "Lil supadrastro 🇨🇴",
+      "Lilñaño",
+      "LRS",
+      "Luz",
+      "Luzzano",
+      "Magic",
+      "Majiztral",
+      "Makiabello",
+      "Makmah",
+      "manu🇦🇷",
+      "Marcos",
+      "Masino",
+      "Mate",
+      "MC leandro 🇧🇹",
+      "Mc uchiha",
+      "MCNadie",
+      "MCO",
+      "MD",
+      "Meta",
+      "MetriOdin",
+      "Miniboy",
+      "Mito",
+      "Molusco",
+      "Monet",
+      "Mosquitrap 🦟",
+      "Mr Ballin🇺🇾",
+      "Musicdum",
+      "NC",
+      "Nemi",
+      "Neo",
+      "Nitrox",
+      "nueve7",
+      "NXUZ",
+      "Oasis",
+      "OEP",
+      "OG",
+      "OKAM",
+      "ONZASS",
+      "oriuz",
+      "Over",
+      "Panchok",
+      "Paria",
+      "Paup",
+      "Pcyka",
+      "PichulaMc",
+      "Pipe",
+      "Playazo12",
+      "PRAISERIZA",
+      "Prodigy",
+      "Prosu",
+      "Provenza",
+      "Ram",
+      "Refran",
+      "REKE 🇲🇽",
+      "Rodas",
+      "romeo",
+      "Sankabel",
+      "Scroleo",
+      "Sin Limites",
+      "Smallizal",
+      "Snow",
+      "SONIC_DORADITO",
+      "Sosa",
+      "Soulb",
+      "Tam",
+      "Teito",
+      "ThaiXNova",
+      "Thaniel",
+      "tixer",
+      "Tormenta",
+      "Trelok",
+      "Valen",
+      "Vandu",
+      "Verc",
+      "Vilca",
+      "Vlade",
+      "Xclusivo",
+      "Xplicit",
+      "yinn",
+      "Yisus",
+      "Yunque la Ataraxia",
+      "Zafeyn",
+      "Zignos"
+     ]
+    },
+    "FRZ": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "MCO",
+         "n": "MCO",
+         "pts": 75375,
+         "oro": 2,
+         "ev": 3
+        },
+        {
+         "op": "Dynoco",
+         "n": "Dynoco",
+         "pts": 46762,
+         "oro": 1,
+         "ev": 3
+        },
+        {
+         "op": "Juasmio",
+         "n": "Juasmio",
+         "pts": 35438,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "Lizeninn",
+         "n": "Lizeninn",
+         "pts": 23400,
+         "oro": 0,
+         "ev": 2
+        },
+        {
+         "op": "MTZ",
+         "n": "MTZ",
+         "pts": 20100,
+         "oro": 0,
+         "ev": 2
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "Twenty",
+         "n": "Twenty",
+         "pts": 10125,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Meta",
+         "n": "Meta",
+         "pts": 5625,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "yxsS_wiEAf8",
+         "n": "KUDE vs JUASMIO - Cuartos | Red Bull Batalla Internacional 2026",
+         "sv": "FRZ",
+         "gente": [
+          "Mr.Kude",
+          "Juasmio"
+         ],
+         "vistas": 3260
+        },
+        {
+         "op": "6VHyv_dt7UY",
+         "n": "MCO vs JUASMIO - Tercer Lugar | Red Bull Batalla Internacional 2026",
+         "sv": "FRZ",
+         "gente": [
+          "MCO",
+          "Juasmio"
+         ],
+         "vistas": 3206
+        },
+        {
+         "op": "ub19Xe_Soho",
+         "n": "JUASMIO vs SAINOS - Semifinal | Red Bull Batalla Internacional 2026",
+         "sv": "FRZ",
+         "gente": [
+          "Juasmio",
+          "Sainos"
+         ],
+         "vistas": 1933
+        },
+        {
+         "op": "9d6l02wWa8M",
+         "n": "Raezer vs Leonart · RED BULL MÉXICO",
+         "sv": "FRZ",
+         "gente": [
+          "Raezer",
+          "Leonart"
+         ],
+         "vistas": 1218
+        },
+        {
+         "op": "IQizd2tcRUc",
+         "n": "SAINOS vs DYNOCO - Final | Red Bull Batalla Internacional 2026",
+         "sv": "FRZ",
+         "gente": [
+          "Sainos",
+          "Dynoco"
+         ],
+         "vistas": 1007
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "ajoel08",
+         "n": "ajoel08",
+         "q": "ajoel08",
+         "quien": [
+          "ajoel08"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "Assuan",
+      "Cinexfilo",
+      "Céim",
+      "Dantemx",
+      "Daulinov",
+      "Dios",
+      "Dynoco",
+      "EmiZor",
+      "Eskerry",
+      "Galaby",
+      "Geoka",
+      "Hayabusa",
+      "Howlz",
+      "Joshema",
+      "Juasmio",
+      "Leonart",
+      "Lil zana",
+      "Lizeninn",
+      "Marcos",
+      "MCO",
+      "Meta",
+      "Molt",
+      "Mr.Kude",
+      "MTZ",
+      "Noone",
+      "NZ",
+      "Olaf",
+      "Pcyka",
+      "Player",
+      "Raezer",
+      "Ragna",
+      "Rbk",
+      "Sainos",
+      "Senticide",
+      "Shadow",
+      "Sin Limites",
+      "SOL",
+      "SONIC_DORADITO",
+      "Twenty",
+      "TøKīØ🦠🧠",
+      "Vandu",
+      "Vilca",
+      "Zoro"
+     ]
+    },
+    "FVS": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Saiko",
+         "n": "Saiko",
+         "pts": 35125,
+         "oro": 1,
+         "ev": 5
+        },
+        {
+         "op": "Makmah",
+         "n": "Makmah",
+         "pts": 32175,
+         "oro": 1,
+         "ev": 3
+        },
+        {
+         "op": "Molusco",
+         "n": "Molusco",
+         "pts": 22963,
+         "oro": 2,
+         "ev": 3
+        },
+        {
+         "op": "Refran",
+         "n": "Refran",
+         "pts": 22000,
+         "oro": 0,
+         "ev": 3
+        },
+        {
+         "op": "Carlosmo",
+         "n": "Carlosmo",
+         "pts": 22000,
+         "oro": 1,
+         "ev": 1
+        }
+       ]
+      },
+      "revelacion": {
+       "nom": [
+        {
+         "op": "KZAONE",
+         "n": "KZAONE",
+         "pts": 12650,
+         "oro": 0,
+         "ev": 2
+        },
+        {
+         "op": "ZEKROM",
+         "n": "ZEKROM",
+         "pts": 4400,
+         "oro": 0,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "G25RLbfG_dk",
+         "n": "JJ vs KZAONE · VS CUP INTERNACIONAL",
+         "sv": "FVS",
+         "gente": [
+          "KZAONE"
+         ],
+         "vistas": 144
+        },
+        {
+         "op": "EbWZ-3787h8",
+         "n": "Refran vs Campoy · El torneo de Carlos",
+         "sv": "FVS",
+         "gente": [
+          "Refran"
+         ],
+         "vistas": 90
+        },
+        {
+         "op": "Prmrtn9yxqg",
+         "n": "PichulaMc vs Kusoh · El torneo de Carlos",
+         "sv": "FVS",
+         "gente": [
+          "PichulaMc"
+         ],
+         "vistas": 75
+        },
+        {
+         "op": "PCS_Ir0IBNY",
+         "n": "Pomberito vs Makmah · VS CUP INTERNACIONAL",
+         "sv": "FVS",
+         "gente": [
+          "Makmah"
+         ],
+         "vistas": 64
+        },
+        {
+         "op": "X_le8Er8a98",
+         "n": "Makmah vs KZAONE · VS CUP INTERNACIONAL",
+         "sv": "FVS",
+         "gente": [
+          "Makmah",
+          "KZAONE"
+         ],
+         "vistas": 62
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "KZAONE",
+         "n": "KZAONE",
+         "q": "KZAONE",
+         "quien": [
+          "KZAONE"
+         ],
+         "d": "3 fechas de staff"
+        },
+        {
+         "op": "Mathhias",
+         "n": "Mathhias",
+         "q": "Mathhias",
+         "quien": [
+          "Mathhias"
+         ],
+         "d": "3 fechas de staff"
+        },
+        {
+         "op": "Zamo",
+         "n": "Zamo",
+         "q": "Zamo",
+         "quien": [
+          "Zamo"
+         ],
+         "d": "3 fechas de staff"
+        },
+        {
+         "op": "Benja mvp",
+         "n": "Benja mvp",
+         "q": "Benja mvp",
+         "quien": [
+          "Benja mvp"
+         ],
+         "d": "2 fechas de staff"
+        },
+        {
+         "op": "Saiko",
+         "n": "Saiko",
+         "q": "Saiko",
+         "quien": [
+          "Saiko"
+         ],
+         "d": "2 fechas de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "Agente sombra",
+      "AGUSTÍN51K",
+      "Assuan",
+      "Astral",
+      "Benja mvp",
+      "Blaax",
+      "Blaxx",
+      "Bledox",
+      "Bloody",
+      "Brix",
+      "Calíz",
+      "Campoy",
+      "Carlos",
+      "Carlosmo",
+      "Colesito",
+      "Deuxs",
+      "Dios",
+      "Drexx",
+      "dxg",
+      "ForceGP",
+      "Geoka",
+      "Guess",
+      "Herrera",
+      "JJ",
+      "JZ🇸🇻",
+      "Kusoh",
+      "KZAONE",
+      "Leyenda",
+      "Luz",
+      "Makmah",
+      "Mathhias",
+      "Mc Glock",
+      "MCNadie",
+      "MCO",
+      "Mknoli",
+      "Molusco",
+      "Noah",
+      "OG",
+      "PichulaMc",
+      "Pomberito",
+      "Prosu",
+      "Raizer",
+      "Refran",
+      "Saiko",
+      "Salmón",
+      "Saz",
+      "Thaniel",
+      "TommyHighfier🇩🇪",
+      "VR",
+      "West",
+      "Xervoe",
+      "ZEKROM"
+     ]
+    },
+    "SR": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Agus",
+         "n": "Agus",
+         "pts": 16875,
+         "oro": 1,
+         "ev": 1
+        },
+        {
+         "op": "MCO",
+         "n": "MCO",
+         "pts": 15650,
+         "oro": 0,
+         "ev": 2
+        },
+        {
+         "op": "Juanpa",
+         "n": "Juanpa",
+         "pts": 9350,
+         "oro": 1,
+         "ev": 1
+        },
+        {
+         "op": "MCNadie",
+         "n": "MCNadie",
+         "pts": 7515,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Masino",
+         "n": "Masino",
+         "pts": 5500,
+         "oro": 1,
+         "ev": 1
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "HWequHE8CLU",
+         "n": "MCNadie vs Soulb vs Lizeninn · SNAKE NAVIRAP",
+         "sv": "SR",
+         "gente": [
+          "MCNadie",
+          "Soulb",
+          "Lizeninn"
+         ],
+         "vistas": 226
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "GP",
+         "n": "GP",
+         "q": "GP",
+         "quien": [
+          "GP"
+         ],
+         "d": "1 fecha de staff"
+        },
+        {
+         "op": "Ivan",
+         "n": "Ivan",
+         "q": "Ivan",
+         "quien": [
+          "Ivan"
+         ],
+         "d": "1 fecha de staff"
+        },
+        {
+         "op": "Lunatico",
+         "n": "Lunatico",
+         "q": "Lunatico",
+         "quien": [
+          "Lunatico"
+         ],
+         "d": "1 fecha de staff"
+        },
+        {
+         "op": "Rubik",
+         "n": "Rubik",
+         "q": "Rubik",
+         "quien": [
+          "Rubik"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "Agus",
+      "ARON",
+      "CJ",
+      "Colesito",
+      "DarnBless",
+      "Fazer",
+      "Juanpa",
+      "Lizeninn",
+      "Lord Viruzz",
+      "Masino",
+      "MCNadie",
+      "MCO",
+      "Prosu",
+      "Soulb",
+      "Tamin"
+     ]
+    },
+    "URBF": {
+     "cats": {
+      "rapero": {
+       "nom": [
+        {
+         "op": "Makmah",
+         "n": "Makmah",
+         "pts": 12375,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Motera",
+         "n": "Motera",
+         "pts": 11250,
+         "oro": 1,
+         "ev": 2
+        },
+        {
+         "op": "LitKunai",
+         "n": "LitKunai",
+         "pts": 5250,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Panchok",
+         "n": "Panchok",
+         "pts": 5250,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Dios",
+         "n": "Dios",
+         "pts": 5062,
+         "oro": 0,
+         "ev": 2
+        }
+       ]
+      },
+      "batalla": {
+       "nom": [
+        {
+         "op": "XmojVOfqWEI",
+         "n": "Saiko vs ALUVION · RED BULL NACIONAL ANDES T.5",
+         "sv": "URBF",
+         "gente": [
+          "Saiko"
+         ],
+         "vistas": 3
+        }
+       ]
+      },
+      "staff": {
+       "nom": [
+        {
+         "op": "efe",
+         "n": "efe",
+         "q": "efe",
+         "quien": [
+          "efe"
+         ],
+         "d": "1 fecha de staff"
+        },
+        {
+         "op": "Erian",
+         "n": "Erian",
+         "q": "Erian",
+         "quien": [
+          "Erian"
+         ],
+         "d": "1 fecha de staff"
+        }
+       ]
+      }
+     },
+     "juegan": [
+      "_Mateo",
+      "Abyssus",
+      "AGUSTÍN51K",
+      "Benjixo",
+      "BNA",
+      "Campoy",
+      "Dcet",
+      "Dios",
+      "EIDP",
+      "Erian",
+      "Faso",
+      "feka",
+      "hvnzo",
+      "Jupiter",
+      "Konan",
+      "Leyenda",
+      "LitKunai",
+      "Makmah",
+      "Mathhias",
+      "MaYeuTyK",
+      "Medster",
+      "Motera",
+      "odiceo",
+      "ONDADISKO",
+      "Panchok",
+      "Player",
+      "Trot",
+      "Vince",
+      "VINS FEQUA VENHIKSO",
+      "Yeyox"
+     ]
+    }
+   }
   }
  },
  "vivo": {
@@ -18060,7 +19645,7 @@
     "DDF|2026-12-02": {
      "1345454905325781012": [
       "",
-      "🔪𝟙𝟡 𝕻𝕽𝕺𝕸𝕰𝕾🗡️",
+      "𝟙𝟡",
       "19_vz1"
      ]
     },
@@ -18095,7 +19680,7 @@
     },
     "CEU|2026-12-03": {
      "1513620494199558295": [
-      "# 83 I Krish adivina todas",
+      "# 98 I MTR I Krish🇪🇸",
       "Krish el adivino (la revolucion)",
       "krishsss11111"
      ]
@@ -18237,13 +19822,13 @@
     "DDF|2026-12-06": {
      "1345454905325781012": [
       "",
-      "🔪𝟙𝟡 𝕻𝕽𝕺𝕸𝕰𝕾🗡️",
+      "𝟙𝟡",
       "19_vz1"
      ]
     },
     "CEU|2026-12-07": {
      "1513620494199558295": [
-      "# 83 I Krish adivina todas",
+      "# 98 I MTR I Krish🇪🇸",
       "Krish el adivino (la revolucion)",
       "krishsss11111"
      ]
@@ -19492,8 +21077,12 @@
    [
     "781971857519804417",
     3
+   ],
+   [
+    "1455653897396817968",
+    2
    ]
   ]
  },
- "staff_leido": "2027-01-01T08:01:38Z"
+ "staff_leido": "2027-01-01T16:32:44Z"
 }

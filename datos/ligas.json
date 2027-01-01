@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2027-01-01T08:03:55Z",
+ "t": "2027-01-01T16:35:19Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -17134,6 +17134,16 @@
      "JABER",
      "directa",
      ""
+    ],
+    [
+     "1588579549686272192",
+     "2027-01-01T15:27:59Z",
+     null,
+     "ZIARKI",
+     "KRISH",
+     "",
+     "",
+     ""
     ]
    ],
    "tabla": [
@@ -17163,6 +17173,9 @@
     ]
    ],
    "lv": 1,
+   "dudas": {
+    "1588579549686272192": "los votos no alcanzan para un ganador"
+   },
    "flyer": {
     "id": "1586457729550131311",
     "t": "2026-12-26T18:56:37Z",
@@ -17180,6 +17193,10 @@
     "1587603989447581917": [
      3.0,
      3.0
+    ],
+    "1588579549686272192": [
+     102.5,
+     106.0
     ]
    },
    "flyers": [
@@ -17296,8 +17313,8 @@
      "1513620494199558295",
      "Krish el adivino (la revolucion)",
      11,
-     3,
-     "2026-12-29T22:51:27Z"
+     5,
+     "2027-01-01T15:48:51Z"
     ],
     [
      "1542693407275614271",
@@ -17372,7 +17389,7 @@
     "K": 41,
     "FF": 48
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "ffs-ffs-league-argentina": {
@@ -17395,7 +17412,7 @@
     "K": 81,
     "FF": 78
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "ffs-ffs-league-chile": {
@@ -17418,7 +17435,7 @@
     "K": 78,
     "FF": 64
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "ffs-ffs-league-caribe": {
@@ -17441,7 +17458,7 @@
     "K": 89,
     "FF": 87
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "ffs-ffs-league-sur-america": {
@@ -17464,7 +17481,7 @@
     "K": 44,
     "FF": 42
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "lkr-fms-coliseo": {
@@ -17511,7 +17528,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "ufluc-ufl-expansion": {
@@ -17536,7 +17553,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "lkr-champions-league": {
@@ -17608,7 +17625,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "fvs-fvs-primera-division": {
@@ -17632,7 +17649,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "ffa-a-super-league": {
@@ -17656,7 +17673,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "fds-liga-fds-argentina-t1": {
@@ -17680,7 +17697,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "fms-fms-arg": {
@@ -17797,7 +17814,7 @@
     "FF": 0,
     "G": 1
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "lkr-fms-krono": {
@@ -17844,7 +17861,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "lkr-la-liga-lfv": {
@@ -17891,7 +17908,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T05:02:49Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "kur-fms-espana": {
@@ -17939,7 +17956,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "efs-efs-empire-series": {
@@ -17962,7 +17979,7 @@
     "K": 23,
     "FF": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": true
   },
   "efs-efs-tricolor": {
@@ -17987,7 +18004,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "efs-efs-andes": {
@@ -18012,7 +18029,7 @@
     "FF": 0,
     "G": 1
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "efs-efs-albiceleste": {
@@ -18037,7 +18054,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "efs-efs-norteamerica": {
@@ -18062,7 +18079,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   },
   "efs-efs-lights-on": {
@@ -18086,7 +18103,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2027-01-01T02:31:02Z",
+   "probado": "2027-01-01T16:35:19Z",
    "quieta": false
   }
  },
