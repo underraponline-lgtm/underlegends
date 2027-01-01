@@ -483,7 +483,7 @@ def _datos_gala(temp, datos, hinchas):
             for did, xp in xs or []:
                 suma[str(did)] = suma.get(str(did), 0) + int(xp or 0)
     clave = (ini + dt.timedelta(hours=12)).strftime('%Y-%m')
-    otros = dict(datos[7], hinchas={clave: sorted([[k, v] for k, v in suma.items()], key=lambda x: -x[1])[:30]})
+    otros = dict(datos[7], hinchas={clave: sorted([[k, v] for k, v in suma.items()], key=lambda x: -x[1])[:30]}, temporada=temp)
     return tuple(datos[:7]) + (otros,)
 
 

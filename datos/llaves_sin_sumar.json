@@ -6609,10 +6609,33 @@
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Xplicit"
+      ],
+      "Dios",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
    }
   ],
   "sv": "MMO",
   "tabla": [
+   [
+    "Dios",
+    "Campeón",
+    0
+   ],
+   [
+    "Xplicit",
+    "Subcampeón",
+    0
+   ],
    [
     "Alberion",
     "Semifinal",
@@ -13888,6 +13911,221 @@
    [
     "┃    MATS ┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫ ┃ MOTE RA ┃          🔥",
     "Cuartos",
+    0
+   ]
+  ]
+ },
+ "193824052": {
+  "dia": "2026-12-27",
+  "escala": "16+",
+  "fecha": "27/12",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1586626187898388580/1586633007693824052"
+  ],
+  "n": 193824052,
+  "nombre": "everyone",
+  "ns": 1,
+  "participantes": 16,
+  "personas": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Noone",
+       "dxg"
+      ],
+      "Noone",
+      ""
+     ],
+     [
+      [
+       "NZ",
+       "Astro"
+      ],
+      "NZ",
+      ""
+     ],
+     [
+      [
+       "Forza",
+       "MaYeuTyK"
+      ],
+      "Forza",
+      ""
+     ],
+     [
+      [
+       "MAYU🇦🇷",
+       "Agus"
+      ],
+      "MAYU🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Molusco",
+       "SNE"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Majiztral",
+       "Richard"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "MTZ",
+       "Vargas"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Yeyox",
+       "GUTI🇨🇴"
+      ],
+      "Yeyox",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "NZ",
+       "Noone"
+      ],
+      "NZ",
+      ""
+     ],
+     [
+      [
+       "MAYU🇦🇷",
+       "Forza"
+      ],
+      "MAYU🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Majiztral",
+       "Molusco"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Yeyox",
+       "MTZ"
+      ],
+      "Yeyox",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MAYU🇦🇷",
+       "NZ"
+      ],
+      "MAYU🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Yeyox",
+       "Majiztral"
+      ],
+      "Yeyox",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Majiztral",
+    "Semifinal",
+    0
+   ],
+   [
+    "NZ",
+    "Semifinal",
+    0
+   ],
+   [
+    "Forza",
+    "Cuartos",
+    0
+   ],
+   [
+    "MTZ",
+    "Cuartos",
+    0
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    0
+   ],
+   [
+    "Noone",
+    "Cuartos",
+    0
+   ],
+   [
+    "Agus",
+    "Octavos",
+    0
+   ],
+   [
+    "Astro",
+    "Octavos",
+    0
+   ],
+   [
+    "GUTI🇨🇴",
+    "Octavos",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    0
+   ],
+   [
+    "Richard",
+    "Octavos",
+    0
+   ],
+   [
+    "SNE",
+    "Octavos",
+    0
+   ],
+   [
+    "Vargas",
+    "Octavos",
+    0
+   ],
+   [
+    "dxg",
+    "Octavos",
     0
    ]
   ]
