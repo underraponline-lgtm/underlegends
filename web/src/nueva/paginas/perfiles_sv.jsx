@@ -22,6 +22,7 @@ import { aTarjeta, corto } from './perfiles_util.jsx';
 import { elDia } from './ligas_util.jsx';
 import { Ban, Compartir, Fila, Filtro, Ico, Nomb, Paginas, Persona, Sigue, bajar } from './entidad_util.jsx';
 import { AltoFijo, enPaginas, lasLargas } from '../alto.jsx';
+import { Dice } from '../pide_entrar.jsx';
 
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const DIA = ['un lunes', 'un martes', 'un miércoles', 'un jueves', 'un viernes', 'un sábado', 'un domingo'];
@@ -63,7 +64,7 @@ export function Avisame({ sv, c }) {
     const e = await seguirSv(sv, !si);
     setNota(e === 'sin_sesion' || e === 'discord' ? 'Entra con tu cuenta para que te avisemos.' : e === 'muchos' ? 'Ya sigues a 30 servidores.' : e ? 'No se pudo. Prueba de nuevo.' : '');
   };
-  return <><Sigue si={si} a="Avísame" b="Te avisamos" c={c} onClick={alternar} />{nota ? <small className="px-nota" role="status">{nota}</small> : null}</>;
+  return <><Sigue si={si} a="Avísame" b="Te avisamos" c={c} onClick={alternar} />{nota ? <small className="px-nota" role="status"><Dice t={nota} /></small> : null}</>;
 }
 /** La franja de siempre: «Uno de cada tres empieza entre las 8 PM y las 12 AM» */
 function franja(D) {

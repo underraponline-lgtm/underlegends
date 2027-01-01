@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AltoFijo } from '../alto.jsx';
 import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
+import { Dice } from '../pide_entrar.jsx';
 import { escena, nombreSv, copiar } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flecha, Flechas, Lo, Nom, W, aLiga, aPerfil, cap, cartaLiga, cierreDe, coma, conDetalle, diaCorto, diaDe, diaSin, estadoLiga,
   enCristiano, enPalabras, etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, tituloVideo, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
@@ -24,6 +25,8 @@ function Avisar({ L, h }) {
   const [va, setVa] = useState(false);
   const [ok, setOk] = useState(false);
   if (ok) return <p className="nota" role="status">Gracias, lo revisa la Liga.</p>;
+  // antes de escribir, no después: al entrar se sale de la página y lo escrito se perdía
+  if (!W.DC) return <p className="nota"><Dice t="Entra con tu cuenta para avisarnos." /></p>;
   const nombres = [];
   (L.tabla || []).forEach((f) => { if (f[0] && !nombres.includes(f[0])) nombres.push(f[0]); });
   const conNombre = que === 'nombre' || que === 'gente';
@@ -32,7 +35,6 @@ function Avisar({ L, h }) {
     ev.preventDefault();
     const t = txt.replace(/\s+/g, ' ').trim();
     if (va) return;
-    if (!W.DC) { setEst('Entra con tu cuenta para avisarnos.'); return; }
     if (!listo) { setEst(que ? 'Elige el nombre.' : 'Elige qué está mal.'); return; }
     if (t.length < (que === 'gente' ? 0 : 2)) { setEst('Escribe qué está mal.'); return; }
     if (!W.conCuenta) { setEst('No pude mandarlo. Prueba de nuevo en un rato.'); return; }
@@ -64,7 +66,7 @@ function Avisar({ L, h }) {
       <textarea id="lg-rq" rows={3} maxLength={300} value={txt} onChange={(e) => setTxt(e.target.value)} />
       <p className="nota">Lo revisa la Liga. Se guarda con tu cuenta 14 días.</p>
       <Boton tono="n" type="submit" cargando={va} aria-label="Mandar la corrección">Mandar</Boton>
-      {est ? <p className="nota" role="status">{est}</p> : null}
+      {est ? <p className="nota" role="status"><Dice t={est} /></p> : null}
     </form>
   );
 }

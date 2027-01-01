@@ -11,6 +11,7 @@ import { Cara, Foto, escena, useLiga } from '../piezas.jsx';
 import { Afiche, Ba, Bt, Cabe, Dia, Logo, TIPO, W, agendar, cercaTx, compartir, horaDe, igUrl, km, mayus, nomPais, plural, quieto, seguidores, urlMapa } from './plazas_util.jsx';
 import { trasLetras } from '../medida.js';
 import { entrar } from '../entrar.js';
+import { Dice } from '../pide_entrar.jsx';
 
 const Flecha = ({ izq }) => <i className={'pl-fle' + (izq ? ' iz' : '')} />;
 
@@ -406,7 +407,7 @@ export function Falta({ M, cuenta, pre, geo, ir }) {
             {st && st.premium ? (
               <>
                 <Bt k className={st.on ? 'hecho' : ''} aria-pressed={st.on} disabled={ocupado} onClick={() => aviso(!st.on)}>{st.on ? 'Aviso prendido' : 'Prender el aviso'}</Bt>
-                <p role="status">{stMsg || (st.on ? 'Tócalo otra vez para apagarlo y borramos tu zona.' : 'Guardamos sólo tu zona, a unos 11 km. Si lo apagas, se borra.')}</p>
+                <p role="status">{stMsg ? <Dice t={stMsg} /> : (st.on ? 'Tócalo otra vez para apagarlo y borramos tu zona.' : 'Guardamos sólo tu zona, a unos 11 km. Si lo apagas, se borra.')}</p>
               </>
             ) : (
               <>

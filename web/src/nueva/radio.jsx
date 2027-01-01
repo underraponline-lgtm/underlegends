@@ -197,6 +197,8 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
   const [vi, setVi] = useState(() => L('vista') || '');
   const [ya, setYa] = useState(false);
   const [suma, setSuma] = useState(false);
+  // sin cuenta se entra primero: en el iPhone abría el formulario igual y, al mandar, lo escrito se perdía (31/12/2026)
+  const sumar = () => { if (quienMira().dc) setSuma(true); else entrar(); };
   const [cede, setCede] = useState(false);
   const [Y, setY] = useState({ y: 22, su: true });
   const [li, setLi] = useState({ w: 0, d: 0 });
@@ -386,9 +388,9 @@ export default function Radio({ liga, ir, conBarra, chica, alMover }) {
         <div className="ulr-c">
           <div className="u-cs" role="group" aria-label="Canal">{canales.map((c, j) => <button key={c.c} type="button" data-clic={'canal ' + (CN[c.c] || c.c).toLowerCase()} aria-pressed={c === canal} onClick={() => elige(j)}>{CN[c.c] || c.c}</button>)}</div>
           <div className="u-r3">
-            {IOS ? <button type="button" className="u-ma" data-clic="suma la tuya" onClick={() => setSuma(true)}><Sv d={I.ma} />Suma la tuya</button> : (
+            {IOS ? <button type="button" className="u-ma" data-clic="suma la tuya" onClick={sumar}><Sv d={I.ma} />Suma la tuya</button> : (
               <><div className="u-vo"><Sv d={I.so} /><input type="range" min="0" max="100" step="5" aria-label="Volumen" value={vo} onChange={(e) => volumen(Number(e.target.value))} /></div>
-                {b('ma', 'Suma la tuya', 'u-ma', () => { if (!quienMira().dc) { entrar(); return; } setSuma(true); })}</>
+                {b('ma', 'Suma la tuya', 'u-ma', sumar)}</>
             )}
             <button type="button" className="u-pu" aria-label="Cómo la ves" title="Cómo la ves" aria-expanded={aj} aria-controls="ulr-vi" onClick={() => setAj((v) => !v)}><Sv d={I.aj} /></button>
           </div>
