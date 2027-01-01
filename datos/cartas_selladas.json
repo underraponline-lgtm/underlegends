@@ -877,7 +877,8 @@
   "Humildad": {
    "competitivo": "ba2105675e0b:80f3998a1d45",
    "pais": "648474bb3d5c:3da57c9f368f",
-   "servidor": "bd3ff035c273:ff92c9978b23:ca38c9"
+   "servidor": "bd3ff035c273:ff92c9978b23:ca38c9",
+   "temporada": "3474e35c85d0:7fd7c9fe956c"
   },
   "ICON": {
    "competitivo": "a48360ab490a:80f3998a1d45",
@@ -2748,5 +2749,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-01T22:24:22+00:00"
+ "cuando": "2027-01-01T23:50:41+00:00"
 }
