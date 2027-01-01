@@ -1240,8 +1240,8 @@ def _self_check():
 
     # (28/11/2026, Dlx: «1. sí» a prender «¿Te acuerdas?» y la revancha; y el 12/12/2026, «dale», el push de «a tu hora»)
     ok(set(ENCENDIDO) == {'evento', 'revancha', 'crew', 'nostalgia', 'nostalgia_publica', 't2', 'push'}
-       and {k for k, v in ENCENDIDO.items() if v} == {'revancha', 'nostalgia', 'push'},
-       'las seis (y el post público de la nostalgia, aparte) existen; prendidas la nostalgia (a tus avisos), la revancha y «a tu hora», con el sí de Dlx')
+       and {k for k, v in ENCENDIDO.items() if v} == {'revancha', 'crew', 'nostalgia', 'push'},
+       'las seis (y el post público de la nostalgia, aparte) existen; prendidas la nostalgia (a tus avisos), la revancha, «Tu crew te reclama» y «a tu hora», con el sí de Dlx')
     U = dt.timezone.utc
     et = _et()
     # 1 · el horario
