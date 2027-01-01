@@ -7695,6 +7695,20 @@ export function llavesDelMinuto(lista, enVivo, min, tope = VIVO_TOPE) {
   return vivos.concat(resto.slice(desde, desde + libres)).slice(0, tope);
 }
 
+//: un canal de anuncios sin un mensaje en este tiempo se lee cada `QUIETO_CADA` minutos y no cada uno
+export const QUIETO_MS = 14 * DIA_MS, QUIETO_CADA = 3;
+/**
+ * 📢 Qué canales de anuncios lee el vigía ESTE minuto: todos los que se mueven, y de los quietos uno de cada tres, rotando.
+ * 🔴 31/12/2026: eran 33 pedidos por minuto de los 50 que deja Cloudflare, y 18 eran canales sin un mensaje en más de dos semanas
+ * (alguno, en 300 días): una vuelta tranquila ya gastaba 46, y lo que se cae al pasarse es lo último, el «te toca». `ult`:
+ * `{canal: cuándo fue su último mensaje}`, 0 si está vacío. El que no está en `ult` se lee siempre: todavía no se sabe
+ */
+export function canalesDelMinuto(lista, ult, ahora) {
+  const u = ult || {}, m = Math.floor(ahora / MIN);
+  let i = 0;
+  return (lista || []).filter((c) => !(u[c.id] !== undefined && ahora - u[c.id] > QUIETO_MS) || (i++ + m) % QUIETO_CADA === 0);
+}
+
 /** 🏛️ Cuántos renglones son `<:viñeta:…> A <:otro:…> B`: dos emojis propios distintos, el primero al principio y el
  *  segundo entre dos nombres (lo mismo que mira `vsDeVineta()` de `llave_vivo.js`, sin la bandera ni el podio). */
 export function vinetasVs(s) {
@@ -14160,7 +14174,7 @@ export class Avisos {
       if (v.ok || v.error === 'espera') this.guardar('ciclo_pedir', null);
     }
     if (d && d.dormido) {
-      this.guardar('vigia', { t: ahora, dormido: true, canales: previo.canales, limpio: previo.limpio });
+      this.guardar('vigia', { t: ahora, dormido: true, canales: previo.canales, limpio: previo.limpio, ult: previo.ult });
       return { ok: true, dormido: true };
     }
 
@@ -14201,7 +14215,9 @@ export class Avisos {
     // `anuncios.canales()`, así que el vigía escucha lo mismo que el hub
     // muestra— y en fila eran ~2 s por minuto esperando a Discord. Cada
     // canal es otro bucket de su límite, así que no se pisan.
-    const respuestas = await Promise.all((canales.lista || []).map(async (c) => {
+    const ult = {};
+    for (const c of canales.lista || []) if (previo.ult && previo.ult[c.id] !== undefined) ult[c.id] = previo.ult[c.id];
+    const respuestas = await Promise.all(canalesDelMinuto(canales.lista, ult, ahora).map(async (c) => {
       try {
         const r = await fetch(`${DC}/channels/${c.id}/messages?limit=10`, {
           headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA },
@@ -14223,6 +14239,8 @@ export class Avisos {
       if (estado === 403) { sinLeer.push(c); continue; }
       if (!msgs) { errores.push(`${c.sv} ${c.nombre}: ${estado || 'sin red'}`); continue; }
       leidos += msgs.length;
+      // (vienen de lo más nuevo a lo más viejo)
+      ult[c.id] = msgs.length ? Date.parse(String(msgs[0].timestamp || '').slice(0, 19) + 'Z') || ahora : 0;
       nuevos += this.anotarTodos(msgs, c, ahora, errores);
       // ⏰ y si el organizador puso la hora por su cuenta, con lo que ya se leyó. Nunca frena
       try {
@@ -14434,6 +14452,7 @@ export class Avisos {
       t: ahora, canales: (canales.lista || []).length, leidos, nuevos, errores,
       pausa: pausa || undefined,
       limpio: (!previo.limpio || ahora - previo.limpio > HORA) ? ahora : previo.limpio,
+      ult,
     });
     // (y la hora que apareció para un anuncio sin hora trae su recordatorio: bot/hora.js)
     if (nuevos || this.horaPuesta) { this.horaPuesta = false; await this.despertar(ahora); }

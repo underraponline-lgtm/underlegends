@@ -820,6 +820,16 @@ const ok = (cond, que, det) => {
   ok(m.components[0].components[0].label === 'Ir al anuncio', 'y sin ninguna, el anuncio, como antes');
 
   // 🎨 LA TARJETA NUEVA (Dlx, 11/11/2026: «Toda, y que bueno cada sv tenga un banner…»)
+  // 📢 los canales de anuncios quietos se leen cada 3 minutos, y ninguno queda sin leer (31/12/2026)
+  {
+    const h = Date.UTC(2027, 0, 1, 1), D = 864e5, L = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id }));
+    const u = { a: h - D, b: h - 20 * D, c: 0, d: h - 300 * D, e: h - 15 * D, f: h - 13 * D };
+    const v = [0, 1, 2].map((m) => A.canalesDelMinuto(L, u, h + m * 60000).map((c) => c.id));
+    ok(v.every((x) => ['a', 'f', 'g'].every((q) => x.includes(q))), 'los que se mueven, y el que todavía no se conoce, se leen cada minuto');
+    ok(['b', 'c', 'd', 'e'].every((q) => v.filter((x) => x.includes(q)).length === 1) && Math.max(...v.map((x) => x.length)) === 5,
+      'y los quietos, una vez cada tres minutos y repartidos');
+    ok(A.canalesDelMinuto(L, undefined, h).length === 7 && A.canalesDelMinuto(null, u, h).length === 0, 'sin saber nada se leen todos');
+  }
   // 🔁 el mismo evento anunciado dos veces avisa una (12/11/2026, FDS: «RAP SIN GROSERIAS» dos veces en 37 s)
   {
     const t1 = Date.UTC(2026, 10, 12, 23, 44, 50), t2 = Date.UTC(2026, 10, 12, 23, 45, 20);
