@@ -20430,6 +20430,32 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1588680534001979546": {
+     "sv": "URBF",
+     "nombre": "200 SEGUIDORES EN INSTAGRAM",
+     "mo": "2027-01-01T22:09:15Z",
+     "staff": {
+      "jurado": [
+       "dxg"
+      ],
+      "host": [
+       "dxg"
+      ],
+      "dj": [
+       "dxg"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "dxg",
+       "id": "1223701976655859805"
+      }
+     ],
+     "organizador": "dxg",
+     "cuentas": {
+      "dxg": "1223701976655859805"
+     }
     }
    },
    "ver": {
@@ -21169,5 +21195,5 @@
    ]
   ]
  },
- "staff_leido": "2027-01-01T22:00:55Z"
+ "staff_leido": "2027-01-01T22:15:10Z"
 }
