@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T06:26:06+00:00",
+ "cuando": "2027-01-01T06:55:58+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -3539,7 +3539,7 @@
    "organizador": "- 4 Clasificatorias 12-16 Cupos",
    "orgs": [
     {
-     "n": "Skinny! Valen 🌸",
+     "n": "Valen...",
      "id": "554330098812059679"
     }
    ],
@@ -3553,7 +3553,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Skinny! Valen 🌸",
+   "autor": "Valen...",
    "staff_cuentas": {},
    "categoria_id": "1511964043647123527"
   },
@@ -9978,6 +9978,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "EFS",
+   "canal": "《🗒️》INSCRIPCIONES",
+   "discord_id": "781971857519804417",
+   "msg_id": "1588445503555637330",
+   "cuando": "2027-01-01T06:35:19"
+  },
   {
    "servidor": "EFS",
    "canal": "《🗒️》INSCRIPCIONES",
@@ -37970,13 +37977,6 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1571683355672711219",
    "cuando": "2026-11-16T00:28:32"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1571683110435950614",
-   "cuando": "2026-11-16T00:27:33"
   }
  ]
 }

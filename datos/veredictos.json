@@ -16961,6 +16961,38 @@
      []
     ]
    ]
+  },
+  "1588443784004505721": {
+   "id": "1588443784004505721",
+   "sv": "[EFS] Early Freestyle Sessions T3",
+   "g": "1403986527431954482",
+   "canal": "1441177844662141130",
+   "pub": 1798784909965,
+   "ed": 1798786393709,
+   "texto": "`[ CUARTOS ]`\n⌞SANKABEL⌝ 🆚 ⌞MAKMA⌝ 🆚 ⌞GARZI⌝\n`[ SEMIFINALES ]`\n⌞KONAN - ERIAN⌝ 🆚 ⌞MAKMA - SANKBEL⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "SANKABEL",
+      "MAKMA",
+      "GARZI"
+     ],
+     "GARZI",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KONAN - ERIAN",
+      "MAKMA - SANKBEL"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }

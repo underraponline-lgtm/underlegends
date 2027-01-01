@@ -12030,6 +12030,63 @@
    ]
   ]
  },
+ "183862140": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588446467083862140"
+  ],
+  "n": 183862140,
+  "nombre": "PRIMERA DEL AÑO Y NO HABLO DE COMPETENCIAS",
+  "ns": 1,
+  "participantes": 13,
+  "personas": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Konan",
+       "Erian",
+       "CIHR"
+      ],
+      "Konan, Erian",
+      "triple (3 bandas, pasan 2); también pasa: erian"
+     ],
+     [
+      [
+       "GARZI",
+       "Cinexfilo",
+       "THAI",
+       "Matioo"
+      ],
+      "GARZI, Cinexfilo",
+      "triple (4 bandas, pasan 2); también pasa: CINEXFILO 🇻🇪"
+     ]
+    ],
+    "r": "Cuartos"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "CIHR",
+    "Cuartos",
+    0
+   ],
+   [
+    "Matioo",
+    "Cuartos",
+    0
+   ],
+   [
+    "THAI",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "184756673": {
   "dia": "2026-12-29",
   "escala": "8-15",
