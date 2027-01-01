@@ -68,12 +68,15 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
   const dentro = !!(yo && yo.dc);
   const A = estado || {};
   const sv = c ? nombreSv(liga, c.sv) : '';
-  const vivo = !!c && utc(c.t).getTime() <= liga.ahora.getTime();
+  // un anuncio sin hora (`c.sh`) trae la de publicación, que ya pasó: no por eso empezó
+  const vivo = !!c && !c.sh && utc(c.t).getTime() <= liga.ahora.getTime();
   const anot = c ? liga.anotados({ link: c.link }) : [];
   const cupos = c && c.px ? parseInt((/\d+/.exec(String(c.px.cupos || '')) || [''])[0], 10) || 0 : 0;
   const yoK = liga.yo ? liga.yo.k : '';
   const sinMi = anot.filter((x) => !(x.f && yoK && x.f.k === yoK));
   const sup = cupos > 0 && sinMi.length >= cupos;
+  // sin hora no se leen las inscripciones de ese evento: no se sabe qué número eres, y «Eres el 1» sería inventado
+  const nadie = !!(c && c.sh) && !sinMi.length;
 
   const resultado = useCallback((j) => {
     if (j && j.cargando) { setP({ k: 'paso' }); return; }
@@ -148,6 +151,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
   const prender = () => { if (W.Campana && W.Campana.activar) { W.Campana.activar(); setCampana(true); } else if (ir) { cerrar(); ir('avisos'); } };
   const fila = (x) => ({ k: x.f ? x.f.k : '', n: x.f ? limpio(x.f.n) : x.aka, cc: (x.f && x.f.cc) || x.cc });
   const lista = (tu) => {
+    if (nadie) return null;
     const L = sinMi.slice(tu ? -2 : -4);
     const b = sinMi.length - L.length;
     const miFila = { k: yoK, n: liga.yo ? limpio(liga.yo.n) : aka || A.aka || 'Tú', cc: (liga.yo && liga.yo.cc) || cc || A.cc };
@@ -218,10 +222,10 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
     const n = sinMi.length + 1;
     cuerpo = (<>
       <h3 className="ev-tg">{sup ? 'Ya eres suplente' : 'Ya estás en la lista'}</h3>
-      <p className="ev-ax-x">Eres el {sup ? 'suplente ' + (n - cupos) : n}. {sup ? 'Si se libera un lugar, entras y te avisamos.' : vivo ? 'Ya empezó: entra a la sala para que el host te vea.' : 'Todo listo, no tienes que escribir nada en ningún lado.'}</p>
+      <p className="ev-ax-x">{nadie ? '' : 'Eres el ' + (sup ? 'suplente ' + (n - cupos) : n) + '. '}{sup ? 'Si se libera un lugar, entras y te avisamos.' : vivo ? 'Ya empezó: entra a la sala para que el host te vea.' : 'Todo listo, no tienes que escribir nada en ningún lado.'}</p>
       {lista(1)}
       <ul className="ev-ax-p">
-        {vivo ? null : <li><i>1</i><span>Quince minutos antes te avisamos.</span></li>}
+        {vivo ? null : <li><i>1</i><span>{c.sh ? 'El anuncio no dice la hora. Suele empezar cuando se llena la lista.' : 'Quince minutos antes te avisamos.'}</span></li>}
         <li className={campana ? 'ok' : ''}><i>{vivo ? 1 : 2}</i><span>{sup ? 'Si se libera un lugar, te avisamos al momento.' : 'Cuando te toque rapear, te avisamos al momento.'}
           <K onClick={prender}>{campana ? 'Avisos prendidos' : 'Prender mis avisos'}</K></span></li>
         <li><i>{vivo ? 2 : 3}</i><span>¿No vas a poder? Bájate antes de que te llamen y no pierdes tu racha.</span></li>
@@ -278,7 +282,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
  */
 export function BotonAnotar({ liga, c, estado, abrir, chico }) {
   const id = idMsg(c.link);
-  const vivo = utc(c.t).getTime() <= liga.ahora.getTime();
+  const vivo = !c.sh && utc(c.t).getTime() <= liga.ahora.getTime();
   const yoK = liga.yo ? liga.yo.k : '';
   const anot = liga.anotados({ link: c.link });
   const pos = yoK ? anot.findIndex((x) => x.f && x.f.k === yoK) : -1;
