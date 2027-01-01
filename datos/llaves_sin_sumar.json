@@ -3462,6 +3462,42 @@
    ]
   ]
  },
+ "130868573": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1403986527431954482/1466997331328241754/1588642214030868573"
+  ],
+  "n": 130868573,
+  "nombre": "PAJAS FC VOL.1",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Brix"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   }
+  ],
+  "sv": "EFS",
+  "tabla": [
+   [
+    "Brix",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "132682066": {
   "dia": "2026-11-19",
   "escala": "8-15",
