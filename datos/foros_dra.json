@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "6587653417f550b7",
+ "info_h": "a649c4dd24c81ae1",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -668,13 +668,13 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "EFS": {
-   "firma": "710eced7fd8319c1",
+   "firma": "ef00194e8099dd02",
    "hilo": "1588294151118524427",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/efs-ae1945707d.png",
    "img_h": "ae1945707d",
    "mas": [],
    "msg": "1588294151118524427",
-   "t": "2027-01-01T00:08:15Z",
+   "t": "2027-01-01T04:08:56Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -857,13 +857,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "b3554ba10ce1a70e",
+   "firma": "bb4d0d7d120ae528",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-31T06:34:38Z",
+   "t": "2027-01-01T04:08:54Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -896,5 +896,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-01T03:02:45Z"
+ "t": "2027-01-01T04:08:57Z"
 }
