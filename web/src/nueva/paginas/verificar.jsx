@@ -9,6 +9,7 @@ import maq from './verificar_maq.css?inline';
 import { useVerif } from '../../cuenta.jsx';
 import { PAIS, limpio, quienMira } from '../../liga.js';
 import { Foto } from '../piezas.jsx';
+import { destino, nombrePagina, olvidaDestino } from '../puerta.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const DRA = 'https://discord.com/channels/841017460341604382';
@@ -119,6 +120,7 @@ function Elegir({ ops, cc, onCc, listo, cargando, otros }) {
 function Fin({ liga, dc, ir, espera, cuando }) {
   const [q, setQ] = useState(1);
   const [inv] = useState(enlaceGuardado);            // vino por el enlace de una crew: se lo devuelve ahí
+  const [iba] = useState(destino);                   // tocó una página cerrada (puerta.js): ahora ya la ve
   const x = AH[q];
   const k = (liga.yo && liga.yo.k) || (dc && dc.clave) || '';
   const [copiado, setCopiado] = useState('');
@@ -133,6 +135,7 @@ function Fin({ liga, dc, ir, espera, cuando }) {
       <h1 className="gr">{espera ? 'Listo. Tu tarjeta está en camino' : 'Ya eres de los nuestros'}</h1>
       <p>{espera ? 'La estamos dibujando: ' + cuando + ' No tienes que quedarte aquí, te avisamos en la campana.' : 'Tu perfil y tu tarjeta de Servidor ya están arriba, con tu nombre y tu foto.'} ¿A qué vienes?</p>
       {inv ? <div className="vr-a"><button type="button" className="bt" onClick={() => ir('crew/' + encodeURIComponent(inv.id))}>{'Entrar a ' + inv.id}</button></div> : null}
+      {iba && !inv ? <div className="vr-a"><button type="button" className="bt" onClick={() => { olvidaDestino(); ir(iba.a); }}>{'Ir ' + nombrePagina(iba.ruta)[1]}</button></div> : null}
       <div className="vr-ah" role="group" aria-label="A qué vienes">{AH.map((y, i) => <button key={y[0]} type="button" className="gr" aria-pressed={i === q} onClick={() => setQ(i)}>{y[0]}</button>)}</div>
       <div className="vr-ad"><p>{x[1]}</p><div><button type="button" className="bt n" onClick={() => va(x[2][1])}>{x[2][0]}</button>{x[3] ? <button type="button" className="lk" onClick={() => va(x[3][1])}>{x[3][0]}</button> : null}</div></div>
       <div className="vr-a">

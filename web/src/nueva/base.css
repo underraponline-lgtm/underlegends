@@ -486,6 +486,9 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .lul span{font-size:17px;color:#d8d8de;min-width:0;flex:1}
 .lul b{display:block;color:#fff;font-weight:900;font-size:20px}
 }
+/* sin cuenta, «Entrar» le quita lugar y la lupa pisaba el nombre en los de 360 */
+@media(max-width:374px){.mam{font-size:16px;margin-left:6px}}
+@media(max-width:340px){.aba.aba button{letter-spacing:-.035em}}
 @media(max-width:350px){.mam{display:none}}
 /* el pie deja lugar a la radio y a lo que flota, y en la Entrada crece con la página */
 @media(min-width:1420px){footer.pie-en{zoom:1.08}}

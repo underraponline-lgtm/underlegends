@@ -406,13 +406,13 @@ const Moderar = lazy(() => import('./moderar.jsx'));
 const entroAlguien = () => { try { return !!localStorage.getItem('lg:dc'); } catch (e) { return false; } };
 
 /** Todo lo que rodea a una página. `children` es la página */
-export function Cascara({ liga, ruta, ir, dc, children }) {
+export function Cascara({ liga, ruta, ir, dc, cerrada, children }) {
   const [hoja, setHoja] = useState('');
   const [menu, setMenu] = useState(false);
   const B = useBandeja(dc);
   const U = useUlaya();
   const RP = useRedesPremio();
-  const seria = esQuieta(ruta);
+  const seria = esQuieta(ruta) || !!cerrada;
   const hayRedes = !!(RP && RP.on && !seria);
   const sola = ruta.pagina === 'entrada';
   const cerrar = useCallback(() => setHoja(''), []);

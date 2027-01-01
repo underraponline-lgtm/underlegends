@@ -21,6 +21,7 @@ import '../sync_cuenta.js';
 import { rutaHash, tenderPuente } from './puente.js';
 import { notarRuta } from '../volver.jsx';
 import { PAGINAS, faltaDe, ir, leerRuta } from './rutas.js';
+import { cerrada as esCerrada } from './puerta.js';
 import { ENTRA } from './partes.jsx';
 import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
@@ -40,6 +41,7 @@ import { abrio, anotarOpciones, anotarSeccion, anotarVisita, escucharToques, est
 
 const Toques = lazy(() => import('./toques.jsx'));
 const Llegada = lazy(() => import('./llegada.jsx'));
+const Puerta = lazy(() => import('./puerta_vista.jsx'));
 const W = typeof window !== 'undefined' ? window : {};
 tenderPuente();
 escucharErrores();
@@ -238,6 +240,15 @@ export default function App() {
     try { history.replaceState(history.state, '', W.urlLG ? W.urlLG(ruta.vieja) : ruta.vieja); } catch (e) { /* queda la dirección */ }
   }, [ruta.vieja]);
 
+  // 🔑 lo que es para verificados (puerta.js): a quien no tiene cuenta, el Lobby es la portada; lo demás, la puerta
+  const cerrada = esCerrada(ruta, yo);
+  const aLaPortada = cerrada && !ruta.pagina && !yo.dc;
+  useEffect(() => {
+    if (!aLaPortada) return;
+    try { history.replaceState(history.state, '', W.urlLG ? W.urlLG('#/entrada') : '#/entrada'); } catch (e) { return; }
+    W.dispatchEvent(new Event('lg:ruta'));
+  }, [aLaPortada]);
+
   // las ligas y el calendario entero llegan aparte, como hoy
   const [ligasL, setLigasL] = useState(null);
   useEffect(() => {
@@ -301,7 +312,7 @@ export default function App() {
   useLayoutEffect(() => { volverAlLugar(); }, [hash]);
 
   // qué se abre, una vez por día; y «estoy en la página»
-  const seccion = seccionDe(ruta);
+  const seccion = (cerrada ? 'puerta-' : '') + seccionDe(ruta);
   const [aqui] = useState(() => ({ s: seccion, o: null }));
   aqui.s = seccion;
   const suSv = ruta.pagina === 'sv' ? String(ruta.partes[0] || '').toUpperCase() : '';
@@ -349,16 +360,20 @@ export default function App() {
         {/* la Entrada no lleva la barra de aviso: taparía la suya */}
         {ruta.pagina === 'entrada' ? null : <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>}
         <Aislada n="cascara" reinicio={reinicio}>
-          <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
-            {Pagina ? (
+          <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc} cerrada={cerrada}>
+            {aLaPortada ? <Cargando /> : cerrada ? (
+              <Aislada n="puerta" pagina reinicio={reinicio} key="puerta">
+                <Suspense fallback={<Cargando />}><Puerta liga={liga} ruta={ruta} dc={yo.dc} /></Suspense>
+              </Aislada>
+            ) : Pagina ? (
               <Aislada n={ruta.nombre} pagina reinicio={reinicio} key={ruta.nombre}>
                 <Suspense fallback={<><Baja /><Cargando /></>}><Pagina liga={liga} ruta={ruta} ir={ir} /><Llega ruta={ruta} lugar={lugar} /></Suspense>
               </Aislada>
             ) : <Cargando />}
           </Cascara>
         </Aislada>
-        {toques && ruta.nombre === 'lobby' && (!X.sinflo || pidenToques()) ? <Aislada n="toques" reinicio={reinicio}><Suspense fallback={null}><Toques liga={liga} dc={yo.dc} ir={ir} alCerrar={sinToques} /></Suspense></Aislada> : null}
-        {aterriza && !X.sinflo ? <Aislada n="llegada" reinicio={reinicio}><Suspense fallback={null}><Llegada ruta={ruta} dc={yo.dc} alCerrar={sinLlegada} /></Suspense></Aislada> : null}
+        {toques && !cerrada && ruta.nombre === 'lobby' && (!X.sinflo || pidenToques()) ? <Aislada n="toques" reinicio={reinicio}><Suspense fallback={null}><Toques liga={liga} dc={yo.dc} ir={ir} alCerrar={sinToques} /></Suspense></Aislada> : null}
+        {aterriza && !cerrada && !X.sinflo ? <Aislada n="llegada" reinicio={reinicio}><Suspense fallback={null}><Llegada ruta={ruta} dc={yo.dc} alCerrar={sinLlegada} /></Suspense></Aislada> : null}
         <Aislada n="version" reinicio={reinicio}><Version ruta={ruta} ir={ir} /></Aislada>
       </div>
     </LigaCtx.Provider>

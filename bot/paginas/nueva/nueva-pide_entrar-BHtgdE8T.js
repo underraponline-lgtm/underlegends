@@ -1,0 +1,1 @@
+import{k as n,x as r}from"./nueva.js";const e=({t})=>/^Entra con tu cuenta/.test(t)?n.jsxs(n.Fragment,{children:[t," ",n.jsx("button",{type:"button",className:"lk",onClick:()=>r(),children:"Entrar"})]}):t;export{e as D};
