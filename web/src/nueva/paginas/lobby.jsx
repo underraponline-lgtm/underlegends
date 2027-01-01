@@ -587,6 +587,32 @@ function Racha({ R }) {
   );
 }
 
+// 🌱 «Tus primeros 7 días» (`BIENVENIDA` de bot/avisos.js, Dlx 13/10/2026: «hacer así también uno especial para los nuevos»): va en vez de
+// la racha mientras dura. Un paso por día, y cada uno paga Puntos. En esta página faltaba: el servidor lo mandaba y nadie lo leía (31/12/2026)
+const IR_DIAS = { seguir: 'ranking', campana: 'ajustes/avisos', llave: 'eventos', verificar: 'cuenta/verificar', anotarse: 'eventos' };
+function PrimerosDias({ B, ir }) {
+  const [ocup, setOcup] = useState(false);
+  const [msg, setMsg] = useState('');
+  const p = (B.pasos || [])[B.paso];
+  if (!p) return null;
+  const n = B.paso + 1, de = B.pasos.length, que = p[2].charAt(0).toLowerCase() + p[2].slice(1), va = IR_DIAS[p[1]];
+  const cobrar = async () => {
+    setOcup(true); setMsg('');
+    const j = await cobrarRacha('bienvenida').catch(() => null);
+    setOcup(false);
+    setMsg(j && j.cobrado ? 'Listo: +' + num(j.cobrado) + ' Puntos.' : 'No pude cobrarlo. Prueba de nuevo.');
+  };
+  return (
+    <p className="rac">
+      <span>{'Tus primeros ' + de + ' días'}</span>
+      <span className="lb-pd">{B.hoy ? 'Llevas ' + B.paso + ' de ' + de + '. Mañana viene el que sigue.' : B.hecha ? 'Paso ' + n + ': listo.' : 'Paso ' + n + ': ' + que + ' y te llevas ' + num(p[0]) + ' Puntos.'}</span>
+      {B.hoy ? null : B.hecha ? <button type="button" className="cmt" disabled={ocup} onClick={cobrar}>{ocup ? 'Cobrando' : 'Cobrar ' + num(p[0])}</button>
+        : va ? <button type="button" className="cmt" onClick={() => ir(va)}>Hacerlo ahora</button> : null}
+      {msg ? <span role="status">{msg}</span> : null}
+    </p>
+  );
+}
+
 function SeBusca({ liga, ir }) {
   const sueltos = (((liga.d && liga.d.mw) || {}).b || []).filter((b) => b && b.e === 'suelto' && b.n);
   const [i, setI] = useState(0);
@@ -687,7 +713,7 @@ function GanaHoy({ liga, ir, dc, R, sinBus }) {
   if (!cols && !hayRacha) return null;
   return (
     <section className="gan"><div className="an">
-      <div className="fil2"><h2>Gana algo hoy</h2>{dc && dc.clave ? null : <Racha R={R} />}</div>
+      <div className="fil2"><h2>Gana algo hoy</h2>{dc && R && R.bienvenida ? <PrimerosDias B={R.bienvenida} ir={ir} /> : dc && dc.clave ? null : <Racha R={R} />}</div>
       {cols ? (
         <div className={'cuad lb-c' + cols + (hayA ? '' : ' lb-sin-a')}>
           {a}{b}

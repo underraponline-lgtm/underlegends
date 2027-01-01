@@ -14223,5 +14223,16 @@
 "Hoy,": "Today,",
 ", la Tienda entera está traducida, con el nombre y la descripción de cada pieza. Y también lo que pide cada TAG, las crews, Comunidad y esta página.": ", the whole Store is translated, with the name and description of every piece. And so is what each TAG asks for, the crews, Community and this page.",
 "Al volver atrás quedas donde estabas.": "Going back takes you right where you were.",
-"Bajas en el Ranking, abres un perfil, vuelves, y sigues en la misma fila.": "Scroll down the Ranking, open a profile, go back, and you're on the same row."
+"Bajas en el Ranking, abres un perfil, vuelves, y sigues en la misma fila.": "Scroll down the Ranking, open a profile, go back, and you're on the same row.",
+"Llevas {n} de {n}. Mañana viene el que sigue.": "{n} of {n} done. The next one comes tomorrow.",
+"Paso {n}: listo.": "Step {n}: done.",
+"Paso {n}: sigue a un rapero y te llevas {n} Puntos.": "Step {n}: follow a rapper and get {n} Points.",
+"Paso {n}: activa la campana de avisos y te llevas {n} Puntos.": "Step {n}: turn on notifications and get {n} Points.",
+"Paso {n}: mira una llave en vivo y te llevas {n} Puntos.": "Step {n}: watch a live bracket and get {n} Points.",
+"Paso {n}: verifícate y te llevas {n} Puntos.": "Step {n}: get verified and get {n} Points.",
+"Paso {n}: anótate a un evento y te llevas {n} Puntos.": "Step {n}: sign up for an event and get {n} Points.",
+"Listo: +{n} Puntos.": "Done: +{n} Points.",
+"Se actualiza solo, cada media hora. De {n} a {n} de la mañana, hora del este, descansa.": "It updates on its own, every half hour. From {n} to {n} in the morning, Eastern time, it rests.",
+"Cada semana se vota a quién buscar en la siguiente. Si hay {n} votos o más, el más votado es El Elegido. Vota quien tiene su cuenta hace más de {n} días, y nadie se vota a sí mismo.": "Every week people vote who goes on Most Wanted next. With {n} votes or more, the most voted is The Chosen One. You can vote if your account is more than {n} days old, and nobody votes for themselves.",
+"**¿Recién llegas?** Volvieron **Tus primeros {n} días** al Lobby: un paso por día, y cada uno te paga Puntos.": "**New here?** **Your first {n} days** are back in the Lobby: one step a day, and each one pays you Points."
 }

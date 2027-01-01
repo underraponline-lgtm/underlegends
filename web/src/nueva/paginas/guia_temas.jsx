@@ -181,7 +181,7 @@ export function Puntos({ liga, P }) {
 
 // ── Se busca, votar y la Tienda ──
 const DM = ['Cada semana hay raperos con recompensa. El primero que le gana a uno en un evento de 8 o más cobra: suma a su Temporada, y un 10 % más a sus Puntos de Tienda. El buscado se salva si compite en 3 eventos y llega a cuartos en alguno: ahí se lleva la mitad.',
-  'Cada semana se vota a quién buscar en la siguiente. El más votado, con 3 votos o más, es El Elegido. Vota quien tiene su cuenta hace más de 30 días, y nadie se vota a sí mismo.',
+  'Cada semana se vota a quién buscar en la siguiente. Si hay 3 votos o más, el más votado es El Elegido. Vota quien tiene su cuenta hace más de 30 días, y nadie se vota a sí mismo.',
   'Se vota qué servidor se lleva el ×2. El más votado sale del sorteo del lunes con ×2 como mínimo. Puedes votar por el tuyo, y hacen falta 3 votos.',
   'Una moneda aparte, para la Tienda. Todos arrancan con 5.000. Se ganan cazando, con tu racha, subiendo de piedra y en los MES AWARDS, los premios de cada mes.',
   'Ponle Puntos de Tienda a la cabeza de un rapero. El primero que le gana en un evento de la Liga se los lleva. Si nadie lo caza en la semana, vuelven a ti. Nadie ve quién puso el precio.'];

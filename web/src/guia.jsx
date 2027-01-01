@@ -78,7 +78,7 @@ export const PALABRAS = [
 export const PREGUNTAS = [
   ['¿Cómo pido mi tarjeta?', <>En Discord, con <code>/card</code>. Son dos pasos: verifícate (entrando con Discord en <a href="#/cuenta">Mi cuenta</a>) y se desbloquea tu Servidor; cumple tu primera Tarea del <a href="#/pase">Pase de rapero</a> y se desbloquea tu Temporada. La Competitiva y la de País piden además su requisito, y <code>/verificar</code> te dice qué te falta.</>],
   ['¿Cómo aparezco en el ranking?', <>Compitiendo en un evento en un servidor de la Liga. Con una participación ya entras al ranking de Temporada.</>],
-  ['¿Cada cuánto se actualiza?', <>Sola, cada media hora. De 3 a 11 de la mañana (hora del este de EE. UU.) corre dos veces.</>],
+  ['¿Cada cuánto se actualiza?', <>Sola, cada media hora. De 3 a 11 de la mañana (hora del este de EE. UU.) descansa.</>],
   ['¿Por qué mi Competitiva está bloqueada?', <>Pide participar en diez eventos de servidores Tier 1 o 2 de la Liga (los ves en Socios), en la temporada, y estar verificado. Hasta entonces la tarjeta sale bloqueada, con cuántos te faltan; tu perfil también lo dice.</>],
   ['¿Cómo cambio mi foto?', <>Con <code>/foto</code> en Discord, una vez por temporada; con Pase Premium, cuando quieras. Desde el nivel 15 del Pase también puedes subir una imagen tuya para cada tarjeta, en <a href="#/cuenta">Mi cuenta</a>.</>],
   ['¿Cómo me entero de los eventos?', <>Activa los <a href="#/avisos">avisos</a> (o escribe <code>/notify</code> en Discord): te llegan al teléfono o a la compu cuando un servidor anuncia uno. También puedes sumar el calendario de la Liga a tu Google Calendar desde <a href="#/eventos">Eventos</a>.</>],
