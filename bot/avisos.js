@@ -14035,11 +14035,25 @@ export class Avisos {
       return { ok: true, salteada: true };
     }
     this.vigiaEn = ahora;
+    const n0 = MD.PED.n, t0 = MD.PED.tope;
     try {
       return await this.vueltaVigia(d);
     } finally {
       this.vigiaEn = 0;
+      try { this.pedidosRonda(MD.PED.n - n0, MD.PED.tope - t0, ahora); } catch (e) { /* medir nunca frena al vigía */ }
     }
+  }
+
+  /**
+   * 📏 La vuelta del vigía que más pidió hoy, y cuántos pedidos le rechazó Cloudflare por pasarse de 50 (`PED` de bot/mando.js). Se
+   * escribe sólo si sube o si hubo rechazos. `max` puede contar de más (el anti-raid y las ligas corren a la par); `tope` es exacto
+   */
+  pedidosRonda(n, tope, ahora) {
+    const p = this.leer('pedidos_ronda') || {}, dia = diaET(ahora), hoy = p.dia === dia ? p : { dia, max: 0, tope: 0, ayer: p.dia ? { dia: p.dia, max: p.max, tope: p.tope } : undefined };
+    if (n <= hoy.max && !tope) return hoy;
+    const y = Object.assign({}, hoy, n > hoy.max ? { max: n, t: ahora } : {}, tope ? { tope: (hoy.tope || 0) + tope, t_tope: ahora } : {});
+    this.guardar('pedidos_ronda', y);
+    return y;
   }
 
   /** 🎨 Los fondos del día (ver `FIA_ESCENAS`): a las 23:25 UTC, dos escenas que van rotando, a R2 y a Logs. Se marca el día
@@ -29254,6 +29268,8 @@ export class Avisos {
       // 🎤 y el último minuto de «te toca»: cuántas llaves en vivo, a cuántos había que llamar, cuántos avisos
       // salieron, cuántos ya estaban en la llamada y cuántos no tienen la campana vinculada. Ver `turnos()`
       turnos: this.leer('turnos'),
+      //: 📏 la vuelta que más pidió a otros sitios hoy (Cloudflare deja 50) y cuántos le rechazó: ver `pedidosRonda()`
+      pedidos_ronda: this.leer('pedidos_ronda') || null,
       vigia: {
         t: v.t ? new Date(v.t).toISOString() : null,
         hace_s: v.t ? Math.round((ahora - v.t) / 1000) : null,

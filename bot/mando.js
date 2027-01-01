@@ -41,12 +41,17 @@ export function escribe(url, metodo, canalLogs = logs, propios = dms) {
   const m = String(metodo || 'GET').toUpperCase() === 'POST' ? RE.exec(String(url || '')) : null;
   return !!m && m[1] !== canalLogs && !propios.has(m[1]);
 }
+//: 📏 CUÁNTO SE PIDE AFUERA (31/12/2026). En el plan gratis, Cloudflare deja 50 pedidos a otros sitios por invocación, y el que sigue falla sin que
+//: se note: el vigía lee 33 canales de anuncios y después las llaves, los veredictos, las inscripciones y «te toca». `n`: todos · `tope`: los rechazados por eso
+export const PED = { n: 0, tope: 0 };
 /** Envuelve un `fetch`. Callado, contesta 503 sin salir a internet: quien reintenta, reintenta; quien no, lo da por no mandado */
 export function atajar(real) {
   return async function (u, o) {
     const url = typeof u === 'string' ? u : String((u && u.url) || u), met = (o && o.method) || (u && u.method) || 'GET';
     if (callado && escribe(url, met)) return new Response('{"message":"callado","code":0}', { status: 503, headers: { 'content-type': 'application/json' } });
-    const r = await real(u, o);
+    PED.n++;
+    let r;
+    try { r = await real(u, o); } catch (e) { if (/subrequest/i.test(String(e))) PED.tope++; throw e; }
     // el canal de un mensaje privado se aprende al abrirlo: ésos no son un servidor
     if (NUEVO_DM.test(url) && r && r.ok) { try { const j = await r.clone().json(); if (j && j.id) dms.add(String(j.id)); } catch (e) { /* sin saberlo, se calla */ } }
     return r;
