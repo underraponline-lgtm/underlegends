@@ -15800,6 +15800,30 @@
    "ganador": "MAKMA",
    "votos": "1–0",
    "lec": 2
+  },
+  "1588637090546065602": {
+   "id": "1588637090546065602",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798830997836,
+   "a": "PAUP🇦🇷",
+   "b": "JUPITER🇲🇽",
+   "ganador": "JUPITER🇲🇽",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1588638346899623957": {
+   "id": "1588638346899623957",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798831297374,
+   "a": "MARTYNEZ🇺🇾",
+   "b": "KYRON🇻🇪",
+   "ganador": "MARTYNEZ🇺🇾",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -17017,7 +17041,7 @@
    "canal": "1441177844662141130",
    "pub": 1798784909965,
    "ed": 1798788102077,
-   "texto": "`[ CUARTOS ]`\n⌞SANKABEL⌝ 🆚 ⌞MAKMA⌝ 🆚 ⌞GARZI⌝\n`[ SEMIFINALES ]`\n⌞KONAN ( c )  - ERIAN⌝ 🆚 ⌞MAKMA ( c )  - SANKBEL⌝\n⌞No⌝ 🆚 ⌞2 xd⌝\n`[ FINAL ]`\n⌞EQUIPO MAKMA⌝ 🆚 ⌞EQUIPO GARZI⌝\n⌞KONAN⌝ 🆚 ⌞CINEXFILO⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞GARZI⌝ 🆚 ⌞MAKMA⌝",
+   "texto": "`[ CUARTOS ]`\n⌞SANKABEL⌝ 🆚 ⌞MAKMA⌝ 🆚 ⌞GARZI⌝\n`[ SEMIFINALES ]`\n⌞KONAN ( c )  - ERIAN⌝ 🆚 ⌞MAKMA ( c )  - SANKBEL⌝\n`[ FINAL ]`\n⌞EQUIPO MAKMA⌝ 🆚 ⌞EQUIPO GARZI⌝\n⌞KONAN⌝ 🆚 ⌞CINEXFILO⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞MAKMA⌝ 🆚 ⌞MARTYNEZ⌝\n⌞GARZI⌝ 🆚 ⌞MAKMA⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17035,16 +17059,6 @@
      [
       "KONAN ( c )  - ERIAN",
       "MAKMA ( c )  - SANKBEL"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "No",
-      "2 xd"
      ],
      null,
      "no aparece nadie después",
@@ -17096,8 +17110,8 @@
       "GARZI",
       "MAKMA"
      ],
-     "MAKMA",
-     "veredicto",
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
