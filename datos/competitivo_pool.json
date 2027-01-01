@@ -7340,21 +7340,21 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 2,
-   "dg": 12,
+   "dg": 13,
    "fg": 1,
    "fp": 1,
    "mata": 2,
-   "riv": 26,
-   "venc": 12,
+   "riv": 27,
+   "venc": 13,
    "vengo": 1
   },
   "tg_p": {
    "paises": 9,
-   "paisesg": 5
+   "paisesg": 6
   },
   "nac": {
    "evn": 5,
-   "evi": 22,
+   "evi": 23,
    "com": 2,
    "top": [
     6,
@@ -29740,7 +29740,7 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
-   "dg": 6,
+   "dg": 7,
    "fg": 1,
    "fp": 1,
    "riv": 12,

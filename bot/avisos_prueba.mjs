@@ -1263,6 +1263,14 @@ const ok = (cond, que, det) => {
     // apuesta («Apuestas abiertas», sus botones `ap:`) se anota en `apuestasVistas` y no en `pedidos`. La apuesta tiene su propia prueba
     const SIN_AP = {};
     o.guardar('ajustes_dueno', SIN_AP);
+    // 📏 los pedidos por vuelta: se escribe sólo si sube o si Cloudflare rechazó alguno, y al otro día empieza de cero
+    {
+      const h = Date.UTC(2027, 0, 1, 1), r = (n, t, d = 0) => o.pedidosRonda(n, t, h + d);
+      const a = r(30, 0), b = r(20, 0), c = r(52, 2), d = r(40, 1), e = r(10, 0, 864e5);
+      ok(a.max === 30 && b.max === 30 && c.max === 52 && c.tope === 2 && d.max === 52 && d.tope === 3, 'los pedidos por vuelta guardan la más cargada del día y suman los rechazados');
+      ok(e.max === 10 && e.tope === 0 && e.ayer.max === 52 && e.ayer.tope === 3, 'y al otro día empiezan de cero, con ayer al lado');
+      o.sql.exec("DELETE FROM estado WHERE k = 'pedidos_ronda'");
+    }
     // 🔴 el anuncio de FFA del 31/12/2026 que tumbó el vigía 20 minutos: nombre larguísimo y sin hora. Y un mensaje que falla no corta a los demás
     {
       const hoy = Date.now(), cn = { id: '555000000000000077', g: '111', sv: 'FFA', svn: 'FFA', nombre: 'eventos' }, mal = [];
