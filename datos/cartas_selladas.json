@@ -92,7 +92,7 @@
   "Agus": {
    "competitivo": "23877a2925fe:80f3998a1d45",
    "pais": "6303ac4b260b:3da57c9f368f",
-   "servidor": "190aebcb6091:ff92c9978b23:abdb4a",
+   "servidor": "713aeb37138d:ff92c9978b23:abdb4a",
    "temporada": "a1edc6d6c29f:7fd7c9fe956c"
   },
   "Aktybo": {
@@ -302,7 +302,7 @@
   "Brix": {
    "competitivo": "59282d1ded29:80f3998a1d45",
    "pais": "0d9706a0ef13:3da57c9f368f",
-   "servidor": "b30c89eb2281:ff92c9978b23:89fd7c",
+   "servidor": "da7b0136be48:ff92c9978b23:89fd7c",
    "temporada": "655dfb1b125b:7fd7c9fe956c"
   },
   "Btrece": {
@@ -993,7 +993,7 @@
   "Jobaking": {
    "competitivo": "21ace23220e1:80f3998a1d45",
    "pais": "aaae477e738b:3da57c9f368f",
-   "servidor": "1c173caddfed:ff92c9978b23:afeeb3",
+   "servidor": "2330f6faa5b1:ff92c9978b23:afeeb3",
    "temporada": "92812b367419:7fd7c9fe956c"
   },
   "Johant": {
@@ -1771,7 +1771,7 @@
   "Panchok": {
    "competitivo": "2a36475a5a77:80f3998a1d45",
    "pais": "f3595eb2b17f:3da57c9f368f",
-   "servidor": "1a2addac0d62:ff92c9978b23:fa5778",
+   "servidor": "e681bb801081:ff92c9978b23:fa5778",
    "temporada": "410b1fae5c09:7fd7c9fe956c"
   },
   "Paria": {},
@@ -2742,5 +2742,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-01T05:20:38+00:00"
+ "cuando": "2027-01-01T05:41:22+00:00"
 }
