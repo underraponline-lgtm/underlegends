@@ -20,6 +20,11 @@ import json
 import os
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
 

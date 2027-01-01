@@ -182,8 +182,17 @@ def main():
         link = v.get('invitacion')
         if not link:
             continue
-        rr = requests.get('https://discord.com/api/v10/invites/%s?with_expiration=true'
-                          % link.rstrip('/').split('/')[-1], timeout=20)
+        # ⚠️ UN 429 NO ES UN LINK MUERTO (01/01/2027): con 28 servidores seguidos Discord contesta «espera», y la
+        # auditoría del 28/12 dio por muertas seis que abrían bien. Se espera lo que pide; si sigue sin contestar,
+        # no se sabe, y no saber no es estar muerta.
+        for _ in range(4):
+            rr = requests.get('https://discord.com/api/v10/invites/%s?with_expiration=true'
+                              % link.rstrip('/').split('/')[-1], timeout=20)
+            if rr.status_code != 429:
+                break
+            time.sleep(min(30.0, float(rr.headers.get('retry-after') or 5)) + 0.5)
+        if rr.status_code == 429 or rr.status_code >= 500:
+            continue
         if not rr.ok:
             muertos.append(k)
             continue

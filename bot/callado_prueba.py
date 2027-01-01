@@ -9,6 +9,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 COD = r'''
 import sys, json, os
 import requests, sitecustomize as S
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 os.environ['DISCORD_TOKEN'] = 'de-prueba'
 van = []
 def falso(self, req, **k):

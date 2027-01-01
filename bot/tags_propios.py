@@ -20,6 +20,11 @@ import os
 import re
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 SCR = os.path.dirname(os.path.abspath(__file__))
 if SCR not in sys.path:
     sys.path.insert(0, SCR)

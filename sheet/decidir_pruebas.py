@@ -21,8 +21,14 @@ import difflib
 import io
 import json
 import os
+import sys
 import re
 from zoneinfo import ZoneInfo
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')

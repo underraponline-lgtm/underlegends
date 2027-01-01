@@ -31,6 +31,11 @@ import re
 import sys
 import unicodedata
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 for _p in (BASE, os.path.join(BASE, 'sheet'), SCR):

@@ -17,6 +17,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import clave_ciclo as CC  # noqa: E402
 import fotos as F  # noqa: E402
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
 
 # ✍️ el texto: corto (la campana corta el título a 120 y el cuerpo a 240), en «tú»

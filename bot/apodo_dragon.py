@@ -20,6 +20,11 @@ El Worker ya lo pone al verificarse (`VD.apodoDragon()`). Esto es para los otros
 import datetime as dt
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 DIAS = 10
 TOPE = 15
 ENTRA, SALE = '👤 | ', '🐉 | '

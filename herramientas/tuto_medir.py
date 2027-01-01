@@ -26,6 +26,11 @@ import os
 import re
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAG = os.path.join(RAIZ, 'bot', 'paginas')
 WEB = os.environ.get('LG_WEB_RAIZ') or 'https://underlegends.pages.dev'

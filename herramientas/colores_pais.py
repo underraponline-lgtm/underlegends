@@ -18,6 +18,11 @@ import sys
 
 from PIL import Image
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANDERAS = os.path.join(BASE, '04_Pais', 'banderas')
 SALIDA = os.path.join(BASE, 'web', 'src', 'colores_pais.json')

@@ -28,6 +28,11 @@ sys.path.insert(0, AQUI)
 sys.path.insert(0, os.path.dirname(AQUI))
 from comun import claves                                 # noqa: E402
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 CANALES = os.path.join(os.path.dirname(AQUI), 'datos', 'global_canales.json')
 RESULTADOS_R2 = 'motor/plazas/resultados.json'
 ANTES, DESPUES = 25, 14         # días: el video sale después de la fecha, y a veces su día es aproximado

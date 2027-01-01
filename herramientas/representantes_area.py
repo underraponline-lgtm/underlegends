@@ -18,6 +18,11 @@ SCR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCR)
 import nuevos_area as NA  # noqa: E402
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 G, DIRECTIVA, REP = NA.G, NA.DIRECTIVA, '1483943208882016398'
 CATEGORIA = '🏳️ ╣ REPRESENTANTES ════════'
 HILOS = (1 << 38) | (1 << 34)      # escribir en hilos y abrirlos: sin esto nadie contesta en el foro

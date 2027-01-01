@@ -18,6 +18,11 @@ import os
 import re
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/') + '/'
 WEB = RAIZ + 'web/src/'
 #: los que se mandan y está bien que no los oiga nadie, y por qué

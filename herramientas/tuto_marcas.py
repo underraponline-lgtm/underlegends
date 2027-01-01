@@ -19,6 +19,11 @@ import pathlib
 import re
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SRC = RAIZ / 'web' / 'src'
 

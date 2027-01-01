@@ -18,6 +18,11 @@ import io
 import os
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 GUILD = '841017460341604382'
 MIEMBRO = '1101257512273055745'

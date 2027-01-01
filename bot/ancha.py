@@ -14,7 +14,13 @@ copias de una cuenta se separan solas. Acá sólo está lo que Python necesita a
 import base64
 import io
 import os
+import sys
 import re
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _JS = os.path.join(BASE, 'web', 'src', 'ancha.js')

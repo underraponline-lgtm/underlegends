@@ -13,6 +13,11 @@ import os
 import re
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'src')
 SALE = os.path.join(SRC, 'nueva', 'historias.css')
 PREFIJOS = ('hv-', 'st-', 'hx-', 'h-', 'cfl-', 'mk-')

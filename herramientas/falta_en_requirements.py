@@ -82,7 +82,7 @@ def _imports(ruta):
 # `construir_padron`, que vive en `sheet/`, porque antes hace
 # `sys.path.insert`. Sin esto la herramienta lo daba por paquete de PyPI
 # y pedia instalar `construir_padron`, que no existe.
-EN_RUTA = ('', 'bot', 'sheet', 'comun', 'herramientas',
+EN_RUTA = ('', 'bot', 'sheet', 'comun', 'herramientas', '05_Liga',
            os.path.join('03_Servidor', 'disenos'))
 
 

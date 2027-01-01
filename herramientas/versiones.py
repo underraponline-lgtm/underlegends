@@ -19,6 +19,11 @@ import re
 import sys
 import zoneinfo
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAMBIOS = os.path.join(BASE, 'bot', 'paginas', 'cambios.json')
 #: 🚀 en `True` sólo el día que Dlx lo diga

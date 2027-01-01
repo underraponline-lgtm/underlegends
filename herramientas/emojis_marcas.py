@@ -20,6 +20,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import emojis_check as E  # noqa: E402
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
 N = E.LADO * E.X
 C = N / 2
 NEGRO = [(58, 62, 76), (24, 26, 36), (8, 9, 16)]
