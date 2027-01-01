@@ -1695,6 +1695,22 @@ def aplicar_cambios(lid, bats, dfs, cs, padron=None):
     return out, dout
 
 
+def unir_df(guardados, nuevos, leidos):
+    """🏳️ Los puntos por DF guardados más los recién leídos: de un mensaje releído (`leidos`) vale sólo lo nuevo. Pura.
+
+    🔴 CON EL NÚMERO DEL MENSAJE, SIN EL «-2» DE SU SEGUNDA BATALLA (31/12/2026). Un mensaje con dos batallas guarda la segunda
+    como «1576315577277096068-2»; comparando eso contra los mensajes releídos nunca estaba, y se sumaba otra vez en cada vuelta
+    del ciclo: TROT llegó a 702 puntos en FMS Ceuta (tiene 9) y su lista, a 251 filas de 12. Por eso además, ninguna fila
+    idéntica dos veces: lo repetido que ya quedó guardado se limpia solo."""
+    out, vistos = [], set()
+    for e in [e for e in guardados or [] if str(e[0]).split('-')[0] not in leidos and not str(e[0]).startswith(STAFF)] + list(nuevos or []):
+        k = tuple(str(y) for y in e)
+        if k not in vistos:
+            vistos.add(k)
+            out.append(e)
+    return sorted(out, key=lambda e: (e[1], str(e[0])))
+
+
 def puntos_df(b):
     """🏳️ Los puntos que deja un DF, para la tabla de una liga que los suma (`df_cuenta`): `[[id, iso, jornada, nombre,
     puntos]]`. Dlx, 16/11/2026: «que los DF cuenten en la tabla de Ceuta, así funciona esa liga».
@@ -3274,9 +3290,7 @@ def correr(aplicar=False):
             dfn = [e for e in dfn if de_cual(pl, str(e[1]), por_df[str(e[0])]) == lid]
         # 🏳️ los puntos por DF (`df_cuenta`): lo releído reemplaza a lo guardado de esos mensajes, como las batallas
         leidos = {str(m.get('id')) for m in por_canal[L['ver']]}
-        dfs = sorted([e for e in v.get('df_leidos') or v.get('df') or [] if str(e[0]) not in leidos
-                      and not str(e[0]).startswith(STAFF)] + dfn,
-                     key=lambda e: (e[1], str(e[0])))
+        dfs = unir_df(v.get('df_leidos') or v.get('df'), dfn, leidos)
         # 📖 los puntos que la liga dio conversando (`DICHAS`): Kochi le cedió su batalla a Maxirap en FMH Andes
         dfs = [e for e in dfs if not str(e[0]).startswith('dicho')] + \
             [['dicho%s' % c['msg'], c['t'], c.get('j'), c['c'], c['pts']] for c in dichas('puntos') if c.get('liga') == lid]
@@ -4773,6 +4787,12 @@ def _self_check():
        'LKR: «GANADOR X» en otro mensaje, «Replica» y «GANADOR Replica» abren la réplica, el apodo del cierre (GLOCK, '
        'SOUL) y sin cierre gana el de más puntos (15/11/2026: FMS LATAM se cierra así)', str([x[3:7] for x in lk]))
 
+    # 🔁 la segunda batalla de un mensaje («…-2») no se suma otra vez en cada vuelta (TROT, 702 puntos en FMS Ceuta, 31/12/2026)
+    _e1, _e2 = ['100', '2026-11-28T19:15:20Z', 3, 'ANA', 3], ['100-2', '2026-11-28T19:15:20Z', 3, 'TROT', 3]
+    _e0 = ['90', '2026-11-01T00:00:00Z', 2, 'ANA', 1]
+    ok(unir_df([_e0, _e1, _e2, _e2, _e2], [_e1, _e2], {'100'}) == [_e0, _e1, _e2] and unir_df([_e0, _e2, _e2], [], {'7'}) == [_e0, _e2]
+       and unir_df([_e0, _e2], [], {'100'}) == [_e0] and unir_df(None, None, set()) == [],
+       'los puntos por DF: un mensaje releído vale una vez, también su segunda batalla, y lo repetido se limpia')
     # 🏳️ FMS Ceuta (16/11/2026): los DF suman en su tabla (`df_cuenta`), nunca como batalla
     _dfs = []
     _ce = leer_liga('ceu-fms-ceuta', ms(
