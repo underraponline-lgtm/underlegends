@@ -338,6 +338,7 @@ export const SERVIDORES = [
   { sv: 'KUR', nombre: 'Kuraza freestyle', guild: '1570132805663596675', invita: 'https://discord.gg/xTjdYgXDsA', sigla: 'KUR', sinCarta: true },
   { sv: 'MMO', nombre: '𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻', guild: '1556354416251240590', invita: 'https://discord.gg/CbVPj3RPBf', sigla: 'MOB', sinCarta: true },
   { sv: 'EFS', nombre: '[EFS] Early Freestyle Sessions T3', guild: '1403986527431954482', invita: 'https://discord.gg/cMctW8sScr', sigla: 'EFS', sinCarta: true },
+  { sv: 'GDF', nombre: '🛸 𖤐 GALACTICOS DEL FREESTYLE 𖤐 🛸', guild: '1573588234410131528', invita: 'https://discord.gg/5Y2ZkT6U3D', sigla: 'GDF', sinCarta: true },
 ];
 
 const SV_DE = (sv) => SERVIDORES.find(s => s.sv === String(sv || '').toUpperCase());

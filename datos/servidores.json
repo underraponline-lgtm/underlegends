@@ -1233,6 +1233,7 @@
    "sigla": "GDF",
    "tier": 3,
    "alta": "setup",
+   "suma_en": "t2",
    "nota": "entró solo con /setup el 02/01/2027 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
    "setup": {
     "plantilla": "basico",

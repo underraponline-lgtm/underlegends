@@ -41,6 +41,7 @@ esto se fija en que nada los trate como activos.
 servidores que no son de la Liga) en `datos/bot_guilds.json`, y SÓLO cuando cambian: un ID o un nombre. El Dashboard
 (Servidores → «La lista de servidores») los recibe del mismo objeto.
 """
+import datetime as dt
 import io
 import json
 import os
@@ -321,6 +322,26 @@ def aplicar(svs=None):
     return hechos
 
 
+#: cuántos días puede un servidor que entró solo faltar en las dos listas escritas sin dejar las pruebas en rojo
+DIAS_RECIEN = 3
+
+
+def recien(svs, faltan, hoy=None):
+    """¿Todos los que faltan entraron solos con /setup hace `DIAS_RECIEN` días o menos? El Worker ya los conoce por `meta.nuevos`, así que
+    no se rompe nada, y el ciclo no puede escribir fuera de `datos/`. Antes cada alta ponía en rojo el trabajo de otro: MOB, EFS y GDF en
+    dos días (01/01/2027). Pura."""
+    hoy = hoy or dt.date.today()
+
+    def uno(sv):
+        x = svs.get(sv) or {}
+        try:
+            d = dt.date.fromisoformat(str((x.get('setup') or {}).get('desde') or ''))
+        except ValueError:
+            return False
+        return x.get('alta') == 'setup' and (hoy - d).days <= DIAS_RECIEN
+    return bool(faltan) and all(uno(sv) for sv in faltan)
+
+
 def faltan_de(sv, m=None):
     """Las listas (nombre que se lee) donde falta ese socio. Para el Dashboard y el doc."""
     m = medir() if m is None else m
@@ -498,6 +519,13 @@ def _self_check():
     sb, su = avisos_red([{'id': '841017460341604382', 'name': 'DRA'}, {'id': '9' * 18, 'name': 'Suelto'}], S)
     ok(sb == ['NUE', 'FFA'] and su == [('9' * 18, 'Suelto')], 'la auditoría: socios sin bot y servidores sin anotar')
 
+    N = {'AAA': {'alta': 'setup', 'setup': {'desde': '2027-01-02'}}, 'BBB': {'alta': 'setup', 'setup': {'desde': '2026-12-20'}},
+         'CCC': {'setup': {'desde': '2027-01-02'}}, 'DDD': {'alta': 'setup'}}
+    h = dt.date(2027, 1, 5)
+    ok(recien(N, ['AAA'], h) and not recien(N, ['AAA'], dt.date(2027, 1, 6)) and not recien(N, ['AAA', 'BBB'], h)
+       and not any(recien(N, [k], h) for k in ('BBB', 'CCC', 'DDD', 'ZZZ')) and not recien(N, [], h),
+       'recién entrado con /setup: %d días de aviso, y después rojo; uno sin fecha o viejo, rojo siempre' % DIAS_RECIEN)
+
     # lo de verdad
     svs = tabla()
     ss = socios(svs)
@@ -507,6 +535,9 @@ def _self_check():
         x = m[k]
         if x['error']:
             ok(t != 'falla', '%s (%s): %s' % (n, a, x['error']))
+        elif t == 'falla' and k in ('worker', 'mapa') and not x['sobran'] and recien(svs, x['faltan']):
+            print('   ⚠️  %s (%s): acaba de entrar con /setup: %s → python herramientas/socios.py --aplicar, y desplegar' % (
+                n, a, ', '.join(x['faltan'])))
         elif t == 'falla':
             ok(x['ok'], '%s (%s): los %d socios' % (n, a, len(ss)),
                'falta: %s%s · %s%s' % (', '.join(x['faltan']) or '—', ' · activos y no son socios: ' + ', '.join(x['sobran'])
