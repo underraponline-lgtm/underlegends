@@ -4539,7 +4539,10 @@ def _ins_de(raw):
 
 
 def _rivales(gente):
-    """`{'k1|k2': {k1: ganados, k2: ganados}}`: las parejas que ya se cruzaron 2 veces.
+    """`{'k1|k2': [ganados de k1, ganados de k2]}`: las parejas que ya se cruzaron 2 veces.
+
+    ⚖️ SIN REPETIR LOS DOS NOMBRES ADENTRO (02/01/2027): eran 1,5 KB comprimidos de cada visita. `abreRivales()` de
+    `bot/paginas/nucleo.js` los abre apenas llegan, así que las cinco piezas que los leen siguen viendo `{k1: n, k2: n}`.
 
     El próximo cruce de una de éstas es un Clásico: la llave en vivo lo marca.
     Sólo gente de la temporada, con la clave de la página (`k`).
@@ -4551,7 +4554,9 @@ def _rivales(gente):
         for (ka, kb), v in _MU.rivalidades().items():
             pa, pb = idx.get(ka), idx.get(kb)
             if pa and pb:
-                out['|'.join(sorted((pa, pb)))] = {pa: v['g'].get(ka, 0), pb: v['g'].get(kb, 0)}
+                g = {pa: v['g'].get(ka, 0), pb: v['g'].get(kb, 0)}
+                a, b = sorted((pa, pb))
+                out['%s|%s' % (a, b)] = [g[a], g[b]]
         return out or None
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ sin rivalidades (%s)' % str(e)[:60])
@@ -5882,8 +5887,11 @@ def _self_check():
     # vuelve a pasarse, hay que mudar una de ésas, no las caras
     ok(comp < 56000, 'y pesa poco: %.1f KB comprimido (%.1f KB de JSON)' % (comp / 1024.0, tam / 1024.0))
     # 📏 POR QUINTA VEZ, EL 01/01/2027 (56.0xx): los MES AWARDS de diciembre suman 27 encuestas (0,9 KB) del 1 al 10 de cada mes. No se
-    # subió el número: se ordenaron `rivales` y `alias`, que dan lo mismo y pesan menos. Lo próximo que se puede sacar sin que se note es
-    # repetir los dos nombres adentro de cada rivalidad (1,7 KB), pero cambia la forma que leen cinco piezas de la página
+    # subió el número: se ordenaron `rivales` y `alias`, que dan lo mismo y pesan menos. Y el 02/01/2027, 12 bytes de más otra vez: se
+    # sacaron los dos nombres repetidos adentro de cada rivalidad (1,5 KB; ver `_rivales()`)
+    _rv = p.get('rivales') or {}
+    ok(all(k.count('|') == 1 and isinstance(v, list) and len(v) == 2 and sum(v) >= 2 for k, v in _rv.items()),
+       'cada rivalidad viaja como [ganados de uno, ganados del otro]  (%d)' % len(_rv))
     # 🪪 el nombre de antes lleva a la persona, como en la tabla; y el que no es alias de nadie, a sí mismo
     import rankings as _RK_
     _c0 = _RK_.canon

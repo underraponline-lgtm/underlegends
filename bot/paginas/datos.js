@@ -23,6 +23,13 @@
 /* ── de app.js: D, el lobby ── */
 var D = null;
 
+// ⚔️ las rivalidades viajan {'a|b': [ganados de a, de b]} (bot/subir_web.py `_rivales()`), y las piezas que las leen las quieren
+// {'a|b': {a: n, b: n}}. Si ya vienen abiertas (los datos de antes), quedan como están
+function abreRivales(d) {
+  var R = d && d.rivales, k, p, o;
+  if (R) for (k in R) if (Array.isArray(R[k])) { p = k.split('|'); o = {}; o[p[0]] = R[k][0]; o[p[1]] = R[k][1]; R[k] = o; }
+  return d;
+}
 /* 🙈 LOS NOMBRES DE EVENTOS EXPLÍCITOS, TAPADOS AL LLEGAR (Dlx, 21/11/2026,
    sobre los de CEU: «tápalos»). «PORNO GAY» o «NOS FOLLAMOS TODOS A …»
    salían con nombres de personas al lado en la página del servidor, en los
@@ -40,6 +47,7 @@ function evTapado(s, n) {
 }
 window.evTapado = evTapado;
 function taparLobby(d) {
+  abreRivales(d);
   try {
     (d && d.calendario || []).forEach(function (c) { c.n = evTapado(c.n, c.ll); });
     (d && d.proximos || []).forEach(function (x) { x.nombre = evTapado(x.nombre); });
