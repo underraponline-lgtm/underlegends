@@ -496,7 +496,9 @@ def main():
         if aplicar and lote:
             try:
                 from pendientes import anotar_varios
-                k = anotar_varios(lote)
+                # ♻️ los que no cobran nada en su evento no llegan a `Resultados`: por ellos no se reabre una cerrada
+                cobran = {(str(ev['num']), r['rapero']) for ev in planes for r in ev['resultados']}
+                k = anotar_varios(lote, sin_fila={(str(n), nom) for n, nom in sin_resolver} - cobran)
                 print('      ✅ %d nueva(s) en `Pendientes` (%d ya estaban)'
                       % (k, len(lote) - k))
             except Exception as e:                       # noqa: BLE001

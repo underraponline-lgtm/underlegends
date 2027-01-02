@@ -3741,11 +3741,30 @@ def _regla_dicha(regla):
     return '%s · %s' % (regla, REGLAS[regla]) if regla in REGLAS else str(regla)
 
 
+def sin_repetidas(solas):
+    """♻️ La misma pregunta, en la misma fila, cerrada por la misma regla y con la misma prueba, queda UNA vez: la primera.
+    Pura. Lo que se deshizo, lo que está a medias y lo que escribió algo afuera (`escribio`) no se junta nunca.
+
+    🔴 5.325 CIERRES ERAN 286 (02/01/2027). Cinco nombres se reabrían y se cerraban en cada corrida (ver `sin_fila` en
+    `pendientes.anotar_varios()`, que es donde se arregló): eran las 300 que mostraba «Lo que se resolvió solo», el
+    Dashboard contaba «300 dudas las resolvió ULAYA sola» en un día de tres, y el archivo entraba entero en cada commit."""
+    out, vistas = [], set()
+    for x in solas:
+        if not (x.get('deshecha') or x.get('pendiente') or x.get('escribio')):
+            k = (x.get('id'), tuple(x.get('filas') or ()), x.get('rk'), x.get('r'), x.get('porque'))
+            if k in vistas:
+                continue
+            vistas.add(k)
+        out.append(x)
+    return out
+
+
 def _guardar_solas(d):
-    """`SOLAS`, sin lo de más de `SOLAS_DIAS` días. Lo deshecho no se poda: sus filas, su alias y su id sirven para que
-    ninguna regla lo vuelva a tocar NUNCA (`deshechas()`, `pares_deshechos()`, `pendientes.barrer()`)."""
+    """`SOLAS`, sin lo de más de `SOLAS_DIAS` días ni lo repetido (`sin_repetidas()`). Lo deshecho no se poda: sus filas, su
+    alias y su id sirven para que ninguna regla lo vuelva a tocar NUNCA (`deshechas()`, `pares_deshechos()`,
+    `pendientes.barrer()`)."""
     corte = _ahora_ms() - SOLAS_DIAS * 86400000
-    d['solas'] = [x for x in d.get('solas') or [] if x.get('deshecha') or _t_ms(x.get('t')) >= corte]
+    d['solas'] = sin_repetidas([x for x in d.get('solas') or [] if x.get('deshecha') or _t_ms(x.get('t')) >= corte])
     d['_leeme'] = ('Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, '
                    'resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». '
                    '«deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. '
@@ -11474,6 +11493,14 @@ def _self_check():
         ok([x['id'] for x in _sw] == ['z'] and isinstance(_sw[0]['t'], int)
            and _t_ms('2026-10-14T04:00:00Z') == 1791950400000,
            'lo resuelto solo va con `t` en milisegundos, y lo de más de 14 días no')
+        # ♻️ (02/01/2027) y lo que se cerró igual en cada corrida, una vez
+        _rep = {'id': 'a', 'filas': [1545], 'rk': 'cierre', 'r': YA_NO, 'porque': 'x', 'escribio': {}}
+        _rs = sin_repetidas([dict(_rep, t=1), dict(_rep, t=2), dict(_rep, t=3, filas=[9]), dict(_rep, t=4, porque='y'),
+                             dict(_rep, t=5, escribio={'alias': ['a', 'b']}), dict(_rep, t=6, escribio={'alias': ['a', 'b']}),
+                             dict(_rep, t=7, deshecha=1), dict(_rep, t=8, pendiente=True), dict(_rep, t=9)])
+        ok([x['t'] for x in _rs] == [1, 3, 4, 5, 6, 7, 8],
+           'el mismo cierre, con la misma fila y la misma prueba, queda una vez; otra fila, otra prueba, lo que escribió algo y '
+           'lo deshecho, aparte')
         # (14) R5 sólo la llave de broma; (1) las reglas no tocan lo contestado
         _lk1 = next(((L['links'][0], n) for n, L in _llaves_t1().items() if L.get('links')), None)
         if _lk1:
