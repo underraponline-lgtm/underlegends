@@ -2,15 +2,15 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 6,
-   "evento": 21,
-   "nombre": 27
+   "batalla": 5,
+   "evento": 20,
+   "nombre": 26
   },
   "duplicados": 0,
-  "esperan": 12,
-  "esperan_campeon": 10
+  "esperan": 11,
+  "esperan_campeon": 9
  },
- "cuando": "2027-01-02T03:57:33Z",
+ "cuando": "2027-01-02T05:27:38Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -421,17 +421,17 @@
    }
   },
   {
-   "abierta": 7,
+   "abierta": 5,
    "decidir": {
-    "batalla": 1,
-    "evento": 1,
-    "nombre": 6
+    "batalla": 0,
+    "evento": 0,
+    "nombre": 5
    },
    "desde": "2026-11-30",
    "en_curso": false,
-   "esperan": 1,
-   "esperan_campeon": 1,
-   "eventos": 32,
+   "esperan": 0,
+   "esperan_campeon": 0,
+   "eventos": 33,
    "finales": {
     "cont": 7,
     "nopub": 3,
@@ -440,10 +440,10 @@
    "hasta": "2026-12-07",
    "no_cuenta": 1,
    "org": 2,
-   "persona": 11,
+   "persona": 13,
    "recalculados": 9,
-   "reglas": 1,
-   "sin_campeon": 1,
+   "reglas": 2,
+   "sin_campeon": 2,
    "solo": 11,
    "sv": {
     "ACAD": {
@@ -510,20 +510,20 @@
      "solo": 2
     },
     "FRZ": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 3,
      "nopub": 1,
      "org": 0,
      "persona": 1,
-     "reglas": 0,
+     "reglas": 1,
      "solo": 1
     },
     "FVS": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 3,
      "nopub": 0,
      "org": 0,
-     "persona": 1,
+     "persona": 2,
      "reglas": 0,
      "solo": 1
     },
@@ -538,10 +538,10 @@
     },
     "LKR": {
      "abierta": 0,
-     "eventos": 1,
+     "eventos": 2,
      "nopub": 1,
      "org": 0,
-     "persona": 0,
+     "persona": 1,
      "reglas": 0,
      "solo": 1
     },

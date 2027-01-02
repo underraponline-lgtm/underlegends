@@ -5877,16 +5877,17 @@
   },
   "Zoro": {
    "avisado": "2026-12-11",
+   "avisado_cumplido": "2027-01-02",
    "chat": "2026-12-11",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-12T01:31:01+00:00",
+   "con": 782,
+   "cumplido": "2026-12-12T01:31:01+00:00",
+   "debut": "2026-12-06T00:02:20+00:00",
    "did": "534877328598237207",
-   "evento": "- RED BULL ARGENTINA -",
-   "n": 782,
-   "sv": "FRZ",
-   "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": true
+   "evento": "(sin titulo)",
+   "n": 876,
+   "sv": "LKR",
+   "vence": "2026-12-13T00:02:20+00:00",
+   "vencido": false
   },
   "Ztiven": {
    "avisado": "2026-12-29",

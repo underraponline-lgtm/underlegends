@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "809810c15990b4b1",
+  "firma": "98ad4f293308f93d",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -12549,7 +12549,7 @@
    "Vargas": 1
   },
   "fecha": "14/10",
-  "firma": "265529b34e087e00",
+  "firma": "45d654acdd30be48",
   "msg": "1560070688113688601",
   "nombre": "FF Freestyle Clasico",
   "num": 473,
@@ -24323,7 +24323,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "6f9d4e680cc6ebe7",
+  "firma": "c1350b6336f0e15b",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -24601,7 +24601,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "b8ce17da39c58d3b",
+  "firma": "e00e329f450a3ee8",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -30624,7 +30624,7 @@
    "Walker": 8
   },
   "fecha": "30/10",
-  "firma": "c83b2c5d74dc8b4c",
+  "firma": "1f01f8feca7001a1",
   "msg": "1565898869114413108",
   "nombre": "IDS V.3",
   "num": 549,
@@ -31594,7 +31594,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "a4a24e723f1c16d7",
+  "firma": "bad888ae518af2ef",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -36760,7 +36760,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "732aa7a6fedc24b7",
+  "firma": "5933b94c8018dbeb",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -40662,7 +40662,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "86a94f2e10414f7e",
+  "firma": "cdc39441e1496f40",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -45861,7 +45861,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "7febb7d5eacd4dc8",
+  "firma": "1366f2559b5dccb1",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -47474,7 +47474,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "32dda842fd53fbd1",
+  "firma": "c6c6b22f91145e8b",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -50067,7 +50067,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "57b5d2cb2da318b9",
+  "firma": "e8a7dbfe7f8b7bc8",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -51172,7 +51172,7 @@
    "kychi": 1
   },
   "fecha": "15/11",
-  "firma": "6015d4a7b39f960a",
+  "firma": "0e02458da13f138e",
   "msg": "1571954381262295063",
   "nombre": "(sin titulo)",
   "num": 651,
@@ -54945,7 +54945,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "66e49007fc90b63c",
+  "firma": "e2847508617e7d5c",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -91251,6 +91251,148 @@
    ],
    [
     "Makmah",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "876": {
+  "antes": {
+   "Adriagner": [
+    35,
+    38,
+    false
+   ],
+   "Calíz": [
+    44,
+    49,
+    false
+   ],
+   "LAST": [
+    37,
+    40,
+    false
+   ],
+   "Leyenda": [
+    353,
+    133,
+    true
+   ],
+   "Monet": [
+    339,
+    85,
+    true
+   ],
+   "Number VE": [
+    95,
+    121,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    38,
+    42,
+    false
+   ],
+   "Zoro": [
+    833,
+    804,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Monet",
+    "Number VE",
+    "Monet"
+   ],
+   [
+    "LAST",
+    "Leyenda",
+    "LAST"
+   ],
+   [
+    "Adriagner",
+    "Zoro",
+    "Adriagner"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Calíz",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Monet",
+    "LAST",
+    "Monet"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Adriagner",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Monet",
+    "TøKīØ🦠🧠",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 47,
+   "Calíz": 58,
+   "LAST": 54,
+   "Leyenda": 29,
+   "Monet": 27,
+   "Number VE": 41,
+   "TøKīØ🦠🧠": 29,
+   "Zoro": 1
+  },
+  "fecha": "05/12",
+  "nombre": "(sin titulo)",
+  "num": 876,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2027-01-02T05:25:16Z",
+  "tabla": [
+   [
+    "Monet",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Zoro",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
     "Cuartos",
     2000
    ]

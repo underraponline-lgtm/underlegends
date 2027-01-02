@@ -76709,11 +76709,11 @@
      ],
      [
       [
-       "Itohimo 🇵🇪",
-       "flama🇦🇷"
+       "Itohimo",
+       "Flama"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Itohimo 🇵🇪; cobra: flama🇦🇷; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -76789,7 +76789,17 @@
     2000
    ],
    [
+    "Flama",
+    "Cuartos",
+    2000
+   ],
+   [
     "Geoka",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Itohimo",
     "Cuartos",
     2000
    ],
@@ -95963,6 +95973,137 @@
   ],
   "ver": {
    "min": 58,
+   "v": 1
+  }
+ },
+ "876": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1578924518469279796"
+  ],
+  "n": 876,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Number VE"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Leyenda"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Zoro"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Calíz"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "LAST"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Adriagner"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "TøKīØ🦠🧠"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Monet",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Zoro",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 40,
    "v": 1
   }
  }

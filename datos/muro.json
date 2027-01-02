@@ -278,6 +278,14 @@
 "temporada"
 ]
 },
+"adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "walker": {
 "rg": "S",
 "c": [
@@ -314,14 +322,6 @@
 "temporada"
 ]
 },
-"adriagner": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "zignos": {
 "rg": "C",
 "c": [
@@ -339,10 +339,6 @@
 "temporada"
 ]
 },
-"criszj": {
-"rg": "C",
-"c": []
-},
 "tøkiø": {
 "rg": "C",
 "c": [
@@ -350,6 +346,10 @@
 "servidor",
 "temporada"
 ]
+},
+"criszj": {
+"rg": "C",
+"c": []
 },
 "marcos": {
 "rg": "C",
@@ -362,6 +362,15 @@
 },
 "btrx": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"caliz": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -392,15 +401,6 @@
 ]
 },
 "lrs": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"caliz": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -633,6 +633,10 @@
 "temporada"
 ]
 },
+"monet": {
+"rg": "D",
+"c": []
+},
 "mcnadie": {
 "rg": "A",
 "c": [
@@ -675,10 +679,6 @@
 "servidor",
 "temporada"
 ]
-},
-"monet": {
-"rg": "D",
-"c": []
 },
 "assuan": {
 "rg": "C",
@@ -843,6 +843,15 @@
 "rg": "D",
 "c": []
 },
+"numberve": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -924,15 +933,6 @@
 },
 "xervoe": {
 "rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"numberve": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",

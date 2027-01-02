@@ -880,6 +880,132 @@
     }
    ],
    "sv": "URBF"
+  },
+  "1588686598856249506": {
+   "dia": "2027-01-01",
+   "h": [
+    {
+     "a": "Jupiter",
+     "de": "host",
+     "l": [
+      "Jupiter",
+      "Krish",
+      "Erian"
+     ],
+     "min": 4.1,
+     "r": "Cuartos",
+     "seg": 0.75,
+     "t": "gano"
+    },
+    {
+     "a": "Jupiter",
+     "de": "host",
+     "l": [
+      "Jupiter",
+      "Dominick",
+      "Agus",
+      "MaYeuTyK"
+     ],
+     "min": 8.4,
+     "r": "Semifinales",
+     "seg": 0.75,
+     "t": "gano"
+    }
+   ],
+   "sv": "URBF"
+  },
+  "1588717100946685954": {
+   "dia": "2027-01-01",
+   "h": [
+    {
+     "a": "_Mateo",
+     "de": "host",
+     "l": [
+      "ForceGP",
+      "_Mateo",
+      "Dominic"
+     ],
+     "min": 43.9,
+     "r": "Cuartos",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "ForceGP",
+     "de": "host",
+     "l": [
+      "ForceGP",
+      "_Mateo",
+      "Dominic"
+     ],
+     "min": 44.2,
+     "r": "Cuartos",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Panchok",
+      "Krish",
+      "Yeyox"
+     ],
+     "min": 48.8,
+     "r": "Cuartos",
+     "seg": 0.58,
+     "t": "gano"
+    },
+    {
+     "a": "Agus + MaYeuTyK",
+     "de": "host",
+     "l": [
+      "Agus + MaYeuTyK",
+      "ForceGP + _Mateo"
+     ],
+     "min": 65.8,
+     "r": "Semifinales",
+     "seg": 0.61,
+     "t": "gano"
+    },
+    {
+     "a": "Yeyox + Panchok",
+     "de": "host",
+     "l": [
+      "Jupiter + Humildad",
+      "Yeyox + Panchok"
+     ],
+     "min": 76.5,
+     "r": "Semifinales",
+     "seg": 0.58,
+     "t": "gano"
+    },
+    {
+     "a": "Jupiter + Humildad",
+     "de": "host",
+     "l": [
+      "Jupiter + Humildad",
+      "Yeyox + Panchok"
+     ],
+     "min": 77.1,
+     "r": "Semifinales",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "Humildad + Panchok + Yeyox",
+     "de": "host",
+     "l": [
+      "Humildad + Panchok + Yeyox",
+      "MaYeuTyK + Agus + _Mateo"
+     ],
+     "min": 95.3,
+     "r": "Final",
+     "seg": 0.75,
+     "t": "gano"
+    }
+   ],
+   "sv": "URBF"
   }
  },
  "vistas": [
@@ -912,6 +1038,7 @@
   "2026-12-31-a37b5f2091",
   "2027-01-01-0198f13002",
   "2027-01-01-d24b4360cd",
-  "2027-01-01-d5dbd0f0ac"
+  "2027-01-01-d5dbd0f0ac",
+  "2027-01-02-9ce7d8aaa6"
  ]
 }
