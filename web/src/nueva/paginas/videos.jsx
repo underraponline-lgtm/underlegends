@@ -23,6 +23,7 @@ import { Suma, Tuyas } from './videos_tuyos.jsx';
 import { useBajarA } from './eventos_util.jsx';
 import { usarCssAnotar } from './eventos_anotar.jsx';
 import { alMedir, trasAcomodar } from '../medida.js';
+import { useAtras } from '../atras.js';
 import { PorPartes, cuandoEste } from '../partes.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
@@ -208,6 +209,8 @@ export default function Videos({ liga, ruta, ir }) {
   const pedido = PARTES[ruta.partes[0]] ? '' : ruta.partes[0] || '';
   const cerrarVideo = () => { setVideo(null); if (pedido) ir('videos'); };
   const cerrarCortos = () => { setCortos(null); if (pedido) ir('videos'); };
+  // «atrás» cierra el video o el corto: uno solo para los dos. Con el link directo de un video no: ahí «atrás» vuelve a donde estabas
+  useAtras(!!(video || cortos) && !pedido, () => { setVideo(null); setCortos(null); });
 
   // un link directo a un video: se abre al llegar el catálogo, mudo (nadie lo tocó). Si no es de la Liga, se busca afuera
   const abierto = useRef('');

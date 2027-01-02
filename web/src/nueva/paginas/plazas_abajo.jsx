@@ -80,7 +80,8 @@ export function LoQueViene({ liga, M, r2, dice, appM, verPlaza, hayYo, voy }) {
 /** «No vayas solo»: seis de la Liga del país que miras; si son menos de tres, se completa con los primeros de los demás */
 export function Gente({ liga, cc, ir }) {
   const L = useMemo(() => {
-    const T = (liga.d.tabla || []).filter((f) => f && f.n && f.pts && liga.avUrl(f.k, 128)).sort((a, b) => b.pts - a.pts);
+    const yo = (liga.yo && liga.yo.k) || '';
+    const T = (liga.d.tabla || []).filter((f) => f && f.n && f.pts && f.k !== yo && liga.avUrl(f.k, 128)).sort((a, b) => b.pts - a.pts);
     const de = T.filter((f) => String(f.cc || '').toLowerCase() === cc).slice(0, 6);
     if (de.length > 2) return [de, true];
     const v = new Set([cc]), otros = [];

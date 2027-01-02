@@ -19,6 +19,7 @@ import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { Enlace } from './enlace.jsx';
 import { quiereCamino } from './una_dia.js';
+import { useAtras } from './atras.js';
 import { cambiarIdioma, enIngles } from '../idioma.js';
 import { elegi } from '../sync_cuenta.js';
 import { burbuja } from './ulaya_burbuja.js';
@@ -189,6 +190,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
 function MenuEntero({ abierto, dc, ir, onCerrar, onPremium, conUlaya }) {
   const [cual, setCual] = useState('');
   useEffect(() => { if (!abierto) setCual(''); }, [abierto]);
+  useAtras(abierto, onCerrar);
   useEffect(() => {
     if (!abierto) return undefined;
     const tecla = (e) => { if (e.key === 'Escape') onCerrar(); };

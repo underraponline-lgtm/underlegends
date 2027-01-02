@@ -19,7 +19,8 @@ const alFrente = () => { try { return Number(localStorage.getItem(LLAVE)) || 0; 
 export default function Vitrina({ liga, D, nombre, esYo, ir }) {
   usarCss('n-perfiles-vitrina', css);
   const [orden, setOrden] = useState('g');
-  const R = useMemo(() => [['Campeón', 'o', 'Títulos'], ['Subcampeón', 'p', 'Finales']].map(([k, m, n]) => ({ n, m, L: D.evs.filter((x) => x.pu === k)
+  // las que se ganaron en eventos que no suman van aparte: así «Títulos» dice lo mismo que el perfil
+  const R = useMemo(() => [['Campeón', 'o', 'Títulos'], ['Subcampeón', 'p', 'Finales'], ['Campeón', 'o', 'En eventos que no suman', true]].map(([k, m, n, no]) => ({ n, m, L: D.evs.filter((x) => x.pu === k && !!x.no === !!no)
     .sort((a, b) => (orden === 'g' ? (b.gente || 0) - (a.gente || 0) : 0) || (b.t || 0) - (a.t || 0)) })).filter((r) => r.L.length), [D, orden]);
   const [sel, setSel] = useState(() => { const f = esYo ? alFrente() : 0, T = R.flatMap((r) => r.L); return (T.find((x) => x.n === f) || T[0] || {}).n; });
   const [frente, setFrente] = useState(() => (esYo ? alFrente() : 0));

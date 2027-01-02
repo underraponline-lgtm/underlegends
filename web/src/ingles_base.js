@@ -92,7 +92,7 @@ const RX_DIA = new RegExp(ANTES + '(' + une(DIAS) + ')' + FIN, 'giu');
 const RX_DIA_CORTO = /(^|[^\p{L}\p{N}])(Lun|Mar|Mié|Jue|Vie|Sáb|Dom)(?= \d{1,2}(?!\d|[.,:]\d))/gu;
 // «mañana 5 PM», entero: va donde iría una fecha
 const CERCA = { hoy: 'today', mañana: 'tomorrow', ayer: 'yesterday' };
-const RX_CERCA = new RegExp(ANTES + '(hoy|mañana|ayer)( \\d{1,2}(?::\\d\\d)? [AP]M)' + FIN, 'giu');
+const RX_CERCA = new RegExp(ANTES + '(hoy|mañana|ayer)(,? \\d{1,2}(?::\\d\\d)? [AP]M)' + FIN, 'giu');
 // y «sábado 2/1 · 5 PM», como la escribe liga.dia(): en inglés «2/1» sería el 1 de febrero, así que va con el mes escrito
 const RX_BARRA = new RegExp(ANTES + '(' + une(DIAS) + ') (\\d{1,2})/(\\d{1,2})(?=(?: ·|,) \\d{1,2}(?::\\d\\d)? [AP]M)', 'giu');
 /** `{t, f, d}`: el texto con sus fechas en `{f}` y sus días sueltos en `{d}`, y cada uno en inglés. `null` si no tiene ninguna */
@@ -136,6 +136,10 @@ const P = '(' + Object.keys(PUESTOS).join('|') + ')';
 const LLEGO = { campeón: 'champion', subcampeón: 'runner-up', finalista: 'finalist', tercero: 'third', cuarto: 'fourth', semifinal: 'semifinal', cuartos: 'quarterfinals', octavos: 'round of 16', dieciseisavos: 'round of 32' };
 const L = '(' + Object.keys(LLEGO).join('|') + ')';
 const FECHA_EN = '((?:[A-Z][a-z]+, )?[A-Z][a-z]+ \\d+)';
+const ME = '(' + Object.keys(MESES).join('|') + ')';
+//: «Dos vienen detrás con 3» y «Aurum viene tercero con 3», lo que dice la tabla de una liga
+const CUANTOS = { Dos: 'Two', Tres: 'Three', Cuatro: 'Four', Cinco: 'Five', Seis: 'Six' };
+const detras = (t) => t.replace(/^(Dos|Tres|Cuatro|Cinco|Seis) vienen detrás con (\S+)$/, (m, a, b) => CUANTOS[a] + ' are right behind with ' + numeroIngles(b)).replace(/^(.+) viene tercero con (\S+)$/, (m, a, b) => a + ' is third with ' + numeroIngles(b));
 const REGLAS = [
   [P + ' en ' + X, (m) => PUESTOS[m[1]] + ' at ' + m[2]],
   [X + ': ' + P, (m) => m[1] + ': ' + PUESTOS[m[2]]],
@@ -148,10 +152,12 @@ const REGLAS = [
   ['Hice mi primer podio en ' + X, (m) => 'I got my first podium at ' + m[1]],
   ['Ganaron ' + X, (m) => cola(m[1]) + ' won'],
   ['Ganó ' + X, (m) => m[1] + ' won'],
+  [X + ', ganó ' + X, (m) => m[1] + ', won by ' + cola(m[2])],
   [X + ' ganó ' + X, (m) => m[1] + ' won ' + m[2]],
+  [X + ' ganaron ' + X, (m) => cola(m[1]) + ' won ' + m[2]],
   [X + ' se llevó ' + X, (m) => m[1] + ' took ' + m[2]],
   [X + ', jornada (\\d+)(\\.?)', (m) => m[1] + ', round ' + m[2] + m[3]],
-  [X + ', (\\d+) raperos', (m) => m[1] + ', ' + m[2] + ' rappers'],
+  [X + ', (\\d+) raperos', (m, tr) => tr(m[1]) + ', ' + m[2] + ' rappers'],
   [X + ', ((?:today|tomorrow|yesterday|[A-Z][a-z][a-z], [A-Z][a-z][a-z] \\d+[ ,]).*[AP]M)', (m) => m[1] + ', ' + m[2]],
   ['raperos en ' + X, (m) => 'rappers at ' + m[1]],
   [X + ' es el campeón', (m) => m[1] + ' is the champion'],
@@ -181,6 +187,7 @@ const REGLAS = [
   ['Historia de ' + X, (m) => m[1] + '’s story'],
   ['Me uní a ' + X, (m) => 'I joined ' + m[1]],
   ['Cazaste a ' + X, (m) => 'You took down ' + cola(m[1])],
+  ['([Cc])azó a ' + X + ' y (cobra|cobró) (\\S+)', (m) => (m[1] === 'C' ? 'Took down ' : 'took down ') + cola(m[2]) + (m[3] === 'cobra' ? ' and collects ' : ' and collected ') + numeroIngles(m[4])],
   ['([Cc])azó a ' + X, (m) => (m[1] === 'C' ? 'Took down ' : 'took down ') + cola(m[2])],
   ['Vas igual que ' + X, (m) => 'You’re tied with ' + m[1]],
   ['Felicitar a ' + X, (m) => 'Congratulate ' + cola(m[1])],
@@ -219,6 +226,24 @@ const REGLAS = [
   ['(Hierro|Bronce|Plata|Oro|Diamante|Mítico|Legendario|Maestro)( [IVX]+)?, en ' + X, (m, tr) => tr(m[1]) + (m[2] || '') + ', at ' + m[3]],
   // un día del calendario, dicho entero: «sábado 5 de diciembre, hoy, 2 eventos, Copa Soolar, rapeaste tú»
   [FECHA_EN + '(, hoy)?, (\\d+) eventos?, (.+?)(, rapeaste tú)?', (m) => m[1] + (m[2] ? ', today' : '') + ', ' + m[3] + (m[3] === '1' ? ' event, ' : ' events, ') + m[4] + (m[5] ? ', you rapped' : '')],
+  // 📋 las que encontró la revisión del 02/01/2027, con la página en inglés: la mitad de la frase quedaba en castellano
+  [FECHA_EN + '(, hoy)?, sin eventos', (m) => m[1] + (m[2] ? ', today' : '') + ', no events'],
+  [FECHA_EN + ', (.{2,60}?)\\. ' + P + '(?:, con nota (\\S+?))?(?: y (\\S+) puntos)?\\.', (m) => m[1] + ', ' + m[2] + '. ' + PUESTOS[m[3]] + (m[4] ? ', with a rating of ' + numeroIngles(m[4]) : '') + (m[5] ? ' and ' + numeroIngles(m[5]) + ' points' : '') + '.'],
+  [FECHA_EN + ', ' + X, (m) => m[1] + ', ' + m[2]],
+  ['Los (lunes|martes|miércoles|jueves|viernes|sábados|domingos) suele haber a las? (\\d+(?::\\d\\d)?) ([AP]M)\\.', (m) => 'On ' + (DIAS[m[1]] || DIAS[m[1].slice(0, -1)]) + 's there’s usually one at ' + m[2] + ' ' + m[3] + '.'],
+  [X + ' ya tiene su tarjeta de (Temporada|Servidor|País|Competitivo)', (m, tr) => m[1] + ' now has a ' + tr(m[2]) + ' card'],
+  ['Compites en ' + X + ', ya te cruzaste con (\\d+)', (m) => 'You compete in ' + m[1] + ', and you’ve already faced ' + m[2]],
+  ['(.{3,90}?)\\. (?:Falta el resultado de una batalla|Faltan los resultados de (\\d+) batallas), así que puede cambiar\\.', (m) => cola(detras(m[1])) + '. ' + (m[2] ? m[2] + ' battles’ results are' : 'One battle’s result is') + ' missing, so this can change.'],
+  ['((?:Dos|Tres|Cuatro|Cinco|Seis) vienen detrás con \\S+|' + X + ' viene tercero con \\S+)\\.', (m) => detras(m[1]) + '.'],
+  ['Tu presa es ' + X, (m) => 'Your target is ' + m[1]],
+  ['Ya cazaste a ' + X, (m) => 'You already took down ' + m[1]],
+  [X + ' te está cazando', (m) => m[1] + ' is hunting you'],
+  ['En ' + X + ' también hay (\\d+) plazas? donde puedes ir a rapear\\.', (m) => 'There ' + (m[2] === '1' ? 'is' : 'are') + ' also ' + m[2] + (m[2] === '1' ? ' plaza' : ' plazas') + ' in ' + m[1] + ' where you can go rap.'],
+  // los MES AWARDS: el mes va escrito en la frase
+  ['Vota a los mejores de ' + ME, (m) => 'Vote for the best of ' + MESES[m[1]]],
+  ['Ya salieron los nominados de ' + ME, (m) => 'The ' + MESES[m[1]] + ' nominees are out'],
+  ['Los nominados de ' + ME, (m) => 'The ' + MESES[m[1]] + ' nominees'],
+  ['Votar los de ' + ME, (m) => 'Vote for ' + MESES[m[1]]],
   // 🛍️ las piezas de la Tienda: su nombre sale del diccionario (31/12/2026)
   [X + ' ya es tuya', (m, tr) => tr(m[1]) + ' is yours now'],
   [X + ', es tuya', (m, tr) => tr(m[1]) + ', yours'],

@@ -43,7 +43,8 @@ export function datosV10(liga, k, f, p, e) {
   const E = e || {};
   const evs = ((p && p.ev) || []).map(([n, puesto, pts]) => {
     const x = E[n] || E[String(n)] || [];
-    return { n, pu: puesto, pts: pts || 0, nom: limpio(x[0] || 'Evento ' + n), sv: x[1] || '', t: diaEv(x), gente: x[3] || 0 };
+    // `no`: no suma para la Temporada (el sexto campo de /api/perfiles). Se ve en su lista, pero no es un título ni un podio de la tabla
+    return { n, pu: puesto, pts: pts || 0, nom: limpio(x[0] || 'Evento ' + n), sv: x[1] || '', t: diaEv(x), gente: x[3] || 0, no: x[5] === 1 };
   });
   const enT = evs.filter((x) => x.t).sort((a, b) => a.t - b.t);
   const du = (p && p.du) || [];
@@ -60,9 +61,13 @@ export function datosV10(liga, k, f, p, e) {
     if (ev && ev[2]) x.ult = Math.max(x.ult, diaEv(ev));
   });
   const rivs = [...riv.values()].sort((a, b) => (b.g + b.p) - (a.g + a.p) || b.ult - a.ult);
-  const g = du.filter((d) => d[2]).length;
-  const mejor = enT.slice().sort((a, b) => pu(b.pu)[2] - pu(a.pu)[2] || b.pts - a.pts || b.gente - a.gente)[0] || null;
-  const cuenta = (x) => evs.filter((y) => y.pu === x).length;
+  // 🔢 EL RÉCORD Y LOS TÍTULOS, LOS DE LA TABLA (02/01/2027): contados acá, el mismo perfil decía 14 títulos arriba y 16 abajo. La tabla no cuenta
+  // los eventos que no suman, ni los duelos de los servidores que sólo suman a la Temporada. Sin fila en la tabla, lo que se puede contar
+  const of = f && Array.isArray(f.du) && f.du[1] > 0 ? f.du : null;
+  const g = of ? of[0] : du.filter((d) => d[2]).length;
+  const perd = of ? of[1] - of[0] : du.length - g;
+  const mejor = enT.slice().sort((a, b) => a.no - b.no || pu(b.pu)[2] - pu(a.pu)[2] || b.pts - a.pts || b.gente - a.gente)[0] || null;
+  const cuenta = (x, c) => (f && f.pos && typeof f[c] === 'number' ? f[c] : evs.filter((y) => y.pu === x && !y.no).length);
   // el de al lado en la tabla: el de adelante, o —si es el #1— el que lo persigue
   const filas = Object.values(liga.T || {}).filter((x) => x && x.pos);
   const pos = Number(f && f.pos) || 0;
@@ -78,7 +83,7 @@ export function datosV10(liga, k, f, p, e) {
     if (!mejorVic || Number(q.pos) < Number(mejorVic.f.pos)) mejorVic = { f: q, n };
   });
   if (mejorVic) { const x = E[mejorVic.n] || E[String(mejorVic.n)] || []; mejorVic.ev = limpio(x[0] || ''); mejorVic.sv = x[1] || ''; }
-  return { evs, enT, du, porEv, rivs, g, perd: du.length - g, mejor, oro: cuenta('Campeón'), seg: cuenta('Subcampeón'), ter: cuenta('Tercero'), cercano, mejorVic };
+  return { evs, enT, du, porEv, rivs, g, perd, mejor, oro: cuenta('Campeón', 'oro'), seg: cuenta('Subcampeón', 'seg'), ter: cuenta('Tercero', 'ter'), cercano, mejorVic };
 }
 
 // 💎 SU ELO Y SU PIEDRA (la tabla de divisiones del lobby, como la lee divisiones.jsx: `[nombre, ELO, batallas, …]`)

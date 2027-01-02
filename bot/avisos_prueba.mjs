@@ -5946,7 +5946,7 @@ const ok = (cond, que, det) => {
       const AQUI = { 'lg:opc': 'qué partes ya contó este navegador qué opciones tienen (medir.js)', 'lg:dc': 'quién eres: la sesión', 'lg:yo': 'quién eres', 'lg:nueva': 'qué página', 'lg:borrador': 'lo que ibas escribiendo', 'lg:hv-subido': 'cañería de las historias',
         'lg:historias2': 'las historias vistas tienen su propia ruta (`/api/avisos/historias`)', 'lg:de': 'de dónde llegó: medir', 'lg:secc': 'medir', 'lg:visita': 'medir', 'lg:visita_sem': 'medir',
         'lg:ses-no': 'con la sesión cerrada no hay cuenta donde guardarlo', 'lg:ex-enc': 'lo que ibas contestando', 'lg:busco-t': 'una búsqueda abierta en este aparato', 'lg:ligavotos': 'el voto lo guarda el servidor',
-        'lg:plazas-gps': 'dónde está este aparato: nunca sale de acá', 'lg:mapas': 'qué aplicación de mapas tiene este teléfono', 'lg:oir-ibas': 'por dónde ibas oyendo', 'lg:db-errores': 'Dashboard',
+        'lg:plazas-gps': 'dónde está este aparato: nunca sale de acá', 'lg:ap-nivel': 'con cuánto detalle se dibujan las aperturas de los Drops en este aparato', 'lg:mapas': 'qué aplicación de mapas tiene este teléfono', 'lg:oir-ibas': 'por dónde ibas oyendo', 'lg:db-errores': 'Dashboard',
         'lg:tuto-s': 'medir', 'lg:pend-liga': 'el voto que ibas a dar antes de entrar', 'lg:pend-video': 'el voto que ibas a dar antes de entrar', 'lg:crew-enlace': 'el enlace de invitación que abrió este aparato: casi siempre, antes de tener cuenta', 'lg:ui-base': 'la de sync_cuenta.js' };
       const fsx = await import('node:fs'), dirx = new URL('../web/src/nueva/', import.meta.url), sinDecir = {};
       for (const f of fsx.readdirSync(dirx, { recursive: true })) {

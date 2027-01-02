@@ -869,7 +869,8 @@ def script():
   // detrás de su popstate, con la misma ruta, no avisa
   var porPop = null;
   function avisar() { window.dispatchEvent(new Event('lg:dir')); }
-  window.addEventListener('popstate', function () { limpiar(); porPop = rutaLG(); avisar(); });
+  // `__lgMudo`: una ventana se cerró sola y sacó su paso del historial (web/src/nueva/atras.js). La página es la misma: no se avisa
+  window.addEventListener('popstate', function () { if (window.__lgMudo) { window.__lgMudo = 0; return; } limpiar(); porPop = rutaLG(); avisar(); });
   window.addEventListener('hashchange', function () {
     limpiar();
     var r = rutaLG(), p = porPop;

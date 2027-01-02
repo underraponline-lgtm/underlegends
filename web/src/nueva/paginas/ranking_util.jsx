@@ -21,6 +21,8 @@ export function req(L, id) {
 }
 
 export const pl = (n, uno, varios) => num(n) + ' ' + (Number(n) === 1 ? uno : varios || uno + 's');
+/** «Te falta 1 título», «Te faltan 3 títulos» */
+export const tf = (n) => (Number(n) === 1 ? 'Te falta ' : 'Te faltan ');
 export const mil = (n) => (n < 1000 ? num(n) : num(Math.round(n / 1000)) + ' mil');
 export const nombrePais = (cc) => PAIS[cc] || String(cc || '').toUpperCase();
 export const semDe = (sem, k) => { const g = sem && sem.g && sem.g[k]; return g && g.length ? g[g.length - 1] || 0 : 0; };

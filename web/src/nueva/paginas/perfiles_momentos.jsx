@@ -103,8 +103,8 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
       }]);
     }
     // títulos y finales
-    const T = D.evs.filter((e) => e.pu === 'Campeón').sort((a, b) => b.t - a.t);
-    const F = D.evs.filter((e) => e.pu === 'Subcampeón').sort((a, b) => b.t - a.t);
+    const T = D.evs.filter((e) => e.pu === 'Campeón' && !e.no).sort((a, b) => b.t - a.t);
+    const F = D.evs.filter((e) => e.pu === 'Subcampeón' && !e.no).sort((a, b) => b.t - a.t);
     if (T.length) mas('Títulos', tj(), '#ffd84d', T.length, T.map((e) => ({ f: escenaDe(e.sv) || fondo, i: tj(), h: nomEvento(liga, e), x: 'Campeón. ' + lar(e) })));
     if (F.length) {
       mas('Finales', tj('competitivo'), '#d6dade', F.length,

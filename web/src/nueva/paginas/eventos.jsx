@@ -23,6 +23,8 @@ import { VentanaLlave } from './eventos_llave.jsx';
 import { Horas } from './eventos_horas.jsx';
 import { useAncha } from './comunidad_util.jsx';
 import { ParaTiEventos } from './lobby_eventos.jsx';
+import { medallero } from './ranking_util.jsx';
+import { useAtras } from '../atras.js';
 
 const Flecha = ({ izq }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={izq ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} /></svg>;
 const cuposDe = (c) => (c.px ? parseInt((/\d+/.exec(String(c.px.cupos || '')) || [''])[0], 10) || 0 : 0);
@@ -439,14 +441,14 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
 }
 
 /** 3. Los últimos campeones */
-function Campeones({ liga, abrirLlave, ir, P }) {
+function Campeones({ liga, abrirLlave, ir }) {
   const A = useAplausos();
   const ro = useRef(null);
   const [fin, setFin] = useState([true, false]);
   const ls = useMemo(() => liga.llavesPorFecha().filter((x) => liga.campeon(x).length).slice(0, 9), [liga]);
   const pubs = useMemo(() => pubsDe(liga), [liga]);
-  // quiénes ganaron más eventos en la temporada
-  const mas = useMemo(() => Object.entries((P && P.p) || {}).map(([k, v]) => [k, (v.ev || []).filter((r) => r[1] === 'Campeón').length]).filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3), [P]);
+  // quiénes ganaron más eventos en la temporada: los mismos tres, y en el mismo orden, que Podios y el Salón
+  const mas = useMemo(() => (liga.d.tabla || []).filter((f) => (f.oro || 0) > 1).sort(medallero).slice(0, 3).map((f) => [f.k, f.oro]), [liga]);
   const hoyK = liga.diaClave(liga.ahora);
   const mide = () => { const r = ro.current; if (r) setFin([r.scrollLeft < 8, r.scrollLeft + r.clientWidth > r.scrollWidth - 8]); };
   useEffect(() => { mide(); }, [ls.length]);
@@ -838,25 +840,10 @@ export default function Eventos({ liga, ruta, ir }) {
   // `#/eventos/resultados` (el menú de arriba) baja a los últimos campeones; `#/eventos/avisos` (y el viejo `#/avisos`), a los avisos
   useBajarA('eventos', PARTES);
 
-  // la ventana de la llave: «atrás» la cierra
-  const abrirLlave = (n) => {
-    if (n == null) return;
-    if (llave == null) { try { history.pushState({ ulLlave: 1 }, ''); } catch (e) { /* sin historial */ } }
-    setLlave(String(n));
-  };
-  useEffect(() => {
-    const f = () => setLlave(null);
-    W.addEventListener('popstate', f);
-    return () => W.removeEventListener('popstate', f);
-  }, []);
-  const abierta = useRef(null);
-  abierta.current = llave;
-  const cerrarLlave = () => {
-    if (abierta.current == null) return;
-    abierta.current = null;
-    setLlave(null);
-    if (history.state && history.state.ulLlave) { try { history.back(); } catch (e) { /* queda */ } }
-  };
+  // la ventana de la llave: «atrás» la cierra (atras.js)
+  const abrirLlave = (n) => { if (n != null) setLlave(String(n)); };
+  const cerrarLlave = () => setLlave(null);
+  useAtras(llave != null, cerrarLlave);
 
   return (
     <main id="evm" ref={raiz}>
@@ -866,7 +853,7 @@ export default function Eventos({ liga, ruta, ir }) {
       <Calendario liga={liga} cal={cal} est={est} grab={grab} mios={mios} J={J} diaRuta={diaRuta} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave}
         alDeHoy={() => bajarA('arriba')} bajarA={bajarA} />
       <PorPartes primero={partes[0] === 'resultados' ? 9 : 0}>
-      <Campeones liga={liga} abrirLlave={abrirLlave} ir={ir} P={P} />
+      <Campeones liga={liga} abrirLlave={abrirLlave} ir={ir} />
       <Grabaciones liga={liga} lista={lista} abrirLlave={abrirLlave} ir={ir} />
       {dc || liga.yo ? <AsiTeFue liga={liga} P={P} hayHoy={hoy.some((c) => est(c) === 'vivo' || est(c) === 'prox')} abrirLlave={abrirLlave} bajarA={bajarA} ir={ir} /> : null}
       <Cuando liga={liga} J={J} cal={cal} />
@@ -881,11 +868,7 @@ export default function Eventos({ liga, ruta, ir }) {
       </section>
       </PorPartes>
       {llave == null ? <BarraSonando alTitulo={abrirLlave} /> : null}
-      <VentanaLlave liga={liga} n={llave} alCerrar={cerrarLlave} abrir={(n) => setLlave(String(n))} ir={ir} aSuSitio={(r) => {
-        // la doble eliminación tiene su página: se deshace la entrada de esta ventana y se va para allá
-        abierta.current = null; setLlave(null);
-        if (history.state && history.state.ulLlave) { W.addEventListener('popstate', () => setTimeout(() => ir(r), 0), { once: true }); history.back(); } else ir(r);
-      }} />
+      <VentanaLlave liga={liga} n={llave} alCerrar={cerrarLlave} abrir={(n) => setLlave(String(n))} ir={ir} aSuSitio={(r) => { setLlave(null); ir(r); }} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
       <QuienesVan liga={liga} c={quienes} alCerrar={() => setQuienes(null)} />
     </main>

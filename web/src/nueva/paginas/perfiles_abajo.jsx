@@ -436,13 +436,13 @@ function Eventos({ liga, k, D, esYo, ir }) {
                     <u className="pf-zth">{es ? <img alt="" src={es} loading="lazy" /> : <i />}
                       {e.pu === 'Campeón' && liga.cartaUrl(k, 'temporada') ? <Tj liga={liga} k={k} carta="temporada" /> : <img className="pf-zts0 pf-zlo9" alt="" src={liga.logo(e.sv)} loading="lazy" />}</u>
                     {renglon(e)}
-                    <i>{e.pts ? '+' + num(e.pts) : ''}</i>
+                    <i>{e.pts ? '+' + num(e.pts) : e.no ? 'No suma' : ''}</i>
                   </button>
                 </li>
               );
             })}
             {evs.length > 1 ? <Medida al={(h) => { if (lista.current) lista.current.style.setProperty('--li', h + 'px'); }} style={{ '--li': '86px' }} otras={largos.map((e) => (
-              <li key={e.n}><button type="button"><b className="pf-gr">{e.pu}</b><u className="pf-zth"><i /></u>{renglon(e)}<i>{e.pts ? '+' + num(e.pts) : ''}</i></button></li>))} /> : null}
+              <li key={e.n}><button type="button"><b className="pf-gr">{e.pu}</b><u className="pf-zth"><i /></u>{renglon(e)}<i>{e.pts ? '+' + num(e.pts) : e.no ? 'No suma' : ''}</i></button></li>))} /> : null}
             {!L.length ? <li className="pf-zna"><b>No hay ninguno{bus ? ' con «' + bus.trim() + '»' : ''}.</b> Prueba con un rival, un servidor o un mes.</li> : null}
           </ul>
           <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)} aria-label="Los más nuevos">Más nuevos</button>
@@ -737,7 +737,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0, 
   }, [liga, p]);
   const T = [];
   if (pubs.length) T.push(['pub', 'Publicaciones', pubs.length]);
-  if (D.evs.length) T.push(['eve', 'Eventos', D.evs.length]);
+  if (D.evs.length) T.push(['eve', 'Eventos', D.evs.filter((e) => !e.no).length || D.evs.length]);
   if (vs.length) T.push(['vid', 'Videos', vs.length]);
   if (ins.length) T.push(['ins', 'Insignias', ins.length]);
   T.push(['com', 'Comentarios', N.c.length]);

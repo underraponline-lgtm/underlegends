@@ -126,7 +126,15 @@ export function mostrarDrops(host, cola0, op = {}) {
   usarCss('n-aperturas', css + cssMas);
   const D = armarDlg(), q = (s) => D.querySelector(s), R2 = W.D && W.D.r2 ? W.D.r2 + '/web/' : '';
   if (D.open) return { cerrar: () => D.close() };
-  (raiz.host ? raiz : document.body).appendChild(D);
+  const padre = raiz.host ? raiz : document.body;
+  padre.appendChild(D);
+  //: 🧊 mientras dura, la página de atrás no se pinta ni se anima: en un teléfono lento le quitaba cuadros a la historia, y no se ve.
+  //: ⚠️ Vuelve ANTES de cerrar, no después: si sigue escondida, el navegador no puede devolver el foco a donde estaba
+  let tapado = null;
+  const tapa = () => { if (tapado) return; tapado = [...padre.children].filter((e) => e !== D && e.style && !/^(STYLE|LINK|SCRIPT|TEMPLATE)$/.test(e.tagName)).map((e) => [e, e.style.visibility]); tapado.forEach(([e]) => { e.style.visibility = 'hidden'; }); };
+  const destapa = () => { if (!tapado) return; tapado.forEach(([e, v]) => { e.style.visibility = v; }); tapado = null; };
+  D.close = (...a) => { destapa(); HTMLDialogElement.prototype.close.apply(D, a); };
+  D.addEventListener('cancel', destapa);               // Esc, o «atrás» en Android
   const cola = lista.slice(), abiertos = [];
   traeArte();
   let total = 0, ido = false, mio = 0;
@@ -239,6 +247,7 @@ export function mostrarDrops(host, cola0, op = {}) {
   function fin() {
     if (ido) return;
     ido = true;
+    destapa(); D.removeEventListener('cancel', destapa);
     quitaHoy(); q('.ap-q').hidden = true; D.classList.remove('elige', 'baja'); delete D.dataset.suena;
     D.removeEventListener('close', sinArmar);
     D.remove();
@@ -262,11 +271,11 @@ export function mostrarDrops(host, cola0, op = {}) {
   q('.ap-l').hidden = true;
   q('.ap-t').innerHTML = '';
   D.querySelectorAll('.ap-g button').forEach((b) => { b.hidden = true; });
-  D.showModal(); D.focus({ preventScroll: true });
+  D.showModal(); D.focus({ preventScroll: true }); tapa();
   document.documentElement.style.overflow = 'hidden';
   // el 3D se arma ANTES de abrir nada en el servidor: un teléfono sin memoria puede negarlo aunque un rato antes lo diera
   const listo = cargar().then(() => { M.Ab.suena(!apagado); M.SON.listo(); return M.Ab.base(); });
-  const cae = () => { if (!ido) { ido = true; D.removeEventListener('close', sinArmar); D.close(); document.documentElement.style.overflow = ''; D.classList.remove('baja', 'elige'); delete D.dataset.suena; D.remove(); puede = false; viejo(); } };
+  const cae = () => { if (!ido) { ido = true; D.removeEventListener('close', sinArmar); D.removeEventListener('cancel', destapa); D.close(); document.documentElement.style.overflow = ''; D.classList.remove('baja', 'elige'); delete D.dataset.suena; D.remove(); puede = false; viejo(); } };
   const sale = (que) => { q('.ap-q').hidden = true; D.classList.remove('elige'); q('.ap-t').innerHTML = '<p class="ap-h gr">Ya viene</p>'; listo.then(() => { if (!ido) que(); }, cae); };
   if (op.todos && cola.length > 1) sale(abreTodos);
   else if (lista.length > MUCHOS && !op.elegido) {

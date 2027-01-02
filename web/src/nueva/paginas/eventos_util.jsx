@@ -30,7 +30,13 @@ export function useBajarA(pagina, mapa, alIr) {
   useEffect(() => {
     let r = null;
     const suelta = () => { clearInterval(r); r = null; TOCA.forEach((e) => W.removeEventListener(e, suelta)); };
+    // el lugar del historial (`lgS`, altura.js): si es el mismo, «atrás» sólo cerró una ventana y la página no se mueve
+    let lugar = null;
     const va = () => {
+      let l = '';
+      try { l = (history.state && history.state.lgS) || ''; } catch (e) { /* sin historial */ }
+      if (l && l === lugar) return;
+      lugar = l;
       suelta();
       const p = String(W.rutaLG ? W.rutaLG() : location.hash).replace(/^#?\/?/, '').split('?')[0].split('/');
       const id = p[0] === pagina ? ref.current.mapa[p[1]] : '';

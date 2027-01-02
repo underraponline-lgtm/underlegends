@@ -4,6 +4,7 @@
 // con las que de verdad existen) y el primer script de la página (`web/montar.py`), que decide con ella si esta visita abre
 // la página nueva o la de hoy. Una ruta que no está ahí abre la página de hoy, entera.
 // ⚠️ Una página se registra sola al existir su archivo `paginas/<nombre>.jsx`: sin archivo, su ruta sigue siendo de hoy.
+import { enVentana } from './atras.js';
 import { perezosa } from './perezosa.js';
 import TABLA from './rutas.json';
 
@@ -86,5 +87,9 @@ export function leerRuta(hash) {
 /** Ir a una página: `ir('eventos')`, `ir('r/abyssus')`, `ir('')` (el Lobby). La dirección cambia como hoy, sin recargar */
 export function ir(destino) {
   const r = String(destino || '').replace(/^#?\/?/, '');
+  // desde una ventana abierta, la página nueva toma SU lugar en el historial: «atrás» vuelve a la de antes, no a un paso vacío (atras.js)
+  if (enVentana() && window.urlLG) {
+    try { history.replaceState(null, '', window.urlLG('#/' + r)); window.dispatchEvent(new Event('lg:dir')); return; } catch (e) { /* como siempre */ }
+  }
   location.hash = '#/' + r;
 }

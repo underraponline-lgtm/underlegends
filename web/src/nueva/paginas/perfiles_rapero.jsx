@@ -604,8 +604,8 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
   if (poco && f.oro) N.push([f.oro, f.oro === 1 ? 'título' : 'títulos']);
   if (tot) N.push([Math.round((100 * D.g) / tot) + ' %', 'duelos ganados']);
   if (f.caz || f.czd) N.push([(f.caz || 0) + ' a ' + (f.czd || 0), tuSu(esYo, 'cazaste, te cazaron', 'cazó, lo cazaron')]);
-  const T = D.evs.filter((x) => x.pu === 'Campeón').sort((a, b) => b.gente - a.gente);
-  const S = D.evs.filter((x) => x.pu === 'Subcampeón').sort((a, b) => b.gente - a.gente);
+  const T = D.evs.filter((x) => x.pu === 'Campeón' && !x.no).sort((a, b) => b.gente - a.gente);
+  const S = D.evs.filter((x) => x.pu === 'Subcampeón' && !x.no).sort((a, b) => b.gente - a.gente);
   if (!N.length && n0 == null && !cs.length && !T.length && !S.length) return null;
   return (
     <section className={cl('pf-zst', poco && 'pf-zs1')} aria-label="En números"><div className="pf-an">
@@ -666,7 +666,7 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
   const rd = (p && p.rd) || null;
   const rk = (p && p.rk) || {};
   const ult = D.enT.slice(-5).reverse();
-  const noches = useMemo(() => D.enT.slice().sort((a, b) => pu(b.pu)[2] - pu(a.pu)[2] || b.pts - a.pts || b.gente - a.gente).slice(0, 3), [D]);
+  const noches = useMemo(() => D.enT.slice().sort((a, b) => a.no - b.no || pu(b.pu)[2] - pu(a.pu)[2] || b.pts - a.pts || b.gente - a.gente).slice(0, 3), [D]);
   const dm = (f.c || []).includes('competitivo') && p && Array.isArray(p.dm) && p.dm.some((x) => x) ? p.dm : null;
   const pr = (P && P.dmp) || [];
   if (!D.evs.length && !tot) return null;
@@ -681,7 +681,7 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
               <h3>{e.pu}{e.gente ? ' entre ' + e.gente : ''}</h3>
               {e.pu === 'Campeón' && e.gente && !D.evs.some((o) => o !== e && o.pu === 'Campeón' && o.gente > e.gente) ? <p>La llave más grande que {tuSu(esYo, 'has', 'ha')} ganado.</p> : null}
               {y.gano.length ? <ul>{y.gano.slice(0, 5).map((n, i) => <li key={i}>{hueco ? <i /> : <CaraN liga={liga} n={n} />}<b>{sinB(n)}</b></li>)}</ul> : null}
-              <p className="pf-zn4"><b className="pf-gr">+{num(e.pts)}</b><span>{nomEvento(liga, e)}, {fechaL(e.t)}<br />{e.gente ? e.gente + ' raperos. ' : ''}{y.gano.length ? plural(y.gano.length, 'duelo ganado', 'duelos ganados') : ''}</span></p>
+              <p className="pf-zn4">{e.pts ? <b className="pf-gr">+{num(e.pts)}</b> : null}<span>{nomEvento(liga, e)}, {fechaL(e.t)}<br />{e.gente ? e.gente + ' raperos. ' : ''}{y.gano.length ? plural(y.gano.length, 'duelo ganado', 'duelos ganados') : ''}</span></p>
               <button type="button" className="pf-lk" onClick={() => ir('llave/' + e.n)}>Ver el camino</button>
             </div>); };
   return (
@@ -696,7 +696,7 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
           </>
         ) : <p>El récord arranca en {tuSu(esYo, 'tu', 'su')} primer uno contra uno.</p>}
         <dl className="pf-z83">
-          <div><dd>{D.oro || f.oro || 0}</dd><dt>títulos</dt></div>
+          <div><dd>{D.oro || 0}</dd><dt>{D.oro === 1 ? 'título' : 'títulos'}</dt></div>
           <div><dd>{D.seg}</dd><dt>finales perdidas</dt></div>
           <div><dd>{D.ter}</dd><dt>{D.ter === 1 ? 'tercer lugar' : 'terceros'}</dt></div>
         </dl>

@@ -98,7 +98,7 @@ function EstaSemana({ liga, sv, s, D, ir }) {
       {e ? (
         <><p><b>{nomEv(e.nombre)}</b>. {vivo ? 'Empezó ' + liga.dia(liga.cuandoDe(e)) : e.sin_hora ? 'Anunciado ' + liga.cuando(e.cuando) : cap(liga.dia(liga.cuandoDe(e)))}{e.modalidad ? ', ' + limpio(e.modalidad) : ''}{e.cupos ? ', cupos ' + e.cupos : ''}.</p>
           {d ? <div className="px-ac"><Boton chico className="n" href={d.url}>{/Discord/.test(d.txt) ? 'Ver el anuncio' : d.txt}</Boton></div> : null}</>
-      ) : <p>{s.ev ? 'Todavía no lo anuncian.' + franja(D) : 'Todavía no anuncian el primero.'} Toca Avísame y te suena la campana.</p>}
+      ) : <p>{s.ev || (D && D.evs.length) || (liga.d.calendario || []).some((c) => c.sv === sv) ? 'Todavía no lo anuncian.' + franja(D) : 'Todavía no anuncian el primero.'} Toca Avísame y te suena la campana.</p>}
     </div>
   );
 }

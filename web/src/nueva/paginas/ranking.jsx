@@ -29,7 +29,7 @@ import QueDice from './ranking_tarjeta.jsx';
 import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
-import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
+import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe, tf } from './ranking_util.jsx';
 import { vuelve } from '../../../../bot/pretemporada.js';
 import { useAlVolver } from '../altura.js';
 import { useAltoDe } from '../alto.jsx';
@@ -184,7 +184,7 @@ const R = {
     h: ['Puntos por cada evento, según tu puesto y cuánta gente fue', 'Tus podios y cuánto ganas', 'Lo que cobras en Se busca'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(f.ev || 0))], ['Esta semana', (f, c) => <Barras g={c.sem && c.sem.g && c.sem.g[f.k]} />]],
     corte: (c) => [16, 'Hasta aquí entran a la Clausura', 'ligas/clausura', 'los 16 primeros' + (c.fin ? ' al ' + c.fin : ''), 'Dentro de la Clausura', 'entrar a la Clausura'],
-    g: (a, b) => ((b.pts || 0) > (a.pts || 0) ? 'Te faltan ' + num(b.pts - a.pts) + ' puntos' : 'Van empatados en puntos'),
+    g: (a, b) => ((b.pts || 0) > (a.pts || 0) ? tf(b.pts - a.pts) + pl(b.pts - a.pts, 'punto') : 'Van empatados en puntos'),
     s2: (a, b, c) => {
       const porEv = (a.pts || 0) / Math.max(1, a.ev || 0);
       const n = porEv ? Math.max(1, Math.ceil(((b.pts || 0) - (a.pts || 0)) / porEv)) : 0;
@@ -202,7 +202,7 @@ const R = {
     h: ['Cuántos puntos sacas por evento', 'Qué tan seguido llegas a semis y cuántos ganas', 'Si te va bien en varios servidores, no en uno solo'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(evcDe(f)))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
     corte: () => [16, 'Hasta aquí entran al evento de enero', 'ligas/competitivo', 'los 16 primeros', 'Dentro del evento de enero', 'entrar al evento de enero'],
-    g: (a, b) => 'Te faltan ' + coma(Math.max(0.1, (b.sc || 0) - (a.sc || 0))) + ' de Score',
+    g: (a, b) => { const d = coma(Math.max(0.1, (b.sc || 0) - (a.sc || 0))); return (d === '1,0' ? 'Te falta ' : 'Te faltan ') + d + ' de Score'; },
     s2: () => ['Llega a semis más seguido: caer antes te baja', 'Gana eventos: es lo que más separa a los de arriba', 'Suma en más de un servidor'],
     nu: (c) => [pl(c.pide, 'evento'), 'Entras cuando llegas a ' + pl(c.pide, 'evento') + ' de la temporada'],
     vacio: (c) => 'El Competitivo pide ' + pl(c.pide, 'evento') + ' en la temporada, y todavía no llegó nadie.',
@@ -227,7 +227,7 @@ const R = {
       (c.liga.d.div.n || []).length ? 'Hay ' + (['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'][c.liga.d.div.n.length] || c.liga.d.div.n.length) + (c.liga.d.div.n.length === 1 ? ' división' : ' divisiones') + ', de ' + c.liga.d.div.n[c.liga.d.div.n.length - 1] + ' a ' + c.liga.d.div.n[0] : ''].filter(Boolean),
     w: [['División', (f, c) => <span className="dv" style={{ '--r': (c.liga.d.div.c || [])[f.dv] }}>{(c.liga.d.div.n || [])[f.dv] || ''}</span>],
       ['Batallas', (f) => celda(num(f.bt))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
-    g: (a, b) => 'Te faltan ' + pl(Math.max(1, b.elo - a.elo + 1), 'punto') + ' de ELO',
+    g: (a, b) => tf(Math.max(1, b.elo - a.elo + 1)) + pl(Math.max(1, b.elo - a.elo + 1), 'punto') + ' de ELO',
     s2: (a, b) => [b.elo - a.elo < 12 ? 'Con una victoria pasas a ' + b.nn : 'Dos o tres victorias seguidas te acercan', 'Busca a alguien con más ELO que tú: ganarle vale más', 'Perder contra alguien de menos ELO es lo que más baja'],
     nu: () => ['1 duelo', 'Con tu primer duelo empieza tu ELO'],
   },
@@ -301,7 +301,7 @@ const R = {
     e: (L, c) => 'Sólo cuenta lo que hiciste ahí. ' + L[0].nn + (c.liga.pre ? ' terminó primero.' : ' va primero.'),
     h: ['Cuenta sólo lo que hiciste en ese servidor', 'Es el número de tu tarjeta de Servidor'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(f.ev || 0))], ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'Sin puesto')]],
-    g: (a, b) => ((b.osv || 0) > (a.osv || 0) ? 'Te faltan ' + (b.osv - a.osv) + ' de OVR ahí' : 'Van empatados'),
+    g: (a, b) => ((b.osv || 0) > (a.osv || 0) ? tf(b.osv - a.osv) + (b.osv - a.osv) + ' de OVR ahí' : 'Van empatados'),
     s2: () => ['Compite más en este servidor: sólo eso cuenta aquí', 'Ganar ahí sube más que participar en otro lado'],
     nu: () => ['1 evento', 'Con un evento en un servidor entras a su tabla'],
   },
@@ -315,7 +315,7 @@ const R = {
     e: (L) => 'Batallas de dos, sin equipos. ' + L[0].nn + ' ganó ' + L[0].g + ' de ' + L[0].t + '.',
     h: ['Sólo uno contra uno: los triples y los equipos no cuentan', 'Va por ganados, porque ganar 1 de 1 no dice mucho'],
     w: [['Compitió', (f) => celda(num(f.t))], ['Gana', (f) => celda(f.t ? Math.round((100 * f.g) / f.t) + '%' : '–')], ['Perdió', (f) => celda(num(f.t - f.g))]],
-    g: (a, b) => (b.g > a.g ? 'Te faltan ' + pl(b.g - a.g, 'duelo ganado', 'duelos ganados') : 'Van empatados'),
+    g: (a, b) => (b.g > a.g ? tf(b.g - a.g) + pl(b.g - a.g, 'duelo ganado', 'duelos ganados') : 'Van empatados'),
     s2: () => ['Entra a eventos uno contra uno', 'Cada ronda que pasas es un duelo ganado'],
     nu: () => ['1 duelo', 'Con tu primer duelo ganado entras'],
   },
@@ -326,8 +326,8 @@ const R = {
     e: (L) => 'Como un medallero: primero mandan los títulos. ' + L[0].nn + ' ya tiene ' + (L[0].oro || 0) + '.',
     h: ['Primero los títulos, después los segundos y los terceros'],
     w: [['Segundo', (f) => celda(num(f.seg || 0))], ['Tercero', (f) => celda(num(f.ter || 0))], ['Semis', (f) => celda(num(f.sem || 0))]],
-    g: (a, b) => ((b.oro || 0) > (a.oro || 0) ? 'Te faltan ' + pl(b.oro - (a.oro || 0), 'título')
-      : (b.seg || 0) > (a.seg || 0) ? 'Te faltan ' + pl(b.seg - (a.seg || 0), 'segundo puesto', 'segundos puestos') : 'Van casi iguales'),
+    g: (a, b) => ((b.oro || 0) > (a.oro || 0) ? tf(b.oro - (a.oro || 0)) + pl(b.oro - (a.oro || 0), 'título')
+      : (b.seg || 0) > (a.seg || 0) ? tf(b.seg - (a.seg || 0)) + pl(b.seg - (a.seg || 0), 'segundo puesto', 'segundos puestos') : 'Van casi iguales'),
     s2: () => ['Un título pesa más que todos tus segundos puestos', 'Los eventos chicos también dan podio'],
     nu: () => ['1 podio', 'Tu primer podio te mete en la tabla'],
   },
@@ -341,7 +341,7 @@ const R = {
     e: (L, c) => (c.e.rq ? 'Eventos seguidos llegando a semis o más, sin caer todavía. ' + L[0].nn + ' lleva ' + rch(L[0], 0) + '.' : 'Eventos seguidos llegando a semis o más. ' + L[0].nn + ' encadenó ' + rch(L[0], 1) + '.'),
     h: (c) => ['En eventos chicos hay que llegar a la final; en los más grandes alcanza con cuartos', c.e.rq ? 'Caer antes la vuelve a cero' : 'Caer antes la corta y empieza otra'],
     w: (c) => [c.e.rq ? ['La más larga', (f) => celda(rch(f, 1))] : ['Ahora', (f) => celda(rch(f, 0) || 'Cortada')], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')], ['Eventos', (f) => celda(num(f.ev || 0))]],
-    g: (a, b, c) => { const i = c.e.rq ? 0 : 1; return rch(b, i) > rch(a, i) ? 'Te faltan ' + pl(rch(b, i) - rch(a, i), 'seguido') : 'Van empatados'; },
+    g: (a, b, c) => { const i = c.e.rq ? 0 : 1; return rch(b, i) > rch(a, i) ? tf(rch(b, i) - rch(a, i)) + pl(rch(b, i) - rch(a, i), 'seguido') : 'Van empatados'; },
     s2: (a) => [rch(a, 0) ? 'Ahora llevas ' + rch(a, 0) + '. Tu mejor fue de ' + rch(a, 1) : 'Ahora empiezas de cero. Tu mejor fue de ' + rch(a, 1), 'No hace falta ganar: basta con llegar arriba'],
     nu: () => ['2 eventos', 'Con dos buenos seguidos empieza tu racha'],
     vacio: (c) => (c.e.rq ? 'Ahora nadie lleva una racha.' : ''),
@@ -357,7 +357,7 @@ const R = {
     h: (c) => (c.e.aq ? ['Cada evento en el que compites suma uno', 'A igual cantidad, va primero quien tiene más puntos'] : ['Cada evento, cada batalla de liga y cada duelo suman uno']),
     w: (c) => (c.e.aq ? [['Puntos', (f) => celda(num(f.pts || 0))], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')]]
       : [['Eventos', (f) => celda(num(f.ev || 0))], ['De liga', (f) => celda(num(f.lg || 0))], ['Duelos', (f) => celda(num(duDe(f)[1] || 0))]]),
-    g: (a, b, c) => { const n = c.e.aq ? (b.ev || 0) - (a.ev || 0) : actDe(b) - actDe(a); return n > 0 ? 'Te faltan ' + n + ' para alcanzarlo' : 'Van empatados'; },
+    g: (a, b, c) => { const n = c.e.aq ? (b.ev || 0) - (a.ev || 0) : actDe(b) - actDe(a); return n > 0 ? tf(n) + n + ' para alcanzarlo' : 'Van empatados'; },
     s2: (a, b, c) => (c.e.aq ? ['Cada evento suma uno, ganes o pierdas', 'Vale igual en cualquier servidor'] : ['Un evento con dos duelos ya suma tres', 'Las ligas de la semana también cuentan']),
     nu: () => ['1 evento', 'Con aparecer una vez ya estás'],
   },
@@ -393,7 +393,7 @@ const R = {
     h: (c) => ['Sólo suman los eventos de ' + ((c.liga.svs[c.e.asv] || {}).nombre || siglaDe(c.e.asv)), (c.A && c.A.of ? 'Es su tabla del ' + diaMes(c.A.of) : 'Es su tabla oficial') + ' más lo que vino después', 'Las reglas las pone cada servidor'],
     w: [['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'No está')], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['Rango', (f, c) => <Rango c={c} f={f} />]],
     corte: (c) => (c.A && c.A.suben ? [c.A.suben, 'Hasta aquí suben a ' + c.A.n, c.A.dest ? 'ligas/' + c.A.dest : '', 'los ' + c.A.suben + ' primeros', 'Hoy subirías', 'subir'] : null),
-    g: (a, b) => 'Te faltan ' + num(Math.max(1, b.pa - a.pa)) + ' puntos',
+    g: (a, b) => tf(Math.max(1, b.pa - a.pa)) + pl(Math.max(1, b.pa - a.pa), 'punto'),
     s2: (a, b, c) => ['Sólo cuentan los eventos de ' + siglaDe(c.e.asv), 'Llegar más lejos en uno suma más que ir a varios'],
     nu: () => ['1 evento', 'Entras con tu primer evento ahí'],
   },
@@ -408,7 +408,7 @@ const R = {
     e: (L, c) => 'Lo que cobraron por ganarles a los de Se busca. ' + L[0].nn + (c.liga.pre ? ' terminó primero.' : ' va primero.'),
     h: ['Cada buscado tiene un precio', 'Le ganas en un evento y lo cobras', 'También suma a tu Temporada'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'Sin puesto')]],
-    g: (a, b) => (b.cz > a.cz ? 'Te faltan ' + num(b.cz - a.cz) + ' por cobrar' : 'Van empatados'),
+    g: (a, b) => (b.cz > a.cz ? tf(b.cz - a.cz) + num(b.cz - a.cz) + ' por cobrar' : 'Van empatados'),
     s2: () => ['Mira quién vale más en Se busca', 'Con cazar a uno solo ya los pasas a varios'],
     nu: () => ['1 presa', 'Gánale a un buscado y entras'],
     vacio: () => 'Todavía nadie cazó a un buscado.',
@@ -646,7 +646,7 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila, co
   const linea = mv ? (tuyo ? 'Subiste ' : 'Subió ') + mv + ' esta semana' : yo.p === 1 ? 'Nadie arriba' : yo.p <= 3 && r !== R.asc ? 'En el podio'
     : corte && yo.p <= corte[0] ? corte[4] : corte && !ya ? 'A ' + (yo.p - corte[0]) + ' de ' + corte[5] : 'de ' + num(R0.length);
   const persona = (t) => (tuyo ? t : t.replace(/^Te /, 'Le ').replace(/^A tu ritmo/, 'A su ritmo'));
-  const falta = arriba ? (ya ? r.g(yo, arriba, c).replace(' faltan ', ' faltaron ').replace(/^Van /, 'Quedaron ') : r.g(yo, arriba, c)) : '';
+  const falta = arriba ? (ya ? r.g(yo, arriba, c).replace(' faltan ', ' faltaron ').replace(' falta ', ' faltó ').replace(/^Van /, 'Quedaron ') : r.g(yo, arriba, c)) : '';
   return (
     <div className="kpe">
       <h2>{g0 === 'crew' ? 'Tu crew' : g0 === 'pais' ? 'Tu país' : tuyo ? 'Tu puesto' : yo.nn}</h2>
