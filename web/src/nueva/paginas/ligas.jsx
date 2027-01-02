@@ -12,7 +12,7 @@
 import { useEffect, useRef } from 'react';
 import { usarCss } from '../../css.js';
 import css from './ligas.css?inline';
-import { bajarA, escenaLg } from './ligas_util.jsx';
+import { Espera, bajarA, escenaLg } from './ligas_util.jsx';
 import { TagsCtx, useTags } from '../tags.js';
 import Lista from './ligas_lista.jsx';
 import { Clausura, Liga } from './ligas_una.jsx';
@@ -59,7 +59,7 @@ export default function Ligas({ liga, ruta }) {
   else if (R.v === 'awards') cuerpo = <Awards liga={liga} />;
   else if (R.cual) cuerpo = <Clausura liga={liga} cual={R.cual} />;
   // las ligas llegan aparte del lobby: mientras no están, se espera (no «Esa liga no está»)
-  else if (!listas) cuerpo = <section className="lg-no"><div className="an"><p className="lg-carga" role="status">Cargando</p></div></section>;
+  else if (!listas) cuerpo = <Espera que="las ligas" />;
   else if (R.id) cuerpo = <Liga liga={liga} id={R.id} key={R.id} />;
   else cuerpo = <Lista liga={liga} />;
   return (

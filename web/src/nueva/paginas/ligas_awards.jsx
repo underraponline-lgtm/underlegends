@@ -15,7 +15,7 @@ import { Bandera, Boton } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
 import { COFRES } from '../../drops.jsx';
 import { nombreSv } from './eventos_util.jsx';
-import { AvisameDe, Car, Faq, Lo, cap, diaSin, elDia, escenaLg, fondoH, pl, tituloVideo, useEnc } from './ligas_util.jsx';
+import { AvisameDe, Car, Espera, Faq, Lo, cap, diaSin, elDia, escenaLg, fondoH, pl, tituloVideo, useEnc } from './ligas_util.jsx';
 
 const LIGA = '__liga';
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.9) 0 26%,rgba(3,3,4,.1) 62%),linear-gradient(0deg,#030304 1%,transparent 40%)';
@@ -110,13 +110,6 @@ function Ganador({ liga, c, nombre, x, hueco }) {
 const PAGA_GALA = [['Rapero', 4, 'cuatro Drops de los buenos y 10.000 puntos'], ['Revelación y Batalla', 3, 'un Drop de los más altos y 5.000 puntos'],
   ['Las demás de personas', 2, 'tres Drops y 2.000 puntos'], ['Servidor, crew, país y liga', null, 'Su lugar en el Salón']];
 
-/** Mientras llega. Si a los 8 segundos no llegó, lo dice: «Cargando» para siempre no se distingue de una página rota */
-function Espera() {
-  const [no, setNo] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setNo(true), 8000); return () => clearTimeout(t); }, []);
-  return <section className="lg-no"><div className="an">{no ? <><h1 className="gr">No pude traer los premios</h1><p>Prueba de nuevo.</p><Boton onClick={() => location.reload()}>Reintentar</Boton></> : <p className="lg-carga" role="status">Cargando</p>}</div></section>;
-}
-
 export default function Awards({ liga }) {
   const S = useSalon();
   const enc = useEnc();
@@ -133,7 +126,7 @@ export default function Awards({ liga }) {
     if (W.DC && W.pedirMiServidor) W.pedirMiServidor();
     return () => W.removeEventListener('lg:cuentaest', f);
   }, []);
-  if (!S) return <Espera />;
+  if (!S) return <Espera que="los premios" />;
   const mios = [W.MISV && W.MISV.sv, liga.yo && liga.yo.sv].filter(Boolean);
   const ab = S.abierto && (svsDe(S, S.abierto).length || catsDe(S, S.abierto, LIGA).length) ? S.abierto : null;
   const viv = !ab && S.vivo ? S.vivo : null;
