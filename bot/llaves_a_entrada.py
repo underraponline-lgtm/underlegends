@@ -2266,7 +2266,7 @@ def equipos_de_lo_decidido(filas, textos, cuando, informe, **kw):
     return filas
 
 
-def lo_sumado_con_equipos(filas, desde, textos, cuando, informe, sv=None, vidas=False, **kw):
+def lo_sumado_con_equipos(filas, desde, textos, cuando, informe, sv=None, vidas=False, cuenta=None, **kw):
     """👥🔀 Si `filas` creció desde la fila `desde` (lo que sumó ✅ Decidir, o la final marcada en la llave): sus equipos
     (`equipos_de_lo_decidido()`) y, con `sv`, los nombres por servidor, por evento y por bandera, en ese orden.
 
@@ -2280,7 +2280,7 @@ def lo_sumado_con_equipos(filas, desde, textos, cuando, informe, sv=None, vidas=
     if not vidas:
         filas = equipos_de_lo_decidido(filas, textos, cuando, informe, **kw)
     if sv:
-        filas = por_bandera(otro_en_evento(otro_en_servidor(filas, sv)))
+        filas = por_bandera(otro_en_evento(otro_en_servidor(filas, sv, cuenta=cuenta)))
     return filas
 
 
@@ -2572,7 +2572,7 @@ def _decidida(ev, sv, fecha, ronda, lados):
     return None if not g or g == DEC.NADIE else next((x for x in lados if E.norm(x) == E.norm(g)), None)
 
 
-def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hist=None, conocidos=None):
+def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hist=None, conocidos=None, cuenta=None):
     """(filas para `Entrada`, dudas, sabidas) de UNA llave. `formato`: lo que dice su anuncio (`formato_de()`).
     `hist` y `conocidos` —opcionales, para el self-check— reemplazan a `datos/inscritos_hist.json` y a las
     inscripciones de `anuncios.json` (`inscriptos_de()`), así la prueba no depende de qué se cayó de la ventana.
@@ -2665,6 +2665,7 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
     # 🔤 Y LA GRAFÍA CORTA DE QUIEN SE ANOTÓ PARA ESTE EVENTO, cuando desaparece justo donde entra él (OJITOS y SOUL B,
     # #648): ver `quien_con_grafias()`. La llave de #veredictos ya viene resuelta y no pasa por acá. ⚠️ Sin los nombres
     # que Dlx decidió para ESTE evento (revisión del 20/11/2026): ésos los cambia `otro_en_evento()` después
+    _dec = {}
     if hallazgo.get('res') is None:
         try:
             import decidir as DEC
@@ -2678,11 +2679,20 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
     # «Pandillas» sólo en el anuncio, uno los separaba y el otro no. Y también la llave de #veredictos: viene resuelta,
     # pero `hallazgo_de_veredicto()` deja a esos dos con su bandera, y acá reciben su nombre de la Lista y su pregunta
     homs = homonimos_de_ronda(txt, sv, formato=formato)
+    # 🪪 LOS QUE SON DE OTRA PERSONA PORQUE LO DICE LA CUENTA QUE SE ANOTÓ A ESTE EVENTO (`de_la_cuenta()`; `main()` la saca de
+    # todo el grupo). Se cambian después, con los nombres por servidor (`otro_en_servidor()`): acá sólo se cuida que no pierdan
+    # la bandera al canonizarse —la #874 tiene la inscripción «agustin 🇨🇱» que escribió otro— y que dos con el mismo nombre no
+    # se crucen de ronda
+    if cuenta is None:
+        cuenta = {} if hallazgo.get('res') is not None else de_la_cuenta([hallazgo], sv, hist=hist, decididos=_dec, quien=_q0)
+    hallazgo['_cuenta'] = cuenta
+    _sep_cu = getattr(cuenta, 'separar', frozenset())
+    _no_canon = {k for k, _b in cuenta}
     # 🔑 la llave como se jugó, de #veredictos, ya viene resuelta: ver `hallazgo_de_veredicto()`
     # 🧩 los casilleros sin llenar («Ganador semifinal 1»): se resuelven o la llave espera. Ver `sin_casilleros()`
     if hallazgo.get('res') is None:
         _res = lambda t: E.resolver(t, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
-                                    separar={k for k, d in homs.items() if d['es'] != 'uno'})
+                                    separar={k for k, d in homs.items() if d['es'] != 'uno'} | _sep_cu, sin_canon=_no_canon)
         txt, _pend = sin_casilleros(txt, _res, lambda r, ls: _decidida(ev, sv, fecha, r, ls))
         # 🕳️ y la que deja «Por definir» en su PRIMERA ronda nunca se llenó (WOF, 17/12/2026: cuatro octavos de ocho): no se
         # sabe cuánta gente compitió, que es lo que elige la escala. Espera entera, como siempre
@@ -2695,9 +2705,9 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
             sabidas['casilleros sin llenar (no son nadie)'] += len(_pend)
     res = _con_su_nombre(hallazgo['res'], homs) if hallazgo.get('res') is not None else _con_su_nombre(
         E.resolver(txt, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
-                   separar={k for k, d in homs.items() if d['es'] != 'uno'}), homs)
-    # y los que no se sabe, para preguntarlos: ver `main()`
-    hallazgo['_homonimos'] = [d for d in homs.values() if d['es'] is None]
+                   separar={k for k, d in homs.items() if d['es'] != 'uno'} | _sep_cu, sin_canon=_no_canon), homs)
+    # y los que no se sabe, para preguntarlos: ver `main()`. Salvo los que ya dijo la cuenta que se anotó (`de_la_cuenta()`)
+    hallazgo['_homonimos'] = [d for k, d in homs.items() if d['es'] is None and k not in _sep_cu]
     # 🔑 lo que la llave enseñó de quién es quién: ver `identidad_de_grupo()`
     hallazgo['_cambios'] = list(getattr(res, 'cambios', ()) or ())
     for bat in res:
@@ -2968,7 +2978,7 @@ def _otros_por_servidor():
 TAMBIEN_PASA = 'también pasa:'
 
 
-def otro_en_servidor(filas, sv, mapa=None):
+def otro_en_servidor(filas, sv, mapa=None, cuenta=None):
     """Las filas de un evento de `sv` con los nombres que EN ESE SERVIDOR son otra persona que la de la Lista.
 
     🔑 Dlx, 03/10/2026 («8. A» y «9. A»): en DDF, «CARLOS🇪🇨» es Carlosss —@carlosss.mc23, ecuatoriano, dueño de DDF—
@@ -2977,6 +2987,8 @@ def otro_en_servidor(filas, sv, mapa=None):
     Lo decide Dlx y vive en `akas_a_mano.json` (`por_servidor`); se compara el nombre sin bandera, también adentro de
     un equipo. Como el ciclo reprocesa la temporada entera, los eventos viejos se corrigen en la corrida siguiente.
     """
+    # 🪪 la cuenta que se anotó a este evento dice más que la regla del servidor: ver `de_la_cuenta()`
+    filas = con_su_cuenta(filas, cuenta)
     m = (_otros_por_servidor() if mapa is None else mapa).get(sv) or {}
     if not m:
         return filas
@@ -3055,6 +3067,194 @@ def _en_cada_nombre(filas, f):
                                    + q.group(2)[len(q.group(2).rstrip()):],
                                    fila['notas'])
     return filas
+
+
+# ── 🪪 MANDA LA CUENTA QUE SE ANOTÓ A ESE EVENTO (02/01/2027) ─────────────────────────────────────────────────────────
+#
+# 🔑 Dlx: «hay muchos agus: lo que importa es el ID de Discord o su username, y así se guarda». En Urban «Agustin» es
+# AGUSTÍN51K 🇨🇱 (`por_servidor`), y esa regla no mira la bandera: el 01/01/2027 «AGUSTIN🇺🇾» de las #872, #873, #874 y #875
+# era EIDP —se anotó su cuenta, «Agustín la reliquia 🇺🇾», y la de AGUSTÍN51K no; DXG lo dijo en el chat: «puso a agustin
+# chileno como el uruguayo»— y el chileno cobró un campeonato ajeno. En la #838 (FFA, 27/11) «GianLaMaldad» gana octavos y
+# juega cuartos como «GIAN», que es otra persona de la Lista; y «agustin reliquia», como «AGUSTIN», que por los AKAs es Agus.
+#
+# La inscripción es lo único que escribe la propia persona: su cuenta, el nombre con que va a competir y su bandera. Cuando UNA
+# sola cuenta de las que se anotaron a ESE evento se llama así, o empieza así, es ella, antes que la regla del servidor, los AKAs
+# y la Lista. Medido sobre 4.443 nombres de 393 llaves de la T1: cambia 15, y 10 ya los había corregido otra regla (o Dlx)
+# hacia la MISMA persona. Con estas guardas:
+#   · la inscripción es de la persona que el sistema ya conoce por ese nombre: la de DXG «agustin 🇨🇱» en la #874 es DXG anotando
+#     a otro;
+#   · el comienzo de un nombre, desde CUENTA_PREFIJO letras, y sólo si nadie se anotó con el nombre exacto ni hay en esa ronda otro
+#     que se le parezca más («AGUS» y «AGUSTIN» en la #442: «Agustín la reliquia» es el segundo);
+#   · si la llave y la inscripción traen bandera, es la misma. Y si es también la del de siempre, no se le quita por uno que sólo
+#     empieza igual;
+#   · si a una de las dos le falta, hace falta algo más: que la persona de siempre ya esté en ESA ronda con otro nombre (la #838
+#     tiene «AGUS» y «AGUSTIN» en cuartos: AGUSTIN no puede ser Agus), o que no se haya anotado, ese nombre no sea el suyo de la
+#     Lista y la cuenta que sí se anotó no salga en la llave con su nombre entero («GIAN» de la misma #838, donde «GianLaMaldad»
+#     ya jugó octavos, no se sabe: queda como estaba);
+#   · no está ya en esa ronda con otro nombre: dos lados de la misma ronda son dos personas;
+#   · lo que Dlx decidió para ESE evento (`decidir.quien_en_evento()`), un troll o una unión deshecha no se tocan.
+
+#: el comienzo del nombre con que se anotó: «Agustin» de «Agustín la reliquia», «GIAN» de «GianLaMaldad»
+CUENTA_PREFIJO = 4
+
+_HIST_B = [None]
+
+
+def _inscripciones_con_bandera(sv, hist=None):
+    """`[(ms, cuenta, nombre normalizado, {países})]` de `sv`, de `datos/inscritos_hist.json` (o de `hist`, el self-check)."""
+    def fila(f):
+        b = str(f[4] or '').lower() if len(f) > 4 else ''
+        return ((int(f[0]) >> 22) + 1420070400000, str(f[2]), E.norm(f[3]), frozenset(b[i:i + 2] for i in range(0, len(b) - 1, 2)))
+    if hist is not None:
+        return [fila(f) for f in hist if (f[1] or '') == sv and str(f[0]).isdigit() and f[2] and E.norm(f[3])]
+    if _HIST_B[0] is None:
+        out = collections.defaultdict(list)
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'inscritos_hist.json'), encoding='utf-8') as fh:
+                for f in (json.load(fh) or {}).get('filas') or []:
+                    if len(f) >= 4 and str(f[0]).isdigit() and f[2] and E.norm(f[3]):
+                        out[f[1] or ''].append(fila(f))
+        except (OSError, ValueError):
+            pass
+        _HIST_B[0] = dict(out)
+    return _HIST_B[0].get(sv) or []
+
+
+def _base_cuenta():
+    """`(idx, lista, nombres, paises)` de la Lista para `de_la_cuenta()`: los de `_personas_base()`, `_nombre_de_persona()` y el país
+    de cada persona (`{persona: 'uy'}`)."""
+    idx, lista = _personas_base()
+    pad, _firmas = _datos_bandera()
+    paises = {('id:%s' % did) if did else ('n:%s' % E.norm(nom)): cc for nom, cc, did in pad.values()}
+    return idx, lista, _nombre_de_persona(), paises
+
+
+class DeLaCuenta(dict):
+    """`{(nombre normalizado, bandera): (persona, nombre en la Lista)}` (`de_la_cuenta()`), con `separar`: los nombres que en esta
+    llave son de dos personas y los distingue la bandera, para `escuchar.resolver()` y `marcar_revividos()`."""
+    separar = frozenset()
+
+
+def de_la_cuenta(llaves, sv, hist=None, decididos=None, mapa=None, quien=None, base=None):
+    """🪪 Los nombres de este evento (`llaves`, sus mensajes) que son de otra persona que la de siempre, porque lo dice la cuenta que
+    se anotó a ÉL: `{(nombre normalizado, bandera): (persona, nombre en la Lista)}`, vacío si no hay ninguno. Ver arriba.
+
+    La bandera va como la escribe la llave («uy», o '' si no trae), y cada forma de escribirlo lleva su entrada: en la #872 están
+    «AGUSTIN🇨🇱» y «AGUSTIN🇺🇾», y son dos. `base` —opcional—, la Lista de las pruebas (`_base_cuenta()`)."""
+    nada = DeLaCuenta()
+    v = _ventana_evento(llaves)
+    if not v:
+        return nada
+    anot, cerca = collections.defaultdict(set), set()
+    for t, did, n, b in _inscripciones_con_bandera(sv, hist):
+        if v[0] <= t <= v[1]:
+            anot[did].add((n, b))
+        # el que se anotó tarde, con la llave ya puesta, también se anotó: alcanza para no cambiar su nombre
+        if v[0] <= t <= v[1] + GRAFIA_VENTANA_H * 3600000:
+            cerca.add('id:%s' % did)
+    if not anot:
+        return nada
+    q = quien or personas(sv)
+    idx, lista, nombres, paises = base or _base_cuenta()
+    alias_sv = (_otros_por_servidor() if mapa is None else mapa).get(sv) or {}
+    decididos = decididos or {}
+    # quién se anotó, con un nombre que ya es suyo: una cuenta que anota a otros no dice quién es nadie
+    mios = {}
+    for did, xs in anot.items():
+        p = 'id:%s' % did
+        if p in lista and nombres.get(p):
+            suyos = [(n, b) for n, b in xs if p in q(n)]
+            if suyos:
+                mios[p] = suyos
+    if not mios:
+        return nada
+    rondas = []
+    for h in llaves:
+        # una llave de vidas o la que llega resuelta de #veredictos no se lee por rondas
+        if h.get('vidas') or not h.get('texto'):
+            continue
+        try:
+            for ronda, bats in E.rondas_de(E.plano(h['texto'])):
+                ns = []
+                for b in bats:
+                    for x in b:
+                        for p in re.split(_SEP_PARTES, E.HISTORIA.sub('', str(x or '')))[::2]:
+                            k = E.norm(p)
+                            if k:
+                                ns.append((k, frozenset(_cc_de(z) for z in E._banderas(p))))
+                rondas.append(ns)
+        except Exception:                                # noqa: BLE001
+            continue
+    todos = {x for ns in rondas for x in ns}
+    out = DeLaCuenta()
+    for k, bs in sorted(todos, key=lambda x: (x[0], sorted(x[1]))):
+        if k in decididos or len(bs) > 1 or len(k) < 3:
+            continue
+        donde = [ns for ns in rondas if (k, bs) in ns]
+        exactos, empiezan = {}, {}
+        for p, suyos in mios.items():
+            for n, b in suyos:
+                if (bs and b and not bs & b) or not (n == k or (len(k) >= CUENTA_PREFIJO and n.startswith(k))):
+                    continue
+                if n != k and any(len(k2) > len(k) and k2.startswith(k) and n.startswith(k2) for ns in donde for k2, _b in ns):
+                    continue
+                d = exactos if n == k else empiezan
+                d[p] = d.get(p) or bool(bs & b)
+        if exactos:
+            cands = exactos
+            # el exacto sin bandera y otro que empieza igual CON la bandera de la llave: no se sabe cuál de los dos
+            if not any(exactos.values()) and any(ok for p, ok in empiezan.items() if p not in exactos):
+                continue
+        else:
+            cands = empiezan
+        if len(cands) != 1:
+            continue
+        p, bandera = next(iter(cands.items()))
+        # la persona de siempre: la de la regla del servidor, o la que da el sistema
+        de = alias_sv.get(k)
+        hoy = ((idx.get(E.norm(de)) or set()) & lista) if de else set(q(k))
+        if p in hoy or k == E.norm(nombres[p]) or not _se_puede_unir(k, k, nombres[p]):
+            continue
+        # la bandera también es la del de siempre: sólo si el otro se anotó con ese nombre exacto y el de siempre no se anotó
+        if bandera and bs & {paises.get(x) for x in hoy} and (cands is empiezan or hoy & cerca):
+            continue
+        # ya está en esa ronda con otro nombre: son dos
+        if any(k2 != k and p in q(k2) for ns in donde for k2, _b in ns):
+            continue
+        if not bandera and not any(k2 != k and hoy & q(k2) for ns in donde for k2, _b in ns):
+            # nada dice que no sea el de siempre: sólo si ése no se anotó, no se llama así, y el otro no sale con su nombre entero
+            if (hoy & cerca or any(E.norm(nombres.get(x)) == k for x in hoy)
+                    or any(k2 != k and p in q(k2) for k2, _b in todos)):
+                continue
+        out[(k, ''.join(sorted(bs)))] = (p, nombres[p])
+    out.separar = frozenset(k for k, _b in out if len({(out.get((k, ''.join(sorted(b)))) or ('', ''))[0]
+                                                       for k2, b in todos if k2 == k and b}) > 1)
+    return out
+
+
+def cuenta_de_grupo(llaves, nombre, sv, fecha, hist=None):
+    """`de_la_cuenta()` de un evento entero, con lo que Dlx ya decidió para él. Nunca frena la lectura: sin ella se lee como antes."""
+    try:
+        import decidir as DEC
+        dec = DEC.quien_en_evento(nombre, sv, fecha) or {}
+        return de_la_cuenta(llaves, sv, hist=hist, decididos={k.split('|')[0] for k in dec})
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no se pudo mirar quién se anotó a %s (%s)' % (str(nombre)[:40], str(e)[:80]))
+        return DeLaCuenta()
+
+
+def _clave_cuenta(x):
+    """`(nombre normalizado, bandera)` de un nombre como lo escribe la llave: la clave de `de_la_cuenta()`."""
+    x = E.HISTORIA.sub('', str(x or ''))
+    return E.norm(x), ''.join(sorted({_cc_de(b) for b in E._banderas(x)}))
+
+
+def con_su_cuenta(filas, cuenta):
+    """Las filas con los nombres de `cuenta` (`de_la_cuenta()`) cambiados por el de la Lista, también adentro de un equipo y en
+    las notas que nombran a alguien (`_en_cada_nombre()`)."""
+    if not filas or not cuenta:
+        return filas
+    return _en_cada_nombre(filas, lambda p: (cuenta.get(_clave_cuenta(p)) or ('', p))[1])
 
 
 # ── 🔤 LA GRAFÍA CORTA O CON UNA LETRA CAMBIADA (auditoría del 19/11/2026, punto 20) ─────────────────────────────────
@@ -4983,7 +5183,7 @@ REVIVIDO_R = re.compile(r'([^\s⌞⌝\[\]()+,&*]{2,}(?:[ \t]+[^\s⌞⌝\[\]()+,&
                         + E._BANDERA + r'{2}[ \t]+R(?=[ \t*_]*(?:[\]⌝+,&]|🆚|$))', re.M)
 
 
-def marcar_revividos(filas, textos=(), formato=''):
+def marcar_revividos(filas, textos=(), formato='', cuenta=None):
     """Anota `Revivido: nombre` a quien pierde y vuelve a entrar.
 
     `formato`: lo que dice el ANUNCIO del evento (su modalidad y su nombre, ver `formato_de()`). LA REDENCIÓN VOL.4 y
@@ -5098,6 +5298,8 @@ def marcar_revividos(filas, textos=(), formato=''):
     _sv = next((f.get('servidor') for f in filas if f.get('servidor')), '')
     apartes = set() if es_draft else {k for t in textos for k, d in homonimos_de_ronda(t or '', _sv).items()
                                       if d['es'] != 'uno'}
+    # 🪪 y los que la cuenta que se anotó dijo que son dos: ver `de_la_cuenta()`
+    apartes |= getattr(cuenta, 'separar', frozenset())
     drafteados = set()
     # 1. la notacion, en el texto crudo: `(R)`, `1R` y la «R» suelta después de la bandera
     for t in textos:
@@ -10224,6 +10426,68 @@ def _self_check():
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 🪪 MANDA LA CUENTA QUE SE ANOTÓ A ESE EVENTO (02/01/2027): `de_la_cuenta()`. La Lista de acá es de juguete —la misma gente con
+    # cuentas cortas—, para que un cambio de nombre o de país de hoy no mueva la prueba
+    print('\n  quién es cada uno, por la cuenta que se anotó a ese evento')
+    _gC = {'1': ('Agus', 'ar', 'agus agustin'), '2': ('AGUSTÍN51K', 'cl', 'agustin51k'), '3': ('EIDP', 'uy', 'eidp agustinlareliquia'),
+           '4': ('DXG', 'mx', 'dxg'), '5': ('Gian', 'ar', 'gian'), '6': ('Badterne', 'ar', 'badterne gianlamaldad'),
+           '7': ('DNK', 'ar', 'dnk cris'), '8': ('CrisZJ', 'pe', 'criszj'), '9': ('Agustinho', 'ar', 'agustinho')}
+    _ixC = collections.defaultdict(set)
+    for _d, (_nm, _cc, _ks) in _gC.items():
+        for _k in _ks.split():
+            _ixC[_k].add('id:' + _d)
+    _bC = (_ixC, {'id:' + d for d in _gC}, {'id:' + d: g[0] for d, g in _gC.items()}, {'id:' + d: g[1] for d, g in _gC.items()})
+    _t0C = 1798840000000
+    _idC = lambda m: str((_t0C + m * 60000 - 1420070400000) << 22)  # noqa: E731
+    _anC = lambda *xs: [[_idC(m), 'URBF', d, n, b] for m, d, n, b in xs]  # noqa: E731
+
+    def _cta(texto, anotados, hasta=0, **k):
+        ll = [{'cuando': _iso_de(_t0C), 'editado': _iso_de(_t0C + hasta * 60000), 'texto': texto}]
+        k.setdefault('mapa', {'URBF': {'agustin': 'AGUSTÍN51K'}})
+        return de_la_cuenta(ll, 'URBF', hist=_anC(*anotados), quien=lambda n: frozenset(_ixC.get(E.norm(n)) or ()), base=_bC, **k)
+    _reliq, _agus, _chile = (-15, '3', 'agustinlareliquia', 'uy'), (-20, '1', 'agus', 'ar'), (-30, '2', 'agustin', 'cl')
+    _t873 = 'CUARTOS\nAGUSTIN🇺🇾 🆚 ZZUNO\nZZDOS 🆚 ZZTRES\nSEMIS\nAGUSTIN🇺🇾 🆚 ZZDOS'
+    _t872 = 'OCTAVOS\nAGUSTIN🇨🇱 🆚 ZZUNO\nZZDOS 🆚 AGUSTIN🇺🇾\nCUARTOS\nZZUNO 🆚 ZZDOS'
+    _t838 = ('OCTAVOS\nZZUNO 🆚 agustin la reliquia\nagus 🆚 ZZDOS\nGianLaMaldad 🆚 ZZTRES\nCUARTOS\nZZTRES 🆚 AGUSTIN\nAGUS 🆚 ZZCUATRO\n'
+             'ZZCINCO 🆚 GIAN')
+    _c873, _c872 = _cta(_t873, [_reliq]), _cta(_t872, [_reliq, _chile])
+    _c838 = _cta(_t838, [_reliq, _agus, (-12, '6', 'gianlamaldad', 'ca')], mapa={})
+    _f873 = [dict(x, servidor='URBF') for x in filas_de(
+        {'texto': _t873, 'guild': '1467763447117778989', 'servidor': 'URBF', 'cuando': _iso_de(_t0C)}, nombre='ZZ DE PRUEBA',
+        fecha='01/01', hist=[], conocidos=['agustin 🇨🇱'], cuenta=_c873)[0]]
+    _f873b = otro_en_servidor([dict(x) for x in _f873], 'URBF', mapa={'URBF': {'agustin': 'AGUSTÍN51K'}}, cuenta=_c873)
+    _f872 = otro_en_servidor([_f1('AGUSTIN🇨🇱', 'ZZUNO', 'ZZUNO'), _f1('ZZDOS', 'AGUSTIN🇺🇾', 'ZZDOS', 'Revivido: AGUSTIN🇺🇾')], 'URBF',
+                             mapa={'URBF': {'agustin': 'AGUSTÍN51K'}}, cuenta=_c872)
+    casos = [
+        ('#873 (URBF, 01/01/2027): «AGUSTIN🇺🇾» es EIDP —su cuenta se anotó «Agustín la reliquia 🇺🇾»— y no el AGUSTÍN51K de la regla '
+         'del servidor, que no se anotó', dict(_c873) == {('agustin', 'uy'): ('id:3', 'EIDP')}),
+        ('… y llega así hasta las filas, aunque otro haya escrito la inscripción «agustin 🇨🇱» (la #874): no pierde la bandera',
+         bool(_f873) and {x['ladoA'] for x in _f873b} | {x['ladoB'] for x in _f873b} >= {'EIDP'}
+         and not any('GUST' in str(x[k]).upper() for x in _f873b for k in ('ladoA', 'ladoB', 'ganador'))),
+        ('#872: los dos en octavos, cada uno con su bandera y su inscripción: el chileno sigue siendo AGUSTÍN51K, el uruguayo EIDP, '
+         'también en la nota', dict(_c872) == {('agustin', 'uy'): ('id:3', 'EIDP')} and _c872.separar == {'agustin'}
+         and [_f872[0]['ladoA'], _f872[1]['ladoB'], _f872[1]['notas']] == ['AGUSTÍN51K', 'EIDP', 'Revivido: EIDP']),
+        ('… y la cuenta de otro que lo anota no dice quién es: con la de DXG sola («agustin 🇨🇱»), nada cambia',
+         not _cta(_t872, [(-10, '4', 'agustin', 'cl')])),
+        ('#838 (FFA, 27/11): sin bandera, «AGUSTIN» en la misma ronda que «AGUS» no puede ser Agus: es EIDP. «GIAN», con «GianLaMaldad» '
+         'en octavos, no se sabe: queda', dict(_c838) == {('agustin', ''): ('id:3', 'EIDP')}),
+        ('#442 (DDF, 10/10): «AGUS» no es «Agustín la reliquia» si en la llave también está «AGUSTIN», que se le parece más; y Agus, que '
+         'se anotó con la llave ya puesta, cuenta',
+         dict(_cta('CUARTOS\nZZUNO 🆚 AGUSTIN\nAGUS 🆚 ZZDOS', [_reliq, (4, '1', 'agus', '')], mapa={})) == {('agustin', ''): ('id:3', 'EIDP')}
+         and not _cta('CUARTOS\nZZUNO 🆚 AGUS', [_reliq], mapa={})),
+        ('sin bandera y con la persona de siempre también anotada, no se elige; y sin ella, sí (la #707: «Cris» es CrisZJ, no DNK)',
+         not _cta('CUARTOS\nZZUNO 🆚 CRIS', [(-9, '8', 'criszj', 'pe'), (-8, '7', 'dnk', 'ar')], mapa={})
+         and dict(_cta('CUARTOS\nZZUNO 🆚 CRIS', [(-9, '8', 'criszj', 'pe')], mapa={})) == {('cris', ''): ('id:8', 'CrisZJ')}),
+        ('la bandera del de siempre no se le quita por uno que sólo empieza igual («AGUSTIN🇦🇷» con «Agustinho 🇦🇷» anotado)',
+         not _cta('CUARTOS\nZZUNO 🆚 AGUSTIN🇦🇷', [(-9, '9', 'agustinho', 'ar')], mapa={})),
+        ('ni lo que Dlx decidió para ese evento, ni lo de quien se anotó a otro (cuatro horas antes) o a otro servidor',
+         not _cta(_t873, [_reliq], decididos={'agustin'}) and not _cta(_t873, [(-240, '3', 'agustinlareliquia', 'uy')])
+         and not de_la_cuenta([{'cuando': _iso_de(_t0C), 'texto': _t873}], 'FFA', hist=_anC(_reliq), mapa={}, base=_bC,
+                              quien=lambda n: frozenset(_ixC.get(E.norm(n)) or ()))),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
     # 🪪 los AKAs de hoy vuelven (los casos de arriba se evalúan recién en la lista)
     _PERS[0], E._PERSONAS[0] = _pers_antes, _epers_antes
 
@@ -10742,9 +11006,11 @@ def main():
             _par_draft = any(x['texto'] != (h.get('texto') or '') for x, h in zip(_ll_d, g['llaves']))
             g = dict(g, llaves=_ll_d)
         del_grupo, d_grupo = [], []
+        # 🪪 quién es cada nombre según la cuenta que se anotó, con todos los mensajes del evento: ver `de_la_cuenta()`
+        _cta = cuenta_de_grupo(g['llaves'], nom, _sv_f, fec)
         for h in g['llaves']:
             f, d, sab = filas_de(h, nombre=nom, fecha=fec,
-                                 gente_grupo=g['plantel'], formato=_fmt)
+                                 gente_grupo=g['plantel'], formato=_fmt, cuenta=_cta)
             del_grupo += f
             d_grupo += d
             sabidas.update(sab)
@@ -10769,7 +11035,7 @@ def main():
             marcar_pokemones(list(del_grupo), _txt) if _doble else marcar_revividos(
                 marcar_walkins(marcar_pokemones(sin_repetir(del_grupo), _txt), _txt, _ids, quien=_quien,
                                sv=codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0]),
-                _txt, formato=_fmt))
+                _txt, formato=_fmt, cuenta=_cta))
         # 🔑 EL EQUIPO CON UN SOLO NOMBRE (TEAM VENECIA), AL FINAL: el revivido
         # y el walk-in se miran con la llave tal cual la escribieron. Ver
         # `marcar_equipos()`.
@@ -10782,7 +11048,8 @@ def main():
             # y la ronda que la escala no paga, si Dlx dijo cuánto (FVS UNDER, 12/10/2026): ver `motor._paga()`
             limpias = marcar_paga(limpias)
             # y el nombre que en ESE servidor es otra persona (Carlosss y Number VE en DDF): ver `otro_en_servidor()`
-            limpias = otro_en_servidor(limpias, codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0])
+            limpias = otro_en_servidor(limpias, codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0],
+                                       cuenta=_cta)
             # y el que en ESE evento era otra persona, si Dlx lo dijo desde un reporte (13/10/2026): `otro_en_evento()`
             limpias = otro_en_evento(limpias)
             # y el nombre que es el comienzo de otro, con la bandera de ese otro: «CARLOS🇪🇨» es Carlosss (`por_bandera()`)
@@ -10997,7 +11264,7 @@ def main():
                 limpias, d_grupo, _cv, base, nom, ligas[0], fec, len(g['plantel']),
                 vigente=lambda lados, _ll=g.get('llaves') or []: veredicto_vigente(lados, _ll, quien=_quien))
             if _rv:
-                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias + _nv, ligas[0])))
+                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias + _nv, ligas[0], cuenta=_cta)))
                 de_veredicto_viejo.append((nom, ligas[0], fec, len(_rv), _cv.get('n')))
         # 👥 y los equipos de las filas que sumó ✅ Decidir, ANTES de los nombres por servidor: ver `equipos_de_lo_decidido()`
         _vidas_g = any(h.get('vidas') for h in g['llaves'])
@@ -11007,7 +11274,7 @@ def main():
         # y las filas que sumó ✅ Decidir, con los nombres que en ESE servidor son otra persona (`otro_en_servidor()` ya
         # corrió sobre las leídas; aplicarlo otra vez no cambia lo que ya estaba): «Yo mc» en FFA es Cronox (07/10/2026)
         if decididas and ligas:
-            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0]), ligas[0], g,
+            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0], cuenta=_cta), ligas[0], g,
                                                                        _quien)))
         # 🔑 y el ganador que Dlx corrigió desde un reporte, aunque la llave diga otro (13/10/2026): `ganador_forzado()`.
         # Al final, con todas las filas —también las de ✅ Decidir— y los nombres ya corregidos
@@ -11062,7 +11329,7 @@ def main():
         # nombres por servidor y por bandera: entran después del último `otro_en_servidor()`, y «223🇦🇹-LIBERIA🇦🇪» le
         # llegaba al motor con «223🇦🇹» crudo, que en FFA es Six (20/11/2026). Ver `lo_sumado_con_equipos()`
         limpias = lo_sumado_con_equipos(limpias, _n_fin, _txt, _cu_g, equipos_inf, sv=ligas[0] if ligas else None,
-                                        vidas=_vidas_g)
+                                        vidas=_vidas_g, cuenta=_cta)
         # 🏆 Y EL CAMPEÓN QUE DLX ELIGIÓ EN UN «BRACKET INCOMPLETO» (13/10/2026): ver `con_campeon()`
         cd = DEC.campeon_decidido(nom, ligas[0], fec) if ligas else None
         # 🏆 y el «sin campeón» que Dlx contestó manda sobre la llave que DESPUÉS se lee con campeón (#617, la corona al
@@ -11092,7 +11359,7 @@ def main():
             # 🔀 y las filas que sumó, con las mismas reglas por nombre que las leídas: salen de la decisión con el nombre
             # tal cual, y «Pepe Mujica🇦🇷» de una semifinal sin final (#622, FDS) seguía siendo Pepe Mujica y no LRS —el
             # paso 0c lo corregía y esto lo volvía a escribir—. Aplicarlas otra vez no cambia lo ya cambiado (12/11/2026)
-            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0]), ligas[0], g,
+            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0], cuenta=_cta), ligas[0], g,
                                                                        _quien)))
         # 🔎 Y LA QUE NO TIENE FORMA DE LLAVE TAMPOCO TIENE CAMPEÓN (#562 FMS ZZZ, LKR, 02/11/2026): más de dos batallas
         # en la final. Ver `tiene_campeon()` y `sin_campeon()`. Salvo que Dlx ya haya dicho algo: un «Sí cuenta», o la

@@ -3341,7 +3341,7 @@ def _resolver_doble(rs, camp, camp2=None):
     return out
 
 
-def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
+def resolver(texto, conocidos=None, ids=None, quien=None, separar=None, sin_canon=None):
     """[(ronda, [competidores], ganador|None, por_que)] de una llave.
 
     `quien(nombre)` —opcional— da el conjunto de personas de un nombre (ver
@@ -3365,6 +3365,8 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
     👥 `separar` —opcional— son los nombres normalizados que en ESTA llave son dos personas que sólo distingue la
     bandera (`llaves_a_entrada.homonimos_de_ronda()`, 19/11/2026). Esos no se canonizan —la inscripción cambiaba la
     bandera escrita, y con ella quién es cada uno— y pasan de ronda sólo con SU bandera. Ver `_sigue_con_su_bandera()`.
+    🪪 `sin_canon` —opcional— son los que se quedan como los escribió la llave, sin lo estricto de `separar`: pasan de ronda por
+    su nombre, como siempre (`llaves_a_entrada.de_la_cuenta()`, 02/01/2027).
     👥 Y CON LA « Y » DE SU LLAVE: si la llave escribe sus equipos «SOL Y
     SADIK» (`equipos.con_y()`), sus lados son equipos para `_equipo()` y
     `_miembros()`, igual que con « + ». Ver `_con_su_y()` (DDS, #602).
@@ -3373,10 +3375,10 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
     rs = rondas_de(texto)
     # ⚠️ ANTES DE CANONIZAR: la canonización también pregunta quién es un equipo (`canonizador()`)
     with llave_con_y([n for _r, bats in rs for b in bats for n in b]):
-        return _resolver(texto, rs, conocidos, ids, quien, separar)
+        return _resolver(texto, rs, conocidos, ids, quien, separar, sin_canon)
 
 
-def _resolver(texto, rs, conocidos, ids, quien, separar=None):
+def _resolver(texto, rs, conocidos, ids, quien, separar=None, sin_canon=None):
     """El cuerpo de `resolver()`, con la « y » de su llave puesta (`llave_con_y()`)."""
     # 🔑 LO QUE LA LLAVE DICE DE QUIÉN ES QUIÉN, para ✅ Decidir: la mención que
     # pasó con un nombre, y el nombre que creció de una ronda a otra. Ver
@@ -3389,11 +3391,12 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
     # le ponía esa a los dos, y los cuartos del uruguayo los cobraba Number VE. En GG SANGRERAP 1 (FDS, 14/10) «Abraham 🇻🇪»
     # y «Abraham 🇭🇳» pasaban los dos a la inscripción «Abraham», sin bandera, y salía un solo «Revivido: Abraham».
     # El que la bandera separa se queda como lo escribió la llave
-    if _c is not None and separar:
+    crudos = separar | frozenset(sin_canon or ())
+    if _c is not None and crudos:
         _c0 = _c
 
         def _c(n):
-            return n if norm(HISTORIA.sub('', n)) in separar else _c0(n)
+            return n if norm(HISTORIA.sub('', n)) in crudos else _c0(n)
     if _c is not None:
         rs = [(ronda, [[_c(n) for n in b] for b in bats])
               for ronda, bats in rs]
