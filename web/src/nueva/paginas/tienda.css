@@ -21,7 +21,7 @@
 @keyframes tt-sube{from{translate:-50% 16px;opacity:0}}
 .tt-mal,.tt [role=alert]{font-weight:800}.tt-mal{color:#ffb3b3}
 .tt .fu .fx{display:grid;justify-items:center;gap:6px;text-align:center}.tt .fu .fx img{width:64px}.tt .fu .fx b{font-size:28px}
-.td-red{width:76px;height:76px;display:grid;place-items:center;background:var(--m);color:#fff;font-size:24px}
+.td-red{width:76px;height:76px;display:grid;place-items:center;background:var(--m);color:#fff;font-size:21px}
 /* las ventanas: la foto grande de a quién le pones precio */
 .tt .tt-pre{width:72%;height:auto;aspect-ratio:1;object-fit:cover;border:8px solid #f6f6f6;rotate:-3deg;box-shadow:8px 9px 0 rgba(3,3,4,.7)}
 .tt-pre0{font-size:220px}
@@ -94,3 +94,5 @@
 @media(max-width:350px){.tt .td-gd .tpz>b{font-stretch:70%}}
 /* lo de arriba mide lo mismo con cualquier pieza, y la fila de filtros, lo mismo con filtros o sin ellos */
 @media(max-width:740px){.tt .td-hg .td-yo{min-height:318px}.tt .td-su{min-height:100px;justify-content:flex-end}}
+/* el precio con descuento, en el carril de Premium: a 390 se metía en la pieza de al lado */
+@media(max-width:430px){.tt .td-rl .td-mo:has(s){font-size:21px;gap:3px}}

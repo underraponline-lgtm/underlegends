@@ -47,7 +47,7 @@ function LugarRedes({ ir }) {
   if (!d || !d.on) return null;
   return (
     <div><span className="td-red gr" aria-hidden="true">Redes</span><p><b className="gr">Sigue las redes</b>Hay premios por seguirlas.</p>
-      <Bt t="k2" onClick={() => setAbierta(true)}>Ver los premios</Bt>
+      <Bt t="k2" onClick={() => setAbierta(true)}>Verlos<span className="ocu">, los premios por seguir las redes</span></Bt>
       <RedesPremio abierta={abierta} alCerrar={() => setAbierta(false)} ir={ir} /></div>
   );
 }
