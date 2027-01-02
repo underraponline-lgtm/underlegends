@@ -13,6 +13,9 @@ LO QUE SE MIDIÓ ESE DÍA, Y POR QUÉ LAS ALARMAS ESTÁN DONDE ESTÁN
                                  GitHub recomienda menos de 1 GB → la alarma, en 700 MB (unos 7 meses de aviso)
     R2 (cartas, fotos)  636 MB   10 GB gratis → la alarma, en 7 GB. Lo llena la GENTE (~1,5 MB por persona con cartas,
                                  contando todo) y no las temporadas: cada una pisa las cartas y sólo suma sus fotos
+    🔴 02/01/2027: R2 NO SE MIDE POR LO QUE PESA HOY. Cloudflare cobra el promedio del pico de cada día en 30 días
+                        (developers.cloudflare.com/r2/pricing), y pasarse no corta nada: cada GB de más son unos 2 centavos al mes.
+                        Con el tamaño del día la alarma estuvo en rojo desde diciembre: ese día pesaba 9,1 GB y el promedio era 6,0
     KV                  970 claves de 1 GB: no crece por temporada; su límite es el de escrituras por día (otro asunto)
 
 ⚠️ Cada corrida del ciclo baja sólo la versión de hoy del repo (`actions/checkout` sin historial), así que lo que crezca
@@ -44,7 +47,8 @@ REPO = 'underraponline-lgtm/underlegends'
 MB = 1024 * 1024
 #: `{qué: (alarma, límite, de dónde sale el límite)}`, en bytes
 ALARMAS = {'repo': (700 * MB, 1024 * MB, 'GitHub recomienda menos de 1 GB'),
-           'r2': (7 * 1024 * MB, 10 * 1024 * MB, 'R2 gratis: 10 GB')}
+           # en GB de mil (no dice cuál usa: así, antes que tarde) y sobre el promedio de 30 días
+           'r2': (9 * 10 ** 9, 10 ** 10, 'R2 gratis: 10 GB de promedio en 30 días')}
 #: 📏 de dónde sale el ritmo del repo: el público nació el 24/09/2026 con 102 MB (ver CLAUDE.md, «Git»)
 NACIO = ('2026-09-24', 102 * MB)
 
@@ -93,19 +97,33 @@ def medir_repo():
 
 
 def r2_de(respuesta, bucket='cartas'):
-    """Los bytes de `bucket` en una respuesta de la analítica de Cloudflare (lo más nuevo), o `None`. Pura."""
+    """Lo que pesó `bucket` cada día, en bytes y del más viejo al de hoy, según la analítica de Cloudflare; o `None`. Pura."""
     try:
-        acc = respuesta['data']['viewer']['accounts'][0]
-        for g in acc.get('r2StorageAdaptiveGroups') or []:
+        dias = {}
+        for g in respuesta['data']['viewer']['accounts'][0].get('r2StorageAdaptiveGroups') or []:
             if g['dimensions']['bucketName'] == bucket:
-                return int(g['max']['payloadSize']) + int(g['max'].get('metadataSize') or 0)
+                d = g['dimensions']['date']
+                dias[d] = max(dias.get(d, 0), int(g['max']['payloadSize']) + int(g['max'].get('metadataSize') or 0))
+        return [v for _, v in sorted(dias.items())][-30:] or None
     except (KeyError, IndexError, TypeError, ValueError):
-        pass
+        return None
+
+
+def promedio(pesos, dias=30):
+    """Lo que Cloudflare cobra: el promedio del pico de cada día. Los que faltan para `dias` cuentan como vacíos. Pura."""
+    return sum(pesos[-dias:]) / dias
+
+
+def dias_si_sigue(pesos, umbral, dias=30):
+    """En cuántos días llega el promedio a `umbral` si cada día pesa lo mismo que hoy, o `None` si así no llega nunca. Pura."""
+    for n in range(dias + 1):
+        if promedio(pesos + [pesos[-1]] * n, dias) >= umbral:
+            return n
     return None
 
 
 def medir_r2():
-    """Lo que ocupa R2, en bytes, o `None`. La analítica de Cloudflare: sólo lectura, no gasta ningún cupo."""
+    """Lo que pesó R2 cada uno de los últimos 30 días (`r2_de()`), o `None`. La analítica de Cloudflare: sólo lectura, no gasta cupo."""
     import datetime as dt
     import requests
     tok = os.environ.get('CLOUDFLARE_API_TOKEN')
@@ -121,12 +139,12 @@ def medir_r2():
     import subir_datos as SD
     hoy = dt.date.today()
     q = ('query($a:String!,$i:Date!,$f:Date!){viewer{accounts(filter:{accountTag:$a}){'
-         'r2StorageAdaptiveGroups(limit:20,filter:{date_geq:$i,date_lt:$f},orderBy:[date_DESC])'
+         'r2StorageAdaptiveGroups(limit:500,filter:{date_geq:$i,date_lt:$f},orderBy:[date_DESC])'
          '{max{payloadSize metadataSize} dimensions{date bucketName}}}}}')
     try:
         r = requests.post('https://api.cloudflare.com/client/v4/graphql', headers={'Authorization': 'Bearer ' + tok},
                           timeout=40, json={'query': q, 'variables': {
-                              'a': SD.CUENTA, 'i': (hoy - dt.timedelta(days=3)).isoformat(),
+                              'a': SD.CUENTA, 'i': (hoy - dt.timedelta(days=30)).isoformat(),
                               'f': (hoy + dt.timedelta(days=1)).isoformat()}})
         return r2_de(r.json())
     except (ValueError, OSError):
@@ -157,8 +175,10 @@ def main():
     if r2 is None:
         print('   ⚠️ r2    no pude leer la analítica de Cloudflare: no es una alarma')
     else:
-        txt, paso = renglon('r2', r2)
-        print('   ' + txt)
+        txt, paso = renglon('r2', promedio(r2))
+        n = dias_si_sigue(r2, ALARMAS['r2'][0])
+        print('   %s\n            hoy pesa %.1f GB: si sigue así, %s. Pasarse no corta nada: unos 2 centavos por GB al mes' % (
+            txt, r2[-1] / 1e9, 'no llega a la alarma' if n is None else 'llega a la alarma en %d días' % n if n else 'ya pasó la alarma'))
         mal += paso
     faltan = faltan_temporadas()
     print('   %s los archivos de cada temporada, de donde salen los rankings históricos%s'
@@ -186,14 +206,19 @@ def _self_check():
     ok(dias_hasta(174 * MB, 700 * MB, por_dia) == int(526 * MB / por_dia) and dias_hasta(800 * MB, 700 * MB, 1) == 0
        and dias_hasta(10, 20, 0) is None, 'los días hasta la alarma, y 0 si ya pasó, y nada si no crece')
     t_ok, p_ok = renglon('repo', 174 * MB, por_dia)
-    t_mal, p_mal = renglon('r2', int(7.5 * 1024 * MB))
+    t_mal, p_mal = renglon('r2', 9.4e9)
     ok(not p_ok and t_ok.startswith('✅') and '17 % del límite' in t_ok and 'llega a la alarma' in t_ok
        and p_mal and t_mal.startswith('🔴'), 'el renglón: verde debajo de la alarma, rojo arriba, con el % del límite')
     resp = {'data': {'viewer': {'accounts': [{'r2StorageAdaptiveGroups': [
         {'max': {'payloadSize': 600 * MB, 'metadataSize': 1 * MB}, 'dimensions': {'date': '2026-11-12', 'bucketName': 'cartas'}},
         {'max': {'payloadSize': 5, 'metadataSize': 0}, 'dimensions': {'date': '2026-11-12', 'bucketName': 'otro'}}]}]}}}
-    ok(r2_de(resp) == 601 * MB and r2_de({'errors': ['x']}) is None and r2_de(resp, 'nada') is None,
+    ok(r2_de(resp) == [601 * MB] and r2_de({'errors': ['x']}) is None and r2_de(resp, 'nada') is None,
        'R2: el bucket de las cartas, sumando los metadatos; sin respuesta o sin bucket, nada (no es una alarma)')
+    G = 10 ** 9
+    dic = [2 * G] * 15 + [9 * G] * 14 + [int(9.1 * G)]
+    ok(abs(promedio(dic) / G - 5.503) < 0.01 and promedio([3 * G]) == G / 10 and not renglon('r2', promedio(dic))[1]
+       and dias_si_sigue(dic, 9 * G) == 15 and dias_si_sigue([5 * G] * 30, 9 * G) is None and dias_si_sigue([10 * G] * 30, 9 * G) == 0,
+       'R2 se mide por el promedio de 30 días: con 9,1 GB hoy y 5,5 de promedio no hay alarma, y dice en cuántos días la habría')
     with tempfile.TemporaryDirectory() as tmp:
         os.makedirs(os.path.join(tmp, 'datos'))
         import espejo_t1 as EJ

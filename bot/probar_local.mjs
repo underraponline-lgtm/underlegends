@@ -957,7 +957,7 @@ console.log('\nLOS DOS SERVIDORES.JSON\n');
 
   const distintos = SERVIDORES.filter(s => disco[s.sv] && (
     disco[s.sv].guild_id !== s.guild ||
-    disco[s.sv].invitacion !== s.invita ||
+    (disco[s.sv].invitacion || '') !== (s.invita || '') ||   // 🪦 uno borrado de Discord (`ya_no_existe`) no tiene, en los dos
     disco[s.sv].nombre !== s.nombre));
   ok('y con los mismos guild, nombre e invitación', distintos.length === 0,
      distintos.map(s => s.sv).join());

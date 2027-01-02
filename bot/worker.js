@@ -323,7 +323,7 @@ export const SERVIDORES = [
   // `herramientas/sumar_servidor.py --tier 3`: su página, sus eventos y su liga, SIN carta de Servidor (`sinCarta`)
   { sv: 'CEU', nombre: 'FMS Ceuta', guild: '1513624656538636459', invita: 'https://discord.gg/mmXHVpUajm', sigla: 'CEU', sinCarta: true },
   // ♟️ CHEZZTYLE (19/11/2026): socio Tier 3 (Dlx: «mete este servidor, tag es versatilidad como tier 3»), SIN carta de Servidor
-  { sv: 'CHZ', nombre: 'Chezztyle', guild: '1408218254803075203', invita: 'https://discord.gg/35kjKdthJf', sigla: 'CHZ', sinCarta: true },
+  { sv: 'CHZ', nombre: 'Chezztyle', guild: '1408218254803075203', invita: '', sigla: 'CHZ', sinCarta: true },
   // 🧭 LOS QUE ENTRARON SOLOS (01/12/2026, Dlx: «asegúrate de que todos los servidores socios estén ahí»): DANGER WORLD y
   // Under Freestyle Legion por /setup, World Of Freestyle y Salgado Records por el Dashboard. Hasta hoy llegaban sólo por
   // `meta.nuevos`, y lo que lee esta tabla sin pasar por `conNuevos()` no los conocía: el antiraid no tomaba sus
@@ -333,12 +333,13 @@ export const SERVIDORES = [
   { sv: 'WOF', nombre: 'World Of Freestyle', guild: '1558593868587339868', invita: 'https://discord.gg/qV7MKZM6sQ', sigla: 'WOF', sinCarta: true },
   { sv: 'UFLUC', nombre: 'Under Freestyle Legion', guild: '1538596086644736041', invita: 'https://discord.gg/WXbMDp64u6', sigla: 'UFL', sinCarta: true },
   { sv: 'SGR', nombre: 'Salgado Records', guild: '1343820906358771798', invita: 'https://discord.gg/7ECfEuYumQ', sigla: 'SGR', sinCarta: true },
-  { sv: 'FMS', nombre: 'FMS Arena', guild: '1576312192322773173', invita: 'https://discord.gg/NQvAKUrPmU', sigla: 'FMS', sinCarta: true },
-  { sv: 'FRE', nombre: 'Freestyle Master', guild: '1582837639525048483', invita: 'https://discord.gg/xfkPZTb8Py', sigla: 'FRE', sinCarta: true },
+  { sv: 'FMS', nombre: 'FMS Arena', guild: '1576312192322773173', invita: '', sigla: 'FMS', sinCarta: true },
+  { sv: 'FRE', nombre: 'Freestyle Master', guild: '1582837639525048483', invita: '', sigla: 'FRE', sinCarta: true },
   { sv: 'KUR', nombre: 'Kuraza freestyle', guild: '1570132805663596675', invita: 'https://discord.gg/xTjdYgXDsA', sigla: 'KUR', sinCarta: true },
   { sv: 'MMO', nombre: '𝑴𝑶𝑩 | 𝑴𝑰𝑪 𝑶𝑵 𝑻𝑯𝑬 𝑩𝑬𝑨𝑻', guild: '1556354416251240590', invita: 'https://discord.gg/CbVPj3RPBf', sigla: 'MOB', sinCarta: true },
   { sv: 'EFS', nombre: '[EFS] Early Freestyle Sessions T3', guild: '1403986527431954482', invita: 'https://discord.gg/cMctW8sScr', sigla: 'EFS', sinCarta: true },
   { sv: 'GDF', nombre: '🛸 𖤐 GALACTICOS DEL FREESTYLE 𖤐 🛸', guild: '1573588234410131528', invita: 'https://discord.gg/5Y2ZkT6U3D', sigla: 'GDF', sinCarta: true },
+  { sv: 'CON', nombre: '𝗖𝗢𝗡𝗖𝗥𝗘𝗧𝗘 𝗝𝗨𝗡𝗚𝗟𝗘 🌴', guild: '1581037446085218559', invita: 'https://discord.gg/RDstPC3Uay', sigla: 'CON', sinCarta: true },
 ];
 
 const SV_DE = (sv) => SERVIDORES.find(s => s.sv === String(sv || '').toUpperCase());

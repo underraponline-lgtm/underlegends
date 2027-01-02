@@ -273,8 +273,8 @@ jobs:
         # de información?»: «dale, agrega la alarma a la auditoría semanal..
         # aunque recuerda q va haber un ranking histórico tmb para el
         # competitivo, elo y temporada». Falla —y te llega el DM— si el repo
-        # pasa 700 MB (GitHub recomienda menos de 1 GB) o R2 pasa 7 GB (10
-        # gratis), y si falta un archivo de alguna temporada pasada: de ahí
+        # pasa 700 MB (GitHub recomienda menos de 1 GB) o R2 pasa 9 GB de
+        # promedio en 30 días (10 gratis), y si falta un archivo de alguna temporada pasada: de ahí
         # salen los rankings históricos. Sin poder medir, avisa sin fallar.
         # Ver herramientas/espacio.py.
         if: always()

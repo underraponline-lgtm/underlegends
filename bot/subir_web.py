@@ -5590,8 +5590,9 @@ def _self_check():
     _de_mas = [s for s in _ps if s not in _svs and not _ps[s].get('n')]
     ok(not _de_mas, 'y ninguno sin confirmar que no tenga gente en la T1  %s'
        % (_de_mas or '—'))
-    ok(all(_ps[s].get('nombre') and _ps[s].get('invita') for s in _svs if s in _ps),
-       'cada uno con su nombre y su invitación')
+    # 🪦 menos el que borraron de Discord (`ya_no_existe`, 02/01/2027): a ése no se le ofrece entrar
+    ok(all(_ps[s].get('nombre') and bool(_ps[s].get('invita')) != bool(_svs[s].get('ya_no_existe')) for s in _svs if s in _ps),
+       'cada uno con su nombre y su invitación, y sin ella el que ya no existe en Discord')
     _sin_logo = [s for s in _svs if s in _ps and not _ps[s].get('logo')]
     ok(not _sin_logo, 'y con su logo  %s' % (_sin_logo or '—'))
     # 🧭 el de un servidor del /setup, sin logo en el repo: su ícono de hoy (21/11/2026)

@@ -162,7 +162,7 @@ def main():
         with io.open(pt, encoding='utf-8') as f:
             tab = json.load(f).get('servidores') or {}
     sin_guild = [k for k, v in tab.items() if not v.get('guild_id')]
-    sin_link = [k for k, v in tab.items() if not v.get('invitacion')]
+    sin_link = [k for k, v in tab.items() if not v.get('invitacion') and not v.get('ya_no_existe')]
     # No son fallos: son cosas que Dlx tiene que dar. Se listan, no se rompen.
     print('  %d servidor(es) sin guild_id: %s' % (len(sin_guild), ', '.join(sin_guild) or '-'))
     print('       -> ahi `/card` no puede abrir en «el servidor donde escribiste»')
@@ -178,7 +178,7 @@ def main():
     # despues, asi que verificarlo una vez no alcanza.
     #
     # No pide token: `GET /invites/<codigo>` es publico.
-    muertos, otro, eterno = [], [], 0
+    muertos, otro, borrados, eterno = [], [], [], 0
     for k, v in tab.items():
         # ⚠️ `link`, NO `inv`: `inv` es el INVENTARIO de cartas, cargado
         # arriba y usado en la seccion 4. Llamar igual a la invitacion lo
@@ -199,18 +199,29 @@ def main():
         if rr.status_code == 429 or rr.status_code >= 500:
             continue
         if not rr.ok:
-            muertos.append(k)
+            # 🪦 (02/01/2027) a un servidor borrado no se le pide otro link: Chezztyle, FMS Arena y Freestyle Master ya no
+            # existían y la página seguía con su «Entrar al servidor». El widget se pregunta sin token: uno que existe
+            # contesta 200, o 403 con el widget apagado; uno borrado, 404 con el código 10004
+            try:
+                w = requests.get('https://discord.com/api/v10/guilds/%s/widget.json' % v.get('guild_id'), timeout=20)
+                no_esta = w.status_code == 404 and w.json().get('code') == 10004
+            except (ValueError, requests.RequestException):
+                no_esta = False
+            (borrados if no_esta else muertos).append(k)
             continue
         j = rr.json()
         if v.get('guild_id') and (j.get('guild') or {}).get('id') != v['guild_id']:
             otro.append('%s -> %s' % (k, (j.get('guild') or {}).get('name', '?')))
         elif not j.get('expires_at'):
             eterno += 1
-    ok('las invitaciones siguen vivas', not muertos and not otro,
-       ('%d sin caducidad' % eterno) if not muertos and not otro
+    ok('las invitaciones siguen vivas', not muertos and not otro and not borrados,
+       ('%d sin caducidad' % eterno) if not muertos and not otro and not borrados
        else ' · '.join(filter(None, [
+           ('🪦 YA NO EXISTEN EN DISCORD: ' + ', '.join(borrados)) if borrados else '',
            ('🔴 MUERTAS: ' + ', '.join(muertos)) if muertos else '',
            ('🔴 LLEVAN A OTRO SERVIDOR: ' + ', '.join(otro)) if otro else ''])))
+    if borrados:
+        print('       -> lo borraron: `ya_no_existe` en datos/servidores.json y afuera el link (el de bot/worker.js también)')
     if muertos or otro:
         print('       -> el bot manda ese link y la persona no entra. Hay que')
         print('          pedir uno nuevo y ponerlo en datos/servidores.json')

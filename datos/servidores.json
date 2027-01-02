@@ -870,7 +870,8 @@
    "tier": 3,
    "alta": "a mano",
    "leer_hondo_hasta": "2026-11-26",
-   "invitacion": "https://discord.gg/35kjKdthJf",
+   "invitacion_antes": "https://discord.gg/35kjKdthJf",
+   "ya_no_existe": "2027-01-02",
    "invitacion_liga": {
     "codigo": "35kjKdthJf",
     "canal": "𝗕𝗶𝗲𝗻𝘃𝗲𝗻𝗶𝗱𝗮𝘀-🙋🙋‍♀️",
@@ -1035,7 +1036,8 @@
     "aviso": "1576312192914034932",
     "desde": "2026-12-12"
    },
-   "invitacion": "https://discord.gg/NQvAKUrPmU",
+   "invitacion_antes": "https://discord.gg/NQvAKUrPmU",
+   "ya_no_existe": "2027-01-02",
    "invitacion_liga": {
     "codigo": "NQvAKUrPmU",
     "canal": "👋・bienvenidos",
@@ -1074,7 +1076,8 @@
     "aviso": "1582844644281155685",
     "desde": "2026-12-17"
    },
-   "invitacion": "https://discord.gg/xfkPZTb8Py",
+   "invitacion_antes": "https://discord.gg/xfkPZTb8Py",
+   "ya_no_existe": "2027-01-02",
    "invitacion_liga": {
     "codigo": "xfkPZTb8Py",
     "canal": "👋・bienvenidos",
@@ -1272,6 +1275,7 @@
    "tier": 3,
    "alta": "setup",
    "nota": "entró solo con /setup el 02/01/2027 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "suma_en": "t2",
    "setup": {
     "plantilla": "completa",
     "aviso": "1581037446647259259",
@@ -1403,5 +1407,6 @@
   "en esos servidores, así que en el menú salían siempre «🔒 BLOQUEADA». Siguen registrados y su historia queda."
  ],
  "_tier_leeme": "`tier`: el nivel con el que ARRANCA un servidor (1 suma al ranking, 2 el calendario sin sumar, 3 la página y sus ligas sin sumar) mientras Dlx no elija otro en el Dashboard (ajuste `tiers`, que manda). Sin `tier`, Tier 1 (los nueve socios de siempre). Existe por FDS (20/10/2026): sin un default escrito, un servidor nuevo que Dlx no tocó en el Dashboard arrancaba en Tier 1 y sus llaves sumaban al ranking. Lo lee bot/tiers.py `niveles()`.",
- "_leer_hondo_hasta_leeme": "`leer_hondo_hasta` (AAAA-MM-DD): hasta esa fecha, el barrido completo lee 100 mensajes por canal de ese servidor y no 25 (`bot/escuchar.py` hondos()), así sus llaves entran desde el arranque de la temporada. Dlx, 15/11/2026, al sumar FMS Ceuta: «los eventos de ceuta cargados para q cuente desde el arranque de la temporada 1». Lo escribe herramientas/sumar_servidor.py (una semana) al sumar uno."
+ "_leer_hondo_hasta_leeme": "`leer_hondo_hasta` (AAAA-MM-DD): hasta esa fecha, el barrido completo lee 100 mensajes por canal de ese servidor y no 25 (`bot/escuchar.py` hondos()), así sus llaves entran desde el arranque de la temporada. Dlx, 15/11/2026, al sumar FMS Ceuta: «los eventos de ceuta cargados para q cuente desde el arranque de la temporada 1». Lo escribe herramientas/sumar_servidor.py (una semana) al sumar uno.",
+ "_ya_no_existe_leeme": "ya_no_existe: el día que vimos que Discord ya no conoce ese servidor («Unknown Guild»: lo borraron). Sin `invitacion`: ni la página ni el bot ofrecen entrar. Lo que se compitió ahí se queda. Lo encuentra la auditoría del lunes (bot/verificar.py), y se escribe a mano."
 }
