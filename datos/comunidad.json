@@ -1,6 +1,6 @@
 {
  "_leeme": "Cuántas personas distintas hay en los servidores de la Liga (sin bots). Lo escribe herramientas/servidores_de.py en cada corrida; lo muestra «La Liga hoy».",
- "personas": 13465,
+ "personas": 13472,
  "servidores": [
   "DRA",
   "FFA",
@@ -25,6 +25,7 @@
   "KUR",
   "MMO",
   "EFS",
-  "GDF"
+  "GDF",
+  "CON"
  ]
 }

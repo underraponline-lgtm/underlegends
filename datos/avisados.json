@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "3ba02bd2bf8a5de2",
+  "firma": "809810c15990b4b1",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -24323,7 +24323,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "a77e82d458e1f1e2",
+  "firma": "6f9d4e680cc6ebe7",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -39994,7 +39994,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "53f5d1c2bd55e9c5",
+  "firma": "bb39c6a193e5f9c6",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -42289,7 +42289,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "cdfed85826ae7386",
+  "firma": "a1374d6a167fbef3",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -45861,7 +45861,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "022580b8b10f3ed0",
+  "firma": "7febb7d5eacd4dc8",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -46142,7 +46142,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "b4ff975e250840bd",
+  "firma": "e07b08193555bcec",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -47474,7 +47474,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "ed5c0afc1d2e53c2",
+  "firma": "32dda842fd53fbd1",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -56861,7 +56861,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "4808f60036ffb42b",
+  "firma": "3c9ffa9f73cbb529",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -91108,6 +91108,151 @@
     "Crk",
     "Cuartos",
     2500
+   ]
+  ],
+  "v": 2
+ },
+ "875": {
+  "antes": {
+   "AGUSTÍN51K": [
+    108,
+    140,
+    false
+   ],
+   "BNA": [
+    334,
+    68,
+    true
+   ],
+   "Guess": [
+    31,
+    34,
+    false
+   ],
+   "Humildad": [
+    176,
+    278,
+    false
+   ],
+   "Jupiter": [
+    71,
+    86,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Sin Limites": [
+    26,
+    28,
+    false
+   ],
+   "Yeyox": [
+    110,
+    142,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "AGUSTÍN51K",
+    "Jupiter",
+    "AGUSTÍN51K"
+   ],
+   [
+    "Humildad",
+    "Sin Limites",
+    "Humildad"
+   ],
+   [
+    "Guess",
+    "Yeyox",
+    "Guess"
+   ],
+   [
+    "BNA",
+    "Makmah",
+    "BNA"
+   ],
+   [
+    "AGUSTÍN51K",
+    "Humildad",
+    "AGUSTÍN51K"
+   ],
+   [
+    "BNA",
+    "Guess",
+    "BNA"
+   ],
+   [
+    "AGUSTÍN51K",
+    "BNA",
+    "AGUSTÍN51K"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 13,
+   "BNA": 22,
+   "Guess": 35,
+   "Humildad": 4,
+   "Jupiter": 23,
+   "Makmah": 161,
+   "Sin Limites": 73,
+   "Yeyox": 9
+  },
+  "fecha": "01/01",
+  "noche": true,
+  "nombre": "RB OG DIARIA SAGA 1",
+  "num": 875,
+  "participantes": 9,
+  "sello": {
+   "AGUSTÍN51K": "929b308d2600:7fd7c9fe956c:ebfff2"
+  },
+  "sv": "URBF",
+  "t": "2027-01-02T03:55:06Z",
+  "tabla": [
+   [
+    "AGUSTÍN51K",
+    "Campeón",
+    7500
+   ],
+   [
+    "BNA",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Humildad",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Guess",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
    ]
   ],
   "v": 2

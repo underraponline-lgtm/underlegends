@@ -2,7 +2,7 @@
  "_leeme": "Las rachas con precio (bot/precios.py, Dlx 06/12/2026): la foto de la racha oficial de cada uno en la vuelta anterior, los eventos ya mirados y lo cobrado. Lo guarda bot/ci/guardar.sh.",
  "foto": {
   "Makmah": [
-   2,
+   0,
    6
   ],
   "Oasis": [
@@ -41,10 +41,6 @@
    1,
    7
   ],
-  "Lizeninn": [
-   0,
-   2
-  ],
   "OG": [
    0,
    8
@@ -52,6 +48,10 @@
   "Agus": [
    0,
    7
+  ],
+  "Lizeninn": [
+   0,
+   2
   ],
   "Colesito": [
    2,
@@ -93,10 +93,6 @@
    0,
    3
   ],
-  "Abyssus": [
-   1,
-   11
-  ],
   "NXUZ": [
    0,
    1
@@ -108,6 +104,10 @@
   "Bloody": [
    0,
    5
+  ],
+  "Abyssus": [
+   1,
+   11
   ],
   "Sin Limites": [
    0,
@@ -125,16 +125,12 @@
    0,
    4
   ],
-  "OKAM": [
-   0,
-   2
-  ],
   "Tam": [
    0,
    5
   ],
   "Guess": [
-   2,
+   0,
    3
   ],
   "Walker": [
@@ -147,6 +143,10 @@
   ],
   "Majiztral": [
    1,
+   2
+  ],
+  "OKAM": [
+   0,
    2
   ],
   "Adriagner": [
@@ -177,10 +177,6 @@
    0,
    3
   ],
-  "Calíz": [
-   0,
-   1
-  ],
   "Vilca": [
    1,
    2
@@ -194,6 +190,10 @@
    6
   ],
   "LRS": [
+   0,
+   1
+  ],
+  "Calíz": [
    0,
    1
   ],
@@ -228,6 +228,10 @@
   "Xclusivo": [
    1,
    2
+  ],
+  "BNA": [
+   1,
+   3
   ],
   "Player": [
    0,
@@ -268,10 +272,6 @@
   "Julda": [
    0,
    2
-  ],
-  "BNA": [
-   0,
-   3
   ],
   "Andres": [
    0,
@@ -341,10 +341,6 @@
    0,
    2
   ],
-  "Jupiter": [
-   0,
-   1
-  ],
   "Assuan": [
    0,
    2
@@ -385,9 +381,9 @@
    0,
    2
   ],
-  "Badterne": [
+  "Jupiter": [
    0,
-   4
+   1
   ],
   "Thaniel": [
    2,
@@ -421,6 +417,14 @@
    0,
    1
   ],
+  "Yeyox": [
+   0,
+   3
+  ],
+  "Badterne": [
+   0,
+   4
+  ],
   "JJ": [
    0,
    3
@@ -432,10 +436,6 @@
   "JEIXDER": [
    2,
    2
-  ],
-  "Saiko": [
-   0,
-   1
   ],
   ".SosaATR": [
    0,
@@ -473,6 +473,10 @@
    0,
    1
   ],
+  "Saiko": [
+   0,
+   1
+  ],
   "Xervoe": [
    0,
    2
@@ -488,6 +492,10 @@
   "crakero": [
    0,
    1
+  ],
+  "AGUSTÍN51K": [
+   2,
+   2
   ],
   "Mr.Kude": [
    0,
@@ -557,17 +565,9 @@
    0,
    1
   ],
-  "AGUSTÍN51K": [
-   1,
-   1
-  ],
   "hvnzo": [
    0,
    1
-  ],
-  "Yeyox": [
-   1,
-   3
   ],
   "Carlosmo": [
    5,
@@ -617,10 +617,6 @@
    0,
    3
   ],
-  "AbrahamH": [
-   0,
-   3
-  ],
   "VR": [
    0,
    1
@@ -636,6 +632,10 @@
   "Konan": [
    1,
    1
+  ],
+  "AbrahamH": [
+   0,
+   3
   ],
   "BastyRetro": [
    0,
@@ -917,6 +917,10 @@
    0,
    2
   ],
+  "Humildad": [
+   0,
+   1
+  ],
   "Focox": [
    1,
    1
@@ -932,10 +936,6 @@
   "Noxvell": [
    0,
    2
-  ],
-  "_Mateo": [
-   1,
-   1
   ],
   "El Wachin": [
    1,
@@ -1089,6 +1089,10 @@
    1,
    1
   ],
+  "_Mateo": [
+   1,
+   1
+  ],
   "Inhuman": [
    0,
    1
@@ -1109,10 +1113,6 @@
    0,
    0
   ],
-  "Humildad": [
-   1,
-   1
-  ],
   "YOUNG VLAD": [
    2,
    2
@@ -1126,10 +1126,6 @@
    1
   ],
   "Krtman": [
-   0,
-   1
-  ],
-  "Mknoli": [
    0,
    1
   ],
@@ -1293,6 +1289,10 @@
    0,
    0
   ],
+  "Mknoli": [
+   0,
+   1
+  ],
   "Yunque la Ataraxia": [
    0,
    0
@@ -1452,18 +1452,6 @@
   "Selek": [
    0,
    0
-  ],
-  "Marley": [
-   1,
-   1
-  ],
-  "NewCharacter": [
-   1,
-   1
-  ],
-  "Zaza": [
-   1,
-   1
   ],
   "Telmex": [
    1,
@@ -1830,6 +1818,18 @@
    1
   ],
   "Blurryface": [
+   1,
+   1
+  ],
+  "Marley": [
+   1,
+   1
+  ],
+  "NewCharacter": [
+   1,
+   1
+  ],
+  "Zaza": [
    1,
    1
   ],
@@ -4851,7 +4851,8 @@
   871,
   872,
   873,
-  874
+  874,
+  875
  ],
  "cobradas": [
   {

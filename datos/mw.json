@@ -229,10 +229,22 @@
     "o": 27,
     "sv": "FFA",
     "cc": "pe",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 6000,
+    "caza": {
+     "n": 875,
+     "evento": "RB OG DIARIA SAGA 1",
+     "sv": "URBF",
+     "t": "2027-01-02T02:52:19Z",
+     "por": [
+      {
+       "n": "Humildad",
+       "cobra": 12000
+      }
+     ]
+    }
    },
    {
     "n": "Lizeninn",

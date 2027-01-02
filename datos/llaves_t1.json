@@ -95834,5 +95834,136 @@
    "min": 39,
    "v": 1
   }
+ },
+ "875": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1588751769146495039"
+  ],
+  "n": 875,
+  "nombre": "RB OG DIARIA SAGA 1",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "AGUSTÍN51K",
+       "Jupiter"
+      ],
+      "AGUSTÍN51K",
+      ""
+     ],
+     [
+      [
+       "Humildad",
+       "Sin Limites"
+      ],
+      "Humildad",
+      ""
+     ],
+     [
+      [
+       "Guess",
+       "Yeyox"
+      ],
+      "Guess",
+      ""
+     ],
+     [
+      [
+       "BNA",
+       "Makmah"
+      ],
+      "BNA",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "AGUSTÍN51K",
+       "Humildad"
+      ],
+      "AGUSTÍN51K",
+      ""
+     ],
+     [
+      [
+       "BNA",
+       "Guess"
+      ],
+      "BNA",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "AGUSTÍN51K",
+       "BNA"
+      ],
+      "AGUSTÍN51K",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "AGUSTÍN51K",
+    "Campeón",
+    7500
+   ],
+   [
+    "BNA",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Guess",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Humildad",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 58,
+   "v": 1
+  }
  }
 }

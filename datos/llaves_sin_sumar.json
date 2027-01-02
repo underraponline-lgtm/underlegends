@@ -72,6 +72,135 @@
    ]
   ]
  },
+ "102149427": {
+  "dia": "2026-12-20",
+  "escala": "8-15",
+  "fecha": "20/12",
+  "links": [
+   "https://discord.com/channels/1581037446085218559/1581495039715180594/1584376158802149427"
+  ],
+  "n": 102149427,
+  "nombre": "GAY EL QUE NO SE META",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Velatz",
+       "Julda"
+      ],
+      "Velatz",
+      ""
+     ],
+     [
+      [
+       "DarnBless",
+       "martin 🇺🇾"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "K-Oz"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "ROBINMC",
+       "Garxzii"
+      ],
+      "ROBINMC",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Velatz",
+       "DarnBless"
+      ],
+      "Velatz",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "ROBINMC"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Velatz"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CON",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    0
+   ],
+   [
+    "Velatz",
+    "Subcampeón",
+    0
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    0
+   ],
+   [
+    "ROBINMC",
+    "Semifinal",
+    0
+   ],
+   [
+    "Garxzii",
+    "Cuartos",
+    0
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    0
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    0
+   ],
+   [
+    "martin 🇺🇾",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "102185327": {
   "dia": "2026-12-04",
   "escala": "8-15",

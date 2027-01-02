@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-02T03:27:09+00:00",
+ "cuando": "2027-01-02T03:56:22+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9991,6 +9991,35 @@
    "categoria_id": "1575269789226635305",
    "inscripciones": "abiertas",
    "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "GAY EL Q NO SE META",
+   "servidor": "CON",
+   "canal": "『🍃』EVENTOS",
+   "msg_id": "1586535893966004255",
+   "cuando": "2026-12-27T00:07:13",
+   "canal_id": "1581494284786475028",
+   "guild_id": "1581037446085218559",
+   "organizador": "Julda | 💤",
+   "orgs": [
+    {
+     "n": "Julda | 💤",
+     "id": "1194813613786026136"
+    }
+   ],
+   "autor_h": "cc48e77308129e54",
+   "cupos_texto": "4/8",
+   "inscriptos": 4,
+   "cupo_total": 8,
+   "rango": "platino 67",
+   "modalidad": "1v1",
+   "horario": "10 PM HORA COLOMBIANA",
+   "fecha": "",
+   "premios": "puntos para el Ranking",
+   "staff": {},
+   "autor": "Julda | 💤",
+   "staff_cuentas": {},
+   "categoria_id": "1581494024869515264"
   }
  ],
  "oficiales": [
@@ -10002,6 +10031,15 @@
    "cuando": "2027-01-01T17:12:37",
    "msg_id": "1588605884320321638",
    "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1588605884320321638"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『🚩』ANUNCIOS",
+   "tit": "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru",
+   "tx": "Un elfo renacido con mil años de vida decide aprovechar cada minuto en esta aventura de acción y fantasía. Hazañas heroicas, encuentros fortuitos y despedidas inevitables marcan el camino de Liese mientras domina la magi",
+   "cuando": "2027-01-01T16:00:18",
+   "msg_id": "1588587685969133711",
+   "link": "https://discord.com/channels/1581037446085218559/1581490892047519915/1588587685969133711"
   },
   {
    "servidor": "CEU",
@@ -10112,6 +10150,15 @@
    "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1588304965728997568"
   },
   {
+   "servidor": "CON",
+   "canal": "『🚩』ANUNCIOS",
+   "tit": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+   "tx": "Uma Musume: Pretty Derby - Shin Jidai no Tobira sigue a la libre Jungle Pocket persiguiendo la Triple Corona en Tracen Academy frente a rivales formidables. Una película de drama deportivo de 2024, breve y vibrante, para",
+   "cuando": "2026-12-31T16:00:18",
+   "msg_id": "1588225298246406205",
+   "link": "https://discord.com/channels/1581037446085218559/1581490892047519915/1588225298246406205"
+  },
+  {
    "servidor": "GDF",
    "canal": "┊📣-ANUNCIOS",
    "tit": "GDF LES DESEA QUE PASEN UN FELIZ AÑO NUEVO!!!!!",
@@ -10175,6 +10222,15 @@
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587878576022093907"
   },
   {
+   "servidor": "CON",
+   "canal": "『🚩』ANUNCIOS",
+   "tit": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou",
+   "tx": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou concentra un partido decisivo en 10 episodios intensos. Drama deportivo, comedia y la última oportunidad de Karasuno por ir a nacionales lo hacen muy recomendable",
+   "cuando": "2026-12-30T16:00:18",
+   "msg_id": "1587862910028222586",
+   "link": "https://discord.com/channels/1581037446085218559/1581490892047519915/1587862910028222586"
+  },
+  {
    "servidor": "CEU",
    "canal": "anuncios",
    "tit": "Lo q pasa q contra eo adrianex no me salia de los cojones",
@@ -10236,33 +10292,6 @@
    "cuando": "2026-12-26T23:12:52",
    "msg_id": "1586522215116177518",
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1586522215116177518"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "⋆📢│Anuncios",
-   "tit": "FELIZ NAVIDAD",
-   "tx": "Quizá el sv este muerto pero los flojos q lo administran no,les deseamos una feliz navidad a todos,gracias x seguir aquí a pesar de todo,intentaremos revivir el sv a finales de año,pero mientras tanto feliz navidad 1lova",
-   "cuando": "2026-12-25T01:47:28",
-   "msg_id": "1585836345996214356",
-   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1585836345996214356"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢-anuncios-📢",
-   "tit": "FELICES FIESTAS A TODOS LOS MIEMBROS DE LA CREW🎉🎊",
-   "tx": "Les deseamos unas felices fiestas navideñas y un gran año 2027, les deseamos prosperidad y que puedan cumplir todo lo que se proponen, así como también aprovechen cada instante que están juntos a sus familias, amigos, co",
-   "cuando": "2026-12-24T23:55:39",
-   "msg_id": "1585808205936726103",
-   "link": "https://discord.com/channels/765045834647339038/857123098469859328/1585808205936726103"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "ORDEN — TERCERA RONDA",
-   "tx": "_🇵🇷 SOMBRA - 🇦🇷 LOGAN - 🇵🇷 JERE - 🇦🇷 MCO_",
-   "cuando": "2026-12-24T03:26:29",
-   "msg_id": "1585498878499885097",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585498878499885097"
   }
  ],
  "inscripciones": [
@@ -14010,6 +14039,48 @@
    "discord_id": "1493416945037611140",
    "msg_id": "1586542081781010585",
    "cuando": "2026-12-27T00:31:48"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1586541322897072272",
+   "cuando": "2026-12-27T00:28:47"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1586540744468992224",
+   "cuando": "2026-12-27T00:26:29"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1586537496102309959",
+   "cuando": "2026-12-27T00:13:35"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1392379039376736317",
+   "msg_id": "1586537180845838427",
+   "cuando": "2026-12-27T00:12:20"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1244820483166437453",
+   "msg_id": "1586536101408149647",
+   "cuando": "2026-12-27T00:08:02"
+  },
+  {
+   "servidor": "CON",
+   "canal": "『💚』INSCRIPCIONES",
+   "discord_id": "1584273979894407230",
+   "msg_id": "1586536067174109368",
+   "cuando": "2026-12-27T00:07:54"
   },
   {
    "servidor": "FFA",
@@ -38223,48 +38294,6 @@
    "discord_id": "817387658656874536",
    "msg_id": "1572441060200947743",
    "cuando": "2026-11-18T02:39:23"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1572441034065977467",
-   "cuando": "2026-11-18T02:39:17"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "645308964141137952",
-   "msg_id": "1572441028474970223",
-   "cuando": "2026-11-18T02:39:15"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "483070865081237505",
-   "msg_id": "1572441019952144405",
-   "cuando": "2026-11-18T02:39:13"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1572441003686895647",
-   "cuando": "2026-11-18T02:39:09"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "790016013680771102",
-   "msg_id": "1572440577000218717",
-   "cuando": "2026-11-18T02:37:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1518854311268974592",
-   "msg_id": "1572440438789378060",
-   "cuando": "2026-11-18T02:36:55"
   }
  ]
 }
