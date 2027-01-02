@@ -32,12 +32,21 @@ function cuadro(pinta) {
 }
 const pie = (x, t) => { x.font = LETRA(62); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; renglones(x, t.toUpperCase(), AN - 50).forEach((r, i, L) => x.fillText(r, AN / 2, AL - 84 + (i - (L.length - 1)) * 58)); };
 
+// La tarjeta entera mide 990 de ancho y en la gira se ve a menos de 500: con su marco ocupaba 8 MB de gráfica, y una cuenta lleva hasta
+// cinco. Entra a la medida de la de ejemplo, que es la que ve quien todavía no tiene la suya
+const TOPE = 560;
+const alTope = (i, mas, pinta) => {
+  const w = i.width + mas, h = i.height + mas, f = Math.min(1, TOPE / i.width), [z, x] = lienzo(Math.round(w * f), Math.round(h * f));
+  x.imageSmoothingQuality = 'high'; x.scale(z.width / w, z.height / h); pinta(x, w, h);
+  return z;
+};
+
 /**
  * La lámina del premio `[tipo, valor]`, o `null` si ese premio tiene su propio molde en 3D (Puntos, insignias, drops, cofres).
  * `D`: `{ tarjeta, ejemplo, fondo, nombre }`: tu tarjeta y las imágenes de la página.
  */
 export function laminaDe([t, v], D) {
-  if (t === 'tarjeta') return D.tarjeta || D.ejemplo;
+  if (t === 'tarjeta') return D.tarjeta ? trae(D.tarjeta).then((i) => (i.width > TOPE ? alTope(i, 0, (x) => x.drawImage(i, 0, 0)) : i)) : D.ejemplo;
   if (t === 'titulo') return placa(v || 'Título', '#ffd84d', '#111');
   if (t === 'color') return placa(D.nombre || 'Tu nombre', '#111116', v === 'elegir' ? '#8FD8FF' : '#F5C542');
   if (t === 'emblema') return placa('Premium', '#e41373', '#fff', 420, 200);
@@ -48,13 +57,11 @@ export function laminaDe([t, v], D) {
   if (t === 'fondo') return trae(D.fondo).then((i) => cuadro((x) => { const k = Math.max(AN / i.width, AL / i.height); x.drawImage(i, (AN - i.width * k) / 2, 0, i.width * k, i.height * k); x.fillStyle = 'rgba(3,3,4,.45)'; x.fillRect(0, AL - 170, AN, 170); pie(x, v === 'perfil' ? 'Tu perfil' : 'Tu página'); }));
   if (t === 'marco' || t === 'carta') {
     const c = t === 'carta' ? '#F5C542' : METAL[v] || '#E41373';
-    return trae(D.tarjeta || D.ejemplo).then((i) => {
-      const b = 26, [z, x] = lienzo(i.width + b * 2, i.height + b * 2);
-      caja(x, 0, 0, z.width, z.height, 44); x.fillStyle = c; x.fill();
-      caja(x, 9, 9, z.width - 18, z.height - 18, 38); x.fillStyle = '#0b0b0d'; x.fill();
-      x.drawImage(i, b, b);
-      return z;
-    });
+    return trae(D.tarjeta || D.ejemplo).then((i) => alTope(i, 52, (x, w, h) => {
+      caja(x, 0, 0, w, h, 44); x.fillStyle = c; x.fill();
+      caja(x, 9, 9, w - 18, h - 18, 38); x.fillStyle = '#0b0b0d'; x.fill();
+      x.drawImage(i, 26, 26);
+    }));
   }
   return null;
 }

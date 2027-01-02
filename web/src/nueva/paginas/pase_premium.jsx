@@ -138,8 +138,10 @@ function Marcos({ liga, M }) {
   const k = [yo].concat(salon).find((x) => x && liga.existe(x) && tres.every((c) => liga.cartaUrl(x, c)));
   return (
     <div className="ps-p2">{[['temporada', 'premium', 'Marco Premium'], ['competitivo', 'plata', 'Marco Plata'], ['servidor', 'oro', 'Marco Oro']].map(([c, t, n]) => {
-      const src = k ? liga.cartaUrl(k, c) : img(liga, 'm-ej');
-      return <figure key={c}><span className="ps-mz"><ConMarco m={['t1:' + t, 'camiseta', 0]} cual={c} ancho={300} src={src}><img src={src} alt="" loading="lazy" /></ConMarco></span><figcaption>{n}</figcaption></figure>;
+      // la liviana: acá la tarjeta se ve a 102 px (150 en una computadora) y la entera ocupa 9 MB cada una. Si no existe, la entera
+      const src = k ? liga.cartaUrl(k, c, true) : img(liga, 'm-ej'), entera = k ? liga.cartaUrl(k, c) : src;
+      const sinLiviana = (e) => { const i = e.currentTarget; if (i.getAttribute('src') !== entera) i.setAttribute('src', entera); };
+      return <figure key={c}><span className="ps-mz"><ConMarco m={['t1:' + t, 'camiseta', 0]} cual={c} ancho={300} src={src}><img src={src} alt="" loading="lazy" onError={sinLiviana} /></ConMarco></span><figcaption>{n}</figcaption></figure>;
     })}</div>
   );
 }
@@ -185,6 +187,7 @@ const CINCO = ['', '', 'Los dos primeros', 'Los tres primeros', 'Los cuatro prim
 /** «Llegaron al 50»: los primeros en completar el Pase, en el orden en que llegaron, y a quiénes les falta poco */
 export function Llegaron({ liga, M, ir }) {
   const { pub, temp, N } = M;
+  const cel = useAngosta(740);
   const todos = Object.keys((pub && pub.n) || {}).filter((k) => pub.n[k] && pub.n[k][0] > 0 && liga.existe(k));
   const salon = ((pub && pub.salon && pub.salon[temp]) || []).map((x) => x[0]).filter((k) => liga.existe(k));
   const llegaron = salon.filter((k) => liga.cartaUrl(k, 'temporada')).slice(0, 5);
@@ -194,7 +197,7 @@ export function Llegaron({ liga, M, ir }) {
   return (
     <section className="ps-sl" aria-labelledby="pss1"><div className="an">
       <div className="ps-st"><h2 className="gr" id="pss1">{llegaron.length ? 'Llegaron al ' + N : 'Nadie llegó al ' + N + ' todavía'}</h2><p>{llegaron.length > 1 ? CINCO[llegaron.length] + ' de la temporada, en el orden en que llegaron.' : llegaron.length ? 'El primero de la temporada.' : 'El primero que llegue abre esta pared.'}</p></div>
-      {llegaron.length ? <ol className="ps-sc">{llegaron.map((k, i) => <li key={k}><button type="button" onClick={() => va(k)}><Tarjeta k={k} /><span className="gr">{i + 1}</span><b>{liga.nombreDe(k)}</b></button></li>)}</ol> : null}
+      {llegaron.length ? <ol className="ps-sc">{llegaron.map((k, i) => <li key={k}><button type="button" onClick={() => va(k)}><Tarjeta k={k} chica={cel && i > 1} /><span className="gr">{i + 1}</span><b>{liga.nombreDe(k)}</b></button></li>)}</ol> : null}
       {cerca.length ? <div className="ps-sf"><h3 className="gr">{llegaron.length ? 'Les falta poco' : 'Los que van más arriba'}</h3><ul>{cerca.map((k) => <li key={k}><button type="button" onClick={() => va(k)}><Cara k={k} t={0} /><span><b>{liga.nombreDe(k)}</b>Nivel {pub.n[k][0]}</span></button></li>)}</ul></div> : null}
     </div></section>
   );

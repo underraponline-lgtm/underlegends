@@ -1,0 +1,29 @@
+name: mide-tienda
+on:
+  push:
+    branches: [claude/mide3]
+jobs:
+  mide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _antes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -q playwright pillow && python -m playwright install --with-deps chromium > /dev/null
+      - run: cd web && npm ci --no-audit --no-fund --silent && npm run build:nueva > /dev/null && cd .. && python web/montar.py | tail -1
+      - run: |
+          RAIZ=$PWD/_antes/bot/paginas PUERTO=8914 node _mide/srv.mjs &
+          RAIZ=$PWD/bot/paginas PUERTO=8913 node _mide/srv.mjs &
+          sleep 3
+          ANTES=http://127.0.0.1:8914 AHORA=http://127.0.0.1:8913 RUTAS=tienda,,ligas,r/makmah python _mide/mide_tienda.py

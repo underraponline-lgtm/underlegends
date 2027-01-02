@@ -10,7 +10,10 @@
 //     dibujan (capa 5). Las siluetas de la gente, también en una sola pieza;
 //   · lo que no se mueve no vuelve a calcular su lugar en cada cuadro (`fija`);
 //   · mientras deslizas la página el 3D espera, y quieto en un equipo flojo va a 30 cuadros.
-// ⚠️ Si se vuelve a copiar de la maqueta, estas tres se vuelven a poner.
+// Y desde el 02/01/2027, para que entre en un celular con poca memoria (se ve igual; la gira ocupaba 350 MB):
+//   · los puntos no se repiten (índices), la dirección y el color van en 16 bits, y lo que no se toca suelta su copia al subir (`libera`);
+//   · los lienzos de los letreros y las caras también se sueltan al subir.
+// ⚠️ Si se vuelve a copiar de la maqueta, estas cinco se vuelven a poner.
 /* La gira en 3D: una escalinata que cruza cinco lugares y termina en el Cielo. Usa THREE (r128).
    Nada se arma de golpe: cada cuadro gasta unos milisegundos en lo que sigue (geometria, texturas, materiales) y un nivel
    entra cuando ya esta completo. Mientras estas en una parada se prepara la siguiente, con su gente. */
@@ -22,20 +25,24 @@ let T;
 const azar=s=>()=>((s=Math.imul(s^s>>>15,1|s),s=s+Math.imul(s^s>>>7,61|s)^s,(s^s>>>14)>>>0)/4294967296);
 
 /* junta muchas piezas quietas en una sola, con su color */
-const planas=new WeakMap,plana=g=>{let a=planas.get(g);if(!a){const q=g.index?g.toNonIndexed():g;planas.set(g,a=[q.attributes.position.array,q.attributes.normal.array,q.attributes.position.count])}return a};
+const planas=new WeakMap,plana=g=>{let a=planas.get(g);if(!a){const q=g.attributes,n=q.position.count;planas.set(g,a=[q.position.array,q.normal.array,n,g.index?g.index.array:null,g.index?g.index.count:n])}return a};
 let tM,tP,tQ,tE,tS,t3,tK;
-function Mole(){this.q=[];this.t=0;this.p=this.q}
+function Mole(){this.q=[];this.t=0;this.i=0;this.p=this.q}
 Mole.prototype.pon=function(g,x,y,z,o){o=o||{};if(!tM){tM=new T.Matrix4;tP=new T.Vector3;tQ=new T.Quaternion;tE=new T.Euler;tS=new T.Vector3;t3=new T.Matrix3;tK=new T.Color}
-tM.compose(tP.set(x,y,z),tQ.setFromEuler(tE.set(o.rx||0,o.ry||0,o.rz||0)),tS.set(o.sx||o.s||1,o.sy||o.s||1,o.sz||o.s||1));t3.getNormalMatrix(tM);tK.set(o.c||'#888').convertSRGBToLinear();const a=plana(g);this.q.push([a,tM.elements.slice(),t3.elements.slice(),tK.r,tK.g,tK.b]);this.t+=a[2];return this};
-/* de a trozos: cada vuelta calcula unos miles de puntos y devuelve el turno */
-Mole.prototype.hila=function*(){const N3=this.t*3,P=new Float32Array(N3),Q=new Float32Array(N3),K=new Float32Array(N3);let k=0,v=0;
-for(const [a,m,w,r,g,b] of this.q){const A=a[0],B=a[1],n=a[2]*3;for(let i=0;i<n;i+=3,k+=3){const x=A[i],y=A[i+1],z=A[i+2],e=B[i],f=B[i+1],h=B[i+2];P[k]=m[0]*x+m[4]*y+m[8]*z+m[12];P[k+1]=m[1]*x+m[5]*y+m[9]*z+m[13];P[k+2]=m[2]*x+m[6]*y+m[10]*z+m[14];
-const c=w[0]*e+w[3]*f+w[6]*h,d=w[1]*e+w[4]*f+w[7]*h,u=w[2]*e+w[5]*f+w[8]*h,l=1/(Math.sqrt(c*c+d*d+u*u)||1);Q[k]=c*l;Q[k+1]=d*l;Q[k+2]=u*l;K[k]=r;K[k+1]=g;K[k+2]=b}if((v+=n)>18000){v=0;yield}}
-const o=new T.BufferGeometry();o.setAttribute('position',new T.BufferAttribute(P,3));o.setAttribute('normal',new T.BufferAttribute(Q,3));o.setAttribute('color',new T.BufferAttribute(K,3));return o};
+tM.compose(tP.set(x,y,z),tQ.setFromEuler(tE.set(o.rx||0,o.ry||0,o.rz||0)),tS.set(o.sx||o.s||1,o.sy||o.s||1,o.sz||o.s||1));t3.getNormalMatrix(tM);tK.set(o.c||'#888').convertSRGBToLinear();const a=plana(g);this.q.push([a,tM.elements.slice(),t3.elements.slice(),tK.r,tK.g,tK.b]);this.t+=a[2];this.i+=a[4];return this};
+/* de a trozos: cada vuelta calcula unos miles de puntos y devuelve el turno. Los puntos van una vez y los triangulos los nombran; la
+   direccion y el color, en 16 bits (se ve igual). Con `liso`, sin color: lo pone el material */
+Mole.prototype.hila=function*(liso){const N3=this.t*3,P=new Float32Array(N3),Q=new Int16Array(N3),K=liso?null:new Uint16Array(N3),I=new (this.t>65535?Uint32Array:Uint16Array)(this.i);let k=0,v=0,j=0;
+for(const [a,m,w,r,g,b] of this.q){const A=a[0],B=a[1],n=a[2]*3,J=a[3],z0=k/3,R=Math.round(r*65535),V=Math.round(g*65535),Z=Math.round(b*65535);if(J)for(let i=0;i<a[4];i++)I[j++]=z0+J[i];else for(let i=0;i<a[4];i++)I[j++]=z0+i;
+for(let i=0;i<n;i+=3,k+=3){const x=A[i],y=A[i+1],z=A[i+2],e=B[i],f=B[i+1],h=B[i+2];P[k]=m[0]*x+m[4]*y+m[8]*z+m[12];P[k+1]=m[1]*x+m[5]*y+m[9]*z+m[13];P[k+2]=m[2]*x+m[6]*y+m[10]*z+m[14];
+const c=w[0]*e+w[3]*f+w[6]*h,d=w[1]*e+w[4]*f+w[7]*h,u=w[2]*e+w[5]*f+w[8]*h,l=32767/(Math.sqrt(c*c+d*d+u*u)||1);Q[k]=Math.round(c*l);Q[k+1]=Math.round(d*l);Q[k+2]=Math.round(u*l);if(K){K[k]=R;K[k+1]=V;K[k+2]=Z}}if((v+=n)>18000){v=0;yield}}
+const o=new T.BufferGeometry();o.setAttribute('position',new T.BufferAttribute(P,3));o.setAttribute('normal',new T.BufferAttribute(Q,3,true));if(K)o.setAttribute('color',new T.BufferAttribute(K,3,true));o.setIndex(new T.BufferAttribute(I,1));return o};
 Mole.prototype.geo=function(){const h=this.hila();let r;while(!(r=h.next()).done);return r.value};
 Mole.prototype.malla=function(mat){return this.p.length?new T.Mesh(this.geo(),mat):null};
+/* lo que no se toca con el dedo suelta su copia en cuanto esta en la grafica: cada nivel ocupaba el doble. El radio se calcula antes, que despues ya no hay con que */
+const vacia=function(){this.array=null},libera=g=>{g.computeBoundingSphere();Object.values(g.attributes).concat(g.index).forEach(a=>a.onUpload(vacia));return g};
 
-const NUE=[],lona=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;NUE.push(t);return t};
+const NUE=[],lona=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;t.onUpdate=()=>{c.width=c.height=0};NUE.push(t);return t};
 const LETRA=px=>`900 ultra-condensed ${px}px Archivo, "Arial Narrow", sans-serif`;
 const trae=u=>new Promise((si,no)=>{if(u&&typeof u!='string')return si(u);if(!u)return no(0);const i=new Image;if(!/^data:/.test(u))i.crossOrigin='anonymous';i.onload=()=>si(i);i.onerror=()=>no(0);i.src=u});
 
@@ -79,7 +86,7 @@ const dosMoles=f=>{const a=new Mole,b=new Mole;f(a,b);return GR(a.malla(mMet),b.
 /* lo que se pone en tu carta, tu foto o tu nombre: la foto de como queda, recortada y con su canto */
 const VAC=new T.DataTexture(new Uint8Array(4),1,1);VAC.encoding=T.sRGBEncoding;VAC.needsUpdate=true;const fotos={},lamina=(k,al,an,canto)=>{const g=new T.Group,q=new T.Group;g.add(q);const c=new T.MeshBasicMaterial({color:lin(canto||OSC),alphaTest:.5,side:T.DoubleSide,map:VAC}),f=new T.MeshBasicMaterial({transparent:true,alphaTest:.04,toneMapped:false,color:'#f4f4f4',map:VAC});
 for(let i=0;i<5;i++)q.add(M(G.pl,c,0,0,-.05+i*.024));const a=M(G.pl,f,0,0,.062),b=M(G.pl,f,0,0,-.066);b.rotation.y=Math.PI;q.add(a,b);q.visible=false;
-(fotos[k]=fotos[k]||Promise.resolve(op.imagen(k)).then(trae).then(i=>{const t=new T.Texture(i);t.encoding=T.sRGBEncoding;t.anisotropy=8;t.needsUpdate=true;NUE.push(t);return [t,i.width/i.height]})).then(([t,r])=>{c.map=f.map=t;let h=al,w=h*r;if(w>an){w=an;h=w/r}q.scale.set(w,h,1);q.position.y=h/2+.14;q.visible=true;pide()}).catch(()=>{});
+(fotos[k]=fotos[k]||Promise.resolve(op.imagen(k)).then(trae).then(i=>{const t=new T.Texture(i),r=i.width/i.height;t.encoding=T.sRGBEncoding;t.anisotropy=8;t.needsUpdate=true;if(i.getContext)t.onUpdate=()=>{i.width=i.height=0};NUE.push(t);return [t,r]})).then(([t,r])=>{c.map=f.map=t;let h=al,w=h*r;if(w>an){w=an;h=w/r}q.scale.set(w,h,1);q.position.y=h/2+.14;q.visible=true;pide()}).catch(()=>{});
 g.add(M(rb(.7,.16,.34,.05),canto?ORO:NEG,0,.08,0));return g};
 const TAM={tarjeta:[2.5,2],marco:[2.6,2],carta:[2.6,2],titulo:[1.75,2.5],brillo:[1.7,2.8],color:[1.2,2.8],emblema:[1.2,2.8],reaccion:[1.7,2.6],fondo:[1.7,2.7]},TPZ={C:[2.55,2.1],A:[1.95,2.1],D:[2.05,2.4],N:[1.2,2.8],F:[1.7,2.7],P:[1.7,2.7]};
 const MED={'Pase Bronce':['#B56A32','#3a1d0c',0],'Pase Plata':['#AEB6C2','#1d2a3f',1],'Pase Oro':['#E3A92C','#4a1030',2],'Pase Platino':['#8FCFD0','#0f3540',3],'Pase Diamante':['#9DBDF5','#1b1f5a',4],'Pase premium':['#E3A92C','#a50d50',3]};
@@ -185,7 +192,7 @@ s.pon(G.caja,0,v.y-3,v.z,{sx:62,sy:6,sz:PASO,c:PISO[k]});e.pon(G.caja,v.x,v.y+.0
 LUG[k](g,s,e,r,n,v.y,v.z,P);yield;publico(g,P,k,r);yield;
 if(n%10==1||n==N+1){const c=COL[k],zz=v.z+PASO/2+.2,t=n==N+1?'Y SIGUE':op.paradas[k];for(const L of [-1,1]){for(let j=0;j<7;j++){s.pon(G.caja,L*7,v.y+.6+j*1.15,zz,{sx:.75,sy:.08,sz:.75,c:'#8a8f9c'});s.pon(G.caja,L*7,v.y+1.15+j*1.15,zz+.34,{sx:.08,sy:1.3,sz:.08,rz:j%2?.55:-.55,c:'#7c818e'})}for(const a of [-1,1])for(const b of [-1,1])s.pon(G.cil8,L*7+a*.34,v.y+4.1,zz+b*.34,{sx:.06,sy:8.2,sz:.06,c:'#b3b8c5'});s.pon(rb(1.2,.5,1.2,.08),L*7,v.y+.25,zz,{c:'#23242c'})}
 letrero(g,t,0,v.y+8.4,zz+.4,0,11.4,2.5,c,'#08080c');brilla(g,mCh[k],0,v.y+8.4,zz+.1,22,9);for(let i=0;i<15;i++)e.pon(G.bol,-5.6+i*.8,v.y+9.86,zz+.55,{s:.1,c:i%2?'#fff':c})}
-const o={n,v,gr:g,k},ms=new T.Mesh(yield* s.hila(),mS);ms.receiveShadow=true;g.add(ms);yield;if(e.t)g.add(new T.Mesh(yield* e.hila(),mE));yield* sube();
+const o={n,v,gr:g,k},ms=new T.Mesh(libera(yield* s.hila()),mS);ms.receiveShadow=true;g.add(ms);yield;if(e.t)g.add(new T.Mesh(libera(yield* e.hila()),mE));yield* sube();
 if(n>=1&&n<=N){
 const SO=[],nJ=new Mole,gJ=new Mole,oJ=new Mole,deToque=m=>{m.layers.set(5);m.receiveShadow=true;return m},tb=deToque(M(G.cil,NEG,v.x,v.y+.22,v.z,1.86,.34,1.86));nJ.pon(G.cil,v.x,v.y+.22,v.z,{sx:1.86,sy:.34,sz:1.86}).pon(CIA,v.x,v.y+.45,v.z,{sx:1.72,sy:.14,sz:1.72});o.tar=M(CIT,vinilo(k),v.x,v.y+.45,v.z,1.72,.14,1.72);o.tar.receiveShadow=true;o.aro=M(G.fino,new T.MeshBasicMaterial({toneMapped:false,color:COL[k]}),v.x,v.y+.41,v.z,1.8,1.8,1.4);o.aro.rotation.x=Math.PI/2;o.num=M(G.pl,placa(n,plNiv(n)),v.x,v.y+.62,v.z+2.06,1.5,.9,1);o.num.rotation.x=-.18;nJ.pon(rb(1.62,1.02,.12,.04),v.x,v.y+.61,v.z+1.98,{rx:-.18});g.add(tb,o.tar,o.aro,o.num);const TO=[tb,o.tar,o.num];TO.forEach(m=>{m.userData={n,f:'g'}});yield;
 for(const f of ['g','p']){const i=op.premio(n,f),es=!!(i[0]||i[1]),nad=i[0]=='nada',fin=n%10==0,L=f=='g'?-1:1,x=v.x+L*PX,hp=fin?1.7:es&&!nad?1.45:1.05,z=v.z-.1;if(nad){o[f]={nad:1};continue}yield;
@@ -194,7 +201,7 @@ aux.position.set(x,y0+.02,z);aux.rotation.set(-Math.PI/2,0,0);aux.scale.set(1.5,
 g.add(b,fr,p,hz);p.traverse(q=>{if(q.isMesh)q.userData={n,f}});[b,fr].forEach(q=>q.userData={n,f});TO.push(b,fr,p);o[f]={p,fr,hz,br,x,hp}}yield;
 if(n<N){const a=v,b=VIA(n+1),d=Math.hypot(b.x-a.x,b.z-a.z)-4.2,t=new T.Group;t.position.set(a.x,a.y+.16,a.z);t.lookAt(b.x,b.y+.16,b.z);o.llena=M(rb(.4,.1,1,.03),new T.MeshBasicMaterial({toneMapped:false,color:COL[k]}),0,.07,1.8+d/2,1,1,d);NOFI.add(o.llena);o.largo=d;t.add(o.llena);g.add(t);const w=new T.Vector3(0,0,1.8+d/2).applyEuler(t.rotation).add(t.position);nJ.pon(rb(.66,.1,1,.03),w.x,w.y,w.z,{rx:t.rotation.x,ry:t.rotation.y,rz:t.rotation.z,sz:d})}
 if(SO.length){const m=new T.InstancedMesh(G.pl,mSom,SO.length);SO.forEach((q,i)=>m.setMatrixAt(i,q));m.frustumCulled=false;g.add(m)}
-for(const [m,q] of [[nJ,NEG],[gJ,GRI],[oJ,ORO]])if(m.t){g.add(somb(new T.Mesh(yield* m.hila(),q)));yield}
+for(const [m,q] of [[nJ,NEG],[gJ,GRI],[oJ,ORO]])if(m.t){g.add(somb(new T.Mesh(libera(yield* m.hila(1)),q)));yield}
 yield* gentio(o);o.to=TO;pintaN(o)}
 yield* sube();
 /* sus materiales se compilan en paralelo, sin parar el cuadro. Mientras no esten, el nivel espera afuera */
