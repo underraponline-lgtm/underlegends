@@ -208,6 +208,10 @@ def _patron():
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
     # --todas <patron>  exporta el pool entero reusando el navegador
     if len(sys.argv) > 1 and sys.argv[1] == '--todas':
         pat = sys.argv[2] if len(sys.argv) > 2 else _patron()

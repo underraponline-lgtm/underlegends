@@ -167,6 +167,10 @@ def correr(aplicar=False, todas=False, tope=None):
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
     tope = None
     if '--tope' in sys.argv:
         tope = int(sys.argv[sys.argv.index('--tope') + 1])

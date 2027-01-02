@@ -239,6 +239,18 @@ def listar(s):
     # (inalcanzable; el return vive en el while)
 
 
+#: 🃏 QUÉ ES UNA CARTA EN R2, POR LO QUE ES Y NO POR LO QUE NO ES (02/01/2027). `sincronizar()` y `bot/verificar.py` tenían cada uno su lista
+#: de «esto no es una carta» —las fotos, las chicas, los flyers, /perfil, las de crew, las del cierre— y se quedaban cortas con cada cosa nueva
+#: que se guardaba: cinco veces la auditoría dijo que sobraban cartas y no sobraba ninguna (6.312 contra 4.926 el 28/12; eran los dibujos de
+#: Discord, los enlaces y los videos)
+CARTA = re.compile(r'[^/]+/(?:(?:bloq-)?(?:temporada|competitivo|servidor|pais)|sv-[a-z0-9]+)\.webp')
+
+
+def es_carta(clave):
+    """¿Es una tarjeta de alguien? `<quién>/<carta>.webp`: las cuatro, sus Bloqueadas y las camisetas de la Servidor."""
+    return bool(CARTA.fullmatch(clave))
+
+
 def sincronizar(s):
     """Reescribe `datos/cartas_r2.json` con lo que R2 dice que tiene.
 
@@ -254,44 +266,9 @@ def sincronizar(s):
     mapa = {}
     for o in objs:
         clave = o['key']
-        # ⚠️ Se listan las .webp: las .png quedaron de antes del 17/09/2026 y
-        # no las sirve nadie. Ver bot/a_webp.py.
-        if not clave.endswith('.webp') or '/' not in clave:
-            continue
-        # 🧩 las imágenes compartidas de las cartas armables (`cartas/a/`) no son de nadie
-        if clave.startswith('cartas/a/'):
-            continue
-        # 🔴 LAS FOTOS NO SON CARTAS, Y ESTABAN ENTRANDO AL INVENTARIO.
-        # Viven en `fotos/<temporada>/<quien>.webp` y `rpartition('/')` las
-        # metia como una persona llamada `fotos/t1` con **443 cartas**
-        # —una por cara—, asi que el inventario decia 4.690 donde R2 sirve
-        # 4.247 cartas.
-        #
-        # ⚠️ Y ROMPIA EL CHEQUEO QUE EXISTE PARA ESTO. `bot/verificar.py`
-        # compara «lo que el pipeline anoto» contra «lo que R2 sirve» y
-        # daba MAL por exactamente 443, un numero que parece un faltante de
-        # cartas y era una suma de fotos. Un contador que cuenta de mas se
-        # lee igual que uno que descubrio algo.
-        #
-        # ⚠️ La carpeta es `fotos/<temporada>/`, asi que el filtro va por
-        # el prefijo y no por el nombre de la temporada: el dia que sea
-        # `fotos/t2/` sigue andando. Ver `comun/temporada.clave_foto()`.
-        if clave.startswith('fotos/'):
-            continue
-        # 🖼️ ni las imágenes de /perfil y /vitrina (`perfil/<clave>.webp`, `vitrina/<clave>.webp`, bot/og_links.py): serían dos
-        # personas llamadas «perfil» y «vitrina» con una «carta» por cada uno, el mismo bug de las fotos
-        if clave.startswith(('perfil/', 'vitrina/')):
-            continue
-        # 🃏 y las chicas tampoco son cartas: son la misma, achicada para la página (ver `CHICA_ANCHO`)
-        if es_chica(clave):
+        if not es_carta(clave):
             continue
         quien, _, carta = clave.rpartition('/')
-        # 👥 ni la de su crew: es su Temporada con otro dibujo, y si vale hoy lo sabe el objeto (bot/cartas_crew.py)
-        if carta in ('crew.webp', 'crew-m.webp'):
-            continue
-        # 🏁 ni las del cierre de temporada (`cierre-…`, bot/cierre.js): su lista vive en el objeto, y acá diría quién ganó antes del anuncio
-        if carta.startswith('cierre-'):
-            continue
         mapa.setdefault(quien, {})[carta[:-5]] = '%s/%s' % (PUBLICA, clave)
     salida = os.path.join(BASE, 'datos', 'cartas_r2.json')
     with open(salida, 'w', encoding='utf-8') as f:

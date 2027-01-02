@@ -39,6 +39,11 @@ NOMBRE = 'liga-global-bot'
 
 # ⚠️ COPIADO DEL WORKER A PROPOSITO. Ver el docstring.
 CARTAS = ('temporada', 'competitivo', 'servidor', 'pais')
+#: las carpetas de R2 que guardan archivos sueltos (`perfil/<quién>.webp`): si no, cada archivo parecería de una persona llamada así
+APARTE = ('perfil', 'vitrina', 'motor', 'grab', 'reels', 'og', 'ligas', 'fondos', 'pendientes', 'logos-crews', 'llaves', 'kits', 'paneles', 'tienda',
+          'global', 'radio', 'carga', 'ig', 'drops', 'redes', 'sonidos', 'plazas', 'dragon', 'cartas')
+#: cuántas pueden estar en R2 sin que el inventario las nombre: una que se dibujó y dejó de corresponder en la misma vuelta no la ve nadie
+TOLERA = 20
 
 mal = []
 
@@ -270,72 +275,35 @@ def main():
             for k in mudos:
                 print('          node bot/registrar.mjs --sv=%s' % k)
 
-    print('\n4. KV CONTRA EL INVENTARIO\n')
-    # ⚠️ `cs` DICE QUE BOTONES DIBUJA EL BOT. Si KV quedo viejo, el bot ofrece
-    # una carta que ya no esta (hueco) o esconde una que si (boton de menos).
-    # Se comprueba sobre los que tienen algo raro, no sobre las 138: una
-    # lectura de KV por persona son 138 peticiones y lo que importa es que el
-    # caso distinto este bien.
-    raros = sorted(q for q, cs in inv.items()
-                   if sorted(c for c in cs if c in CARTAS) != sorted(CARTAS))
-    print('  %d persona(s) sin las cuatro cartas: %s'
-          % (len(raros), ', '.join(raros) or '-'))
-    # 🔴 Y QUIEN NO PASA EL PORTON NO ESTA EN KV **A PROPOSITO**. Desde el
-    # 22/09/2026 lo que alguien debe tener lo decide `bot/verificados.py`,
-    # no lo que quedo en R2: R2 guarda 480 personas y el porton deja 319.
-    # Medido ese dia, este chequeo marcaba MAL a **108** por tener la clave
-    # vacia — que es exactamente lo correcto.
-    try:
-        import verificados as _V
-        import construir_padron as _PAD
-        from comun.claves import clave as _CL
-        _ver, _cu = _V.cargar()
-        pasan = ({_CL(p['raw']) for p in _PAD.cargar() if _V.pasa(p, _ver)}
-                 if _ver is not None else None)
-    except Exception as e:                               # noqa: BLE001
-        print('  ⚠️ no pude leer el portón (%s): no filtro' % str(e)[:50])
-        pasan = None
-    if pasan is not None:
-        fuera = [q for q in raros if q not in pasan]
-        raros = [q for q in raros if q in pasan]
-        print('  %d de esos no pasan el portón: su clave de KV está vacía '
-              'a propósito' % len(fuera))
-
-    for q in raros[:8]:
-        crudo_q = kv('p:' + q)
-        enkv = sorted((json.loads(crudo_q).get('cs') or []) if crudo_q else [])
-        # 🔴 «TIENE SERVIDOR» NO ES «TIENE `servidor.webp`». Los 331 que
-        # entraron con la Servidor desbloqueada no tienen esa clave — tienen
-        # `sv-dra` y `sv-ffa`, que son cartas de servidor igual. Este chequeo
-        # comparaba contra `CARTAS` a secas y marcaba MAL a las 331, o sea 400
-        # falsos positivos que tapaban los hallazgos de verdad. Un verificador
-        # que grita siempre no lo mira nadie.
-        real = sorted(set(c for c in inv[q] if c in CARTAS)
-                      | ({'servidor'} if any(c.startswith('sv-') for c in inv[q])
-                         else set()))
-        # 🔴 LAS DOS DIRECCIONES NO SON LO MISMO, Y ANTES SE PEDIA
-        # IGUALDAD. Comparar `enkv == real` da por roto cualquier sobrante
-        # de R2, y desde el 22/09 eso es la norma: 235 personas tienen su
-        # `pais.webp` de antes del requisito nuevo —3 duelos nacionales, 3
-        # internacionales y bandera—, que nadie cumple todavia. `cs` no la
-        # ofrece, que es lo correcto, y el archivo queda arriba sin servirse.
-        #
-        # Solo una direccion rompe algo:
-        #
-        #   KV ofrece y R2 no tiene  ->  🔴 el boton existe y da 404
-        #   R2 tiene y KV no ofrece  ->  ⚠️ sobra un archivo, no se sirve
-        #
-        # Es la misma correccion que el par «servidor == sv-dra» de mas
-        # abajo: el chequeo tenia razon en el hecho y no en el significado.
-        rotas = sorted(set(enkv) - set(real))
-        sobran = sorted(set(real) - set(enkv))
-        ok('  `cs` de %s no ofrece nada que falte' % q, not rotas,
-           'KV ofrece %s y R2 no las tiene' % rotas if rotas
-           else 'KV %s' % enkv)
-        if sobran:
-            print('       en R2 y no ofrecidas (no las merece hoy): %s'
-                  % ', '.join(sobran))
-        print('       le falta: %s' % ', '.join(sorted(set(CARTAS) - set(real))))
+    print('\n4. LO QUE EL BOT LE OFRECE A CADA UNO, CONTRA EL INVENTARIO\n')
+    # ⚠️ `cs` DICE QUÉ BOTONES DIBUJA EL BOT: si quedó viejo, ofrece una tarjeta que no está y se ve un hueco. Se miran TODOS: hasta el
+    # 02/01/2027 eran ocho, porque cada uno era un pedido, y `leer_personas()` los trae de a cien
+    #
+    # 🔴 LAS DOS DIRECCIONES NO SON LO MISMO. Que el bot ofrezca algo que no está es una falla; que en R2 haya una que el bot no ofrece es
+    # lo normal (la de País o la Competitiva de antes de un requisito), y quien no pasa el portón no tiene ficha, a propósito. Y «tiene
+    # Servidor» no es «tiene `servidor.webp`»: con una camiseta (`sv-ffa`) alcanza
+    import subir_datos as _SD
+    fichas = _SD.leer_personas(['p:' + q for q in sorted(inv)])
+    if fichas is None:
+        ok('se leen las fichas de la gente', False, 'el objeto no contestó: no sé qué ofrece el bot')
+    else:
+        huecos, sobran, sin_ficha = [], {}, 0
+        for q in sorted(inv):
+            d = json.loads(fichas.get('p:' + q) or 'null')
+            if not d:
+                sin_ficha += 1
+                continue
+            hay = set(c for c in inv[q] if c in CARTAS) | ({'servidor'} if any(c.startswith('sv-') for c in inv[q]) else set())
+            ve = set(d.get('cs') or [])
+            huecos += ['%s/%s' % (q, c) for c in sorted(ve - hay)]
+            huecos += ['%s/%s' % (q, c) for c in ['sv-' + str(x).lower() for x in d.get('svc') or []] + ['bloq-' + x for x in d.get('bl') or []]
+                       if c not in inv[q]]
+            for c in hay - ve:
+                sobran[c] = sobran.get(c, 0) + 1
+        ok('a nadie se le ofrece una tarjeta que no está', not huecos,
+           ('%d: %s' % (len(huecos), ', '.join(huecos[:8]))) if huecos else '%d fichas miradas' % (len(inv) - sin_ficha))
+        print('       en R2 y sin ofrecer (hoy no las merecen): %s · sin ficha (no pasan el portón o recién llegan): %d'
+              % (', '.join('%s %d' % x for x in sorted(sobran.items())) or '-', sin_ficha))
 
     print('\n5. LAS CARTAS EN R2\n')
     # ⚠️ SE PREGUNTA SOLO POR LO QUE EL BOT PUEDE PEDIR. Mark no tiene carta de
@@ -426,97 +394,27 @@ def main():
     todos = _listar(_ses())
     ok('R2 responde el listado', bool(todos), '%d objetos' % len(todos))
 
-    # ⚠️ LA CUENTA ES SOBRE LO QUE SE SIRVE, NO SOBRE LO QUE HAY. Al pasar a
-    # webp quedaron los 1.793 PNG viejos en el bucket: contarlos daba «3.586
-    # objetos, esperado 1.793» y eso no es un error, es basura que todavia no
-    # se limpio. Un chequeo que confunde «sobra» con «falta» deja de servir
-    # para lo unico que importa acá, que es si FALTA una carta.
-    # 🔴 Y DESDE EL 20/09 HAY UNA TERCERA CATEGORIA: LAS FOTOS. `bot/fotos.py`
-    # guarda el avatar de cada uno en `fotos/<temporada>/` **del mismo
-    # bucket**, y no son cartas. Contarlas daba «3.527 webp en R2 · 3.220 en
-    # el inventario» —307 de mas, que son exactamente las fotos— y encima
-    # disparaba el chequeo de «sospechosamente chico» con 172 nombres, porque
-    # un avatar pesa menos de 20 KB **y tiene que pesar menos**.
-    #
-    # ⚠️ Es la tercera vez que este mismo chequeo confunde una categoria con
-    # otra, y el comentario de arriba ya lo dice: un chequeo que grita por
-    # algo que esta bien se termina ignorando, y entonces no sirve para lo
-    # unico que importa, que es si FALTA una carta. Se separan, no se
-    # excluyen en silencio: si algun dia sobran o faltan fotos, hay que
-    # poder verlo.
-    fotos = [o for o in todos if o['key'].startswith('fotos/')]
-    # 🃏 las chicas (19/10/2026, `CHICA_ANCHO` de bot/subir_cartas.py): la misma carta achicada para la página. Se
-    # cuentan aparte, como las fotos: sumadas a las cartas, la cuenta daría «de más» sin que sobre nada
-    chicas = [o for o in todos if o['key'].endswith('.chica.webp')]
-    if chicas:
-        print('  %d carta(s) chica(s), %.1f MB: la misma carta para la página, no se cuentan acá'
-              % (len(chicas), sum(int(o['size']) for o in chicas) / 1024 ** 2))
-    todos = [o for o in todos if not o['key'].endswith('.chica.webp')]
-    # 🖼️ Y LO QUE SUBE LA GENTE O EL CICLO QUE NO ES UNA CARTA (19/10/2026, la auditoría dio rojo con «3.105 webp en R2 ·
-    # 2.984 en el inventario»: 120 eran los flyers de las ligas y 1 un fondo). Cuarta vez de la misma forma: se cuentan
-    # aparte, a la vista, como las fotos y las chicas
-    # 🧩 Y LO DEL 16–17/11/2026, la quinta vez: la llave suelta de cada evento (`llaves/<n>.json`, subir_web), las cartas
-    # armables (`<k>/<carta>.html` y sus imágenes en `cartas/a/`) y las cartas de liga (`<k>/liga-<id>.webp`, que no están
-    # en `cartas_r2.json`). Las tres caían en «ya no se sirven, se pueden borrar» o en «sobran en R2», y las tres se
-    # sirven: borrarlas apaga la llave vieja, la carta viva del Inventario y la carta de liga (auditoría roja desde el 19/10)
-    OTRAS = (('ligas/', 'flyer(s) de las ligas'), ('fondos/', 'fondo(s) de perfil'), ('pendientes/', 'foto(s) de tarjeta esperando revisión'),
-             ('logos-crews/', 'logo(s) de crews'), ('llaves/', 'llave(s) sueltas de la página'), ('cartas/a/', 'imagen(es) de las cartas armables'),
-             ('kits/', 'kit(s) privados de los servidores'),
-             # 🖼️ las imágenes de /perfil y /vitrina (20/11/2026, bot/og_links.py): se sirven, no son cartas
-             ('perfil/', 'imagen(es) de /perfil'), ('vitrina/', 'imagen(es) de /vitrina'))
-    for pref, que in OTRAS:
-        xs = [o for o in todos if o['key'].startswith(pref)]
-        if xs:
-            print('  %d %s en %s, %.1f MB: no son cartas y no se cuentan acá' % (len(xs), que, pref, sum(int(o['size']) for o in xs) / 1024 ** 2))
-    todos = [o for o in todos if not o['key'].startswith(tuple(p for p, _ in OTRAS))]
-    for fin, que in (('.html', 'carta(s) armables (<k>/<carta>.html)'),):
-        xs = [o for o in todos if o['key'].endswith(fin)]
-        if xs:
-            print('  %d %s, %.1f MB: se sirven y no se cuentan acá' % (len(xs), que, sum(int(o['size']) for o in xs) / 1024 ** 2))
-    todos = [o for o in todos if not o['key'].endswith('.html')]
-    liga = [o for o in todos if '/liga-' in o['key'] and o['key'].endswith('.webp')]
-    if liga:
-        print('  %d carta(s) de liga (<k>/liga-<id>.webp), %.1f MB: van aparte de cartas_r2.json y no se cuentan acá'
-              % (len(liga), sum(int(o['size']) for o in liga) / 1024 ** 2))
-    todos = [o for o in todos if not ('/liga-' in o['key'] and o['key'].endswith('.webp'))]
-    # 👥 y la Temporada en la edición de su crew (27/12/2026, bot/cartas_crew.py): tampoco está en `cartas_r2.json`
-    crew = [o for o in todos if o['key'].endswith(('/crew.webp', '/crew-m.webp'))]
-    if crew:
-        print('  %d imagen(es) de tarjetas de crew (<k>/crew.webp), %.1f MB: van aparte de cartas_r2.json y no se cuentan acá'
-              % (len(crew), sum(int(o['size']) for o in crew) / 1024 ** 2))
-    todos = [o for o in todos if not o['key'].endswith(('/crew.webp', '/crew-m.webp'))]
-    # 🏁 y las del cierre de temporada (31/12/2026, bot/cierre.js): cuántas, sin decir de quién
-    fin = [o for o in todos if '/cierre-' in o['key']]
-    if fin:
-        print('  %d tarjeta(s) del cierre, %.1f MB: van aparte de cartas_r2.json y no se cuentan acá' % (len(fin), sum(int(o['size']) for o in fin) / 1024 ** 2))
-    todos = [o for o in todos if '/cierre-' not in o['key']]
-    resto = [o for o in todos if not o['key'].startswith('fotos/')]
-    objs = [o for o in resto if o['key'].endswith('.webp')]
-    viejos = [o for o in resto if not o['key'].endswith('.webp')]
-    if fotos:
-        print('  %d foto(s) en fotos/, %.1f MB: no son cartas y no se cuentan '
-              'acá' % (len(fotos), sum(int(o['size']) for o in fotos) / 1024 ** 2))
-    # 🔴 LA CUENTA NO SE PUEDE ADIVINAR CON UNA MULTIPLICACION, y desde el
-    # 19/09/2026 menos que nunca. La formula era
-    # `personas x (4 cartas + los servidores listos)`, y eso asumia que todos
-    # tienen lo mismo. Hoy no: los 138 del pool tienen 4 + 9, los 331 nuevos
-    # tienen 2 + 2 bloqueadas, y los que no tienen pais no tienen esa. Daba
-    # «3.220 webp · esperado 1.554» y sonaba a que faltaban 1.700 cartas
-    # cuando en realidad SOBRABAN — o sea que el chequeo mentia en la
-    # direccion mas asustadora.
-    #
-    # Lo que si se puede afirmar: el inventario que el pipeline dejo y lo que
-    # R2 sirve tienen que dar el MISMO numero. Eso se cuenta, no se deduce.
-    esperado = sum(len(v) for v in inv.values())
-    ok('la cuenta de las que se sirven da exacta', len(objs) == esperado,
-       '%d webp en R2 · %d en el inventario del pipeline' % (len(objs), esperado))
-    if viejos:
-        print('  %d objeto(s) que ya no se sirven, %.2f GB: se pueden borrar'
-              % (len(viejos), sum(int(o['size']) for o in viejos) / 1024 ** 3))
-
-    # ⚠️ Desde el 17/09/2026 se sirve WEBP. Las .png que queden son de antes
-    # y no las pide nadie: se cuentan aparte para que no ensucien el resto.
-    objs = [o for o in objs if o['key'].endswith('.webp')]
+    # 🃏 SÓLO LAS CARTAS, CON LA DEFINICIÓN DE `subir_cartas.es_carta()` (02/01/2027). Acá había una lista de lo que NO es una carta que se
+    # quedó corta cinco veces: cada cosa nueva que se guardaba en R2 pasaba por carta, y la auditoría decía «sobran 1.386», «516
+    # sospechosamente chicas» y «el sello es viejo» sin que fallara nada. Lo demás se cuenta aparte, por carpeta, para que se vea
+    from subir_cartas import es_carta
+    objs = [o for o in todos if es_carta(o['key'])]
+    aparte = {}
+    for o in todos:
+        if not es_carta(o['key']):
+            a, _, b = o['key'].partition('/')
+            que = a + '/' if '/' in b or not b or a in APARTE else '<quién>/*.' + b.rsplit('.', 1)[-1]
+            n, mb = aparte.get(que, (0, 0))
+            aparte[que] = (n + 1, mb + int(o['size']) / 1024 ** 2)
+    print('  lo que no son cartas: ' + ' · '.join('%s %d (%.0f MB)' % (q, n, mb) for q, (n, mb) in sorted(aparte.items(), key=lambda x: -x[1][1])[:14]))
+    # Lo que se puede afirmar: el inventario que dejó el pipeline y lo que hay en R2 dan lo MISMO. Se cuenta, no se deduce, y se dice cuáles
+    en_inv = {'%s/%s.webp' % (q, c) for q, cs in inv.items() for c in cs}
+    en_r2 = {o['key'] for o in objs}
+    de_menos, de_mas = sorted(en_inv - en_r2), sorted(en_r2 - en_inv)
+    ok('las cartas de R2 son las del inventario', not de_menos and len(de_mas) <= TOLERA,
+       '%d en R2 · %d en el inventario%s%s' % (len(en_r2), len(en_inv),
+                                               ' · 🔴 anotadas y no están: %s' % ', '.join(de_menos[:6]) if de_menos else '',
+                                               ' · están y no se ofrecen: %s' % ', '.join(de_mas[:6]) if de_mas else ''))
     notw = [o['key'] for o in objs
             if (o.get('http_metadata') or {}).get('contentType') != 'image/webp']
     ok('todos son image/webp', not notw, ', '.join(notw[:4]))
@@ -562,11 +460,20 @@ def main():
             sv_pool = {_cl(x.get('raw') or ''): (x.get('sv') or '').lower() for x in json.load(_f) or [] if x.get('raw')}
     except (OSError, ValueError, ImportError):
         sv_pool = {}
+    # 🏠 Y QUIEN VIVE EN UN SERVIDOR SIN CARTA (FDS, WOF, LKR…) LLEVA DE PROPIA LA CAMISETA DE DONDE MÁS COMPITIÓ, a propósito:
+    # `que_cambio.casa_sin_carta()`, y `pipeline.camiseta_como_propia()` copia el archivo tal cual. El 28/12/2026 dio 10 «clones»
+    # y el 02/01/2027 eran 29: los 29 eran esto, comparados uno por uno
+    try:
+        import que_cambio as _QC
+        casa = {_cl(k): 'sv-' + v.lower() for k, v in _QC.casa_sin_carta(
+            [x['raw'] for x in (_QC._j('datos', 'competitivo_pool.json') or []) if x.get('raw')]).items() if v}
+    except Exception:                                    # noqa: BLE001 — sin esto la alarma avisa de más, que es mejor que callar
+        casa = {}
     for q, a, b in crudos:
-        if sv_pool.get(q) and {a, b} == {'servidor', 'sv-' + sv_pool[q]}:
+        if (sv_pool.get(q) and {a, b} == {'servidor', 'sv-' + sv_pool[q]}) or (q in casa and {a, b} == {'servidor', casa[q]}):
             esperados += 1
             continue
-        cq = kv('p:' + q)
+        cq = (fichas or {}).get('p:' + q) or kv('p:' + q)
         # 🔴 QUIEN NO ESTA EN KV NO TIENE CONTRA QUE COMPARAR, y el bot no le
         # sirve esas cartas. Medido el 25/09/2026 a las 12:40 AM: la
         # auditoría dio **97 clones**, y los 97 eran gente con cartas de la

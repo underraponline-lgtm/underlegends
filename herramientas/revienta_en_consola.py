@@ -52,10 +52,18 @@ def archivos():
                 yield os.path.join(raiz, f)
 
 
+def quien_lo_usa(p, textos):
+    """Los programas que importan el módulo `p`: los que lo nombran en una línea de `import`. De más antes que de menos."""
+    nombre = os.path.splitext(os.path.basename(p))[0]
+    usa = re.compile(r'\b%s\b' % re.escape(nombre))
+    return [q for q, t in textos.items() if q != p and nombre in t and any(
+        l.lstrip().startswith(('import ', 'from ')) and usa.search(l) for l in t.split('\n'))]
+
+
 def main():
     riesgo = []
-    for p in archivos():
-        s = io.open(p, encoding='utf-8').read()
+    textos = {p: io.open(p, encoding='utf-8').read() for p in archivos()}
+    for p, s in textos.items():
         if 'reconfigure' in s:
             continue
         # sólo importa lo que va a stdout: un no-ASCII en un comentario o en
@@ -72,7 +80,10 @@ def main():
             rotos = [c for c in l if _no_entra(c)]
             if rotos:
                 malas.append((n, l.strip()[:66], ''.join(sorted(set(rotos)))))
-        if malas:
+        # 🧩 UN MÓDULO SIN `__main__` NO ES UN PROGRAMA: la consola la prepara quien lo importa (02/01/2027). Si todos los que lo importan
+        # ya la preparan, no puede reventar. Sin esto quedaban marcados para siempre `comun/armable.py` —arreglarlo ahí redibuja todas las
+        # cartas por una línea que no dibuja— y `bot/callado/sitecustomize.py`, que sólo corre en GitHub
+        if malas and ("__name__ == '__main__'" in s or not all('reconfigure' in textos[q] for q in quien_lo_usa(p, textos))):
             riesgo.append((p, malas))
 
     print('\n%d archivo(s) que pueden reventar al imprimir un aviso\n' % len(riesgo))

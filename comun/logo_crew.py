@@ -350,4 +350,8 @@ def _self_check():
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
     sys.exit(0 if _self_check() else 1)

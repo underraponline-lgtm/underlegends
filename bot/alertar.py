@@ -711,8 +711,32 @@ def _self_check():
     print('  %s el vigía avisa en el mismo canal de Logs (%s)' % ('✅' if ok2 else '❌', m.group(1) if m else 'no está'))
     ok3 = _prueba_mapa()
     ok4 = _prueba_dibujar()
-    print('\n  %s' % ('todo ok' if ok and ok2 and ok3 and ok4 else 'algo falló'))
-    return ok and ok2 and ok3 and ok4
+    # 📋 qué pasos dieron rojo: los del trabajo que pregunta y no los de otro, y sin respuesta el aviso sale igual
+    class _GH:
+        def __init__(self, d):
+            self.d = d
+
+        def get(self, url, timeout=None):
+            self.url = url
+            return self
+
+        def json(self):
+            if self.d is None:
+                raise ValueError('no es json')
+            return self.d
+    L = 'https://github.com/x/y/actions/runs/123'
+    P = lambda n, c: {'name': n, 'conclusion': c}        # noqa: E731
+    g = _GH({'jobs': [{'name': 'auditoria', 'steps': [P('el escudo de cada servidor', 'failure'), P('los roles', 'success'), P('cuánto espacio queda', 'failure')]},
+                      {'name': 'otro', 'steps': [P('ajeno', 'failure')]}]})
+    rs = pasos_rojos('auditoria', L, g)
+    ok5 = (rs == ['el escudo de cada servidor', 'cuánto espacio queda'] and g.url.endswith('/runs/123/jobs?per_page=50')
+           and pasos_rojos('auditoria', L, _GH(None)) == [] and pasos_rojos('auditoria', '', g) == []
+           and texto_fallo('auditoria', rs, L, '8 AM') == 'La auditoría semanal encontró 2 cosas para mirar (8 AM): el escudo de cada servidor · cuánto espacio queda.\n' + L
+           and texto_fallo('dibujar', [], L, '8 AM') == 'El ciclo, en «dibujar», falló (8 AM).\n' + L
+           and texto_fallo('dibujar', ['guardar'], '', '8 AM') == 'El ciclo, en «dibujar», falló (8 AM), en «guardar».')
+    print('  %s el DM de un trabajo en rojo dice qué pasos fueron' % ('✅' if ok5 else '❌'))
+    print('\n  %s' % ('todo ok' if ok and ok2 and ok3 and ok4 and ok5 else 'algo falló'))
+    return ok and ok2 and ok3 and ok4 and ok5
 
 
 def _prueba_dibujar():
@@ -775,6 +799,38 @@ def en_cola_canceladas(horas=3, s=None):
     return n
 
 
+def pasos_rojos(job, run, s=None):
+    """Los nombres de los pasos de ese trabajo que dieron rojo en esa corrida (`run`: su link), para decir QUÉ falló y no sólo que falló.
+
+    📋 02/01/2027: la auditoría del lunes llevaba semanas en rojo y el DM decía siempre lo mismo. Adentro había siete cosas, y cinco eran
+    alarmas viejas: nadie lo vio porque había que abrir el registro. Sin token, sin red o con otra respuesta: `[]`, y el aviso sale como antes."""
+    m = re.search(r'/actions/runs/(\d+)', run or '')
+    tok, repo = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    if not m or (not s and not (tok and repo)):
+        return []
+    try:
+        if not s:
+            import requests
+            s = requests.Session()
+            s.headers['Authorization'] = 'Bearer ' + tok
+        r = s.get('https://api.github.com/repos/%s/actions/runs/%s/jobs?per_page=50' % (repo, m.group(1)), timeout=20)
+        return [str(st.get('name')) for j in r.json().get('jobs') or [] if j.get('name') == job
+                for st in j.get('steps') or [] if st.get('conclusion') == 'failure']
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude preguntar qué pasos fallaron: %s' % str(e)[:80])
+        return []
+
+
+def texto_fallo(job, rojos, run, t=None):
+    """Lo que dice el DM de un trabajo en rojo. Pura."""
+    que = 'La auditoría semanal' if job == 'auditoria' else 'El ciclo, en «%s»,' % job
+    link = ('\n' + run) if run else ''
+    if job == 'auditoria' and rojos:
+        return '%s encontró %s para mirar (%s): %s.%s' % (
+            que, 'una cosa' if len(rojos) == 1 else '%d cosas' % len(rojos), t or _et(), ' · '.join(rojos), link)
+    return '%s falló (%s)%s.%s' % (que, t or _et(), (', en ' + ' · '.join('«%s»' % x for x in rojos)) if rojos else '', link)
+
+
 def main():
     a = sys.argv[1:]
     val = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else ''
@@ -794,8 +850,7 @@ def main():
         que = ('La auditoría semanal' if job == 'auditoria'
                else 'El ciclo, en «%s»,' % job)
         if estado == 'failure':
-            alertar('ciclo:' + job, '%s falló (%s).%s' % (
-                que, _et(), ('\n' + run) if run else ''))
+            alertar('ciclo:' + job, texto_fallo(job, pasos_rojos(job, run), run))
         elif estado == 'cancelled':
             # 🔴 UN TRABAJO QUE SE CUELGA NO SALE «failure»: GitHub lo corta al
             # llegar a `timeout-minutes` y lo marca «cancelled», y este paso

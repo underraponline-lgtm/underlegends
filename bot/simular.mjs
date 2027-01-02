@@ -207,6 +207,9 @@ const tieneVs = (q) => !!JSON.parse(volcado['p:' + q]).vs;
 const conId = gente.filter(q => idDeClave[q])
   .sort((x, y) => (tieneVs(y) - tieneVs(x)) || (x < y ? -1 : 1));
 const CAT = { temporada: 't', competitivo: 'c', pais: 'p', servidor: 's' };
+// 🏆 quién dice que gana. Las dos formas: «## 🏆 Gana X» (`versusMsg()`, desde el 27/12/2026) y «🏆 Gana **X**» (`versusTexto()`, los mensajes
+// de antes). Con la vieja sola, la auditoría leía «undefined» en todos y dejaba pasar un ganador donde no puede haberlo
+const ganaEn = (txt) => { const m = /🏆 Gana (?:\*\*)?(.+?)(?:\*\*)?(?:\n|$)/u.exec(txt); return m ? m[1] : undefined; };
 for (let n = 0; n < conId.length; n++) {
   const a = conId[n], b = conId[(n + 1) % conId.length];
   if (a === b) continue;
@@ -254,7 +257,7 @@ for (let n = 0; n < conId.length; n++) {
     // Worker cambió, la prueba no, y el que estaba mal era el test.
     const desbloq = (g, k) => (g.cs || []).indexOf(k) >= 0;
     if (!desbloq(ga, c) || !desbloq(gb, c)) {
-      if (txt.includes('Gana **')) {
+      if (ganaEn(txt)) {
         anotar(`${ga.n} vs ${gb.n}`,
                `${c}: declaró ganador y uno de los dos la tiene bloqueada`);
       }
@@ -263,7 +266,7 @@ for (let n = 0; n < conId.length; n++) {
     const va = (ga.vs || {})[CAT[c]], vb = (gb.vs || {})[CAT[c]];
     if (!va || !vb) {
       // sin números, NO puede declarar ganador
-      if (txt.includes('Gana **')) {
+      if (ganaEn(txt)) {
         anotar(`${ga.n} vs ${gb.n}`, `${c}: declaró ganador sin números de uno`);
       }
       continue;
@@ -284,7 +287,7 @@ for (let n = 0; n < conId.length; n++) {
     const xa = num(va[cab[0]]), xb = num(vb[cab[0]]);
     if (xa === null || xb === null) continue;
     const esperado = xa === xb ? null : (xa > xb ? ga.n : gb.n);
-    const dice = (txt.match(/Gana \*\*(.+?)\*\*/) || [])[1];
+    const dice = ganaEn(txt);
     const empata = txt.includes('Empatan');
     if (esperado === null && !empata) {
       anotar(`${ga.n} vs ${gb.n}`, `${c}: son iguales (${xa}) y no dice empate`);

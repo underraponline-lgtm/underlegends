@@ -62,6 +62,9 @@ jobs:
   auditoria:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read   # 🔎 para que el DM diga qué pasos dieron rojo (`pasos_rojos()` de bot/alertar.py)
 
     steps:
       - uses: actions/checkout@v4
@@ -104,7 +107,7 @@ jobs:
           # 🛡️ cada valor de adentro, tapado en el log (ver bot/ci/enmascarar.sh: la sal de las fotos salió el 29/09)
           bash bot/ci/enmascarar.sh .env creds.json
 
-      - name: auditar
+      - name: las tarjetas, el bot y lo que promete
         run: python bot/verificar.py
 
       - name: números que el repo afirma y ya no son
@@ -218,7 +221,7 @@ jobs:
         # que no es peor que no validar: da permiso para pushear.
         run: python herramientas/workflows_validos.py
 
-      - name: los nueve escudos
+      - name: el escudo de cada servidor
         # 🔁 aunque «auditar» dé rojo: es otra pregunta, y con un rojo arriba no corrió desde el 29/09 hasta el 17/11/2026
         if: always()
         # el `KeyError: 'URBF'` que tumbó las 138 por 2 personas, vuelto
@@ -291,6 +294,8 @@ jobs:
         # commitea, así que no recuerda lo avisado de una semana a la otra
         # — y no hace falta: corre una vez por semana.
         if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: >
           python bot/alertar.py --ciclo auditoria --estado "${{ job.status }}"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
