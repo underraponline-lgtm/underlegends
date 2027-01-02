@@ -1427,6 +1427,13 @@
 "temporada"
 ]
 },
+"humildad": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "zanti": {
 "rg": "",
 "c": []
@@ -2144,12 +2151,6 @@
 "saito": {
 "rg": "",
 "c": []
-},
-"humildad": {
-"rg": "",
-"c": [
-"servidor"
-]
 },
 "plinkbnasixjj": {
 "rg": "",
@@ -3091,14 +3092,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-12T20:33:19Z",
-"quien": [
-"Akuseru"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-12T20:33:19Z",
@@ -6757,6 +6750,14 @@
 "Yeyox"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2027-01-02T04:38:22Z",
+"quien": [
+"Humildad"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
@@ -8894,7 +8895,7 @@
 "quien": [
 [
 "Humildad",
-""
+"humildad"
 ],
 [
 "Panchok",
@@ -8941,9 +8942,9 @@
 "suben": [
 {
 "n": "Humildad",
-"k": "",
+"k": "humildad",
 "de": 217,
-"a": 156
+"a": 140
 },
 {
 "n": "Faso",
@@ -8968,7 +8969,7 @@
 },
 {
 "n": "Humildad",
-"k": "",
+"k": "humildad",
 "que": "primer",
 "ev": "AQUI ESTA TU CARIÑITO VOL.1",
 "desde": 217
@@ -9320,7 +9321,8 @@
 "jaber": 0,
 "konan": 1,
 "hvnzo": 0,
-"xplicit": 0
+"xplicit": 0,
+"humildad": 0
 },
 "sem": {
 "id": "2026-12-28",

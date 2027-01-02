@@ -158,13 +158,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "0c594619b274672c",
+   "firma": "0a19972fda922827",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-29T23:39:10Z",
+   "t": "2027-01-02T04:39:08Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "d8f93fd8c4c4f5dd",
+ "info_h": "69fd540e8b25b4c8",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -305,13 +305,13 @@
    "titulo": "[URB] FMH Andes"
   },
   "fmh-carimex": {
-   "firma": "8048e87239806dee",
+   "firma": "13215192b9bbbd9c",
    "hilo": "1576364710796984401",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-61e26a18d0.png",
-   "img_h": "61e26a18d0",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-0e88578a30.png",
+   "img_h": "0e88578a30",
    "mas": [],
    "msg": "1576364710796984401",
-   "t": "2026-12-26T05:16:29Z",
+   "t": "2027-01-02T04:39:04Z",
    "tags": [
     "1576364134860193828",
     "1576364134868721728",
@@ -883,13 +883,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "17e35b1c5aa9fbb6",
+   "firma": "3de63395e84005fb",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2027-01-02T02:34:39Z",
+   "t": "2027-01-02T04:39:12Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -909,18 +909,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "35637ab3366b9e5a",
+   "firma": "2fcae2b798ce1c79",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2027-01-02T03:36:21Z",
+   "t": "2027-01-02T04:39:10Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-02T03:36:27Z"
+ "t": "2027-01-02T04:39:13Z"
 }
