@@ -277,7 +277,7 @@ def _grupo_de_nombre(det):
         return None
 
 
-def anotar_varios(dudas, dry=False):
+def anotar_varios(dudas, dry=False, sin_fila=frozenset()):
     """Pone varias dudas en la cola con UNA lectura y UN pedido. Cuántas.
 
     🔴 UNA LECTURA POR DUDA AGOTABA LA CUOTA. Medido el 24/09/2026 en el
@@ -293,6 +293,13 @@ def anotar_varios(dudas, dry=False):
     🔁 SALVO EL NOMBRE QUE VUELVE (19/11/2026): un «Nombre desconocido» que
     ya está en la hoja, cerrado por un evento (R21) o porque no estaba en
     `Resultados`, se abre para el evento que llega. Ver `nombre_que_vuelve()`.
+
+    ♻️ `sin_fila`: `{(evento, nombre)}` que no cobran nada en ese evento, y por eso
+    no van a `Resultados`. Una cerrada por ausencia NO se reabre por ellos
+    (02/01/2027): «CHSE» le ganó a Chop en cuartos del #578 y la llave sigue con
+    «Chase». Quien gana no cobra en esa ronda, así que «CHSE» nunca tiene fila; el
+    cargador lo mandaba en cada ciclo, acá se reabría y `decidir.cierres_solos()`
+    lo cerraba en la misma corrida. Cinco nombres, 562 vueltas cada uno.
     """
     # 🔁 `mismos`: TODAS las filas de cada nombre del lote, no sólo la primera: el #619 y el #620 de LKR llegaron juntos
     # con «LARRIX🇦🇷», y si la del #619 ya está cerrada por R21, la que tiene que abrirse es la del #620
@@ -370,6 +377,8 @@ def anotar_varios(dudas, dry=False):
             if ('Nombre desconocido', det) not in ya:
                 continue
             hay_ = [(nombre_que_vuelve(por_det.get(det, []), _num_de(c[2])), c) for c in cands]
+            # ♻️ «volvió» es que está en `Resultados`, lo mismo que mira el cierre: sin fila ahí, no volvió (`sin_fila`)
+            hay_ = [a for a in hay_ if not (a[0][0] == 'reabrir' and (str(_num_de(a[1][2])), det) in sin_fila)]
             x = (next((a for a in hay_ if a[0][0] == 'reabrir'), None)
                  or next((a for a in hay_ if a[0][0] == 'nueva'), None))
             if not x:
@@ -2327,6 +2336,19 @@ def _self_check():
        'y 0223 (pregunta abierta) no  (%s)' % [(x[2], x[3]) for x in (_put or [[]])[0]])
     ok(_post == [[{'range': 'Pendientes!F420:H420', 'values': [['Pendiente', '', '']]}]],
        'y la de Akutagawa (#425) se reabre en su fila, en una escritura')
+    # ♻️ (02/01/2027) y si en ese evento no cobra nada, no volvió: ni se reabre ni se escribe otra fila. En un evento NUEVO
+    # sí va la suya, una vez, para que R21 mire esa inscripción
+    for _n_ev, _sin, _va in ((425, {('425', 'Akutagawa🇹🇼')}, 0), (425, {('640', 'Akutagawa🇹🇼')}, 1), (700, {('700', 'Akutagawa🇹🇼')}, 1)):
+        pedidos[:] = []
+        try:
+            _pedir = lambda metodo, cola, **kw: pedidos.append((metodo, cola, kw)) or {}   # noqa: E731
+            _hoja = lambda: _H()                                                           # noqa: E731
+            _filas_con_n = lambda h: [(420, _aku)]                                         # noqa: E731
+            anotar_varios([(_nd, 'evento #%d' % _n_ev, 'Akutagawa🇹🇼', '')], sin_fila=_sin)
+        finally:
+            _pedir, _hoja, _filas_con_n = _p, _h, _f
+        ok(len([1 for m, c, kw in pedidos if m in ('POST', 'PUT')]) == _va,
+           'cerrada por ausencia, en el #%d y sin cobrar en %s: %s' % (_n_ev, sorted(_sin)[0][0], 'se pregunta' if _va else 'queda cerrada'))
     # 🔢 (revisión del frente, 20/11/2026) pero con una abierta de otra grafía MÁS ABAJO («AKUTAGAWA🇹🇼», fila 900), reabrir
     # la 420 le cambiaba el id a esa pregunta (✅ Decidir le da el de la primera fila): va una fila nueva al final
     pedidos[:] = []
