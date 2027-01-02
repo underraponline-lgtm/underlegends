@@ -270,6 +270,11 @@ const RECORDAR_SI_FALTA = 60 * MIN;
 const ANTES = 30 * MIN;
 //: cada cuánto se vuelven a buscar los canales de eventos por nombre.
 const REDESCUBRIR = 6 * HORA;
+/** 🧭 ¿Hay que buscar canales? `ya`: no hay lista que sirva. `despues`: hay, pero es vieja o cambió la Liga. Vacío: no */
+export function tocaBuscar(canales, firma, ahora) {
+  if (!canales || !canales.lista || !canales.lista.length || canales.v !== CANALES_V) return 'ya';
+  return ahora - (canales.t || 0) > REDESCUBRIR || (firma && canales.firma !== firma) ? 'despues' : '';
+}
 //: 🔑 SOLO EVENTOS Y COMPETENCIAS. Dlx, 25/09/2026: *«solo eventos y
 //: competencias»*. La primera versión usaba la búsqueda del hub
 //: (`anuncio|novedad|torneo` también) y escuchaba 14 canales. Los de
@@ -10949,8 +10954,15 @@ export async function vigilar(env, servidores, dueno, dormido) {
   // compartía sus 50 pedidos a Discord por invocación —el vigía lee todos los canales de la Liga— y se perdía cada vez
   // que el vigía se salteaba (una vuelta colgada lo saltea 3 minutos). Así tiene su presupuesto y su candado. Y NO
   // DUERME (Dlx, 18/10/2026: «sí, sólo el anti-raid»): el raid a DDF fue a las 22:49 y pudo ser a las 4 AM
+  // 🧭 BUSCAR CANALES VA DESPUÉS Y EN SU PROPIO PEDIDO (02/01/2027): son un pedido a Discord por servidor (30), y en la misma vuelta que
+  // lee los 38 canales de anuncios pasaba de los 50 que deja Cloudflare. Ver `tocaBuscar()`
+  const vigia = async () => {
+    const r = await pedir('/vigilar', { servidores, dueno: dueno || '', dormido: !!dormido });
+    const x = r && r.ok ? await r.json().catch(() => null) : null;
+    if (x && x.buscar) await pedir('/canales-buscar', { servidores });
+  };
   await Promise.allSettled([
-    pedir('/vigilar', { servidores, dueno: dueno || '', dormido: !!dormido }),
+    vigia(),
     pedir('/antiraid-vuelta', {}),
     // 🏟️ y las batallas de liga, con su propio presupuesto. Ésta sí duerme: ver `ligasRonda()`
     dormido ? null : pedir('/ligas-vuelta', {}),
@@ -13213,6 +13225,7 @@ export class Avisos {
     }
     try {
       if (ruta === '/vigilar') return json(await this.vigilar(await req.json()));
+      if (ruta === '/canales-buscar') return json(await this.canalesBuscar(await req.json()));
       if (ruta === '/estado') return json(this.delMinuto('/estado', 20, () => this.estado()), 200, 20);
       // 🎧 «Ahora mismo»: leer (la página) y poner (el grabador, por el Worker con la clave). Sólo del Worker: ver bot/ahora.js
       if (ruta === '/ahora-leer' || ruta === '/ahora-poner') return AH.rutaObjeto(this, req, ruta);
@@ -13937,6 +13950,15 @@ export class Avisos {
   // ⚠️ SE BUSCAN POR NOMBRE, COMO EN `anuncios.canales()`, y no se piden.
   // Una lista de IDs escrita a mano envejece sola: el día que un servidor
   // renombra o mueve su canal, el lector deja de leer y no falla.
+  /** 🧭 La búsqueda de canales en su propio pedido, con sus 50: la pide `vigilar()` de afuera cuando la vuelta contesta `buscar` */
+  async canalesBuscar(d) {
+    const ahora = Date.now();
+    let svs = (d && Array.isArray(d.servidores)) ? d.servidores : [];
+    try { svs = conNuevos(svs, JSON.parse((await this.env.KV.get('meta', { cacheTtl: 60 })) || '{}') || {}); } catch (e) { /* sin meta, la lista escrita */ }
+    const c = await this.descubrir(svs, ahora);
+    return { ok: true, canales: (c.lista || []).length };
+  }
+
   async descubrir(servidores, ahora) {
     const lista = [];
     const ver = [];
@@ -14088,7 +14110,7 @@ export class Avisos {
    * escribe sólo si sube o si hubo rechazos. `que`: de qué clase eran los rechazados, sin ids. `max` puede contar de más (el anti-raid y las ligas corren a la par); `tope` es exacto
    */
   pedidosRonda(n, tope, ahora, que) {
-    const p = this.leer('pedidos_ronda') || {}, dia = diaET(ahora), hoy = p.dia === dia ? p : { dia, max: 0, tope: 0, ayer: p.dia ? { dia: p.dia, max: p.max, tope: p.tope } : undefined };
+    const p = this.leer('pedidos_ronda') || {}, dia = diaET(ahora), hoy = p.dia === dia ? p : { dia, max: 0, tope: 0, ayer: p.dia ? { dia: p.dia, max: p.max, tope: p.tope, que: p.que } : undefined };
     if (n <= hoy.max && !tope) return hoy;
     const y = Object.assign({}, hoy, n > hoy.max ? { max: n, t: ahora } : {}, tope ? { tope: (hoy.tope || 0) + tope, t_tope: ahora } : {});
     if (tope && que) {
@@ -14203,11 +14225,11 @@ export class Avisos {
       firma = firmaLiga(metaV);
       svsV = conNuevos(svsV, metaV);
     } catch (e) { firma = ''; }
-    if (!canales || !canales.lista || !canales.lista.length ||
-        canales.v !== CANALES_V || ahora - (canales.t || 0) > REDESCUBRIR ||
-        (firma && canales.firma !== firma)) {
-      canales = await this.descubrir(svsV, ahora);
-    }
+    // 🔴 EN ESTA VUELTA SÓLO SI NO HAY LISTA QUE SIRVA (02/01/2027). El 1/1, cuando entró GDF, buscar (30 pedidos) y leer los 38 canales
+    // cayeron en el mismo minuto y Cloudflare rechazó los últimos; y pasaba cada 6 horas. Con una lista que sirve se sigue con ésa y se
+    // avisa (`buscar`): se busca enseguida, en otro pedido, y vale desde el minuto que viene
+    const toca = tocaBuscar(canales, firma, ahora);
+    if (toca === 'ya') canales = await this.descubrir(svsV, ahora);
     // 🗺️ qué guild es cada servidor, para lo que llega por una ruta y no por el vigía (el panel del socio, 19/10/2026).
     // La lista viene cada minuto: se escribe sólo si cambió
     try {
@@ -14523,7 +14545,7 @@ export class Avisos {
     }
     // 📏 y lo medido, cada 10 minutos (ver el constructor)
     try { this.medidasGuardar(ahora); } catch (e) { /* medir nunca frena al vigía */ }
-    return { ok: !errores.length, leidos, nuevos, errores };
+    return { ok: !errores.length, leidos, nuevos, errores, ...(toca === 'despues' ? { buscar: true } : {}) };
   }
 
   /** Las llaves que se están jugando: lee sus canales y guarda el texto. */

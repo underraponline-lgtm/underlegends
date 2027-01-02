@@ -124,6 +124,33 @@ try {
     'sin Tier 4, los dos en la campana y sin nada nuevo guardado', JSON.stringify(ch));
   await h.calladosEv(ch, T0);
   ok(!h.leer('callados_ev'), 'ni se escribe nada');
+
+  // ── 🧭 cuando entra un servidor, buscar sus canales no comparte los 50 pedidos de la vuelta que lee los anuncios (02/01/2027) ──
+  const meta = { liga: ['FFA'], fuera: {} };
+  const q = await objeto(meta);
+  const rutas = [];
+  const env = { AVISOS: { idFromName: (x) => x, get: () => ({ fetch: async (url, init) => {
+    const ruta = new URL(url).pathname, de = pedidos.length;
+    if (ruta !== '/vigilar' && ruta !== '/canales-buscar') return new Response('{}');
+    const r = await q.fetch(new Request(url, init));
+    rutas.push([ruta, pedidos.slice(de).filter((x) => /guilds\/\d+\/channels$/.test(x)).length, pedidos.slice(de).filter((x) => /channels\/\d1\/messages\?/.test(x)).length]);
+    return r;
+  } }) } };
+  const minuto = async () => { rutas.length = 0; await A.vigilar(env, SVS, '', false); return JSON.stringify(rutas); };
+  const m1 = await minuto();
+  ok(m1 === '[["/vigilar",1,1]]', 'sin lista se busca en la misma vuelta, como siempre', m1);
+  const m2 = await minuto();
+  ok(m2 === '[["/vigilar",0,1]]', 'con la lista al día no se busca', m2);
+  meta.liga = ['FFA', 'ZZT'];
+  const m3 = await minuto();
+  ok(m3 === '[["/vigilar",0,1],["/canales-buscar",2,0]]', 'entra otro: la vuelta lee lo que ya tenía y los canales se buscan en un pedido aparte', m3);
+  const m4 = await minuto();
+  ok(m4 === '[["/vigilar",0,2]]', 'y al minuto siguiente ya se leen los dos', m4);
+  const vieja = q.leer('canales');
+  q.guardar('canales', Object.assign({}, vieja, { t: vieja.t - 7 * 3600e3 }));
+  const m5 = await minuto();
+  ok(m5 === '[["/vigilar",0,2],["/canales-buscar",2,0]]' && q.leer('canales').t >= vieja.t, 'y a las 6 horas, igual', m5);
+  ok(A.tocaBuscar(Object.assign({}, vieja, { v: -1 }), vieja.firma, vieja.t) === 'ya' && A.tocaBuscar(vieja, '', vieja.t) === '', 'una lista de otra versión no sirve: se busca en el momento');
 } finally { globalThis.fetch = real; }
 
 console.log((fallas ? '🔴 ' + fallas + ' fallas' : '✅ Tier 4 en el Worker') + ' · ' + bien + ' bien');

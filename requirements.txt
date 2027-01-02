@@ -13,7 +13,10 @@ gspread
 google-auth
 requests
 playwright
-pillow
+# 🔴 CLAVADA EL 02/01/2027, POR LA REGLA DE ARRIBA. La 13.1.0 salió ese día a las 4:47 AM ET y, sin que cambiara una línea nuestra, la
+# máscara de los efectos (`bot/ancha.py`) dejó de salir igual en la CI. Con ésta se dibujaron las cartas que están publicadas. Para
+# subirla: `python bot/ancha.py --auto` en verde y una carta vieja y una nueva iguales píxel a píxel
+pillow==13.0.0
 # 🎙️ QUIÉN ESTÁ EN LA LLAMADA sólo lo dice el Gateway de Discord (no hay
 # ruta REST que liste un canal de voz). Lo usa `bot/en_llamada.py`, y sólo
 # mientras un servidor tiene un evento en vivo.
