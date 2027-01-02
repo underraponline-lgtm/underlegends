@@ -70,7 +70,7 @@ jobs:
         run: |
           case "$N" in ""|*[!0-9]*) echo "✗ el número tiene que ser 1, 2…"; exit 1;; esac
           sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
-          pip install -q numpy pillow requests scipy wordfreq > /dev/null 2>&1
+          pip install -q numpy pillow==13.0.0 requests scipy wordfreq > /dev/null 2>&1
           export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
           cd m
           R="$RUNNER_TEMP/registro.txt"
