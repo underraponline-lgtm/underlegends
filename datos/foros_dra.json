@@ -54,13 +54,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "195daa1a28965173",
+   "firma": "8f5f0d6b291d9607",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2027-01-01T21:34:43Z",
+   "t": "2027-01-02T02:34:33Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -80,13 +80,13 @@
    "titulo": "[FRP] Full Raper"
   },
   "Galacticos del Freestyle": {
-   "firma": "ee6e33f3eec897d8",
+   "firma": "46a3597af3accc2d",
    "hilo": "1587510343297663016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-8d2c271d6a.png",
    "img_h": "8d2c271d6a",
    "mas": [],
    "msg": "1587510343297663016",
-   "t": "2027-01-02T01:36:32Z",
+   "t": "2027-01-02T02:34:37Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -132,13 +132,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "d287bd5ed9c97d73",
+   "firma": "fb286f26403fc2de",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-033f79547a.png",
    "img_h": "033f79547a",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2027-01-02T01:36:29Z",
+   "t": "2027-01-02T02:34:35Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -208,7 +208,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "94716ef901e41018",
+ "info_h": "ee8c74ac0407f145",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -870,13 +870,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "84742ad9e2680506",
+   "firma": "17e35b1c5aa9fbb6",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2027-01-02T01:36:36Z",
+   "t": "2027-01-02T02:34:39Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -909,5 +909,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2027-01-02T01:36:42Z"
+ "t": "2027-01-02T02:34:40Z"
 }

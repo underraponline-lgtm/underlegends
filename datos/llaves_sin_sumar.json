@@ -3426,6 +3426,199 @@
    ]
   ]
  },
+ "125445715": {
+  "dia": "2026-12-29",
+  "escala": "16+",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1588739820325445715",
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1587586925697437780"
+  ],
+  "n": 125445715,
+  "nombre": "19 CUP ÚLTIMO BAILE LLAVES",
+  "ns": 1,
+  "participantes": 16,
+  "personas": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Drexx"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "FUGAZ 🇨🇱"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Soulb",
+       "Miniboy"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "TKLA 🇻🇪",
+       "Drexx"
+      ],
+      "TKLA 🇻🇪",
+      ""
+     ],
+     [
+      [
+       "JULIX 🇧🇴",
+       "Vilca"
+      ],
+      "JULIX 🇧🇴",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "hvnzo"
+      ],
+      "Kourier",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Keider"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Miniboy"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Soulb",
+       "Adriagner"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "JULIX 🇧🇴",
+       "TKLA 🇻🇪"
+      ],
+      "JULIX 🇧🇴",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Kourier"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Soulb"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "JULIX 🇧🇴"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "GDF",
+  "tabla": [
+   [
+    "JULIX 🇧🇴",
+    "Semifinal",
+    0
+   ],
+   [
+    "Soulb",
+    "Semifinal",
+    0
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    0
+   ],
+   [
+    "Kourier",
+    "Cuartos",
+    0
+   ],
+   [
+    "Miniboy",
+    "Cuartos",
+    0
+   ],
+   [
+    "TKLA 🇻🇪",
+    "Cuartos",
+    0
+   ],
+   [
+    "Drexx",
+    "Octavos",
+    0
+   ],
+   [
+    "FUGAZ 🇨🇱",
+    "Octavos",
+    0
+   ],
+   [
+    "Keider",
+    "Octavos",
+    0
+   ],
+   [
+    "Vilca",
+    "Octavos",
+    0
+   ],
+   [
+    "hvnzo",
+    "Octavos",
+    0
+   ]
+  ]
+ },
  "125819739": {
   "dia": "2026-11-25",
   "escala": "16+",
@@ -5882,6 +6075,149 @@
    ]
   ]
  },
+ "140706071": {
+  "dia": "2026-12-30",
+  "escala": "8-15",
+  "fecha": "30/12",
+  "links": [
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1588739865640706071",
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1587913219350073397"
+  ],
+  "n": 140706071,
+  "nombre": "19 CUP: CARTEL",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Teito"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Number"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "Isac"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "AL FIN 🇲🇽",
+       "1200"
+      ],
+      "AL FIN 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "Walker"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "AL FIN 🇲🇽",
+       "Dominick"
+      ],
+      "AL FIN 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Dominick"
+      ],
+      "Walker",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "AL FIN 🇲🇽"
+      ],
+      "Adriagner",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "GDF",
+  "tabla": [
+   [
+    "Adriagner",
+    "Campeón",
+    0
+   ],
+   [
+    "AL FIN 🇲🇽",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Walker",
+    "Tercero",
+    0
+   ],
+   [
+    "Dominick",
+    "Cuarto",
+    0
+   ],
+   [
+    "1200",
+    "Cuartos",
+    0
+   ],
+   [
+    "Isac",
+    "Cuartos",
+    0
+   ],
+   [
+    "Number",
+    "Cuartos",
+    0
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "141226721": {
   "dia": "2026-12-21",
   "escala": "8-15",
@@ -8000,6 +8336,294 @@
    [
     "Warap",
     "Cuartos",
+    0
+   ]
+  ]
+ },
+ "152438463": {
+  "dia": "2027-01-01",
+  "escala": "16+",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1588739873152438463"
+  ],
+  "n": 152438463,
+  "nombre": "GDF MULVERSE",
+  "ns": 1,
+  "participantes": 29,
+  "personas": 27,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "TKLA🇻🇪, 19, Carlos",
+       "Dios, Xubaru"
+      ],
+      "TKLA🇻🇪, 19, Carlos",
+      ""
+     ],
+     [
+      [
+       "Teo",
+       "DominickElPalpito🇵🇪"
+      ],
+      "Teo",
+      ""
+     ],
+     [
+      [
+       "Kravitz, Xubaru, Teito",
+       "Isax 🇬🇪"
+      ],
+      "Kravitz, Xubaru, Teito",
+      ""
+     ],
+     [
+      [
+       "Drexx, Keider",
+       "LDS🇻🇪"
+      ],
+      "Drexx, Keider",
+      ""
+     ],
+     [
+      [
+       "JEIXDER, Majiztral, Kourier",
+       "Wan🇵🇪"
+      ],
+      "JEIXDER, Majiztral, Kourier",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "NC"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Over",
+       "Jone🇦🇷"
+      ],
+      "Over",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK, MCNadie",
+       "PichulaMc, BNA, NC"
+      ],
+      "MaYeuTyK, MCNadie",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "TKLA🇻🇪, 19, Carlos",
+       "Dominick"
+      ],
+      "TKLA🇻🇪, 19, Carlos",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "JEIXDER, Majiztral, Kourier"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Over",
+       "MCNadie, MaYeuTyK"
+      ],
+      "Over",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "TKLA🇻🇪, Carlos, 19",
+       "Drexx"
+      ],
+      "TKLA🇻🇪, Carlos, 19",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Over"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Over",
+       "Drexx"
+      ],
+      "Over",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "TKLA🇻🇪, Carlos, 19"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "GDF",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    0
+   ],
+   [
+    "Over",
+    "Tercero",
+    0
+   ],
+   [
+    "Drexx",
+    "Cuarto",
+    0
+   ],
+   [
+    "19",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Carlos",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    0
+   ],
+   [
+    "TKLA🇻🇪",
+    "Subcampeón",
+    0
+   ],
+   [
+    "DominickElPalpito🇵🇪",
+    "Octavos",
+    0
+   ],
+   [
+    "Isax 🇬🇪",
+    "Octavos",
+    0
+   ],
+   [
+    "Jone🇦🇷",
+    "Octavos",
+    0
+   ],
+   [
+    "LDS🇻🇪",
+    "Octavos",
+    0
+   ],
+   [
+    "MCNadie",
+    "Cuartos",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    0
+   ],
+   [
+    "NC",
+    "Octavos",
+    0
+   ],
+   [
+    "Wan🇵🇪",
+    "Octavos",
+    0
+   ],
+   [
+    "JEIXDER",
+    "Cuartos",
+    0
+   ],
+   [
+    "Kourier",
+    "Cuartos",
+    0
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    0
+   ],
+   [
+    "Dios",
+    "Octavos",
+    0
+   ],
+   [
+    "Keider",
+    "Octavos",
+    0
+   ],
+   [
+    "Xubaru",
+    "Octavos",
+    0
+   ],
+   [
+    "BNA",
+    "Octavos",
+    0
+   ],
+   [
+    "Kravitz",
+    "Octavos",
+    0
+   ],
+   [
+    "PichulaMc",
+    "Octavos",
+    0
+   ],
+   [
+    "Teito",
+    "Octavos",
     0
    ]
   ]
