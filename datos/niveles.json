@@ -5,6 +5,7 @@
   "CEU": 3,
   "CH": 1,
   "CHZ": 3,
+  "CON": 3,
   "DDF": 1,
   "DDS": 2,
   "DRA": 1,
@@ -66,6 +67,16 @@
    "suma": true,
    "competitivo": false,
    "duelos": true,
+   "perfil": false
+  },
+  "CON": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
    "perfil": false
   },
   "DDF": {
@@ -285,6 +296,7 @@
   "CEU": "2026-11-15",
   "CH": "2026-11-26",
   "CHZ": "2026-11-19",
+  "CON": "2027-01-01",
   "DDF": "2026-10-03",
   "DDS": "2026-11-06",
   "DRA": "2026-09-22",

@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-02T03:11:15+00:00",
+ "cuando": "2027-01-02T03:27:09+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -10266,6 +10266,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1266557884058046507",
+   "msg_id": "1588759021060489292",
+   "cuando": "2027-01-02T03:21:08"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "756958777126682674",
+   "msg_id": "1588757459583901877",
+   "cuando": "2027-01-02T03:14:56"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1271260378654969947",
+   "msg_id": "1588756599185604710",
+   "cuando": "2027-01-02T03:11:30"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -38244,27 +38265,6 @@
    "discord_id": "1518854311268974592",
    "msg_id": "1572440438789378060",
    "cuando": "2026-11-18T02:36:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1572440066205294655",
-   "cuando": "2026-11-18T02:35:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "882120927096209449",
-   "msg_id": "1572439680056688691",
-   "cuando": "2026-11-18T02:33:54"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "613552853302378527",
-   "msg_id": "1572437399647297567",
-   "cuando": "2026-11-18T02:24:50"
   }
  ]
 }

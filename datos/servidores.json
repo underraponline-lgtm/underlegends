@@ -1262,6 +1262,42 @@
      "1575356724632748233"
     ]
    }
+  },
+  "CON": {
+   "nombre": "𝗖𝗢𝗡𝗖𝗥𝗘𝗧𝗘 𝗝𝗨𝗡𝗚𝗟𝗘 🌴",
+   "guild_id": "1581037446085218559",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "CON",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 02/01/2027 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "completa",
+    "aviso": "1581037446647259259",
+    "desde": "2027-01-02"
+   },
+   "invitacion": "https://discord.gg/RDstPC3Uay",
+   "invitacion_liga": {
+    "codigo": "RDstPC3Uay",
+    "canal": "『🌹』𝐁𝐈𝐄𝐍𝐕𝐄𝐍𝐈𝐃𝐀𝐒",
+    "canal_id": "1581490609624059934",
+    "creada": "2027-01-02"
+   },
+   "canales_setup": {
+    "an": "1581494284786475028",
+    "in": "1581494723217068104",
+    "ve": "1581495775802953870",
+    "ge": "1581037446647259259",
+    "ll": [
+     "1581495039715180594"
+    ],
+    "ev": [
+     "1581494284786475028",
+     "1581494723217068104",
+     "1581495775802953870"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

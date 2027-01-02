@@ -5347,7 +5347,7 @@
    "n": 843,
    "sv": "FFA",
    "vence": "2027-01-02T03:16:22+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Tuto palestina": {
    "con": null,
@@ -6153,7 +6153,7 @@
    "n": 843,
    "sv": "FFA",
    "vence": "2027-01-02T03:16:22+00:00",
-   "vencido": false
+   "vencido": true
   },
   "chimpansini": {
    "con": null,
@@ -6397,7 +6397,7 @@
    "n": 843,
    "sv": "FFA",
    "vence": "2027-01-02T03:16:22+00:00",
-   "vencido": false
+   "vencido": true
   },
   "j.nibbana": {
    "avisado": "2026-11-17",

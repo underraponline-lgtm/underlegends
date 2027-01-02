@@ -3094,14 +3094,6 @@
 "tipo": "tarjeta",
 "t": "2026-11-12T08:04:43Z",
 "quien": [
-"Kochi"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-12T08:04:43Z",
-"quien": [
 "ARDEAN"
 ],
 "carta": "competitivo"
@@ -6757,6 +6749,12 @@
 ],
 "rg": "B",
 "primero": false
+},
+{
+"tipo": "svnuevo",
+"t": "2027-01-02T03:35:21Z",
+"sv": "CON",
+"tier": 3
 }
 ],
 "noche_antes": {
@@ -9012,7 +9010,8 @@
 "KUR": 3,
 "MMO": 3,
 "EFS": 3,
-"GDF": 3
+"GDF": 3,
+"CON": 3
 },
 "meta": [
 "2026-12-28",
