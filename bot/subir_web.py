@@ -943,7 +943,9 @@ def armar():
         # 🔑 LAS RIVALIDADES, para marcar el Clásico en una llave en vivo (`multiplicadores.clasicos()`). 📦 El catálogo de
         # las INSIGNIAS ya no viaja acá desde el 21/11/2026: es una lista fija del código y va con la página
         # (`web/src/insignias_catalogo.json`, `python bot/insignias.py --web`); las de cada uno siguen en los perfiles
-        'rivales': _rivales(gente),
+        # 📦 en orden, los mismos datos comprimen mejor (580 bytes menos entre éste y `alias`, 01/01/2027): son la portada, los baja
+        # cada visita. Los apodos, por persona y cada uno en el orden que traía
+        'rivales': (lambda x: dict(sorted(x.items())) if x else x)(_rivales(gente)),
         # 🏟️ LAS DIVISIONES DE LA SEMANA (04/10/2026): las tablas de ahora y cómo cerró la anterior. Ver `_div()`
         'div': _dv[0],
         # ⚔️ las últimas batallas de cada uno NO viajan en el lobby (09/11/2026): `main()` las sube a `CLAVE_DIVISIONES`
@@ -984,7 +986,7 @@ def armar():
         'redes': _redes(),
         # 🔑 LOS AKAS, para que la llave en vivo diga «Oasis» donde el
         # organizador escribió «PARK JI SUNG». Ver `_alias()`.
-        'alias': _alias(tabla),
+        'alias': (lambda x: dict(sorted(x.items(), key=lambda kv: kv[1])) if x else x)(_alias(tabla)),
         # ⚠️ LOS PERFILES NO VIAJAN EN EL LOBBY: `main()` los saca de acá y
         # los sube aparte, a `CLAVE_PERFILES`. Ver `_perfiles()`.
         '_perfiles': _pf,
@@ -5879,6 +5881,9 @@ def _self_check():
     # 6,1, `div` 5,7, `calendario` 4,2. Por eso el tope se queda en 56.000 en vez de bajar a 50.000 (daría rojo hoy): si
     # vuelve a pasarse, hay que mudar una de ésas, no las caras
     ok(comp < 56000, 'y pesa poco: %.1f KB comprimido (%.1f KB de JSON)' % (comp / 1024.0, tam / 1024.0))
+    # 📏 POR QUINTA VEZ, EL 01/01/2027 (56.0xx): los MES AWARDS de diciembre suman 27 encuestas (0,9 KB) del 1 al 10 de cada mes. No se
+    # subió el número: se ordenaron `rivales` y `alias`, que dan lo mismo y pesan menos. Lo próximo que se puede sacar sin que se note es
+    # repetir los dos nombres adentro de cada rivalidad (1,7 KB), pero cambia la forma que leen cinco piezas de la página
     # 🪪 el nombre de antes lleva a la persona, como en la tabla; y el que no es alias de nadie, a sí mismo
     import rankings as _RK_
     _c0 = _RK_.canon
