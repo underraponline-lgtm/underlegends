@@ -802,6 +802,84 @@
     }
    ],
    "sv": "FFA"
+  },
+  "1588635725165887552": {
+   "dia": "2027-01-01",
+   "h": [
+    {
+     "a": "MaYeuTyK",
+     "de": "host",
+     "l": [
+      "Kyron",
+      "MaYeuTyK"
+     ],
+     "min": 8.7,
+     "r": "Octavos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Forza",
+     "de": "host",
+     "l": [
+      "Agus",
+      "Forza"
+     ],
+     "min": 22.5,
+     "r": "Octavos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Agus",
+     "b": "Forza",
+     "de": "host",
+     "min": 22.6,
+     "seg": 0.9,
+     "t": "cupo"
+    },
+    {
+     "a": "Catarsis",
+     "de": "host",
+     "l": [
+      "Yeyox",
+      "Catarsis"
+     ],
+     "min": 26.9,
+     "r": "Octavos",
+     "seg": 0.91,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Panchok",
+      "Dominick",
+      "SAIDEM",
+      "YEYOX SAKDI",
+      "Agus",
+      "Fin"
+     ],
+     "min": 41.1,
+     "r": "Octavos",
+     "seg": 0.68,
+     "t": "gano"
+    },
+    {
+     "a": "Konan",
+     "de": "host",
+     "l": [
+      "Konan",
+      "Catarsis"
+     ],
+     "min": 74.6,
+     "r": "Final",
+     "seg": 0.67,
+     "t": "gano"
+    }
+   ],
+   "sv": "URBF"
   }
  },
  "vistas": [
@@ -832,6 +910,7 @@
   "2026-12-31-4686f7bedc",
   "2026-12-31-82ba9f6b25",
   "2026-12-31-a37b5f2091",
+  "2027-01-01-0198f13002",
   "2027-01-01-d24b4360cd",
   "2027-01-01-d5dbd0f0ac"
  ]

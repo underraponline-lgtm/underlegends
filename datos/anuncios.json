@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T23:40:12+00:00",
+ "cuando": "2027-01-01T23:56:02+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6674,7 +6674,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VALKI",
+     "n": "RON DAMON",
      "id": "846870712950194196"
     }
    ],
@@ -9911,6 +9911,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1271260378654969947",
+   "msg_id": "1588704985749655736",
+   "cuando": "2027-01-01T23:46:25"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -37903,13 +37910,6 @@
    "discord_id": "1546111597343146044",
    "msg_id": "1572067299588837448",
    "cuando": "2026-11-17T01:54:11"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1572067291921776723",
-   "cuando": "2026-11-17T01:54:09"
   }
  ]
 }

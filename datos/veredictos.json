@@ -17501,8 +17501,8 @@
    "g": "1467763447117778989",
    "canal": "1540223675146707045",
    "pub": 1798846279943,
-   "ed": 1798846650066,
-   "texto": "`[ CUARTOS ]`\n⌞Martynez 🇺🇾⌝ 🆚 ⌞Agustin 🇺🇾⌝ 🆚 ⌞Trot 🇪🇸⌝\n⌞Force 🇲🇽⌝ 🆚 ⌞Mateo 🇲🇽⌝ 🆚 ⌞Dominic 🇨🇴⌝",
+   "ed": 1798847191893,
+   "texto": "`[ CUARTOS ]`\n⌞Martynez 🇺🇾⌝ 🆚 ⌞Agustin 🇺🇾⌝ 🆚 ⌞Trot 🇪🇸⌝\n⌞Force 🇲🇽⌝ 🆚 ⌞Mateo 🇲🇽⌝ 🆚 ⌞Dominic 🇨🇴⌝\n`[ FINAL ]`\n⌞Panchok 🇨🇱⌝ 🆚 ⌞Krish 🇪🇸⌝ 🆚 ⌞Yeyox 🇲🇽⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17522,7 +17522,18 @@
       "Mateo 🇲🇽",
       "Dominic 🇨🇴"
      ],
-     "Force 🇲🇽",
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "Panchok 🇨🇱",
+      "Krish 🇪🇸",
+      "Yeyox 🇲🇽"
+     ],
+     "Panchok 🇨🇱",
      "veredicto",
      []
     ]
