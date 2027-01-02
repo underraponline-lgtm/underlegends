@@ -10594,7 +10594,6 @@
   "rango": "E",
   "tg_t": {
    "svc": 1,
-   "svtag": "campeon",
    "trios": 1
   }
  },
@@ -16240,7 +16239,8 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "svc": 1
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {
