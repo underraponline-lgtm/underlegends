@@ -3168,6 +3168,7 @@ def de_la_cuenta(llaves, sv, hist=None, decididos=None, mapa=None, quien=None, b
                 mios[p] = suyos
     if not mios:
         return nada
+    anotados = {n for xs in anot.values() for n, _b in xs}
     rondas = []
     for h in llaves:
         # una llave de vidas o la que llega resuelta de #veredictos no se lee por rondas
@@ -3178,7 +3179,10 @@ def de_la_cuenta(llaves, sv, hist=None, decididos=None, mapa=None, quien=None, b
                 ns = []
                 for b in bats:
                     for x in b:
-                        for p in re.split(_SEP_PARTES, E.HISTORIA.sub('', str(x or '')))[::2]:
+                        x = E.HISTORIA.sub('', str(x or ''))
+                        # el que entero ya es alguien, o se anotó así, no es un equipo: «PARK - JI SUNG🇰🇷» (#431, FFA)
+                        solo = E.norm(x) in anotados or bool(q(E.norm(x)))
+                        for p in [x] if solo else re.split(_SEP_PARTES, x)[::2]:
                             k = E.norm(p)
                             if k:
                                 ns.append((k, frozenset(_cc_de(z) for z in E._banderas(p))))
@@ -10431,7 +10435,7 @@ def _self_check():
     print('\n  quién es cada uno, por la cuenta que se anotó a ese evento')
     _gC = {'1': ('Agus', 'ar', 'agus agustin'), '2': ('AGUSTÍN51K', 'cl', 'agustin51k'), '3': ('EIDP', 'uy', 'eidp agustinlareliquia'),
            '4': ('DXG', 'mx', 'dxg'), '5': ('Gian', 'ar', 'gian'), '6': ('Badterne', 'ar', 'badterne gianlamaldad'),
-           '7': ('DNK', 'ar', 'dnk cris'), '8': ('CrisZJ', 'pe', 'criszj'), '9': ('Agustinho', 'ar', 'agustinho')}
+           '7': ('DNK', 'ar', 'dnk cris'), '8': ('CrisZJ', 'pe', 'criszj parkjisung'), '9': ('Agustinho', 'ar', 'agustinho')}
     _ixC = collections.defaultdict(set)
     for _d, (_nm, _cc, _ks) in _gC.items():
         for _k in _ks.split():
@@ -10480,6 +10484,8 @@ def _self_check():
          and dict(_cta('CUARTOS\nZZUNO 🆚 CRIS', [(-9, '8', 'criszj', 'pe')], mapa={})) == {('cris', ''): ('id:8', 'CrisZJ')}),
         ('la bandera del de siempre no se le quita por uno que sólo empieza igual («AGUSTIN🇦🇷» con «Agustinho 🇦🇷» anotado)',
          not _cta('CUARTOS\nZZUNO 🆚 AGUSTIN🇦🇷', [(-9, '9', 'agustinho', 'ar')], mapa={})),
+        ('un nombre con guion que entero es alguien no se parte: «PARK - JI SUNG🇰🇷» no es un equipo (#431)',
+         not _cta('CUARTOS\nPARK - JI SUNG🇰🇷 🆚 ZZUNO', [(-9, '8', 'parkjisung', 'kr')], mapa={})),
         ('ni lo que Dlx decidió para ese evento, ni lo de quien se anotó a otro (cuatro horas antes) o a otro servidor',
          not _cta(_t873, [_reliq], decididos={'agustin'}) and not _cta(_t873, [(-240, '3', 'agustinlareliquia', 'uy')])
          and not de_la_cuenta([{'cuando': _iso_de(_t0C), 'texto': _t873}], 'FFA', hist=_anC(_reliq), mapa={}, base=_bC,
