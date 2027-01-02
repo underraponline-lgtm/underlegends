@@ -73,8 +73,8 @@
    "servidor": "02edf91e0b80:ff92c9978b23:ca38c9"
   },
   "Adriagner": {
-   "competitivo": "1359f214f767:80f3998a1d45",
-   "pais": "bd07b4ad710b:3da57c9f368f",
+   "competitivo": "83b3dbe18a90:80f3998a1d45",
+   "pais": "32da73498c4f:3da57c9f368f",
    "servidor": "0ef0dda92352:ff92c9978b23:42c95f",
    "temporada": "d90dbb585e24:7fd7c9fe956c"
   },
@@ -336,7 +336,7 @@
   },
   "Calíz": {
    "competitivo": "bdd6ca7e20c6:80f3998a1d45",
-   "pais": "f9282ac2ddc7:3da57c9f368f",
+   "pais": "b181b9ddc280:3da57c9f368f",
    "servidor": "b760683f498c:ff92c9978b23:56d2e1",
    "temporada": "f9a867de3bd1:7fd7c9fe956c"
   },
@@ -1191,10 +1191,10 @@
    "temporada": "28a4303d71af:7fd7c9fe956c"
   },
   "LAST": {
-   "competitivo": "993e7aa2e644:80f3998a1d45",
-   "pais": "2efeae8f3666:3da57c9f368f",
-   "servidor": "dfeb35396bd8:ff92c9978b23:42c95f",
-   "temporada": "3e9c85e079f0:7fd7c9fe956c"
+   "competitivo": "f8f7c300687b:80f3998a1d45",
+   "pais": "147d87f58092:3da57c9f368f",
+   "servidor": "25fb437ab638:ff92c9978b23:42c95f",
+   "temporada": "239cc746571d:7fd7c9fe956c"
   },
   "LEITAN": {
    "competitivo": "96ee49a51f0a:80f3998a1d45",
@@ -1690,8 +1690,8 @@
    "temporada": "8f94eb5af3f4:7fd7c9fe956c"
   },
   "Number VE": {
-   "competitivo": "383a8561b741:80f3998a1d45:850248",
-   "pais": "e3a8d782bc53:3da57c9f368f",
+   "competitivo": "c0ed462dbfd3:80f3998a1d45:850248",
+   "pais": "d33918546d7e:3da57c9f368f",
    "servidor": "18576ad7b9d2:ff92c9978b23:9d9b02",
    "temporada": "e77df274f7b2:7fd7c9fe956c:850248"
   },
@@ -2295,10 +2295,10 @@
    "servidor": "82d5958a7288:ff92c9978b23:6066c5"
   },
   "TøKīØ🦠🧠": {
-   "competitivo": "400badedb4fa:80f3998a1d45",
-   "pais": "e14bf3201a5d:3da57c9f368f",
-   "servidor": "1f34fd4cc99d:ff92c9978b23:318ba8",
-   "temporada": "019c7626d12b:7fd7c9fe956c"
+   "competitivo": "17d8235b8803:80f3998a1d45",
+   "pais": "b655869356a3:3da57c9f368f",
+   "servidor": "67e8a0af3a79:ff92c9978b23:318ba8",
+   "temporada": "64a8a92ac939:7fd7c9fe956c"
   },
   "UDDIZIM": {},
   "UL OFICIA": {
@@ -2764,5 +2764,5 @@
    "servidor": "7f8885a35a6d:ff92c9978b23:71cf5a"
   }
  },
- "cuando": "2027-01-02T06:34:51+00:00"
+ "cuando": "2027-01-02T06:45:49+00:00"
 }
