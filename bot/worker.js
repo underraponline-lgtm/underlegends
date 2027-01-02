@@ -1198,6 +1198,8 @@ async function apuestaChat(env, did, ap, lado, monto, c, libre) {
     cerrada: 'Las apuestas de esa batalla ya cerraron.',
     'no existe': 'Esa apuesta ya no existe.',
     propia: 'No puedes apostar en tu propia batalla.',
+    nueva: 'Para apostar, tu cuenta de Discord tiene que tener más de 30 días. Tu voto sí cuenta.',
+    baja: 'Pediste borrar tus datos, así que no tienes Puntos de Tienda. Si quieres volver, escríbenos en Soporte.',
     'otro lado': `Ya apostaste a **${j.nombre || 'el otro'}**: en una batalla se apuesta a un solo lado.`,
     tope: `El tope es ${mil(j.tope || 500)} por batalla: te quedan ${mil(j.queda)}.`,
     saldo: `No te alcanza: tienes ${mil(j.saldo)} Puntos de Tienda.`,
@@ -6764,7 +6766,9 @@ const EL_WORKER = {
         // 🎲 SIEMPRE SE ABRE, EN 0 (Dlx, 11/11/2026: «cada vez que presiones por quién va a ganar, automáticamente se abra eso de
         // apostar, por default 0, y que se pueda cambiar… para introducir ese sistema»). Sin Puntos o ya en el tope también: así
         // todos ven que se puede apostar. Sólo vota directo si la apuesta cerró, si es su propia batalla o si no tiene cuenta
-        if (info && (info.sinCuenta || info.fallo || !info.abierta || info.propia)) return aviso(await votoChat(env, did, quien, extra));
+        if (info && (info.sinCuenta || info.fallo || !info.abierta || info.propia || info.no)) {
+          return aviso(await votoChat(env, did, quien, extra) + (info.no === 'nueva' ? '\nPara apostar, tu cuenta de Discord tiene que tener más de 30 días.' : ''));
+        }
         const mil = (v) => String(Math.round(v || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         // 🏷️ el nombre del ranking, corto: un equipo que no entra va «Liberia +1» (`etiquetaLado()` en avisos.js). Sin la
         // respuesta del objeto, el del botón que se tocó

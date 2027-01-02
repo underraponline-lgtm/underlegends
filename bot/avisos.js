@@ -16136,6 +16136,19 @@ export class Avisos {
     return n;
   }
 
+  /**
+   * 🎲 Por qué alguien no puede apostar acá, o '': `'baja'` (pidió salir), `'nueva'` (su cuenta de Discord tiene menos de
+   * `EDAD_MIN_DIAS`, como para poner un precio, comentar o aplaudir) o `'propia'` (es su batalla: por lo que escribió la llave
+   * y por quién es, que la fila ya lo trae en `gente`).
+   */
+  noApuesta(ap, quien, clave, ahora) {
+    if (this.esBaja(quien)) return 'baja';
+    const yo = claveTurno(clave || '');
+    if (yo && [String(ap.a).split(/\s*[,+&]\s*/), String(ap.b).split(/\s*[,+&]\s*/), ...genteDe(ap)].flat().some((x) => claveTurno(x) === yo)) return 'propia';
+    const creada = creadaEn(quien);
+    return !creada || ahora - creada < EDAD_MIN_DIAS * DIA_MS ? 'nueva' : '';
+  }
+
   apostar(d, ahora = Date.now()) {
     // `ahora` sólo lo pasan las pruebas
     const quien = String(d.quien || '');
@@ -16151,10 +16164,8 @@ export class Avisos {
     const ap = this.sql.exec('SELECT * FROM apuestas WHERE id = ?', String(d.ap || '')).toArray()[0];
     if (!ap) return json({ error: 'no existe' }, 404);
     if (ap.estado !== 'abierta' || ahora >= ap.cierra) return json({ error: 'cerrada' }, 409);
-    const yo = claveTurno(d.clave || '');
-    if (yo && [ap.a, ap.b].some((n) => String(n).split(/\s*[,+&]\s*/).some((x) => claveTurno(x) === yo))) {
-      return json({ error: 'propia' }, 409);
-    }
+    const no = this.noApuesta(ap, quien, d.clave, ahora);
+    if (no) return json({ error: no }, no === 'propia' ? 409 : 403);
     const ya = this.sql.exec('SELECT lado, monto FROM apostado WHERE ap = ? AND quien = ?', ap.id, quien).toArray()[0];
     // 🏷️ los nombres, como en el ranking (`nombreLado()`)
     const gap = genteDe(ap);
@@ -16181,14 +16192,13 @@ export class Avisos {
     const quien = String(d.quien || '');
     const ap = this.sql.exec('SELECT * FROM apuestas WHERE id = ?', String(d.ap || '')).toArray()[0];
     if (!/^[0-9]{5,25}$/.test(quien) || !ap || ap.estado !== 'abierta' || ahora >= ap.cierra || !Number.isInteger(Number(d.inicial))) return { abierta: false };
-    const yo = claveTurno(d.clave || '');
-    const propia = !!yo && [ap.a, ap.b].some((n) => String(n).split(/\s*[,+&]\s*/).some((x) => claveTurno(x) === yo));
+    const no = this.noApuesta(ap, quien, d.clave, ahora);
     const ya = this.sql.exec('SELECT lado, monto FROM apostado WHERE ap = ? AND quien = ?', ap.id, quien).toArray()[0];
     // 🏷️ el título del modal, con el nombre del ranking (`nombreLado()`). 🎲 Sin tope (11/11/2026): lo que puede poner es lo
     // que tiene, así que `queda` es el saldo
     const gap = genteDe(ap);
     const saldo = this.saldo(quien, Number(d.desde) || 0, Number(d.inicial));
-    return { abierta: true, propia, saldo, ya: ya ? ya.monto : 0, queda: Math.max(0, saldo),
+    return { abierta: true, propia: no === 'propia', no, saldo, ya: ya ? ya.monto : 0, queda: Math.max(0, saldo),
       a: nombreLado(gap[0], ap.a), b: nombreLado(gap[1], ap.b), ea: etiquetaLado(gap[0], ap.a, 12), eb: etiquetaLado(gap[1], ap.b, 12) };
   }
 
@@ -24460,6 +24470,8 @@ export class Avisos {
       return json({ error: 'faltan datos' }, 400);
     }
     const ahora = Date.now();
+    // 🗑️ quien pidió salir no pone precios: lo suyo se borró, y su saldo con lo que había puesto
+    if (this.esBaja(d.quien)) return json({ error: 'baja' }, 403);
     // ⚠️ EL SALDO Y EL TOPE SE MIRAN ACÁ Y NO EN EL WORKER: el objeto es uno
     // solo, así que dos precios a la vez no pueden gastar la misma plata
     const s = this.saldo(String(d.quien), Number(d.desde) || 0, ini);

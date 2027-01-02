@@ -85,8 +85,11 @@ def _plano(s):
 
 
 def plataforma(url):
-    """`'yt'`, `'sp'`… o `''` si el link no es de música ni de video."""
-    m = re.match(r'https?://([^/?#]+)', url or '', re.I)
+    """`'yt'`, `'sp'`… o `''` si el link no es de música ni de video.
+
+    🔒 EL DOMINIO ES SÓLO LETRAS, NÚMEROS, PUNTOS Y GUIONES, Y TERMINA AHÍ (02/01/2027): lo demás no es el dominio que abre el
+    navegador, así que no se toma por ninguna plataforma."""
+    m = re.match(r'https?://([A-Za-z0-9.-]+)(?=[/?#]|$)', url or '', re.I)
     if not m:
         return ''
     h = m.group(1).lower()
@@ -506,6 +509,9 @@ def _self_check():
        == ['yt', 'sp', 'ig', 'tt', 'sc', 'yt'],
        'sólo música y video: YouTube, Spotify, Instagram, TikTok y SoundCloud; la invitación a otro Discord, no')
     ok(len(links('https://youtu.be/a1 https://youtu.be/a2 https://youtu.be/a3')) == 2, 'como mucho dos links por mensaje')
+    ok([plataforma(x) for x in ('https://sitio.example\\.youtube.com/watch?v=abcdefghijk', 'https://sitio.example\\.soundcloud.com/a/b',
+                                'https://youtube.com:443@sitio.example/', 'https://www.youtube.com/watch?v=abcdefghijk', 'https://youtu.be')]
+       == ['', '', '', 'yt', 'yt'], 'el dominio que se mira es el que abre el navegador')
     # ✋ a mano: agregar y sacar
     t0 = dt.datetime(2026, 10, 20, 20, tzinfo=dt.timezone.utc)
     mm = a_mano([{'u': 'https://youtu.be/abcdefghijk', 'quien': 'SOL', 'dias': 3, 't': '2026-10-20T20:00:00Z'},

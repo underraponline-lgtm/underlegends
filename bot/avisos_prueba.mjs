@@ -3681,6 +3681,23 @@ const ok = (cond, que, det) => {
     ok(libre === 0 && libreJ.ok && libreJ.total === 150 && sinLibre.error === 'datos' && cero.error === 'datos' && info.abierta && info.saldo === 4850 && info.queda === 4850 && info.ya === 150
       && !('tope' in info) && !o.apuestaInfo({ quien: U3, ap: ap.id, inicial: 5000 }, T + 60 * 60000).abierta,
     'desde el modal vale cualquier monto de 1 a lo que tenga, y antes dice cuánto tiene', JSON.stringify([libreJ, sinLibre, cero, info]));
+    // 🔒 quién no puede apostar (02/01/2027): la cuenta de menos de 30 días, quien pidió borrar lo suyo, y quien compite en esa
+    // batalla aunque la llave lo escriba de otra manera (`gente` ya dice quién es). A los tres, el botón les deja el voto
+    const ahoraAp = T + 2 * 60000, NUEVA = String((BigInt(ahoraAp - 3 * 24 * 3600000) - 1420070400000n) << 22n), SALIO = '100000000000000009';
+    const gAntes = sql.exec('SELECT gente FROM apuestas WHERE id = ?', ap.id).toArray()[0].gente;
+    sql.exec('UPDATE apuestas SET gente = ? WHERE id = ?', JSON.stringify([['Ana MC'], ['Bea']]), ap.id);
+    o.bajasMem = new Set([SALIO]);
+    const poner = async (x) => (await o.apostar(Object.assign({ ap: ap.id, lado: 'B', monto: 20, inicial: 5000, libre: true }, x), ahoraAp)).json();
+    const noVan = [await poner({ quien: NUEVA }), await poner({ quien: SALIO }), await poner({ quien: U3, clave: 'ana-mc' })];
+    const dicen = [{ quien: NUEVA }, { quien: SALIO }, { quien: U3, clave: 'ana-mc' }, { quien: U3, clave: 'otro' }]
+      .map((x) => o.apuestaInfo(Object.assign({ ap: ap.id, inicial: 5000 }, x), ahoraAp));
+    const precioBaja = await o.precio({ quien: SALIO, cabeza: 'ana', monto: 100, inicial: 5000, tope: 20000, fin: ahoraAp + 1e9 }).json();
+    o.bajasMem = null;
+    sql.exec('UPDATE apuestas SET gente = ? WHERE id = ?', gAntes, ap.id);
+    ok(noVan.map((x) => x.error).join() === 'nueva,baja,propia' && dicen.map((x) => x.no).join() === 'nueva,baja,propia,' && dicen[2].propia && !dicen[3].propia
+      && precioBaja.error === 'baja' && !sql.exec('SELECT 1 FROM apostado WHERE quien IN (?, ?)', NUEVA, SALIO).toArray().length,
+    'no apuestan la cuenta nueva, quien pidió salir ni quien compite en esa batalla (aunque la llave lo escriba distinto), y quien salió no pone precios',
+    JSON.stringify([noVan, dicen.map((x) => x.no), precioBaja]));
     await (o.apostar({ quien: U3, ap: ap.id, lado: 'A', monto: 150, inicial: 5000, libre: true }, T + 2 * 60000)).json();
     sql.exec("DELETE FROM apostado WHERE ap = ? AND quien = ?", ap.id, U3);
     sql.exec("DELETE FROM tienda WHERE quien = ? AND id LIKE 'ap:%'", U3);
