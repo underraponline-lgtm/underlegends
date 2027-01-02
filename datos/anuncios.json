@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-01T23:56:02+00:00",
+ "cuando": "2027-01-02T00:26:39+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6674,7 +6674,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "RON DAMON",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -8012,7 +8012,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFi",
+   "autor": "AFinnPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8084,7 +8084,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFi",
+   "autor": "AFinnPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8108,7 +8108,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFi",
+   "autor": "AFinnPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8132,7 +8132,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFi",
+   "autor": "AFinnPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8204,7 +8204,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFi",
+   "autor": "AFinnPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9911,6 +9911,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "849765868819972166",
+   "msg_id": "1588711272785121321",
+   "cuando": "2027-01-02T00:11:24"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -37903,13 +37910,6 @@
    "discord_id": "483070865081237505",
    "msg_id": "1572067369159753819",
    "cuando": "2026-11-17T01:54:28"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1572067299588837448",
-   "cuando": "2026-11-17T01:54:11"
   }
  ]
 }

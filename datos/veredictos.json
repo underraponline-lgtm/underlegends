@@ -16101,6 +16101,30 @@
    "ganador": "EL REGRESO",
    "votos": "1–0",
    "lec": 2
+  },
+  "1588707370253422876": {
+   "id": "1588707370253422876",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798847753824,
+   "a": "AGUSTIN 🇺🇾 + MARTYNEZ 🇺🇾",
+   "b": "FORCE 🇲🇽 + MATEO🇲🇽",
+   "ganador": "AGUSTIN 🇺🇾 + MARTYNEZ 🇺🇾",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1588713084510412982": {
+   "id": "1588713084510412982",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798849116209,
+   "a": "YEYOX 🇲🇽",
+   "b": "MATEO 🇲🇽",
+   "ganador": "MATEO 🇲🇽",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -17534,6 +17558,47 @@
       "Yeyox 🇲🇽"
      ],
      "Panchok 🇨🇱",
+     "veredicto",
+     []
+    ]
+   ]
+  },
+  "1588707235142311947": {
+   "id": "1588707235142311947",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮",
+   "g": "1467763447117778989",
+   "canal": "1540223675146707045",
+   "pub": 1798847721611,
+   "ed": 1798849225395,
+   "texto": "`[ SEMIFINALES ]`\n⌞AGUSTIN 🇺🇾 + MARTYNEZ 🇺🇾⌝ 🆚 ⌞FORCE 🇲🇽 + MATEO🇲🇽⌝\n⌞JUPITER 🇲🇽 + HUMILDAD 🇨🇴⌝ 🆚 ⌞YEYOX 🇲🇽 + PANCHOCK 🇨🇱⌝\n`[ FINAL ]`\n⌞YEYOX 🇲🇽⌝ 🆚 ⌞MATEO 🇲🇽⌝",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "AGUSTIN 🇺🇾 + MARTYNEZ 🇺🇾",
+      "FORCE 🇲🇽 + MATEO🇲🇽"
+     ],
+     "AGUSTIN 🇺🇾 + MARTYNEZ 🇺🇾",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "JUPITER 🇲🇽 + HUMILDAD 🇨🇴",
+      "YEYOX 🇲🇽 + PANCHOCK 🇨🇱"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "YEYOX 🇲🇽",
+      "MATEO 🇲🇽"
+     ],
+     "MATEO 🇲🇽",
      "veredicto",
      []
     ]
