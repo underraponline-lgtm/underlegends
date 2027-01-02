@@ -7,8 +7,9 @@ import { enlaceGuardado } from './crews_invita.jsx';
 import { usarCss } from '../../css.js';
 import maq from './verificar_maq.css?inline';
 import { useVerif } from '../../cuenta.jsx';
-import { PAIS, limpio, quienMira } from '../../liga.js';
-import { Foto } from '../piezas.jsx';
+import { PAIS, limpio, num, quienMira } from '../../liga.js';
+import { useMira } from '../../porque.jsx';
+import { Cara, Foto } from '../piezas.jsx';
 import { destino, nombrePagina, olvidaDestino } from '../puerta.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -81,6 +82,20 @@ function Tarjeta({ liga, paso, cc, fin, fondo, nombre }) {
         )}
       </div>
       <p className="vr-cx">{texto}</p>
+    </div>
+  );
+}
+
+/** 👋 Quien ya compite y todavía no está verificado: se le habla por su nombre y con lo suyo. Se le decía lo mismo que a un desconocido, y
+ * eran 26 de los 99 que compitieron esa semana, quince con seis eventos o más (02/01/2027) */
+function YaCompites({ liga, dc }) {
+  const [f] = useMira(liga, dc);
+  const ev = f ? Number(f.ev) || 0 : 0;
+  if (!ev) return null;
+  return (
+    <div className="vr-yo">
+      <Cara k={f.k} n={f.n} t={60} lazy={false} />
+      <div><b className="gr">{limpio(f.n)}</b><p>{'Ya compites con nosotros: ' + (ev === 1 ? '1 evento' : num(ev) + ' eventos') + ' y ' + num(f.pts) + ' puntos. Al verificarte llevas número en el Ranking y se abre todo lo tuyo.'}</p></div>
     </div>
   );
 }
@@ -299,6 +314,7 @@ export default function Verificar({ liga, ir, puerta }) {
         <Foto className="su-bg" src={r2 ? r2 + 'ia-callejon.webp' : ''} lazy={false} />
         <div className="an">
           <Pasos paso={paso} mal={E && que !== 'revisa' ? paso : 0} />
+          {dc && paso < 4 && que !== 'olvido' ? <YaCompites liga={liga} dc={dc} /> : null}
           <div className="vr-g">
             <div ref={caja} key={que} className={'vr-t' + (que === 'p3' ? ' pa' : paso === 4 ? ' li' : '')} aria-live="polite">{cuerpo}</div>
             <Tarjeta liga={liga} paso={paso} cc={cc || (paso === 4 ? mio : que === 'casi' ? paises[0] : '')} fin={que === 'fin' ? 'lista' : que === 'casi' ? 'casi' : 'espera'} fondo={r2 + 'nu-s.webp'} nombre={nombre} />

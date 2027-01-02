@@ -85,6 +85,8 @@ export function contar(ev, marca = '') {
     T.c[marca + ev] = 1;
     guardar();
   }
+  // 🤖 las pruebas hacen el recorrido entero en cada subida: de 303 recorridos del mes, casi todos eran nuestros (02/01/2027)
+  if (typeof navigator !== 'undefined' && navigator.webdriver === true) return;
   try {
     fetch('/api/avisos/tutorial', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ ev }), keepalive: true }).catch(() => {});

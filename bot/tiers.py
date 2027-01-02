@@ -798,7 +798,7 @@ def _arranque():
         return None
 
 
-def medir(D, hoy, svs, nivel, miembros=None, desde=None):
+def medir(D, hoy, svs, nivel, miembros=None, desde=None, cambio=None):
     """`[{sv, nombre, tier, puntos, partes, m, antes, rec, porque}]` de cada servidor de la Liga. `desde`: `{sigla: día en
     que entró}` (`desde_de()`): quien todavía no cumplió su primer tramo no se da por «no llega» (`nuevo`). `D` trae: `llaves`
     (llaves_t1), `ayudas` ([(sv, día)]: preguntas y correcciones), `anuncios` ([(sv, día, dice_staff)]), `cancelados`
@@ -868,12 +868,15 @@ def medir(D, hoy, svs, nivel, miembros=None, desde=None):
         ult = max((d for d, s, _ns in evs if s == sv), default=None)
         sin = (hoy - ult).days if ult else None
         m['miembros'] = (miembros or {}).get(sv)
-        mide = mide_desde(t, (desde or {}).get(sv), arranque, hoy)
+        # 🪜 al que cambió de tier se le mide desde ese día (`tier_desde_de()`), y por 8 semanas no se recomienda moverlo otra vez
+        camb = (cambio or {}).get(sv) or ''
+        recien = bool(camb) and hoy < dt.date.fromisoformat(camb) + dt.timedelta(days=56)
+        mide = mide_desde(t, max((desde or {}).get(sv) or '', camb) or None, arranque, hoy)
         if t == RECONOCIDO:
             # 🚪 lo que se le siguió leyendo en Tier 4, para el «volvió a tener eventos» de `recomendar()`
             m['guardados'] = [sum(1 for s, d, q in D.get('pausa') or [] if s == sv and q == k and d and ini <= d < fin)
                               for k in ('anuncio', 'llave')]
-        rec, porque = ('casa', 'la casa de la Liga: no se evalúa como socio') if sv in CASA else recomendar(t, pts, m, sin, m8, mide)
+        rec, porque = ('casa', 'la casa de la Liga: no se evalúa como socio') if sv in CASA else recomendar(t, pts, m, sin, m8, mide, recien)
         out.append({'sv': sv, 'nombre': (svs.get(sv) or {}).get('nombre') or sv, 'tier': t, 'puntos': pts,
                     'antes': pts0, 'compara': compara, 'compara_desde': compara_desde, 'partes': partes, 'm': m, 'm8': m8,
                     'ultimo': str(ult) if ult else '', 'sin_jugar': sin, 'rec': rec, 'porque': porque})
@@ -964,6 +967,16 @@ def desde_de(viejo, nivel, hoy):
     return {sv: v.get(sv) or hoy.isoformat() for sv in sorted(nivel)}
 
 
+def tier_desde_de(viejo, nivel, hoy):
+    """🪜 `{sigla: 'AAAA-MM-DD'}`, el día en que cada servidor pasó al tier que tiene: sólo los que cambiaron desde el 02/01/2027.
+    Lo que pide un tier se contaba desde que el servidor entró a la Liga, así que al que subía se le pedía a los pocos días lo
+    que se junta en 8 semanas, y el mismo que acababa de subir salía otra vez «listo para subir». `viejo` es lo que había en
+    `datos/niveles.json`. Pura."""
+    v, antes = dict((viejo or {}).get('tier_desde') or {}), (viejo or {}).get('niveles') or {}
+    v.update({sv: hoy.isoformat() for sv, t in nivel.items() if sv in antes and antes[sv] != t})
+    return {sv: d for sv, d in sorted(v.items()) if sv in nivel}
+
+
 def mide_desde(tier, entro, arranque, hoy):
     """🐣 El día desde el que vale lo que pide su tier, si todavía no llegó; `None` si ya cuenta. El tramo arranca el día
     en que entró o el del arranque de la temporada, el más nuevo: CHZ entró el 19/11/2026 y al otro día salía «no llega»
@@ -995,10 +1008,11 @@ def no_llega(tier, m, m8, mide=None):
     return ('no llega a lo que pide Tier %d: ' % tier + '; '.join('%s (%s)' % (r[0], r[1]) for r in falta)) if falta else ''
 
 
-def recomendar(tier, pts, m, sin_jugar, m8=None, mide=None):
+def recomendar(tier, pts, m, sin_jugar, m8=None, mide=None, recien=False):
     """`(recomendación, por qué)`. Recomienda: decide Dlx. `m8`: los eventos y raperos por evento de las últimas 8 semanas
     (lo que mira subir, `SUBE`, y quedarse, `SEGUIR`). `mide`: el día desde el que cuenta lo que pide su tier, si todavía
-    no llegó (`mide_desde()`). Sin `m8` no se mide quedarse: es una medición que no está, no un «no llega».
+    no llegó (`mide_desde()`). Sin `m8` no se mide quedarse: es una medición que no está, no un «no llega». `recien`: cambió de
+    tier hace menos de 8 semanas.
     🔁 Hasta el 20/11/2026 un Tier 2 o 3 que no llegaba a lo que pide su tier salía «Bien» (FVS con 2 eventos de 4, FFS sin
     un evento en 4 semanas) mientras su panel decía «Te falta»: las dos pantallas tienen que decir lo mismo."""
     if tier == RECONOCIDO:
@@ -1021,7 +1035,7 @@ def recomendar(tier, pts, m, sin_jugar, m8=None, mide=None):
             return 'revisar', falta
         return 'bien', 'cumple como Tier 1' + recomendado(1, gente) + _primer_tramo(mide, 1, m, m8 if medido else None)
     a = {2: 1, 3: 2}.get(tier)
-    if a and _cumple(SUBE[a], pts, m8):
+    if a and not recien and _cumple(SUBE[a], pts, m8):
         return 'subir', ('listo para Tier %d: %d eventos en 8 semanas con %s raperos por evento' % (
             a, m8.get('eventos', 0), str(m8.get('por_evento', 0)).replace('.', ','))) + recomendado(a, gente)
     falta = no_llega(tier, m, m8 if medido else None, mide)
@@ -1390,14 +1404,31 @@ def duenos(svs, tok):
     return out
 
 
+def una_vez(solas):
+    """🔁 CADA PREGUNTA CUENTA UNA VEZ (02/01/2027). El ciclo volvía a cerrar las mismas en cada vuelta («ya no hacía falta»):
+    de 5.325 cierres guardados eran 282 preguntas, y una sola llevaba 562. Cada cierre le bajaba la nota a su servidor como
+    si hubiera pedido ayuda otra vez, y siempre con fecha de hoy. Queda el primero de cada `id`, que es cuando de verdad
+    hizo falta; lo que no trae `id` cuenta siempre."""
+    primera, sueltas = {}, []
+    for x in solas:
+        i = x.get('id')
+        if not i:
+            sueltas.append(x)
+        elif i not in primera or int(x.get('t') or 0) < int(primera[i].get('t') or 0):
+            primera[i] = x
+    return list(primera.values()) + sueltas
+
+
 def datos():
     """Lo que pide `medir()`, de `datos/`."""
     import zoneinfo
     et = zoneinfo.ZoneInfo('America/New_York')
     ayudas = []
-    for x in ((_j('datos', 'decidir_solas.json') or {}).get('solas') or []):
+    for x in una_vez((_j('datos', 'decidir_solas.json') or {}).get('solas') or []):
         sv, d = _sv_de_sec(x.get('sec'))
-        if x.get('t'):
+        # 📅 con el día del EVENTO, como las decisiones de abajo: la nota es «preguntas por evento», y con el día en que se
+        # cerró, las de noviembre contestadas en diciembre se dividían entre los eventos de diciembre (02/01/2027)
+        if x.get('t') and not d:
             d = dt.datetime.fromtimestamp(int(x['t']) / 1000, et).date()
         ayudas.append((sv, d))
     dec = _j('datos', 'decisiones.json') or {}
@@ -1608,11 +1639,11 @@ def correr(aplicar=False, ahora=None):
         D['_ret'] = _RT.cargar()
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ la retención no se midió (%s): los paneles van sin «a 7, 30 y 90 días»' % str(e)[:60])
-    desde = desde_de(viejo.get('desde'), nivel, hoy)
+    desde, cambio = desde_de(viejo.get('desde'), nivel, hoy), tier_desde_de(viejo, nivel, hoy)
     # 🚪 los que bajaron a Tier 4 y los que volvieron (`pausas_de()`); el que volvió empieza su primer tramo de nuevo
     pausas = pausas_de(viejo, nivel, (ahora or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     filas = medir(D, hoy, svs, nivel, gente, {sv: max(d, str(((pausas.get(sv) or {}).get('tramos') or [['', '']])[-1][1] or '')[:10])
-                                              for sv, d in desde.items()})
+                                              for sv, d in desde.items()}, cambio)
     # 🔥 quién juega seguido en cada uno, para el aviso de evento flojo (`frecuentes()`): sólo al objeto, con la fila
     try:
         import construir_padron as _PAD
@@ -1686,13 +1717,15 @@ def correr(aplicar=False, ahora=None):
                  'beneficios_elegidos': elegidos_b,
                  # 📅 el día en que entró cada uno (`desde_de()`): lo que pide su tier cuenta desde su primer tramo entero
                  'desde': desde,
+                 # 🪜 el día en que cambió de tier, el que cambió (`tier_desde_de()`)
+                 **({'tier_desde': cambio} if cambio else {}),
                  # 🤝 los bonos de la Alianza (`alianza_bonus()`): +2 Pases al Tier 1 cuando su aliado sube
                  'alianza_bonus': alianza_bonus((aj or {}).get('alianzas'), viejo.get('niveles') or {}, nivel, hoy,
                                                 viejo.get('alianza_bonus'))}
         # 🚪 cuándo bajó y volvió cada Tier 4, y qué tenía antes (`pausas_de()`): sólo si hubo alguno
         if pausas:
             nuevo['pausas'] = pausas
-        if any(nuevo.get(k) != viejo.get(k) for k in ('niveles', 'beneficios', 'beneficios_elegidos', 'desde', 'alianza_bonus', 'pausas')):
+        if any(nuevo.get(k) != viejo.get(k) for k in ('niveles', 'beneficios', 'beneficios_elegidos', 'desde', 'tier_desde', 'alianza_bonus', 'pausas')):
             with io.open(NIVELES, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(nuevo, f, ensure_ascii=False, indent=1)
             print('   🤝 los niveles cambiaron: %s' % ', '.join('%s %d' % kv for kv in sorted(nivel.items())))
@@ -1992,6 +2025,9 @@ def _self_check():
        'trajo 15 nuevos (p1 ya había jugado en BBB) y volvieron todos; cumple como Tier 1', str((a['m'], a['rec'])))
     ok(f['BBB']['rec'] == 'revisar' and f['BBB']['sin_jugar'] == 40, 'un Tier 1 que hace 40 días no juega: revisar', str(f['BBB']))
     ok('m8' in f['CCC'] and {'eventos', 'por_evento', 'ligas', 'estilos'} <= set(f['CCC']['m8']), 'cada fila trae sus 8 semanas', str(f['CCC']))
+    # 🔁 la misma pregunta cerrada en cada vuelta del ciclo es una sola (02/01/2027)
+    ok([x['t'] for x in una_vez([{'id': 'a', 't': 9}, {'id': 'a', 't': 3}, {'id': 'b', 't': 5}, {'t': 1}, {'t': 1}])] == [3, 5, 1, 1],
+       'una pregunta que el ciclo vuelve a cerrar cuenta una vez, con su primera fecha; sin id, siempre')
     # 🪜 las reglas de 8 semanas (Dlx, 19/11/2026): anunciar ya no alcanza para Tier 2
     ok(recomendar(3, 50, {'anuncios': 6}, 3, {'eventos': 9, 'por_evento': 8.5})[0] == 'subir'
        and recomendar(3, 50, {'anuncios': 6, 'eventos': 2}, 3, {'eventos': 9, 'por_evento': 6})[0] == 'bien'
@@ -2006,6 +2042,14 @@ def _self_check():
     arr = dt.date(2026, 9, 22)
     ok(desde_de({'AAA': '2026-10-12'}, {'AAA': 2, 'NUE': 3}, hoy2) == {'AAA': '2026-10-12', 'NUE': '2026-11-20'},
        'el día en que entró: el de antes se queda, el nuevo es hoy')
+    # 🪜 al que sube se le mide desde que subió, y no sale otra vez «listo para subir» (02/01/2027)
+    _vj = {'niveles': {'A': 3, 'B': 2}, 'tier_desde': {'B': '2026-12-01', 'Z': '2026-12-01'}}
+    ok(tier_desde_de(_vj, {'A': 2, 'B': 2, 'N': 3}, dt.date(2027, 1, 2)) == {'A': '2027-01-02', 'B': '2026-12-01'}
+       and tier_desde_de({}, {'A': 2}, dt.date(2027, 1, 2)) == {},
+       'el día en que cambió de tier: sólo el que cambió; el que ya no está, sale')
+    _m8 = {'eventos': 30, 'por_evento': 11}
+    ok(recomendar(2, 70, {}, 3, _m8)[0] == 'subir' and recomendar(2, 70, {}, 3, _m8, dt.date(2027, 2, 27), True)[0] == 'bien',
+       'el que acaba de subir no sale otra vez «listo para subir»')
     ok(mide_desde(3, '2026-11-19', arr, hoy2) == dt.date(2026, 12, 17) and mide_desde(2, '2026-10-12', arr, hoy2) == dt.date(2026, 12, 7)
        and mide_desde(1, '2026-09-01', arr, hoy2) is None and mide_desde(3, '2026-09-28', arr, hoy2) is None
        and mide_desde(2, None, dt.date(2026, 11, 1), hoy2) == dt.date(2026, 12, 27) and mide_desde(9, '2026-11-19', arr, hoy2) is None,

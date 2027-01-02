@@ -24,6 +24,9 @@ export function seccionDe(ruta) {
 export function anotarSeccion(k) {
   // `sv-FFA`: la página de cada servidor, para el panel de su dueño
   if (!SECC.has(k) && !/^sv-[A-Z]{2,6}$/.test(k)) return;
+  // 🤖 las pruebas abren nueve secciones cada vez y contaban como gente: en Crews, Tarjetas y Competencias eran casi todo el
+  // número (02/01/2027, contra los toques, que ya las descartaban)
+  if (noEsGente() || esDuenoAca()) return;
   try {
     const hoy = hoyET();
     let m = null;

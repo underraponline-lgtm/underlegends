@@ -63,6 +63,7 @@ const AQUI_MIN = 4;
 function anotarUnaVez(k) {
   // 📊 y la página de cada servidor (`sv-FFA`), para el panel de su dueño (19/10/2026): el objeto sólo acepta los que existen
   if (!SECC.has(k) && !/^sv-[A-Z]{2,6}$/.test(k)) return;
+  if (navigator.webdriver) return;                 // 🤖 nuestras pruebas del tutorial contaban como gente (02/01/2027)
   try {
     const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
     let m = null;
