@@ -67,7 +67,7 @@ function Tarjeta({ liga, paso, cc, fin, fondo, nombre }) {
   const c = paso >= 3 ? cc : '';
   useEffect(() => { setPasa(true); const t = setTimeout(() => setPasa(false), 900); return () => clearTimeout(t); }, [paso, cc]);
   const texto = paso === 1 ? 'Tu primera tarjeta se llena con cada paso.' : paso === 2 ? 'Ya tiene tu nombre. Falta tu foto.'
-    : paso === 3 ? (cc ? 'Esa es tu bandera. Guárdala y es tuya.' : 'Le falta tu bandera.') : fin === 'espera' ? 'Así va a quedar.' : '«Sin debut» se quita el día que compites.';
+    : paso === 3 ? (fin === 'casi' ? 'Así va a quedar.' : cc ? 'Esa es tu bandera. Guárdala y es tuya.' : 'Le falta tu bandera.') : fin === 'espera' ? 'Así va a quedar.' : '«Sin debut» se quita el día que compites.';
   const mia = paso === 4 && fin === 'lista' && liga.yo ? liga.cartaUrl(liga.yo.k, 'servidor') : '';
   return (
     <div className="vr-c">
@@ -117,7 +117,7 @@ function Elegir({ ops, cc, onCc, listo, cargando, otros }) {
   );
 }
 
-function Fin({ liga, dc, ir, espera, cuando }) {
+function Fin({ liga, dc, ir, espera, ya, cuando }) {
   const [q, setQ] = useState(1);
   const [inv] = useState(enlaceGuardado);            // vino por el enlace de una crew: se lo devuelve ahí
   const [iba] = useState(destino);                   // tocó una página cerrada (puerta.js): ahora ya la ve
@@ -125,6 +125,8 @@ function Fin({ liga, dc, ir, espera, cuando }) {
   const k = (liga.yo && liga.yo.k) || (dc && dc.clave) || '';
   const [copiado, setCopiado] = useState('');
   const va = (d) => (/^https/.test(d) ? abre(d) : ir(d));
+  // 🚪 la salida, siempre (02/01/2027): quien volvió de Discord en otra pestaña llegaba acá sin ningún botón para entrar a la página
+  const [sale, adonde] = inv ? ['Entrar a ' + inv.id, 'crew/' + encodeURIComponent(inv.id)] : iba ? ['Ir ' + nombrePagina(iba.ruta)[1], iba.a] : ['Ir al Lobby', ''];
   const comparte = () => {
     const url = liga.cartaUrl(k, 'servidor');
     if (navigator.share) { navigator.share({ title: 'Mi tarjeta de la Liga', url }).catch(() => {}); return; }
@@ -132,10 +134,9 @@ function Fin({ liga, dc, ir, espera, cuando }) {
   };
   return (
     <>
-      <h1 className="gr">{espera ? 'Listo. Tu tarjeta está en camino' : 'Ya eres de los nuestros'}</h1>
-      <p>{espera ? 'La estamos dibujando: ' + cuando + ' No tienes que quedarte aquí, te avisamos en la campana.' : 'Tu perfil y tu tarjeta de Servidor ya están arriba, con tu nombre y tu foto.'} ¿A qué vienes?</p>
-      {inv ? <div className="vr-a"><button type="button" className="bt" onClick={() => ir('crew/' + encodeURIComponent(inv.id))}>{'Entrar a ' + inv.id}</button></div> : null}
-      {iba && !inv ? <div className="vr-a"><button type="button" className="bt" onClick={() => { olvidaDestino(); ir(iba.a); }}>{'Ir ' + nombrePagina(iba.ruta)[1]}</button></div> : null}
+      <h1 className="gr">{ya ? 'Ya estás verificado' : espera ? 'Listo. Tu tarjeta está en camino' : 'Ya eres de los nuestros'}</h1>
+      <p>{ya ? 'No tienes que hacer nada más. Tu perfil y tu tarjeta de Servidor salen en unos minutos, y a veces tardan hasta una hora.' : espera ? 'La estamos dibujando: ' + cuando + ' No tienes que quedarte aquí, te avisamos en la campana.' : 'Tu perfil y tu tarjeta de Servidor ya están arriba, con tu nombre y tu foto.'} ¿A qué vienes?</p>
+      <div className="vr-a"><button type="button" className="bt" onClick={() => { if (!inv) olvidaDestino(); ir(adonde); }}>{sale}</button></div>
       <div className="vr-ah" role="group" aria-label="A qué vienes">{AH.map((y, i) => <button key={y[0]} type="button" className="gr" aria-pressed={i === q} onClick={() => setQ(i)}>{y[0]}</button>)}</div>
       <div className="vr-ad"><p>{x[1]}</p><div><button type="button" className="bt n" onClick={() => va(x[2][1])}>{x[2][0]}</button>{x[3] ? <button type="button" className="lk" onClick={() => va(x[3][1])}>{x[3][0]}</button> : null}</div></div>
       <div className="vr-a">
@@ -147,10 +148,16 @@ function Fin({ liga, dc, ir, espera, cuando }) {
   );
 }
 
-export default function Verificar({ liga, ir }) {
+/** `puerta`: se está mostrando en lugar de una página cerrada (puerta_vista.jsx); al completarse, esa página se abre sola */
+export default function Verificar({ liga, ir, puerta }) {
   usarCss('n-verificar', maq);
   const dc = quienMira().dc || null;
   const v = useVerif();
+  // 🔑 ya entraste: se mira qué te falta con tu sesión, sin mandarte otra vez a Discord (02/01/2027). Casi siempre, sólo la bandera
+  const dcId = (dc && dc.id) || '';
+  useEffect(() => {
+    if (dcId && !dc.clave && !dc.rapero && !W.VERIF && W.verificarme && !(W.verifHecha && W.verifHecha())) W.verificarme(null, true);
+  }, [dcId]); // eslint-disable-line react-hooks/exhaustive-deps
   const r2 = liga.d && liga.d.r2 ? liga.d.r2 + '/web/' : '';
   // lo último que se supo antes de un tropiezo: si falla al guardar el país, tu elección sigue aquí
   const antes = useRef(null);
@@ -195,20 +202,22 @@ export default function Verificar({ liga, ir }) {
   else if (v && v.olvido) que = 'olvido';
   else if (hecha) que = 'ya';
   else if (er && !(er === 'nopais' && otro)) que = er;
-  else if (!v || (cargando && !v.enDra)) que = 'p1';
+  else if (dc && cargando && v.mira && !v.enDra) que = 'mirando';
+  else if (!v || v.enDra === false || (cargando && !v.enDra)) que = 'p1';
   else if (v.pendiente) que = 'p2';
   else if (v.revisa) que = 'revisa';
   else if (v.completo) que = 'espera-tarjeta';
   else if (paises.length > 1 && v.porRol) que = 'dos';
+  else if (paises.length === 1 && !v.rol) que = 'casi';
   else que = 'p3';
 
   const E = ER[que];
-  const paso = E ? E[0] : { fin: 4, ya: 4, 'espera-tarjeta': 4, p1: 1, p2: 2, p3: 3 }[que];
+  const paso = E ? E[0] : { fin: 4, ya: 4, 'espera-tarjeta': 4, mirando: dc ? 2 : 1, p1: 1, p2: 2, p3: 3, casi: 3 }[que];
   const mio = (paises.length === 1 && paises[0]) || (liga.yo && liga.yo.cc) || '';
   const pone = (t, f) => { setMen(t); f(); };
   const guarda = () => { if (!cc) { setMen('Toca tu bandera primero.'); return; } if (!cargando) pone('Poniéndole tu bandera…', () => revisar(cc)); };
   const actua = {
-    entra: () => irADiscord(), mira: () => pone('Revisando…', () => (W.DC_TOKEN ? revisar() : irADiscord())), admin: () => ir('soporte/cuenta'), dra: () => { abrio.current = true; abre(DRA); },
+    entra: () => irADiscord(), mira: () => pone('Revisando…', () => (W.DC_TOKEN || dc ? revisar() : irADiscord())), admin: () => ir('soporte/cuenta'), dra: () => { abrio.current = true; abre(DRA); },
     otropais: () => { setCc(''); setOtro(true); }, guarda: () => (cc ? guarda() : revisar()), eventos: () => ir('eventos'),
   };
   const lado = E && E[5] ? LADO[E[5]] : null;
@@ -229,20 +238,17 @@ export default function Verificar({ liga, ir }) {
 
   let cuerpo;
   if (que === 'fin' || que === 'espera-tarjeta') cuerpo = <Fin liga={liga} dc={dc} ir={ir} espera={que !== 'fin'} cuando={cuando} />;
-  else if (que === 'ya') {
-    cuerpo = (
-      <>
-        <h1 className="gr">Ya estás verificado</h1>
-        <p>No tienes que hacer nada más. Te estamos cargando: tu perfil y tu tarjeta de Servidor salen en unos minutos, y a veces tardan hasta una hora.</p>
-        <div className="vr-a"><button type="button" className="bt" onClick={() => W.location.reload()}>Ver si ya está</button><button type="button" className="lk" onClick={() => ir('eventos')}>Ver los eventos de hoy</button></div>
-      </>
-    );
+  else if (que === 'ya') cuerpo = <Fin liga={liga} dc={dc} ir={ir} espera ya />;
+  else if (que === 'mirando') {
+    cuerpo = <><h1 className="gr">Un segundo{nombre ? <>, {nombre}</> : null}</h1><p role="status">Ya entraste. Estamos mirando qué te falta.</p></>;
   } else if (que === 'p1') {
+    const fuera = !!(dc && v && v.enDra === false);   // se sabe que no está en DRA
     cuerpo = (
       <>
-        <h1 className="gr">Tres pasos y tienes tu tarjeta</h1>
-        <p>Entras con la misma cuenta con la que hablas en tus servidores. Si no estás en DRA, nuestra casa, te sumamos en el mismo toque.</p>
-        <div className="vr-a"><button type="button" className="bt" aria-disabled={cargando || undefined} onClick={() => { if (!cargando) pone('Entrando y sumándote a DRA…', () => (W.DC_TOKEN ? revisar() : irADiscord())); }}>Entrar</button><span>Gratis. Se hace una sola vez.</span></div>
+        <h1 className="gr">{dc ? 'Te falta un paso' : 'Tres pasos y tienes tu tarjeta'}</h1>
+        {dc ? <p>{nombre ? <>Ya entraste, {nombre}. </> : 'Ya entraste. '}{fuera ? 'Falta sumarte a DRA, nuestra casa: tocas, aceptas y vuelves aquí.' : 'Toca y terminamos lo que te falta.'}</p>
+          : <p>Entras con la misma cuenta con la que hablas en tus servidores. Si no estás en DRA, nuestra casa, te sumamos en el mismo toque.</p>}
+        <div className="vr-a"><button type="button" className="bt" aria-disabled={cargando || undefined} onClick={() => { if (!cargando) pone(dc && !fuera ? 'Un segundo…' : 'Entrando y sumándote a DRA…', () => (W.DC_TOKEN || (dc && !fuera) ? revisar() : irADiscord())); }}>{fuera ? 'Sumarme a DRA' : dc ? 'Terminar' : 'Entrar'}</button><span>Gratis. Se hace una sola vez.</span></div>
         <p className="vr-m" role="status">{cargando ? 'Entrando y sumándote a DRA…' : men}</p>
       </>
     );
@@ -256,12 +262,21 @@ export default function Verificar({ liga, ir }) {
         <p className="vr-m" role="status">{cargando ? 'Revisando…' : men}</p>
       </>
     );
+  } else if (que === 'casi') {
+    cuerpo = (
+      <>
+        <h1 className="gr">Ya tienes todo</h1>
+        <p>Estás en DRA y tu bandera es la de {PAIS[paises[0]] || paises[0].toUpperCase()}. Un toque y quedas verificado.</p>
+        <div className="vr-a"><button type="button" className="bt" aria-disabled={cargando || undefined} onClick={() => { if (!cargando) pone('Un segundo…', () => revisar()); }}>Verificarme</button></div>
+        <p className="vr-m" role="status">{men}</p>
+      </>
+    );
   } else if (que === 'p3') {
     const dos = paises.length > 1;
     cuerpo = (
       <>
         <h1 className="gr">{dos ? '¿Cuál es la tuya?' : '¿De dónde eres?'}</h1>
-        <p>{dos ? 'Tu nombre lleva ' + (paises.length === 2 ? 'dos' : 'varias') + ' banderas y no queremos adivinar.' : 'Compites con tu bandera, también contra otros países.'}</p>
+        <p>{dos ? 'Tu nombre lleva ' + (paises.length === 2 ? 'dos' : 'varias') + ' banderas y no queremos adivinar.' : puerta ? 'Ya eres de DRA: elige tu bandera y se abre todo.' : 'Compites con tu bandera, también contra otros países.'}</p>
         <Elegir ops={ops} cc={cc} onCc={(c) => { setCc(c); setMen(''); }} listo={guarda} cargando={cargando} otros={!dos} />
         <p className="vr-m" role="status">{men}</p>
       </>
@@ -286,7 +301,7 @@ export default function Verificar({ liga, ir }) {
           <Pasos paso={paso} mal={E && que !== 'revisa' ? paso : 0} />
           <div className="vr-g">
             <div ref={caja} key={que} className={'vr-t' + (que === 'p3' ? ' pa' : paso === 4 ? ' li' : '')} aria-live="polite">{cuerpo}</div>
-            <Tarjeta liga={liga} paso={paso} cc={cc || (paso === 4 ? mio : '')} fin={que === 'fin' ? 'lista' : 'espera'} fondo={r2 + 'nu-s.webp'} nombre={nombre} />
+            <Tarjeta liga={liga} paso={paso} cc={cc || (paso === 4 ? mio : que === 'casi' ? paises[0] : '')} fin={que === 'fin' ? 'lista' : que === 'casi' ? 'casi' : 'espera'} fondo={r2 + 'nu-s.webp'} nombre={nombre} />
           </div>
         </div>
       </section>

@@ -68,6 +68,32 @@ function errorCuenta(e) {
     : '';
 }
 
+/* 🚪 POR QUÉ NO ENTRASTE, SIEMPRE (02/01/2027, Dlx: «algunas me comentaron que hay problemas para iniciar sesión»). Cancelar en la
+   pantalla de Discord no decía nada: volvías al mismo botón como si no lo hubieras tocado. Y desde que la página es para
+   verificados, la puerta no mostraba ni los avisos que sí había. Lo leen la puerta, «Tu cuenta» y el menú (`ENTRAR_ERR`).
+   `mal_…` lo cuenta para Dashboard → Números: cuál fue, nunca de quién, y de todos (`pasoEntrar()` mira sólo a quien nunca entró) */
+var NO_ENTRE = {
+  cancelado: 'No terminaste de aceptar, así que no entraste. Toca otra vez cuando quieras.',
+  otro: 'Volviste en otro navegador. Toca otra vez desde aquí y no cambies hasta terminar.',
+  discord_ocupado: 'La entrada no responde ahora mismo. Prueba otra vez en un minuto.',
+  sesion_ocupada: 'Se trabó algo de nuestro lado, no del tuyo. Prueba otra vez en un minuto.',
+  discord: 'No pudimos confirmar tu cuenta. Toca otra vez.',
+  red: 'Se cortó tu internet a mitad de camino. Revisa tu señal y toca otra vez.',
+  rechazo: 'No se confirmó tu permiso. Toca otra vez y, si se repite, escríbenos por Soporte.'
+};
+function falloEntrar(por) {
+  try {
+    if (navigator.webdriver === true && !window.__medirPrueba) return;
+    fetch('/api/avisos/tutorial', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ev: 'mal_' + (NO_ENTRE[por] ? por : 'sesion_ocupada') }), keepalive: true })
+      .catch(function () { /* no se cuenta */ });
+  } catch (e) { /* no se cuenta */ }
+}
+function noEntre(por) {
+  ENTRAR_ERR = NO_ENTRE[por] || NO_ENTRE.sesion_ocupada;
+  falloEntrar(por);
+  pintaPopCuenta();
+}
+
 /* ── mi cuenta ────────────────────────────────────────────────────────
    🔑 Dlx, 25/09/2026: «arriba en la esquina derecha superior mi cuenta (mi
    perfil y cosas más)». No hay login: quien mira elige quién es y este
@@ -217,13 +243,17 @@ function urlLogin(modo) {
     Math.random().toString(36).slice(2) + Date.now().toString(36);
   try { sessionStorage.setItem('lg:estado', st); } catch (e) { /* sin sesión: igual anda */ }
   // 🪟 y en el navegador, por si Discord vuelve en OTRA pestaña (26/12/2026, un ticket de DRA: «ya le di 1000 veces»): ver `selloDelViaje()`
-  guardarLS('lg:estado-v', { st: st, t: Date.now() });
+  // (abajo se le suma a dónde ibas: en otra pestaña no está `sessionStorage`, y entrabas pero en otro lado, 02/01/2027)
+  var viaje = { st: st, t: Date.now() };
   // 'n' anotarte a un evento (27/12/2026, ver `anotarmeA()`): pide entrar a servidores y vuelve a donde estabas
   // 'e' votar y 'p' felicitar también vuelven ahí (31/12/2026): el voto de los MES AWARDS terminaba en el Lobby, con las
   // otras categorías sin votar
   if (modo === 's' || modo === 'n' || modo === 'e' || modo === 'p') {
-    try { sessionStorage.setItem('lg:vuelta-s', window.rutaLG ? window.rutaLG() : ''); } catch (e) { /* vuelve a Mi cuenta */ }
+    viaje.v = window.rutaLG ? window.rutaLG() : '';
+    try { sessionStorage.setItem('lg:vuelta-s', viaje.v); } catch (e) { /* vuelve a Mi cuenta */ }
   }
+  try { if (sessionStorage.getItem('lg:puerta-a')) viaje.p = sessionStorage.getItem('lg:puerta-a'); } catch (e) { /* sin destino */ }
+  guardarLS('lg:estado-v', viaje);
   return 'https://discord.com/oauth2/authorize?client_id=' + DC_APP + '&response_type=token' +
     '&redirect_uri=' + encodeURIComponent(location.origin + '/') +
     // 🫂 `guilds` (21/11/2026, Dlx: «que ese permiso esté en el Discord… cuando uno entre vincule su cuenta… y nada más»):
@@ -312,26 +342,51 @@ function verifHecha() {
   var x = DC && !DC.clave && !DC.rapero ? leerLS('lg:verif-ok', null) : null;
   return x && x.id === DC.id && Date.now() - Number(x.t) < 86400000 ? x : null;
 }
-function verificarme(pais) {
-  if (!DC_TOKEN) {
-    // sin el permiso en memoria (se recargó la página): a Discord, que con el
-    // permiso ya dado vuelve de rebote, y el país elegido espera acá
-    try {
-      if (pais) sessionStorage.setItem('lg:verif-pais', String(pais));
-      else sessionStorage.removeItem('lg:verif-pais');
-    } catch (e) { /* sin sesión: se elige de nuevo al volver */ }
-    location.href = urlLogin('d');
+function irPorPermiso(pais) {
+  // a Discord por el permiso de sumarte a DRA: con el permiso ya dado vuelve de rebote, y el país elegido espera acá
+  try {
+    if (pais) sessionStorage.setItem('lg:verif-pais', String(pais));
+    else sessionStorage.removeItem('lg:verif-pais');
+  } catch (e) { /* sin sesión: se elige de nuevo al volver */ }
+  location.href = urlLogin('d');
+}
+/* 🔑 SIN OTRO VIAJE SI YA ENTRASTE (02/01/2027). El permiso de Discord hace falta sólo para SUMARTE a DRA; para elegir el país o
+   recibir el Miembro alcanza con tu sesión (`cuentaVerificar()` del Worker). Hasta hoy cada paso mandaba otra vez a Discord a
+   quien ya había entrado. `callado` (al abrir la pantalla): sólo mira cómo estás. No te lleva a ningún lado ni te da nada: el Miembro
+   de DRA, con su bienvenida a la vista de todos, es de quien toca. */
+function verificarme(pais, callado) {
+  if (callado) {
+    if (!DC) return Promise.resolve(null);
+    VERIF = { cargando: true, mira: true };
+    avisarVerif();
+    return preguntarQuien().then(function (c) {
+      if (VERIF && VERIF.mira) { VERIF = null; avisarVerif(); }   // no se supo: la pantalla ofrece seguir
+      return c;
+    });
+  }
+  if (!DC_TOKEN && (!DC || (VERIF && VERIF.enDra === false))) {
+    irPorPermiso(pais);
     return Promise.resolve(null);
   }
+  var con = DC_TOKEN, cuerpo = {};
+  if (con) cuerpo.token = con;
+  if (pais) cuerpo.pais = String(pais);
   VERIF = Object.assign({}, VERIF && !VERIF.error ? VERIF : {}, { cargando: true });
   avisarVerif();
   return fetch('/api/cuenta/verificar', { method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(pais ? { token: DC_TOKEN, pais: String(pais) } : { token: DC_TOKEN }) })
+    body: JSON.stringify(cuerpo) })
     .then(function (r) {
       return r.json().catch(function () { return { error: 'red' }; })
         .then(function (j) { j = j || {}; j.estadoHttp = r.status; return j; });
     })
     .then(function (j) {
+      // sin sesión, o sin estar en DRA: ahí sí hace falta el permiso
+      if (!con && (j.error === 'sesion' || j.error === 'token' || (!j.error && j.enDra === false))) {
+        VERIF = j.error ? null : j;
+        avisarVerif();
+        irPorPermiso(pais);
+        return j;
+      }
       // un permiso vencido se olvida: el botón de reintentar va a buscar otro
       if (j.error === 'discord' || j.error === 'token' || j.error === 'permiso') DC_TOKEN = null;
       VERIF = j;
@@ -342,13 +397,7 @@ function verificarme(pais) {
       // 🔁 VERIFICADO, LA PÁGINA SE ENTERA (17/11/2026, simulando a alguien nuevo): «lo de la cuenta» (`lg:dc`) sólo se
       // escribía al volver de Discord, así que después de verificarse Mi cuenta seguía con «Verificarme · Todavía sin
       // tarjeta» —y Crews ya ofrecía fundar— hasta salir y volver a entrar. Con el permiso que acaba de usar, se pide de nuevo
-      if (j.listo && DC && !DC.clave && DC_TOKEN) {
-        fetch('/api/cuenta', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ token: DC_TOKEN }) })
-          .then(function (r) { return r.json(); })
-          .then(function (c) { if (c && c.id === DC.id) quienSoy(c); })
-          .catch(function () { /* queda como estaba: la próxima entrada lo trae */ });
-      }
+      if (j.listo && DC && !DC.clave) preguntarQuien();
       return j;
     })
     .catch(function () { VERIF = { error: 'red' }; avisarVerif(); return VERIF; });
@@ -380,31 +429,47 @@ function quienSoy(c) {
    seguía con «Con Discord · Todavía sin tarjeta · Verificarme» en Mi cuenta mientras la pista decía «Verifícate en DRA ·
    Hecho». Lo llama la pista de nuevos (web/src/nuevos.jsx) cuando el objeto dice que estás verificado (`pista.v`) y este
    navegador no lo sabe. UNA VEZ POR CARGA, y nunca manda a Discord:
-   · con el permiso en memoria (recién vuelto de Discord), lo de siempre: `/api/cuenta`, la cuenta entera;
-   · sin él, la sesión alcanza para saber tu clave: `/api/avisos/ref` la lee de `d:` (lo mismo que dice si estás
-     verificado) y sólo lee. El nombre sale del ranking si estás, si no el de Discord; tus cartas, en la próxima entrada.
-   ⚠️ `/api/cuenta` no acepta la sesión (pide el permiso de Discord): por eso este segundo camino. */
+   Desde el 02/01/2027 lo contesta `/api/cuenta` con la sesión (`cuentaSesion()` del Worker): la cuenta entera, con tus tarjetas, y
+   también si ya eres Miembro de DRA aunque el ciclo todavía no te haya cargado. */
 var DC_REFRESCO = false;
 function refrescarVerificado() {
   if (DC_REFRESCO || !DC || DC.clave || DC.rapero) return;
   DC_REFRESCO = true;
-  var id = DC.id;
-  if (DC_TOKEN) {
-    fetch('/api/cuenta', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ token: DC_TOKEN }) })
-      .then(function (r) { return r.json(); })
-      .then(function (c) { if (c && c.id === id && DC && DC.id === id) quienSoy(c); })
-      .catch(function () { /* queda como estaba: la próxima entrada lo trae */ });
-    return;
-  }
-  pedirConCuenta('/api/avisos/ref', { accion: 'ver' }, false).then(function (j) {
-    // 🔤 la clave conserva cualquier alfabeto (18/11/2026, comun/claves.py: «`[a-z0-9]` ES EL CRITERIO EQUIVOCADO»):
-    // con `[a-z0-9]`, `tøkiø` no se enteraba nunca de que ya estaba verificado
-    if (!j || j.status !== 200 || !j.puede || !/^[\p{L}\p{N}][\p{L}\p{N}._-]{0,59}$/u.test(String(j.k || ''))) return;
-    if (!DC || DC.id !== id || DC.clave) return;
-    var p = porK(j.k);
-    quienSoy(Object.assign({}, DC, { clave: j.k, rapero: (p && p.n) || DC.n || j.k }));
-  }).catch(function () { /* queda como estaba */ });
+  preguntarQuien();
+}
+/** Le pregunta al servidor quién eres, con la sesión. Nunca manda a Discord; sin sesión, no cambia nada */
+var QUIEN_VA = null;
+function preguntarQuien() {
+  if (QUIEN_VA) return QUIEN_VA;
+  var id = DC ? DC.id : '';
+  QUIEN_VA = fetch('/api/cuenta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.json(); })
+    .then(function (c) {
+      if (!c || !c.id || (id && c.id !== id) || (DC && DC.id !== c.id)) return null;
+      if (DC) { c.n = c.n || DC.n; c.av = c.av || DC.av; }
+      if (c.verif && !(VERIF && VERIF.cargando && !VERIF.mira)) VERIF = c.verif;
+      quienSoy(c);
+      if (c.verif) avisarVerif();
+      return c;
+    })
+    .catch(function () { return null; })
+    .then(function (c) { QUIEN_VA = null; return c; });
+  return QUIEN_VA;
+}
+/* 🔁 EL IPHONE OLVIDA, TU SESIÓN NO (02/01/2027). Lo que la página sabe de ti está en el navegador, y el iPhone lo borra si pasas
+   una semana sin venir; la sesión (una cookie del servidor) sigue viva 400 días. Con la puerta puesta, esa persona leía
+   «Verifícate y entra» como si fuera nueva. Una vez por pestaña, y sólo si este navegador no sabe quién eres. */
+function recordarQuien() {
+  if (DC || DC_VUELTA || window.__lgEntrando) return;
+  try {
+    if (sessionStorage.getItem('lg:quien')) return;
+    sessionStorage.setItem('lg:quien', '1');
+    // vino al Lobby y el navegador en blanco lo mandó a la portada de los nuevos: al saberse quién es, sigue al Lobby (entrada.jsx)
+    if (window.__lgDeInicio) sessionStorage.setItem('lg:en-vuelta', '1');
+  } catch (e) { return; }
+  preguntarQuien().then(function (c) {
+    if (!c) try { sessionStorage.removeItem('lg:en-vuelta'); } catch (e) { /* no estaba */ }
+  });
 }
 function cerrarSesion() {
   // 💾 la copia del Dashboard de este aparato se va con la sesión (web/src/nueva/paginas/dash_nucleo.jsx)
@@ -518,6 +583,12 @@ function volverDeDiscord() {
   // ↩️ adónde vuelve la 's' (18/11/2026, ver `urlLogin()`): la ruta desde donde se fue; sin ella (una página de antes), a Mi cuenta
   var vs = null;
   try { vs = sessionStorage.getItem('lg:vuelta-s'); sessionStorage.removeItem('lg:vuelta-s'); } catch (e) { vs = null; }
+  // 🪟 y si volvió en otra pestaña, lo que guardó `urlLogin()` en el navegador: a dónde ibas, y qué página cerrada tocaste
+  var viaje = leerLS('lg:estado-v', null);
+  if (viaje && q.state && viaje.st === q.state) {
+    if (vs === null && typeof viaje.v === 'string') vs = viaje.v;
+    try { if (viaje.p && !sessionStorage.getItem('lg:puerta-a')) sessionStorage.setItem('lg:puerta-a', String(viaje.p)); } catch (e) { /* sin destino */ }
+  }
   // 🔑 Y QUIEN VINO A ENTRAR, A CAMBIAR SU FOTO O A ELEGIR SUS REDES VUELVE A MI CUENTA (02/10/2026), no a una
   // ventana encima del Inicio: ver `nuevaCuenta()`
   var vu = '';
@@ -532,6 +603,11 @@ function volverDeDiscord() {
   var st = selloDelViaje(String(q.state || ''));
   if (q.error) pasoEntrar(q.error === 'access_denied' ? 'ent_no' : 'ent_mal');
   else if (!st) pasoEntrar('ent_mal');
+  // 🚪 y se dice siempre, también al entrar (ver `NO_ENTRE`). Verificarse, unirse y anotarse tienen su propia pantalla
+  if (q.error && !q.access_token) {
+    if (modo0 === 'd' || modo0 === 'u' || modo0 === 'n') falloEntrar(q.error === 'access_denied' ? 'cancelado' : 'rechazo');
+    else noEntre(q.error === 'access_denied' ? 'cancelado' : 'rechazo');
+  }
   // quien canceló el permiso de verificarse vuelve a la página y lo lee ahí
   if (modo0 === 'd' && !q.access_token && q.error) {
     VERIF = { error: q.error === 'access_denied' ? 'cancelado' : 'discord_error' };
@@ -547,8 +623,8 @@ function volverDeDiscord() {
   if (modo0 === 'n' && !q.access_token && q.error && pn) avisarAnotar({ ev: pn.ev, error: q.error === 'access_denied' ? 'cancelado' : 'discord' });
   // 🪟 volvió en otro navegador (o pasó mucho rato): se dice, en vez de mostrar el botón como si nada
   if (q.access_token && !st) {
-    if (modo0 === 'd') { VERIF = { error: 'otra_ventana' }; avisarVerif(); }
-    else { ENTRAR_ERR = 'Discord volvió en otro navegador y no pude entrar. Prueba de nuevo desde aquí.'; pintaPopCuenta(); }
+    if (modo0 === 'd') { VERIF = { error: 'otra_ventana' }; avisarVerif(); falloEntrar('otro'); }
+    else noEntre('otro');
   }
   if (!q.access_token || !st) return;
   var porRedes = st.charAt(0) === 'r';
@@ -599,16 +675,19 @@ function volverDeDiscord() {
     .then(function (c) {
       window.__lgEntrando = false;
       if (!c || !c.id) {
-        ENTRAR_ERR = errorCuenta(c && c.error) || 'No pude entrar. Prueba de nuevo en un rato.';
         pasoEntrar('ent_mal');
         if (pn) avisarAnotar({ ev: pn.ev, error: 'entrar' });
-        pintaPopCuenta();
+        noEntre(c && c.error === 'sin_sesion' ? 'discord' : String((c && c.error) || ''));
         return;
       }
       entro = true;
       ENTRAR_ERR = '';
       pasoEntrar('ent_si');
+      // 🔑 ya eres Miembro de DRA: la puerta se abre sin volver a Discord (`cuentaDe()` del Worker). Antes de `quienSoy()`, que es
+      // quien lo anota y avisa. Viniendo a verificarte, lo contesta `verificarme()`, que ya va en camino
+      if (c.verif && !porVerif) VERIF = c.verif;
       quienSoy(c);
+      if (c.verif && !porVerif) avisarVerif();
       // 🚪 volvió a una página que sólo tiene la otra app (el kit de los socios): recién ahora, con la cuenta ya guardada
       if (st.charAt(0) === 's' && window.__lgToca && window.__lgToca() !== window.__lgCual) { location.reload(); return; }
       // 🙋 recién ahora: anotarse pide la sesión que acaba de abrirse
@@ -654,8 +733,7 @@ function volverDeDiscord() {
     .catch(function () {
       window.__lgEntrando = false;
       if (entro) return;
-      ENTRAR_ERR = 'No pude entrar: revisa tu conexión y prueba de nuevo.';
-      pintaPopCuenta();
+      noEntre('red');
     });
 }
 

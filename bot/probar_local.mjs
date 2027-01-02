@@ -1848,7 +1848,9 @@ console.log('\nEL PROXY DE PAGES DEJA PASAR TODO LO QUE LA PÁGINA PIDE\n');
       llego = null;
       await proxy.fetch(new Request('https://underlegends.pages.dev' + r,
         // el paquete de lo que la página cuenta de sí misma, vacío, no llega a ningún lado: con algo adentro
-        { method: metodo, body: metodo === 'POST' ? (r === '/api/avisos/junto' ? '{"p":[["clics",{"c":{"inicio:ver":1}}]]}' : '{}') : undefined }), envP);
+        { method: metodo, body: metodo === 'POST' ? (r === '/api/avisos/junto' ? '{"p":[["clics",{"c":{"inicio:ver":1}}]]}'
+          // «¿quién soy?» sin sesión ni permiso lo contesta la página sola (02/01/2027): para llegar al Worker hace falta uno
+          : r === '/api/cuenta' ? '{"token":"x"}' : '{}') : undefined }), envP);
       if (llego && llego.startsWith('https://liga-global-bot')) { pasa = true; break; }
     }
     ok('el proxy deja pasar ' + r, pasa);
@@ -2511,11 +2513,19 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     permisoKonan1234567890: { id: '999111', username: 'konan', global_name: 'Konan' },
     permisoBaja12345678901: { id: '700000000700650', username: 'baja', global_name: 'Baja' },
     permisoLleno1234567890: { id: '700000000700660', username: 'lleno', global_name: 'Lleno' },
+    // los de «sin otro viaje a Discord» (02/01/2027): Miembro con su país, Miembro sin país, con país y sin el rol, y de afuera
+    permisoMiembro12345678: { id: '700000000700604', username: 'miembro', global_name: 'Miembro' },
+    permisoSinPais12345678: { id: '700000000700605', username: 'sinpais', global_name: 'Sin País' },
+    permisoCasi12345678901: { id: '700000000700606', username: 'casi', global_name: 'Casi' },
+    permisoFuera1234567890: { id: '700000000700607', username: 'fuera', global_name: 'Fuera' },
   };
   const DRA = {
     700000000700602: { roles: ['R_CL'], pending: false, user: { id: '700000000700602', username: 'chileno' } },
     700000000700603: { roles: [], pending: false, nick: '', user: { id: '700000000700603', username: 'dos', global_name: 'Dos 🇦🇷🇨🇱' } },
     700000000700699: { roles: [], pending: false, user: { id: '700000000700699', username: 'revisado' } },
+    700000000700604: { roles: [MIEMBRO_DRA, 'R_CL'], pending: false, nick: '', user: { id: '700000000700604', username: 'miembro', global_name: 'Miembro', avatar: 'f0t0' } },
+    700000000700605: { roles: [MIEMBRO_DRA], pending: false, nick: '', user: { id: '700000000700605', username: 'sinpais', global_name: 'Sin País' } },
+    700000000700606: { roles: ['R_AR'], pending: false, nick: '', user: { id: '700000000700606', username: 'casi', global_name: 'Casi' } },
   };
   const LLAMADAS = [];
   let entrarDa = null;   // lo que contesta el PUT de entrar, cuando no es lo normal
@@ -2698,6 +2708,70 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
       if (x.status === 429) frenada = x;
     }
     ok('y lleva el freno de Mi cuenta (escribe en Discord)', frenada && frenada.json.error === 'espera');
+    // 6 · 🔑 SIN OTRO VIAJE A DISCORD (02/01/2027). En DRA había 2.997 con el rol Miembro y la página sólo conocía a los 561 que ya
+    // cargó el ciclo: los otros 2.436 entraban bien y leían «Te falta un paso», y el botón los mandaba otra vez a Discord
+    {
+      const SESION = { ['m'.repeat(43)]: '700000000700604', ['p'.repeat(43)]: '700000000700605', ['c'.repeat(43)]: '700000000700606', ['f'.repeat(43)]: '700000000700607', ['k'.repeat(43)]: '999111' };
+      const avisos1 = env.AVISOS; let abiertas = 0;
+      env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (u, o) => {
+        const b = o && o.body ? JSON.parse(o.body) : {};
+        if (String(u).endsWith('/sesion/nueva')) { abiertas += 1; return new Response(JSON.stringify({ ses: 'n'.repeat(43) })); }
+        if (String(u).endsWith('/sesion/quien')) return SESION[b.ses] ? new Response(JSON.stringify({ quien: SESION[b.ses] })) : new Response('{}', { status: 404 });
+        return new Response('{"ok":true}', { status: /\/persona\?/.test(String(u)) ? 404 : 200 });
+      } }) };
+      const pide = async (ruta, cuerpo, ses, seguido) => {
+        RELOJ += seguido ? 5 : 60000; LLAMADAS.length = 0;
+        const x = await worker.fetch(new Request('https://x' + ruta, { method: 'POST', body: JSON.stringify(cuerpo), headers: ses ? { 'x-lg-ses': ses.repeat(43) } : {} }), env, ctx);
+        await esperarSeguimientos();
+        return { status: x.status, json: JSON.parse(await x.text()), cookie: x.headers.get('set-cookie') || '' };
+      };
+      const escribio = () => LLAMADAS.filter((l) => l.m !== 'GET').map((l) => l.m + ' ' + l.u.split('/guilds/')[1]);
+      const aDiscord = () => LLAMADAS.some((l) => /@me$/.test(l.u));
+      let x = await pide('/cuenta', { token: 'permisoMiembro12345678' });
+      ok('🔑 entrar siendo Miembro de DRA con su país: la página ya sabe que está verificado, en el mismo viaje', x.status === 200 && x.json.rapero === '' && x.json.verif
+         && x.json.verif.completo === true && x.json.verif.rol === true && x.json.verif.paises.join() === 'cl', JSON.stringify(x.json));
+      ok('… queda anotado para que el ciclo lo cargue, y en DRA no se toca nada', JSON.parse(PUESTO['reg:700000000700604'] || '{}').por === 'yo' && !escribio().length, escribio());
+      x = await pide('/cuenta', { token: 'permisoSinPais12345678' });
+      ok('Miembro sin país: no está completo, y trae los países para elegir ahí mismo', x.json.verif && x.json.verif.enDra === true && !x.json.verif.completo && !x.json.verif.paises.length
+         && x.json.verif.opciones.join() === 'ar,cl,us' && !PUESTO['reg:700000000700605'], JSON.stringify(x.json));
+      x = await pide('/cuenta', { token: 'permisoCasi12345678901' });
+      ok('🔴 con país y sin el rol Miembro: entrar NO se lo da, lo tiene que tocar', x.json.verif && x.json.verif.completo === false && x.json.verif.rol === false && !escribio().length
+         && !PUESTO['reg:700000000700606'], JSON.stringify([x.json, escribio()]));
+      x = await pide('/cuenta', { token: 'permisoFuera1234567890' });
+      ok('quien no está en DRA: se lo dice, y entrar no lo mete', x.status === 200 && x.json.verif && x.json.verif.enDra === false && !escribio().length, JSON.stringify(x.json));
+      x = await pide('/cuenta', { token: 'permisoRevisa123456789' });
+      ok('a quien revisa un admin, entrar tampoco lo da por verificado', x.json.verif && x.json.verif.revisa === true && !x.json.verif.completo && !PUESTO['reg:700000000700699'], JSON.stringify(x.json));
+      PUESTO['olvido:700000000700604'] = '1';
+      x = await pide('/cuenta', { token: 'permisoMiembro12345678' });
+      ok('🔴 y a quien borró sus datos no se lo vuelve a anotar por entrar', x.status === 200 && !x.json.verif, JSON.stringify(x.json));
+      delete PUESTO['olvido:700000000700604'];
+      // con la sesión: el navegador que se olvidó de quién eres (el iPhone, a los 7 días)
+      abiertas = 0;
+      x = await pide('/cuenta', {}, 'm');
+      ok('🔁 «¿quién soy?» con la sesión: su cuenta, con nombre y foto, sin ir a Discord por otro permiso ni abrir otra sesión', x.status === 200 && x.json.id === '700000000700604' && x.json.n === 'Miembro'
+         && x.json.av === '700000000700604/f0t0' && x.json.verif.completo === true && !aDiscord() && !abiertas && !x.cookie, JSON.stringify([x.json, abiertas, x.cookie]));
+      x = await pide('/cuenta', {}, 'k');
+      ok('… y de quien ya está cargado, su rapero y sus tarjetas', x.json.rapero === 'Konan' && x.json.clave === 'konan' && Array.isArray(x.json.cs) && x.json.n === 'Konan' && !x.json.verif, JSON.stringify(x.json));
+      x = await pide('/cuenta', {});
+      ok('sin sesión y sin permiso: 401, sin preguntarle nada a nadie', x.status === 401 && x.json.error === 'sesion' && !LLAMADAS.length, JSON.stringify(x.json));
+      x = await pide('/cuenta', {}, 'z');
+      ok('con una sesión que no existe: 401', x.status === 401 && x.json.error === 'sesion');
+      x = await pide('/cuenta/verificar', {});
+      ok('verificarse sin sesión y sin permiso: 401 «sesion» (la página va a Discord una vez)', x.status === 401 && x.json.error === 'sesion' && !LLAMADAS.length, JSON.stringify(x.json));
+      x = await pide('/cuenta/verificar', { pais: 'us' }, 'f');
+      ok('🔴 con la sesión y sin estar en DRA: no lo mete nadie, se le dice que falta', x.status === 200 && x.json.enDra === false && !x.json.error && !escribio().length, JSON.stringify([x.json, escribio()]));
+      x = await pide('/cuenta/verificar', { pais: 'us' }, 'p');
+      ok('🔑 con la sesión elige su bandera y queda verificado, sin otro viaje', x.status === 200 && x.json.puso === 'us' && x.json.completo === true && x.json.entro === false && !aDiscord()
+         && !LLAMADAS.some((l) => l.m === 'PUT' && /\/members\/\d+$/.test(l.u)), JSON.stringify([x.json, escribio()]));
+      ok('… anotado para el ciclo, y sin «bienvenido»: ya era de DRA', JSON.parse(PUESTO['reg:700000000700605'] || '{}').por === 'yo' && !enCanal(CHAT, '700000000700605').length, PUESTO['reg:700000000700605']);
+      x = await pide('/cuenta/verificar', {}, 'c');
+      ok('con país y sin el rol: al tocar, el Miembro en el momento y su bienvenida', x.json.dimos === true && x.json.completo === true && pusoRol('700000000700606').length === 1
+         && enCanal(CHAT, '700000000700606').length === 1, JSON.stringify(x.json));
+      let fr = null;
+      for (let k = 0; k < 10 && !fr; k++) { const y = await pide('/cuenta', {}, 'm', true); if (y.status === 429) fr = y; }
+      ok('y «¿quién soy?» tiene su freno', fr && fr.json.error === 'espera');
+      env.AVISOS = avisos1;
+    }
     // el proxy de Pages la deja pasar
     const { default: proxy } = await import('./paginas/_worker.js');
     let fue = null;
@@ -2705,6 +2779,13 @@ console.log('\nVERIFICARSE DESDE LA PÁGINA, ENTRANDO A DRA\n');
     await proxy.fetch(new Request('https://underlegends.pages.dev/api/cuenta/verificar', { method: 'POST',
       body: '{"token":"x"}' }), { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } });
     ok('el proxy de la página la manda al Worker', !!fue && /\/cuenta\/verificar$/.test(fue), fue);
+    fue = null;
+    const envQ = { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } };
+    const quien = (hs) => proxy.fetch(new Request('https://underlegends.pages.dev/api/cuenta', { method: 'POST', body: '{}', headers: hs || {} }), envQ);
+    const sin = await quien();
+    ok('«¿quién soy?» sin sesión lo contesta la página: 401, sin gastar el Worker', sin.status === 401 && fue === null, fue);
+    await quien({ cookie: 'lg_ses=' + 'm'.repeat(43) });
+    ok('… y con sesión, sí va al Worker', !!fue && /\/cuenta$/.test(fue), fue);
   } finally {
     globalThis.fetch = antes;
     delete env.DISCORD_TOKEN;

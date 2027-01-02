@@ -2880,6 +2880,8 @@ export const TUTO_EV = new Set(['tour', 'tour_fin', 'salta0', 'salta1', 'salta2'
   // (`ent_app`: desde el navegador de otra app, como TikTok), entró, dijo que no en la pantalla de Discord, o algo falló a la
   // vuelta. Los que tocaron y no están en ninguna de las tres últimas no volvieron
   'ent_ve', 'ent_toca', 'ent_app', 'ent_si', 'ent_no', 'ent_mal',
+  // 🚪 y por qué no entró, de cualquiera (02/01/2027, `NO_ENTRE` de cuenta.js)
+  'mal_cancelado', 'mal_otro', 'mal_discord_ocupado', 'mal_sesion_ocupada', 'mal_discord', 'mal_red', 'mal_rechazo',
   // 👋 llegó por un link sin conocernos y vio «¿Primera vez en la Liga?» en la página nueva, y tocó «Ver cómo» (31/12/2026)
   'llega', 'llega_si']);
 

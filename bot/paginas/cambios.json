@@ -13,6 +13,19 @@
   ],
   "cambios": [
     {
+      "version": "9.84",
+      "dia": "2027-01-02",
+      "cuando": "2027-01-02T06:10:00-05:00",
+      "titulo": "Entrar es más fácil",
+      "items": [
+        "**Entrar es más corto.** Si ya eres Miembro de DRA, entras con tu cuenta y la página te reconoce sola: no te manda a verificarte otra vez.",
+        "**Si sólo te falta tu bandera, la eliges ahí mismo.** Sin salir de la página.",
+        "**La página se acuerda de ti.** Aunque pases días sin venir en el iPhone, no tienes que volver a entrar.",
+        "**Si algo falla al entrar, te decimos qué pasó** y qué tocar.",
+        "**Un enlace que te pasan por un chat abre esa página**, aunque no tengas cuenta."
+      ]
+    },
+    {
       "version": "9.83",
       "dia": "2027-01-01",
       "cuando": "2027-01-01T07:18:00-05:00",

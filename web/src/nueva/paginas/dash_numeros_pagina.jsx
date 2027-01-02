@@ -17,14 +17,18 @@ const TodoT = ({ L, et, H = ['', 'Esta semana', 'La anterior'] }) => <Tabla et={
 // desde el lunes 4 de enero el tutorial son los tres toques del Lobby (toques.jsx); antes, los cinco pasos de siempre
 const PASOS_T = () => (Date.now() >= Date.UTC(2027, 0, 4, 5) ? ['el casete', 'el evento', 'tu tarjeta', ...PASOS_TUTO.slice(3)] : PASOS_TUTO);
 
+// por qué no entró alguien, contando a todos (`NO_ENTRE` de cuenta.js, desde el 02/01/2027)
+const MAL_E = [['cancelado', 'cancelaron'], ['otro', 'volvieron en otro navegador'], ['discord_ocupado', 'Discord no contestaba'], ['sesion_ocupada', 'falló lo nuestro'], ['discord', 'no se confirmó la cuenta'], ['red', 'se quedaron sin internet'], ['rechazo', 'Discord no los dejó pasar']];
 /** 🚪 Quién toca «Entrar» y hasta dónde llega. Cuenta navegadores que nunca habían entrado (`pasoEntrar()`, cuenta.js) */
 function Puerta({ t }) {
   const x = t.ent_toca || 0, si = t.ent_si || 0, no = t.ent_no || 0, mal = t.ent_mal || 0, se = Math.max(0, x - si - no - mal);
+  const por = MAL_E.map(([k, d]) => [d, t['mal_' + k] || 0]).filter((y) => y[1]).sort((p, q) => q[1] - p[1]);
   return (
     <div><h4>Entrar con su cuenta, de cada 100 que tocan «Entrar»</h4>
       {x ? <><BarrasD tope={100} L={[['Entran', cien(si, x)], ['Ven la pantalla de Discord y no vuelven', cien(se, x)], ['Dicen que no en Discord', cien(no, x)], ['Vuelven y algo falla', cien(mal, x)]]} />
         <p>Son {pl(x, 'aparato', 'aparatos')} en dos semanas{t.ent_ve ? '. La Entrada la vieron ' + mil(t.ent_ve) : ''}{t.ent_app ? '. Desde el navegador de otra app, como TikTok o Instagram, tocaron ' + mil(t.ent_app) : ''}.</p></>
-        : <Nada>Todavía no lo tocó nadie nuevo.</Nada>}</div>
+        : <Nada>Todavía no lo tocó nadie nuevo.</Nada>}
+      {por.length ? <p>Veces que alguien no pudo entrar, contando a todos: {por.map(([d, n]) => d + ', ' + mil(n)).join(' · ')}.</p> : null}</div>
   );
 }
 

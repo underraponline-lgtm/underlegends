@@ -174,7 +174,7 @@ export default function App() {
     let visto = null;
     const perf = () => { const p = W.PERF || null; if (p && p !== visto) { visto = p; setPerfV((v) => v + 1); } };
     const oyentes = [['lg:datos', datos], ['lg:ruta', ruta], ['hashchange', ruta], ['lg:dir', ruta], ['storage', ruta],
-      ['lg:cuenta', cuenta], ['lg:mods', cuenta], ['lg:sigo', sigo], ['lg:ajustes', ajustes], ['lg:ui', ui], ['lg:perfiles', perf]];
+      ['lg:cuenta', cuenta], ['lg:verif', cuenta], ['lg:mods', cuenta], ['lg:sigo', sigo], ['lg:ajustes', ajustes], ['lg:ui', ui], ['lg:perfiles', perf]];
     oyentes.forEach(([e, f]) => W.addEventListener(e, f));
     // la cañería pudo pintar entre que se envolvió y este efecto: se lee una vez lo que haya
     ruta();
@@ -363,7 +363,7 @@ export default function App() {
           <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc} cerrada={cerrada}>
             {aLaPortada ? <Cargando /> : cerrada ? (
               <Aislada n="puerta" pagina reinicio={reinicio} key="puerta">
-                <Suspense fallback={<Cargando />}><Puerta liga={liga} ruta={ruta} dc={yo.dc} /></Suspense>
+                <Suspense fallback={<Cargando />}><Puerta liga={liga} ruta={ruta} dc={yo.dc} ir={ir} /></Suspense>
               </Aislada>
             ) : Pagina ? (
               <Aislada n={ruta.nombre} pagina reinicio={reinicio} key={ruta.nombre}>

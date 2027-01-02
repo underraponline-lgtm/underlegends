@@ -1674,6 +1674,10 @@ export default {
       const cuerpo = await req.text();
       // las redes elegidas viajan en el cuerpo: 2 KB alcanzan de sobra
       if (cuerpo.length > 2048) return new Response('grande', { status: 413 });
+      // 🔁 «¿quién soy?» (`recordarQuien()` de cuenta.js) sin sesión: se contesta acá, sin gastar un pedido del Worker por visita
+      if (url.pathname === '/api/cuenta' && !sesion(req) && cuerpo.indexOf('"token"') < 0) {
+        return new Response('{"error":"sesion"}', { status: 401, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SEGURO } });
+      }
       const hs = { 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       const r = await alBot(ORIGEN + CUENTA[url.pathname], { method: 'POST', body: cuerpo, headers: hs });

@@ -36,7 +36,9 @@ if (PUERTA) {
   try {
     const nav = (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
     const nuestro = document.referrer && new URL(document.referrer).origin === location.origin;
-    const vuelta = !!W.__vueltaDC || /^#(access_token|error)=/.test(location.hash) || /^https:\/\/(\w+\.)?discord\.com\//.test(document.referrer);
+    // ⚠️ el que vuelve de Discord se reconoce por lo que trae, no por de dónde viene: un link tocado en un chat también viene de ahí, y
+    // le tocaba la puerta en vez de la página que le pasaron (02/01/2027: eran 25 de las 60 visitas del día)
+    const vuelta = !!W.__vueltaDC || !!W.__lgVolvio || /^#(access_token|error)=/.test(location.hash);
     if (nav === 'navigate' && !nuestro && !vuelta) { const r = leerRuta(rutaHash()); pon(LIBRE, r.pagina && !esPublica(r) ? clave(r) : ''); }
   } catch (e) { /* sin saber de dónde vino, la puerta */ }
 }

@@ -186,6 +186,7 @@ function repintarHoras() {}
 function pinta() {
   try { cargarCambios(null); } catch (e) { /* sin changelog, la página sigue */ }
   try { volverDeDiscord(); } catch (e) { console.error('[volverDeDiscord]', e); }
+  try { recordarQuien(); } catch (e) { console.error('[recordarQuien]', e); }
   pintaDatos();
   ir();
   try { pintaVivo(); } catch (e) { console.error('[pintaVivo]', e); }

@@ -221,7 +221,9 @@ else {
   ok(v.avisos.length === 2 && v.avisos[0].cargando && v.avisos[1].ok && v.avisos[1].ev === '55', 'y la página se entera', v.avisos);
   const no = await viaje((st) => '#error=access_denied&state=' + st), otro = await viaje(() => '#access_token=tok1234567890&state=najeno'), sin = await viaje((st) => '#access_token=tok1234567890&state=' + st, true);
   ok(!no.pedidos.length && no.avisos[0].error === 'cancelado' && !otro.pedidos.length && sin.pedidos.length === 1 && sin.avisos[0].error === 'entrar', 'si cancela, si el permiso es de otro viaje o si no se pudo entrar: no se anota nada', [no, otro, sin].map((x) => [x.pedidos, x.avisos]));
-  ok([v, no, otro, sin].map((x) => x.cuenta.join('+')).join() === 'ent_toca+ent_si,ent_toca+ent_no,ent_toca+ent_mal,ent_toca+ent_mal', 'y se cuenta en qué quedó cada quien: entró, dijo que no o falló', [v, no, otro, sin].map((x) => x.cuenta));
+  const pasos = (x) => x.cuenta.filter((e) => /^ent_/.test(e)).join('+'), por = (x) => x.cuenta.filter((e) => /^mal_/.test(e)).join('+');
+  ok([v, no, otro, sin].map(por).join() === ',mal_cancelado,mal_otro,mal_sesion_ocupada', 'y por qué no entró: canceló, volvió en otro navegador o falló lo nuestro', [v, no, otro, sin].map(por));
+  ok([v, no, otro, sin].map(pasos).join() === 'ent_toca+ent_si,ent_toca+ent_no,ent_toca+ent_mal,ent_toca+ent_mal', 'y se cuenta en qué quedó cada quien: entró, dijo que no o falló', [v, no, otro, sin].map((x) => x.cuenta));
 }
 console.log(fallas ? '🔴 anotarse_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ anotarse_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);

@@ -1997,6 +1997,8 @@ const FRENO = { comando: [4, 30000], click: [10, 10000],
   // guardando y quitando redes en un bucle, y el ciclo se quedaba sin poder
   // escribir el lobby (revisión del 25/09/2026). Seis por minuto por persona.
   cuenta: [6, 60000],
+  // 🔁 «¿quién soy?» con la sesión (02/01/2027, `cuentaSesion()`): lee KV y le pregunta a DRA. La página lo pide una vez por pestaña
+  quien: [8, 60000],
   // 🔴 Y LO QUE TAMBIÉN ESCRIBE KV (revisión del 04/10/2026): el panel de ajustes guardaba en cada click, y anotar a
   // un tercero desde `/card quien:` o `/versus` era una escritura por persona nombrada. Por persona y por isolate
   ajuste: [5, 60000], otro: [3, 3600000],
@@ -2253,11 +2255,12 @@ async function darMiembro(env, P, uid, razon, nick) {
 //
 // ⚠️ NO SE GUARDA NADA: el permiso se usa una vez y se tira. Lo que la página
 // recuerda —quién sos— vive en su `localStorage` y no autoriza nada acá.
-async function cuentaDiscord(req, env) {
+async function cuentaDiscord(req, env, ctx) {
   const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
   let d = null;
   try { d = await req.json(); } catch (e) { d = null; }
   const t = String((d && d.token) || '');
+  if (!t) return cuentaSesion(req, env, ctx, h);
   if (!/^[A-Za-z0-9._-]{10,300}$/.test(t)) {
     return new Response('{"error":"token"}', { status: 400, headers: h });
   }
@@ -2286,6 +2289,24 @@ async function cuentaDiscord(req, env) {
       if (r.ok) await guardarServidores(env, u.id, await r.json(), SERVIDORES.filter((x) => x.sv === 'DRA' || x.sv === 'FFA').map((x) => x.guild));
     } catch (e) { /* se entra igual */ }
   }
+  return new Response(JSON.stringify(await cuentaDe(env, ctx, u)), { headers: h });
+}
+
+// ── 🔁 «¿QUIÉN SOY?» CON LA SESIÓN QUE YA HAY (02/01/2027). Lo que la página sabe de ti vive en el navegador (`lg:dc`), y el
+// iPhone borra eso si pasas una semana sin entrar; la sesión (la cookie, 400 días) sigue viva. Con la puerta prendida, esa
+// persona veía «Verifícate y entra» como si nunca hubiera entrado, y para pasar hacía falta la contraseña de Discord.
+// Contesta lo mismo que entrar, sin permiso nuevo y sin abrir otra sesión. Sin sesión, 401.
+async function cuentaSesion(req, env, ctx, h) {
+  const id = await sesionDe(env, req);
+  if (!id) return new Response('{"error":"sesion"}', { status: 401, headers: h });
+  const s = frenado(id, 'quien');
+  if (s) return new Response(JSON.stringify({ error: 'espera', s }), { status: 429, headers: h });
+  return new Response(JSON.stringify(await cuentaDe(env, ctx, { id }, true)), { headers: h });
+}
+
+/** Lo que se sabe de una cuenta, para la página: `{id, n, av, rapero, clave…}` y, si no está cargada, `verif` (ver abajo).
+ *  `deSesion`: se entró con la sesión, así que el nombre y la foto se le preguntan a DRA. */
+async function cuentaDe(env, ctx, u, deSesion = false) {
   // ⚠️ EL RAPERO SALE DE `d:<id>`, que existe sólo para quien pasa el portón.
   // Quien no está, entra igual y la página le dice qué le falta.
   //
@@ -2310,10 +2331,44 @@ async function cuentaDiscord(req, env) {
         svs: p.svs || [] };
     }
   } catch (e) { rapero = ''; yo = {}; }
+  // 🔑 QUIEN YA ES MIEMBRO DE DRA NO VUELVE A VERIFICARSE (02/01/2027). `d:` tiene sólo a los que ya cargó el ciclo: 561, y con el
+  // rol Miembro había 2.997. Los otros 2.436 entraban bien, leían «Te falta un paso» y tenían que ir OTRA VEZ a Discord a dar otro
+  // permiso, con todo hecho. Ahora se mira en el momento: si tiene el rol y un solo país, `verif.completo` le abre la página y queda
+  // anotado para que el ciclo lo cargue; si le falta el país, la página se lo pregunta ahí mismo.
+  // ⚠️ ACÁ NO SE LE PONE NADA A NADIE en DRA: entrar no es pedir un rol. El Miembro que falta lo da `cuentaVerificar()`, tocando
+  let verif = null;
+  if (!rapero || deSesion) {
+    const P = await elPorton(env);
+    if (P && P.guild && env.DISCORD_TOKEN) {
+      const { estado, miembro } = await miembroDra(env, P.guild, u.id);
+      if (miembro && deSesion) u = Object.assign({}, miembro.user || {}, { id: u.id });
+      if (!rapero && (miembro || estado === 404) && !(await env.KV.get('olvido:' + u.id))) {
+        verif = estadoVerif(miembro, P, u.id);
+        if (verif.completo) anotar(env, ctx, u.id, miembro.nick || '', u.username || '', u.global_name || '', P.guild, 'yo');
+      }
+    }
+  }
   // 👀 y quien NO está verificado, a quién mira como propio (ver `cuentaMira()`): sólo para marcarle su lugar
   const mira = rapero ? '' : await miraDe(env, u.id);
-  return new Response(JSON.stringify(Object.assign({ id: u.id, n: u.global_name || u.username || '',
-    av: u.avatar ? u.id + '/' + u.avatar : '', rapero }, rapero ? yo : {}, mira ? { mira } : {})), { headers: h });
+  return Object.assign({ id: u.id, n: u.global_name || u.username || rapero,
+    av: u.avatar ? u.id + '/' + u.avatar : '', rapero }, rapero ? yo : {}, mira ? { mira } : {}, verif ? { verif } : {});
+}
+
+/** El portón que dejó el ciclo en `meta` (qué es DRA, qué rol es Miembro, cuáles son los de país), o `null` */
+async function elPorton(env) {
+  try { return VW.porton((JSON.parse((await env.KV.get('meta')) || 'null') || {}).porton); } catch (e) { return null; }
+}
+
+/** Cómo está alguien en DRA, con la misma forma que contesta `cuentaVerificar()`. `completo`: ya tiene TODO, el rol también */
+function estadoVerif(miembro, P, id) {
+  const tabla = P.paises || {};
+  const opciones = Object.keys(tabla).map((r) => tabla[r]).filter((c, i, xs) => xs.indexOf(c) === i).sort();
+  if (!miembro) return { enDra: false, opciones };
+  const dg = diagnostico(miembro, P), pendiente = miembro.pending === true;
+  const revisa = (P.revisa || []).indexOf(String(id)) >= 0;
+  const v = proximaVuelta(Date.now());
+  return { enDra: true, entro: false, pendiente, rol: dg.rol, paises: dg.paises, porRol: (miembro.roles || []).some((r) => tabla[r]), puso: '',
+    revisa, completo: !pendiente && dg.rol && dg.paises.length === 1 && !revisa, dimos: false, corre: false, vuelta: v ? v.toISOString() : '', opciones };
 }
 
 // ── 👀 A QUIÉN MIRA COMO PROPIO QUIEN NO ESTÁ VERIFICADO (Dlx, 13/11/2026: «que en el ranking uno muestre la posición
@@ -2490,11 +2545,20 @@ export async function cuentaVerificar(req, env, ctx) {
   let d = null;
   try { d = await req.json(); } catch (e) { d = null; }
   const t = String((d && d.token) || '');
-  if (!/^[A-Za-z0-9._-]{10,300}$/.test(t)) return json({ error: 'token' }, 400);
-  const q = await discordDe(t);
-  if (q.error === 'ocupado') return json({ error: 'discord_ocupado' }, 503);
-  const u = q.u;
-  if (!u || !u.id) return json({ error: 'discord' }, 401);
+  let u = null;
+  if (t) {
+    if (!/^[A-Za-z0-9._-]{10,300}$/.test(t)) return json({ error: 'token' }, 400);
+    const q = await discordDe(t);
+    if (q.error === 'ocupado') return json({ error: 'discord_ocupado' }, 503);
+    u = q.u;
+    if (!u || !u.id) return json({ error: 'discord' }, 401);
+  } else {
+    // 🔑 SIN OTRO VIAJE (02/01/2027): para elegir el país o recibir el Miembro alcanza con saber quién eres, y eso lo dice la
+    // sesión. El permiso de Discord hace falta sólo para METERTE en DRA: a quien no está se le contesta `enDra: false`
+    const id = await sesionDe(env, req);
+    if (!id) return json({ error: 'sesion' }, 401);
+    u = { id };
+  }
   const esperar = frenado(u.id, 'cuenta');
   if (esperar) return json({ error: 'espera', s: esperar }, 429);
   const [ya, baja, mCrudo] = await Promise.all([
@@ -2516,6 +2580,8 @@ export async function cuentaVerificar(req, env, ctx) {
 
   let { estado, miembro } = await miembroDra(env, P.guild, u.id);
   if (!miembro && estado !== 404) return json({ error: 'dra', estado }, 503);
+  if (!miembro && !t) return json({ enDra: false, opciones });
+  if (!t && miembro.user) u = Object.assign({}, miembro.user, { id: u.id });
   const bot = { 'Authorization': 'Bot ' + env.DISCORD_TOKEN, 'X-Audit-Log-Reason': RAZON_WEB };
   let entro = false;
   if (!miembro) {
@@ -5887,7 +5953,7 @@ const EL_WORKER = {
       return con;
     }
     // 🔑 «MI CUENTA» CON DISCORD: ver `cuentaDiscord()`
-    if (camino === '/cuenta' && req.method === 'POST') return cuentaDiscord(req, env);
+    if (camino === '/cuenta' && req.method === 'POST') return cuentaDiscord(req, env, ctx);
     // 🔑 «SALIR» CIERRA LA SESIÓN: la borra del objeto y la cookie del navegador
     if (camino === '/cuenta/salir' && req.method === 'POST') {
       await sesionFin(env, req);

@@ -312,7 +312,7 @@ SELECTOR = """(function () {
   try {
     if (C === 'nueva' && N.todos && tramo() === '' && !location.hash && !/[?&]h(istoria)?=/.test(location.search) && !localStorage.getItem('lg:tuto') &&
       !['lg:visita', 'lg:dc', 'lg:yo', 'lg:historias2', 'lg:historias', 'lg:cambios', 'lg:sigo', 'lg:ajustes'].some(function (k) { return localStorage.getItem(k) != null; }))
-      history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search);
+      { window.__lgDeInicio = 1; history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search); }   // `recordarQuien()` de cuenta.js
   } catch (e) {}
   // 🤫 las páginas quietas no llevan pantalla de carga (`quietas` de web/src/nueva/rutas.json; ver `esQuieta()` en rutas.js)
   // 🚪 menos la Entrada la primerísima vez: ahí sale la pantalla con «¿Estás listo?», que es lo que le da sonido al iPhone (Dlx,
@@ -859,6 +859,7 @@ def script():
   var hv = location.hash || '';
   if (/^#(access_token|error)=/.test(hv)) {
     window.__vueltaDC = hv;
+    window.__lgVolvio = 1;   // no se borra: lo mira la puerta (web/src/nueva/puerta.js)
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* queda en la barra */ }
   }
   limpiar();

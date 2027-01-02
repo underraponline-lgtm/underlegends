@@ -1,7 +1,7 @@
 // 🔑 LO QUE VE QUIEN NO ESTÁ VERIFICADO al tocar una página cerrada (la regla, en `puerta.js`). No dice «no puedes»: enseña lo que se
 // abre, con lo de verdad, y los dos pasos. Dos salidas, porque llega gente distinta: el que es nuevo y el que ya se verificó y sólo
 // perdió la sesión. ⚠️ Todo sale de la Liga: sin dato, esa pieza no se dibuja.
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { usarCss } from '../css.js';
 import { limpio, num, utc } from '../liga.js';
 import { entrar } from './entrar.js';
@@ -9,6 +9,8 @@ import { Boton, Escudo, Foto, Tarjeta } from './piezas.jsx';
 import { guardaDestino, nombrePagina } from './puerta.js';
 import css from './puerta.css?inline';
 
+// quien ya entró ve los pasos de verdad, no un «Terminar» que lo mandaba otra vez a Discord (02/01/2027)
+const Verificar = lazy(() => import('./paginas/verificar.jsx'));
 const W = window;
 // la escena de cada página: las nuestras, las mismas que ya usa
 const ESCENA = { eventos: 'ia-plaza', llave: 'ia-plaza', ranking: 'ia-microfono', tarjetas: 'ia-microfono', r: 'ia-microfono', videos: 'capucha', plazas: 'ia-callejon', tienda: 'ia-mercado', pase: 'co-gente', inventario: 'co-gente',
@@ -51,16 +53,24 @@ function Adentro({ liga, L }) {
   return <div className="pu-ad">{X.map(([c, t, d, v]) => <div key={t} className={'pu-' + c}><div className="pu-vi" aria-hidden="true">{v}</div><b className="gr">{t}</b><p>{d}</p></div>)}</div>;
 }
 
-export default function Puerta({ liga, ruta, dc }) {
+export default function Puerta({ liga, ruta, dc, ir }) {
   usarCss('n-puerta', css);
+  const [, otra] = useState(0);
   const [nombre] = nombrePagina(ruta), r2 = liga.d && liga.d.r2 ? liga.d.r2 + '/web/' : '';
-  const L = vienen(liga), yo = dc && dc.id ? limpio(dc.n || '') || 'tú' : '';
+  const L = vienen(liga), yo = !!(dc && dc.id);
   const donde = ruta.pagina + '/' + ruta.partes.join('/');
   useEffect(() => {
     guardaDestino();
     // quien se verificó en DRA y volvió: la sesión alcanza para enterarse, sin otro viaje
     if (yo && W.refrescarVerificado) W.refrescarVerificado();
-  }, [donde, !!yo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [donde, yo]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 🚪 por qué no entraste (`ENTRAR_ERR` de cuenta.js): volvías al mismo botón como si no lo hubieras tocado
+  useEffect(() => {
+    const f = () => otra((n) => n + 1);
+    W.addEventListener('lg:cuentaest', f);
+    return () => W.removeEventListener('lg:cuentaest', f);
+  }, []);
+  if (yo) return <Suspense fallback={<main className="su" />}><Verificar liga={liga} ir={ir} puerta /></Suspense>;
   return (
     <main className="pu">
       <section className="pu-h" aria-labelledby="puh">
@@ -68,15 +78,16 @@ export default function Puerta({ liga, ruta, dc }) {
         <div className="an pu-g">
           <div className="pu-t">
             <p className="pu-ci gr">{nombre}</p>
-            <h1 className="gr" id="puh">{yo ? <><span>Te falta</span><span>un paso</span></> : <><span>Verifícate</span><span>y entra</span></>}</h1>
-            <p className="pu-d">{yo ? <>Ya entraste, {yo}. Elige tu país y se abre todo.</> : dice(liga, ruta, L.length)}</p>
+            <h1 className="gr" id="puh"><span>Verifícate</span><span>y entra</span></h1>
+            <p className="pu-d">{dice(liga, ruta, L.length)}</p>
+            {W.ENTRAR_ERR ? <p className="pu-er" role="alert">{W.ENTRAR_ERR}</p> : null}
             <div className="pu-b">
-              <Boton onClick={() => entrar('d')}>{yo ? 'Terminar' : 'Verificarme gratis'}</Boton>
-              {yo ? null : <button type="button" className="lk" onClick={() => entrar()}>Ya estoy verificado</button>}
+              <Boton onClick={() => entrar('d')}>Verificarme gratis</Boton>
+              <button type="button" className="lk" onClick={() => entrar()}>Ya estoy verificado</button>
             </div>
           </div>
           <ol className="pu-p" aria-label="Los dos pasos">
-            <li className={yo ? 'ya' : undefined}><i className="gr" aria-hidden="true">{yo ? '' : '1'}</i><div><b className="gr">Entra con tu cuenta</b><p>{yo ? 'Hecho' : 'La misma con la que hablas en tus servidores. Te sumamos a DRA, nuestra casa.'}</p></div></li>
+            <li><i className="gr" aria-hidden="true">1</i><div><b className="gr">Entra con tu cuenta</b><p>La misma con la que hablas en tus servidores. Te sumamos a DRA, nuestra casa.</p></div></li>
             <li><i className="gr" aria-hidden="true">2</i><div><b className="gr">Elige tu país</b><p>Compites con tu bandera. Con eso queda.</p></div></li>
           </ol>
         </div>
