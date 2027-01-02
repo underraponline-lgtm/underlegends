@@ -1193,6 +1193,23 @@
    "cuando": "2026-12-31 12:16 AM ET",
    "por": "el ciclo (R26)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) · LKR · 05/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Monet 🇨🇳",
+      "Tokio 🇦🇷🇬🇩"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2027-01-02 12:05 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3378,6 +3395,13 @@
    "cuando": "2027-01-01 8:39 PM ET",
    "por": "el organizador, con el botón (<@1223701976655859805>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "redbullchile|FRZ|05/12|cuartos|flama|itohimo": {
+   "ganador": "(nadie siguió)",
+   "batalla": "- RED BULL CHILE - · FRZ · 05/12 · cuartos · Itohimo 🇵🇪 🆚 flama🇦🇷",
+   "cuando": "2027-01-02 12:05 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {

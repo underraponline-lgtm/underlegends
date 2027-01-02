@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-02T04:27:04+00:00",
+ "cuando": "2027-01-02T04:56:36+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8252,7 +8252,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Yugoslavia",
+   "autor": "Yugorifico zaintrifik",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -10024,6 +10024,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "MMO",
+   "canal": "📢・anuncios",
+   "tit": "MAÑANA VOLVEMOS CON LAS COMPES PASEN BONITO EL 1RO DE ENERO",
+   "tx": "",
+   "cuando": "2027-01-02T04:31:44",
+   "msg_id": "1588776790590230571",
+   "link": "https://discord.com/channels/1556354416251240590/1556786822548422697/1588776790590230571"
+  },
+  {
    "servidor": "URBF",
    "canal": "⋆📢│Anuncios",
    "tit": "LLEGAMOS A 100 SEGUIDORES EN IG Y TIRO COMPE RANGO ALTO Y POR ROL EXCLUSIVO Y OPORTUNIDAD ",
@@ -10247,15 +10256,6 @@
    "cuando": "2026-12-30T11:14:31",
    "msg_id": "1587790990024900640",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1587790990024900640"
-  },
-  {
-   "servidor": "MMO",
-   "canal": "📢・anuncios",
-   "tit": "¡ESTAMOS BUSCANDO ORGANIZADORES!",
-   "tx": "¿Te gustaría formar parte del equipo de organización de MOB | MIC ON THE BEAT? 🎤 Estamos buscando personas comprometidas y con ganas de aportar al servidor organizando COMPETENCIAS: Organizar batallas de freestyle diaria",
-   "cuando": "2026-12-30T04:41:57",
-   "msg_id": "1587692194788020377",
-   "link": "https://discord.com/channels/1556354416251240590/1556786822548422697/1587692194788020377"
   },
   {
    "servidor": "SGR",
@@ -12116,17 +12116,17 @@
    "cuando": "2026-12-31T03:49:07"
   },
   {
-   "servidor": "FVS",
-   "canal": "「📜」Inscripciones",
-   "discord_id": "1542976048961159251",
-   "msg_id": "1588041265767784600",
-   "cuando": "2026-12-31T03:49:02"
-  },
-  {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
    "discord_id": "817432890807156756",
    "msg_id": "1588041266292203562",
+   "cuando": "2026-12-31T03:49:02"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588041265767784600",
    "cuando": "2026-12-31T03:49:02"
   },
   {

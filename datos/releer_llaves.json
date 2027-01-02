@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1226
+   "vistas": 1227
   },
   "1564313316548018248": {
    "canal": "1558623675224293536",
@@ -56,61 +56,25 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1853
+   "vistas": 1854
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
-   "desde": "2026-12-06T05:25:01+00:00",
+   "desde": "2027-01-02T05:05:58+00:00",
    "evento": "- RED BULL CHILE -",
    "fecha": "05/12",
-   "pares": [
-    [
-     "ceim",
-     "marcos"
-    ],
-    [
-     "flama",
-     "itohimo"
-    ],
-    [
-     "geoka",
-     "mco"
-    ],
-    [
-     "lizeninn",
-     "pcyka"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "batalla",
    "sv": "FRZ",
-   "vistas": 1084
+   "vistas": 0
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
-   "desde": "2026-12-06T01:55:01+00:00",
+   "desde": "2027-01-02T05:05:58+00:00",
    "evento": "(sin titulo)",
    "fecha": "05/12",
-   "pares": [
-    [
-     "adriagner",
-     "zoro"
-    ],
-    [
-     "caliz",
-     "tokio"
-    ],
-    [
-     "last",
-     "leyenda"
-    ],
-    [
-     "monet",
-     "number"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R24",
    "sv": "LKR",
-   "vistas": 1091
+   "vistas": 0
   },
   "1579676424992985130": {
    "canal": "1500675902042931280",
@@ -173,7 +137,7 @@
    "ronda": "CUARTOS",
    "sola": 1,
    "sv": "WOF",
-   "vistas": 70
+   "vistas": 71
   },
   "1582897119692333198": {
    "canal": "1558611505040064607",
@@ -201,7 +165,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 10
+   "vistas": 11
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -228,7 +192,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 652
+   "vistas": 653
   },
   "1583214791063900303": {
    "canal": "1558623675224293536",
