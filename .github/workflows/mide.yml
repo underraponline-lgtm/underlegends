@@ -1,0 +1,39 @@
+name: mide-gira
+on:
+  push:
+    branches: [claude/mide]
+jobs:
+  mide:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        caso: [cel, pc]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _antes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -q playwright pillow && python -m playwright install --with-deps chromium > /dev/null
+      - run: cd web && npm ci --no-audit --no-fund --silent && npm run build:nueva > /dev/null && cd .. && python web/montar.py | tail -1
+      - run: |
+          RAIZ=$PWD/_antes/bot/paginas PUERTO=8914 node _mide/srv.mjs &
+          RAIZ=$PWD/bot/paginas PUERTO=8913 node _mide/srv.mjs &
+          sleep 3
+          CASO=${{ matrix.caso }} ANTES=http://127.0.0.1:8914 AHORA=http://127.0.0.1:8913 python _mide/mide_gira4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-${{ matrix.caso }}
+          path: sal
+          retention-days: 1
