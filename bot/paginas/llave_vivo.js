@@ -190,11 +190,11 @@
   }
   /* 🔗 el «vs» pegado a la letra de al lado («Crisz vsMi lidel», WOF, #818), sólo donde cambia la caja: `escuchar.VS_LETRA`
      y `_vs_pegado()`; y ✏️ el lugar sin llenar de la plantilla de Snake Rap (#831): `escuchar.SIN_EDITAR` */
-  var VS_LETRA = /(?:(\s)(?:vs(?=[A-ZÁÉÍÓÚÑ])|VS(?=[a-záéíóúñ])|Vs(?=[A-ZÁÉÍÓÚÑ]))|([a-z0-9áéíóúñ])VS(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])|([a-záéíóúñ])VS(?=[ \t]+[\p{L}\p{N}]))/gu;
+  var VS_LETRA = /(?:(\s)(?:vs(?=[A-ZÁÉÍÓÚÑ])|VS(?=[a-záéíóúñ])|Vs(?=[A-ZÁÉÍÓÚÑ]))|([a-z0-9áéíóúñ])VS(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])|([a-záéíóúñ])VS(?=[ \t]+[\p{L}\p{N}])|([\u2600-\u27BF\uFE0F\u{1F300}-\u{1FAFF}])[vV][sS](?=[\p{L}\p{N}]))/gu;
   var SIN_EDITAR = /(^|[^\p{L}\p{N}])sinedit[a-z]{1,3}(?![\p{L}\p{N}])/giu, SIN_EDITAR_M = /([\[⌞「『])[ \t]*sin[ \t]+editar[ \t]*(?=[\]⌝」』])/gi;
   function vsPegado(l) {
     if (CONTRA_T.test(l) || CON_MARCO.test(l) || l.indexOf('://') >= 0) return l;
-    var n = l.replace(VS_LETRA, function (_m, a, b, c) { return (a || b || c) + ' 🆚 '; });
+    var n = l.replace(VS_LETRA, function (_m, a, b, c, d) { return (a || b || c || d) + ' 🆚 '; });
     return n !== l && n.split('🆚').every(function (x) { return /[\p{L}\p{N}]/u.test(x); }) ? n : l;
   }
   /* 🔺 el triple de marcos al que le falta un «vs» (`[Makmah] 🆚 [Cinexfilo] [Last]`, UFLUC, #806): `escuchar._vs_que_falta()`,

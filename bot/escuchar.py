@@ -932,9 +932,12 @@ VS_PEGADO = re.compile('([\U0001F1E6-\U0001F1FF])v?vs(?=[^\\W_])', re.I)
 #: 🔗 y el «vs» pegado a una letra: «Crisz vsMi lidel» (WOF, #818, 01/12/2026) era el NOMBRE del evento, y Crisz no estaba en
 #: la llave; «sosaVSquasimoto», «onzas VSmolusco», «Oasis VsNc» (WOF y DDF, noviembre). ⚠️ SÓLO DONDE CAMBIA LA CAJA —`vsM`,
 #: `VSm`, `VsN`, o el VS en mayúsculas entre minúsculas—: «vsauce», «EVSON» y «1VS1» quedan como están. Ver `_vs_pegado()`
+#: 🏳️‍🌈 y el pegado a un emoji que no es de un país: «Fin 🏳️‍⚧️🏳️‍🌈vsAssuan🇨🇱» era la final de FMS VRG (KUR, 01/01/2027), y sin final no
+#: había campeón: ocho personas sin sus puntos. Ahí no hace falta que cambie la caja: delante de un nombre no hay otra palabra
 VS_LETRA = re.compile('(?:(\\s)(?:vs(?=[A-ZÁÉÍÓÚÑ])|VS(?=[a-záéíóúñ])|Vs(?=[A-ZÁÉÍÓÚÑ]))'
                       '|([a-z0-9áéíóúñ])VS(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])'
-                      '|([a-záéíóúñ])VS(?=[ \\t]+[^\\W_]))')             # «onzasVS 1200»: era la final entera (WOF, 26/10)
+                      '|([a-záéíóúñ])VS(?=[ \\t]+[^\\W_])'              # «onzasVS 1200»: era la final entera (WOF, 26/10)
+                      '|([\u2600-\u27BF\uFE0F\U0001F300-\U0001FAFF])[vV][sS](?=[^\\W_]))')
 #: ✏️ el lugar que la plantilla de Snake Rap trae sin llenar: `[SINEDITAR]<:ins:…>[SINEDITAR]` (SNAKE NAVIRAP, #831,
 #: 21/12/2026) entró como un evento de 16 con «SINEDITSR» eliminado en octavos. Es un lugar vacío, `[ ]`, como los de las
 #: demás plantillas. La palabra entera, con la errata incluida; con espacio, sólo adentro de un marco
@@ -968,7 +971,7 @@ def _vs_pegado(l):
     si queda un nombre de cada lado."""
     if _CONTRA_T.search(l) or _CON_MARCO.search(l) or '://' in l or not VS_LETRA.search(l):
         return l
-    n = VS_LETRA.sub(lambda m: (m.group(1) or m.group(2) or m.group(3)) + ' 🆚 ', l)
+    n = VS_LETRA.sub(lambda m: (m.group(1) or m.group(2) or m.group(3) or m.group(4)) + ' 🆚 ', l)
     return n if all(re.search(r'[^\W_]', x) for x in n.split('🆚')) else l
 
 
@@ -7831,7 +7834,8 @@ def _self_check():
         # 🥊 22/12/2026: lo que las reglas nuevas NO tocan (lo que sí, en `llaves_casos.json`: #821, #818, #814, #806, #831…)
         ('el «vs» pegado sólo donde cambia la caja: «vsauce», «EVSON», «1VS1» y un link quedan como están',
          all(_vs_pegado(x) == x for x in ('vsauce', 'la EVSON cup', 'torneo 1VS1', 'https://x.com/aVSb', 'Ana vs EVSON'))
-         and [' '.join(_vs_pegado(x).split()) for x in ('Crisz vsMi lidel', 'onzasVS 1200')] == ['Crisz 🆚 Mi lidel', 'onzas 🆚 1200']),
+         and [' '.join(_vs_pegado(x).split()) for x in ('Crisz vsMi lidel', 'onzasVS 1200', 'Fin \U0001F3F3\ufe0f\u200d\U0001F308vsAssuan', '\U0001F525vsauce', 'NC \U0001F451 vs Dios')]
+         == ['Crisz 🆚 Mi lidel', 'onzas 🆚 1200', 'Fin \U0001F3F3\ufe0f\u200d\U0001F308 🆚 Assuan', '\U0001F525vsauce', 'NC \U0001F451 vs Dios']),
         ('dos emojis distintos entre los nombres son adornos, no un triple',
          _vs_repetido('<:a:1> Ana <:b:2> Beto <:c:3> Luz') == '<:a:1> Ana <:b:2> Beto <:c:3> Luz'
          and _vs_repetido('<:a:1> Ana <:b:2> Beto <:b:2> Luz').count('🆚') == 2),
