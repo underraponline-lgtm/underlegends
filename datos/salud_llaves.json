@@ -3,14 +3,14 @@
  "ahora": {
   "decidir": {
    "batalla": 6,
-   "evento": 22,
+   "evento": 21,
    "nombre": 28
   },
   "duplicados": 0,
   "esperan": 12,
   "esperan_campeon": 10
  },
- "cuando": "2027-01-02T00:42:04Z",
+ "cuando": "2027-01-02T00:58:51Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -28,7 +28,7 @@
    "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2027-01-01T00:58:19Z",
+ "permisos_cuando": "2027-01-02T00:58:51Z",
  "semanas": [
   {
    "abierta": 6,
@@ -705,7 +705,7 @@
    "abierta": 2,
    "decidir": {
     "batalla": 1,
-    "evento": 4,
+    "evento": 3,
     "nombre": 1
    },
    "desde": "2026-12-14",

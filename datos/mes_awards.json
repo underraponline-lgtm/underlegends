@@ -19632,6 +19632,94 @@
      ],
      "organizador": "",
      "cuentas": {}
+    },
+    "1588331216602402959": {
+     "sv": "GDF",
+     "nombre": "LA ÚLTIMA 19 CUP DEL DESIERTO",
+     "mo": "2026-12-31T23:01:11Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "19 Cup",
+       "id": ""
+      },
+      {
+       "n": "19cup_oficial",
+       "id": ""
+      }
+     ],
+     "organizador": "19 Cup | @19cup_oficial",
+     "cuentas": {}
+    },
+    "1587923327165669511": {
+     "sv": "GDF",
+     "nombre": "GALACTICOS DEL FREESTYLE VOL.20",
+     "mo": "2026-12-30T21:00:23Z",
+     "staff": {
+      "jurado": [
+       "Adriagner"
+      ],
+      "host": [
+       "Adriagner"
+      ],
+      "dj": [
+       "Adriagner"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Adriagner",
+       "id": "1316490165836972104"
+      }
+     ],
+     "organizador": "",
+     "cuentas": {
+      "Adriagner": "1316490165836972104"
+     }
+    },
+    "1587584019741147269": {
+     "sv": "GDF",
+     "nombre": "19 CUP — ÚLTIMO BAILE",
+     "mo": "2026-12-29T21:32:06Z",
+     "staff": {
+      "jurado": [
+       "19"
+      ],
+      "dj": [
+       "MISTER"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "19": "1345454905325781012"
+     }
+    },
+    "1587489471908020256": {
+     "sv": "GDF",
+     "nombre": "GALACTICOS DEL FREESTYLE VOL.17",
+     "mo": "2026-12-29T16:16:24Z",
+     "staff": {
+      "jurado": [
+       "Adriagner"
+      ],
+      "host": [
+       "Adriagner"
+      ],
+      "dj": [
+       "Adriagner"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Adriagner",
+       "id": "1316490165836972104"
+      }
+     ],
+     "organizador": "",
+     "cuentas": {
+      "Adriagner": "1316490165836972104"
+     }
     }
    },
    "ver": {
@@ -20486,6 +20574,32 @@
      "cuentas": {
       "Valen...": "554330098812059679"
      }
+    },
+    "1588616818224795761": {
+     "sv": "GDF",
+     "nombre": "GALACTICOS DEL FREESTYLE VOL.21",
+     "mo": "2027-01-01T18:56:04Z",
+     "staff": {
+      "jurado": [
+       "Adriagner"
+      ],
+      "host": [
+       "Adriagner"
+      ],
+      "dj": [
+       "Adriagner"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Adriagner",
+       "id": "1316490165836972104"
+      }
+     ],
+     "organizador": "",
+     "cuentas": {
+      "Adriagner": "1316490165836972104"
+     }
     }
    },
    "ver": {
@@ -21243,5 +21357,5 @@
    ]
   ]
  },
- "staff_leido": "2027-01-02T00:45:23Z"
+ "staff_leido": "2027-01-02T01:01:50Z"
 }

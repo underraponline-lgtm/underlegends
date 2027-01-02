@@ -2981,6 +2981,16 @@
      "OEP",
      8,
      1
+    ],
+    [
+     "Catarsis",
+     6,
+     1
+    ],
+    [
+     "TøKīØ🦠🧠",
+     6,
+     1
     ]
    ],
    "semillero": {
@@ -2994,13 +3004,13 @@
     "gente": {
      "DDF": 9,
      "WOF": 15,
-     "URBF": 32,
+     "URBF": 37,
      "KUR": 8,
      "FFA": 26,
      "FVS": 7,
      "DW": 11
     },
-    "gana": "URBF"
+    "gana": "FFA"
    },
    "meta_va": {
     "ACAD": 0,
@@ -3018,7 +3028,7 @@
     "SGR": 0,
     "SR": 0,
     "UFLUC": 0,
-    "URBF": 32,
+    "URBF": 37,
     "WOF": 15
    }
   }

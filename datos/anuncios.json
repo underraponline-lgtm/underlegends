@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-02T00:41:04+00:00",
+ "cuando": "2027-01-02T00:57:37+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9636,6 +9636,361 @@
    "autor": "Fuentes🎸💤",
    "staff_cuentas": {},
    "categoria_id": "1580794111739301948"
+  },
+  {
+   "nombre": "GALACTICOS DEL FREESTYLE VOL.21",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1588616818224795761",
+   "cuando": "2027-01-01T17:56:04",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Adriagner",
+     "id": "1316490165836972104"
+    }
+   ],
+   "autor_h": "0f624d80ff313923",
+   "cupos_texto": "INFINITOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "MULTIVERSE",
+   "horario": "EN 1 HORA",
+   "fecha": "HOY",
+   "premios": "SALON DE LA FAMA DE GDF",
+   "staff": {
+    "jurado": [
+     "Adriagner"
+    ],
+    "host": [
+     "Adriagner"
+    ],
+    "dj": [
+     "Adriagner"
+    ]
+   },
+   "autor": "Adriagner",
+   "staff_cuentas": {
+    "Adriagner": "1316490165836972104"
+   },
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "LA ÚLTIMA 19 CUP DEL DESIERTO",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1588331216602402959",
+   "cuando": "2026-12-31T23:01:11",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "19 Cup | @19cup_oficial",
+   "orgs": [
+    {
+     "n": "19 Cup",
+     "id": ""
+    },
+    {
+     "n": "19cup_oficial",
+     "id": ""
+    }
+   ],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "12 – 16",
+   "inscriptos": 12,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "1V1",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "19",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "GALACTICOS DEL FREESTYLE VOL.20",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587923327165669511",
+   "cuando": "2026-12-30T20:00:23",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Adriagner",
+     "id": "1316490165836972104"
+    }
+   ],
+   "autor_h": "0f624d80ff313923",
+   "cupos_texto": "INFINITOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "MULTIVERSE",
+   "horario": "EN 1 HORA",
+   "fecha": "HOY",
+   "premios": "SALON DE LA FAMA DE GDF",
+   "staff": {
+    "jurado": [
+     "Adriagner"
+    ],
+    "host": [
+     "Adriagner"
+    ],
+    "dj": [
+     "Adriagner"
+    ]
+   },
+   "autor": "Adriagner",
+   "staff_cuentas": {
+    "Adriagner": "1316490165836972104"
+   },
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "19 CUP: CARTEL",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587911945040822346",
+   "cuando": "2026-12-30T19:15:09",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "1v1",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "19",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "19 CUP — ÚLTIMO BAILE",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587584019741147269",
+   "cuando": "2026-12-29T21:32:06",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "1V1",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "19"
+    ],
+    "dj": [
+     "MISTER"
+    ]
+   },
+   "autor": "19",
+   "staff_cuentas": {
+    "19": "1345454905325781012"
+   },
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "MINI CUP SERIES RAP – 5 VS 5 🔥 Vol1",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587553029073408054",
+   "cuando": "2026-12-29T19:28:57",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "94e00e4c825499db",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "- 5 VS 5.",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "👾🫟 MINIBOY🇼🇫(• ◡•)🫟👾",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "GALACTICOS DEL FREESTYLE VOL.17",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587489471908020256",
+   "cuando": "2026-12-29T15:16:24",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Adriagner",
+     "id": "1316490165836972104"
+    }
+   ],
+   "autor_h": "0f624d80ff313923",
+   "cupos_texto": "INFINITOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "MULTIVERSE",
+   "horario": "EN 1 HORA",
+   "fecha": "HOY",
+   "premios": "SALON DE LA FAMA DE GDF",
+   "staff": {
+    "jurado": [
+     "Adriagner"
+    ],
+    "host": [
+     "Adriagner"
+    ],
+    "dj": [
+     "Adriagner"
+    ]
+   },
+   "autor": "Adriagner",
+   "staff_cuentas": {
+    "Adriagner": "1316490165836972104"
+   },
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "¡LLEGA LA TRAICIÓN A DISCORD!",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1587198895598080101",
+   "cuando": "2026-12-28T20:01:45",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "12",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "Octavos: 1v1v1",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "19",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "19 CUP SERIES RAP – 5 VS 5 🔥 Vol1",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1586484858111267009",
+   "cuando": "2026-12-26T20:44:25",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "- 5 VS 5.",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "19",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "SURVIVOR SERIES RAP – 5 VS 5 🔥 Vol2",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1586180981432524894",
+   "cuando": "2026-12-26T00:36:55",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "510af39b195956df",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "- 5 VS 5.",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Evan†geline",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
+  },
+  {
+   "nombre": "SURVIVOR SERIES RAP – 5 VS 5",
+   "servidor": "GDF",
+   "canal": "📢┊EVENTOS",
+   "msg_id": "1586117627678302389",
+   "cuando": "2026-12-25T20:25:11",
+   "canal_id": "1575356682245111888",
+   "guild_id": "1573588234410131528",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "510af39b195956df",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "- 5 VS 5.",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Evan†geline",
+   "staff_cuentas": {},
+   "categoria_id": "1575269789226635305",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2027-01-01T17:56:21"
   }
  ],
  "oficiales": [
@@ -9755,6 +10110,24 @@
    "cuando": "2026-12-31T21:16:53",
    "msg_id": "1588304965728997568",
    "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1588304965728997568"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "┊📣-ANUNCIOS",
+   "tit": "GDF LES DESEA QUE PASEN UN FELIZ AÑO NUEVO!!!!!",
+   "tx": "",
+   "cuando": "2026-12-31T15:37:58",
+   "msg_id": "1588219677027336405",
+   "link": "https://discord.com/channels/1573588234410131528/1575342577450745896/1588219677027336405"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "┊📣-ANUNCIOS",
+   "tit": "DENLE ♥️ A LA ULTIMA PUBLICACION DE GDF EN 2026",
+   "tx": "",
+   "cuando": "2026-12-31T08:56:08",
+   "msg_id": "1588118550185508886",
+   "link": "https://discord.com/channels/1573588234410131528/1575342577450745896/1588118550185508886"
   },
   {
    "servidor": "LKR",
@@ -9890,24 +10263,6 @@
    "cuando": "2026-12-24T03:26:29",
    "msg_id": "1585498878499885097",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585498878499885097"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "ORDEN — PRIMERA RONDA",
-   "tx": "_🇦🇷 MCO - 🇵🇷 JERE - 🇦🇷 LOGAN - 🇵🇷 SOMBRA_",
-   "cuando": "2026-12-24T03:10:47",
-   "msg_id": "1585494926500696185",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585494926500696185"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "DL 5 VIDAS PRIMERA EDICIÓN ❤️ ❤️ ❤️ ❤️ ❤️",
-   "tx": "¡SEAN BIENVENIDOS A LA PRIMERA EDICIÓN DEL FORMATO 5 VIDAS DE DANGER LEAGUE! ☣️ @cjfreestyle @esteban.20.dnk @maukc_ @og @sami_jijo ESTOS GRANDES MCS ESPERAN DEJARNOS MOMENTOS MEMORABLES DE PURO FLOW, ARTE Y FREESTYLE. E",
-   "cuando": "2026-12-22T16:17:50",
-   "msg_id": "1584968217619599495",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1584968217619599495"
   }
  ],
  "inscripciones": [
@@ -10339,11 +10694,25 @@
    "cuando": "2027-01-01T19:35:02"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1588641526932836527",
+   "cuando": "2027-01-01T19:34:15"
+  },
+  {
    "servidor": "EFS",
    "canal": "《🗒️》INSCRIPCIONES",
    "discord_id": "896609871460442142",
    "msg_id": "1588640197707567108",
    "cuando": "2027-01-01T19:28:58"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "954848994398466058",
+   "msg_id": "1588640131534037054",
+   "cuando": "2027-01-01T19:28:42"
   },
   {
    "servidor": "EFS",
@@ -10374,6 +10743,13 @@
    "cuando": "2027-01-01T19:26:19"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542693407275614271",
+   "msg_id": "1588639521749213232",
+   "cuando": "2027-01-01T19:26:17"
+  },
+  {
    "servidor": "EFS",
    "canal": "《🗒️》INSCRIPCIONES",
    "discord_id": "1542976048961159251",
@@ -10386,6 +10762,20 @@
    "discord_id": "237607111973011466",
    "msg_id": "1588639118106173623",
    "cuando": "2027-01-01T19:24:41"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "483070865081237505",
+   "msg_id": "1588638147128860693",
+   "cuando": "2027-01-01T19:20:49"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "846870712950194196",
+   "msg_id": "1588638028807676247",
+   "cuando": "2027-01-01T19:20:21"
   },
   {
    "servidor": "URBF",
@@ -10507,11 +10897,74 @@
    "cuando": "2027-01-01T19:02:23"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542693407275614271",
+   "msg_id": "1588633366088126657",
+   "cuando": "2027-01-01T19:01:49"
+  },
+  {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
    "discord_id": "755491477265580083",
    "msg_id": "1588631655726194903",
    "cuando": "2027-01-01T18:55:02"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1588629019518181549",
+   "cuando": "2027-01-01T18:44:33"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588622194257166433",
+   "cuando": "2027-01-01T18:17:26"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588622121708560425",
+   "cuando": "2027-01-01T18:17:08"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "756958777126682674",
+   "msg_id": "1588619719685177375",
+   "cuando": "2027-01-01T18:07:36"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1150099153238630410",
+   "msg_id": "1588618927242739804",
+   "cuando": "2027-01-01T18:04:27"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588618390371569705",
+   "cuando": "2027-01-01T18:02:19"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1573638520981954641",
+   "msg_id": "1588617081723686993",
+   "cuando": "2027-01-01T17:57:07"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1588616957895254157",
+   "cuando": "2027-01-01T17:56:37"
   },
   {
    "servidor": "KUR",
@@ -10694,6 +11147,41 @@
    "discord_id": "1542976048961159251",
    "msg_id": "1588333073689219086",
    "cuando": "2026-12-31T23:08:34"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "958103803616444528",
+   "msg_id": "1588332562944630805",
+   "cuando": "2026-12-31T23:06:32"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1588332409143693313",
+   "cuando": "2026-12-31T23:05:56"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1062918350436564992",
+   "msg_id": "1588332058223059125",
+   "cuando": "2026-12-31T23:04:32"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "552121423804628995",
+   "msg_id": "1588331736176009311",
+   "cuando": "2026-12-31T23:03:15"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1588331421683163268",
+   "cuando": "2026-12-31T23:02:00"
   },
   {
    "servidor": "DW",
@@ -21154,6 +21642,13 @@
    "cuando": "2026-12-11T01:30:03"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1555731451180482560",
+   "msg_id": "1580755234626609333",
+   "cuando": "2026-12-11T01:16:56"
+  },
+  {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
    "discord_id": "781971857519804417",
@@ -21306,6 +21801,13 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1580393131298259060",
    "cuando": "2026-12-10T01:18:04"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "943968207960694865",
+   "msg_id": "1580393089527455767",
+   "cuando": "2026-12-10T01:17:54"
   },
   {
    "servidor": "UFLUC",
@@ -21628,6 +22130,13 @@
    "discord_id": "1217564137383526470",
    "msg_id": "1580289803738554379",
    "cuando": "2026-12-09T18:27:29"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1555731451180482560",
+   "msg_id": "1580065018521583779",
+   "cuando": "2026-12-09T03:34:16"
   },
   {
    "servidor": "FFA",
@@ -22204,6 +22713,13 @@
    "cuando": "2026-12-08T02:28:47"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1096531415916621936",
+   "msg_id": "1579685414615392387",
+   "cuando": "2026-12-08T02:25:51"
+  },
+  {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
    "discord_id": "756958777126682674",
@@ -22237,6 +22753,13 @@
    "discord_id": "781971857519804417",
    "msg_id": "1579684837810511993",
    "cuando": "2026-12-08T02:23:34"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1476071368150880286",
+   "msg_id": "1579684744860405782",
+   "cuando": "2026-12-08T02:23:12"
   },
   {
    "servidor": "UFLUC",
@@ -26180,6 +26703,13 @@
    "cuando": "2026-12-02T19:31:43"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1577768739770859684",
+   "cuando": "2026-12-02T19:29:41"
+  },
+  {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
    "discord_id": "1448524024861822978",
@@ -27321,6 +27851,13 @@
    "cuando": "2026-11-30T15:55:58"
   },
   {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "734945161158852630",
+   "msg_id": "1576934592454332527",
+   "cuando": "2026-11-30T12:15:04"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
    "discord_id": "881358841319682079",
@@ -27501,6 +28038,69 @@
    "discord_id": "1271260378654969947",
    "msg_id": "1576792505758781511",
    "cuando": "2026-11-30T02:50:28"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "950011515434573824",
+   "msg_id": "1576790651276624006",
+   "cuando": "2026-11-30T02:43:06"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1576790649917804645",
+   "cuando": "2026-11-30T02:43:06"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1576789553887576257",
+   "cuando": "2026-11-30T02:38:44"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1364747464170668042",
+   "msg_id": "1576788897436794973",
+   "cuando": "2026-11-30T02:36:08"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1555331135540568249",
+   "msg_id": "1576788375145422921",
+   "cuando": "2026-11-30T02:34:03"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1150099153238630410",
+   "msg_id": "1576788278139551845",
+   "cuando": "2026-11-30T02:33:40"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1409587624364081272",
+   "msg_id": "1576788191808200765",
+   "cuando": "2026-11-30T02:33:20"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1437913232407920770",
+   "msg_id": "1576788052091871397",
+   "cuando": "2026-11-30T02:32:46"
+  },
+  {
+   "servidor": "GDF",
+   "canal": "✍️┊INSCRIPCIONES",
+   "discord_id": "1364747464170668042",
+   "msg_id": "1576788005073592331",
+   "cuando": "2026-11-30T02:32:35"
   },
   {
    "servidor": "CH",
@@ -37665,251 +38265,6 @@
    "discord_id": "979878316846768139",
    "msg_id": "1572431900834799637",
    "cuando": "2026-11-18T02:02:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "345317656288559125",
-   "msg_id": "1572431486760648755",
-   "cuando": "2026-11-18T02:01:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1194813613786026136",
-   "msg_id": "1572431457467764788",
-   "cuando": "2026-11-18T02:01:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1086485696572817418",
-   "msg_id": "1572431227829493864",
-   "cuando": "2026-11-18T02:00:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "756958777126682674",
-   "msg_id": "1572431193868341249",
-   "cuando": "2026-11-18T02:00:10"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1572431177409765591",
-   "cuando": "2026-11-18T02:00:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1572431160053600381",
-   "cuando": "2026-11-18T02:00:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1400122840606441603",
-   "msg_id": "1572431138549661746",
-   "cuando": "2026-11-18T01:59:57"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "645308964141137952",
-   "msg_id": "1572428353695121590",
-   "cuando": "2026-11-18T01:48:53"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "817387658656874536",
-   "msg_id": "1572428007501602857",
-   "cuando": "2026-11-18T01:47:31"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "483070865081237505",
-   "msg_id": "1572427973980852245",
-   "cuando": "2026-11-18T01:47:23"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1572427964535148675",
-   "cuando": "2026-11-18T01:47:21"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1283642314517909517",
-   "msg_id": "1572427892866949218",
-   "cuando": "2026-11-18T01:47:03"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1572427858029187114",
-   "cuando": "2026-11-18T01:46:55"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "756958777126682674",
-   "msg_id": "1572427760541110336",
-   "cuando": "2026-11-18T01:46:32"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "897942226955563068",
-   "msg_id": "1572427710033297469",
-   "cuando": "2026-11-18T01:46:20"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "483070865081237505",
-   "msg_id": "1572427624905445478",
-   "cuando": "2026-11-18T01:46:00"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1572427616281952277",
-   "cuando": "2026-11-18T01:45:58"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1572427584367493242",
-   "cuando": "2026-11-18T01:45:50"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "950011515434573824",
-   "msg_id": "1572427568030683187",
-   "cuando": "2026-11-18T01:45:46"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1572118202463555675",
-   "cuando": "2026-11-17T05:16:28"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "353682361784860682",
-   "msg_id": "1572117487435386961",
-   "cuando": "2026-11-17T05:13:37"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "536857764782407681",
-   "msg_id": "1572117322527932497",
-   "cuando": "2026-11-17T05:12:58"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1364747464170668042",
-   "msg_id": "1572116695231897711",
-   "cuando": "2026-11-17T05:10:28"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1572115273949913263",
-   "cuando": "2026-11-17T05:04:49"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "505444041719021569",
-   "msg_id": "1572114342013444097",
-   "cuando": "2026-11-17T05:01:07"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1572113507141419082",
-   "cuando": "2026-11-17T04:57:48"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "597257327464284163",
-   "msg_id": "1572113406344044735",
-   "cuando": "2026-11-17T04:57:24"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1572113399586881658",
-   "cuando": "2026-11-17T04:57:22"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "discord_id": "1237192883535216715",
-   "msg_id": "1572113382872588391",
-   "cuando": "2026-11-17T04:57:18"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1026746712779395113",
-   "msg_id": "1572068423029104852",
-   "cuando": "2026-11-17T01:58:39"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "950011515434573824",
-   "msg_id": "1572068209404944495",
-   "cuando": "2026-11-17T01:57:48"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "756958777126682674",
-   "msg_id": "1572068153587007580",
-   "cuando": "2026-11-17T01:57:35"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "853130894663745549",
-   "msg_id": "1572067447945699529",
-   "cuando": "2026-11-17T01:54:47"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1572067422314434631",
-   "cuando": "2026-11-17T01:54:41"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "483070865081237505",
-   "msg_id": "1572067369159753819",
-   "cuando": "2026-11-17T01:54:28"
   }
  ]
 }
