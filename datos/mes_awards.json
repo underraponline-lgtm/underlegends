@@ -20413,7 +20413,7 @@
     },
     "EFS|2026-12-31": {
      "653011056184000513": [
-      "TE AMO VENEZUELA 🇻🇪",
+      "El Melomaníaco de Ar3 Crew",
       "Melómano [ Ar3 ]",
       "jahnoesremelomaniaco"
      ],
@@ -20599,6 +20599,32 @@
      "organizador": "",
      "cuentas": {
       "Adriagner": "1316490165836972104"
+     }
+    },
+    "1588746699403427851": {
+     "sv": "URBF",
+     "nombre": "RB OG DIARIA #1",
+     "mo": "2027-01-02T02:32:10Z",
+     "staff": {
+      "jurado": [
+       "epdf .m"
+      ],
+      "host": [
+       "Christopher"
+      ],
+      "dj": [
+       "DJ HONGO (WE’RE BACK MF)"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Christopher",
+       "id": ""
+      }
+     ],
+     "organizador": "Christopher",
+     "cuentas": {
+      "Christopher": "1403518820022222929"
      }
     }
    },
@@ -21357,5 +21383,5 @@
    ]
   ]
  },
- "staff_leido": "2027-01-02T02:29:07Z"
+ "staff_leido": "2027-01-02T02:59:36Z"
 }
