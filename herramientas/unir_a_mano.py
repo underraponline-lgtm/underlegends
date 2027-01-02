@@ -15,7 +15,12 @@ Las listas: lo de la corrida, más lo que agregó origin, menos lo que origin sa
 
 🔴 31/12/2026: a `servidores.json` y a `t1_lista.json` nadie los había sumado. El ciclo le devolvió a MOB la sigla vieja a los 20 minutos,
 y el 1/12 había deshecho la bandera de Makmah (Dlx: «es venezuela»), que siguió mal un mes. La Lista es una TABLA (`FILAS`): se une fila
-por fila, y celda por celda; como lista suelta, quien cambió de los dos lados quedaba dos veces."""
+por fila, y celda por celda; como lista suelta, quien cambió de los dos lados quedaba dos veces.
+
+🔴 02/01/2027, Y TAMBIÉN LO QUE ESCRIBEN DOS TRABAJOS A LA VEZ (`DOS_TRABAJOS` en guardar.sh). `dibujar` puede tardar más de media hora,
+y mientras tanto corre otro `escuchar`: el que termina último ponía SU copia entera encima. El 27/12 `bot/fuera.py` borró de R2 las
+tarjetas de dos personas que se fueron, y tres minutos después `dibujar` las volvió a anotar en `cartas_r2.json`: si volvían, el sistema
+creía que su tarjeta estaba y no la dibujaba más. En tres semanas: 83 tarjetas así, 1.255 sellos de imágenes y 190 avisos personales."""
 import io
 import json
 import os
@@ -25,6 +30,10 @@ import sys
 NADA = object()
 #: los que son una tabla (`grilla`): qué columna dice de quién es la fila, y qué columnas no se pueden repetir
 FILAS = {'t1_lista': (7, (4, 7))}
+#: los que guardan un dato EN una lista (`[sello, fecha]`, `[texto, temporada, cuándo]`): esa lista es un valor y no se junta con otra, o
+#: quedaría de cuatro. Si los dos la tocaron: `mia`, la de la corrida (un sello que no es el de hoy se vuelve a hacer solo), o `suya`,
+#: la que ya estaba subida (el TAG se ganó la primera vez)
+LISTAS = {'og_links': 'mia', 'tags_ganados': 'suya'}
 
 
 def _con_clave(filas, col):
@@ -65,7 +74,7 @@ def unir_filas(base, mio, suyo, col, unicas):
     return out
 
 
-def unir(base, mio, suyo):
+def unir(base, mio, suyo, listas=''):
     if mio == suyo or suyo == base:
         return mio
     if mio == base:
@@ -73,12 +82,18 @@ def unir(base, mio, suyo):
     if isinstance(mio, dict) and isinstance(suyo, dict):
         b = base if isinstance(base, dict) else {}
         out = {}
-        for k in list(suyo) + [k for k in mio if k not in suyo]:
-            v = unir(b.get(k, NADA), mio.get(k, NADA), suyo.get(k, NADA))
+        claves = list(suyo) + [k for k in mio if k not in suyo]
+        # lo que estaba en orden sigue en orden: si no, el commit siguiente lo mueve todo
+        if list(mio) == sorted(mio) and list(suyo) == sorted(suyo):
+            claves.sort()
+        for k in claves:
+            v = unir(b.get(k, NADA), mio.get(k, NADA), suyo.get(k, NADA), listas)
             if v is not NADA:
                 out[k] = v
         return out
     if isinstance(mio, list) and isinstance(suyo, list):
+        if listas:
+            return mio if listas == 'mia' else suyo
         b = base if isinstance(base, list) else []
         return [x for x in mio if x in suyo or x not in b] + [x for x in suyo if x not in mio and x not in b]
     return suyo
@@ -87,6 +102,16 @@ def unir(base, mio, suyo):
 def _leer(ruta):
     with io.open(ruta, encoding='utf-8', newline='') as f:
         return f.read()
+
+
+def _escribir(d, mio, mio_t):
+    """`d` con la misma forma que tenía el archivo de la corrida: la que lo reproduce exacto y, si ninguna, su sangría"""
+    for como in ({'indent': 1}, {'indent': 0}, {'indent': 2}, {}, {'separators': (',', ':')}):
+        if json.dumps(mio, ensure_ascii=False, **como) == mio_t.rstrip('\n'):
+            return json.dumps(d, ensure_ascii=False, **como)
+    m = re.search(r'\n( +)\S', mio_t)
+    return json.dumps(d, ensure_ascii=False, indent=len(m.group(1)) if m else None,
+                      separators=None if m or '": ' in mio_t[:2000] else (',', ':'))
 
 
 def main(a):
@@ -98,7 +123,8 @@ def main(a):
     except (OSError, ValueError, IndexError):
         base = {}
     mio, suyo = json.loads(mio_t), json.loads(suyo_t)
-    como = FILAS.get(os.path.splitext(os.path.basename(a[2]))[0])
+    nombre = os.path.splitext(os.path.basename(a[2]))[0]
+    como = FILAS.get(nombre)
     if como:
         try:
             d = dict(unir({k: v for k, v in base.items() if k != 'grilla'}, {k: v for k, v in mio.items() if k != 'grilla'},
@@ -108,15 +134,13 @@ def main(a):
             print('⚠️ %s no se pudo unir (%s): queda lo de la corrida' % (os.path.basename(a[2]), e))
             return 1
     else:
-        d = unir(base, mio, suyo)
+        d = unir(base, mio, suyo, LISTAS.get(nombre, ''))
     # si no hubo nada que juntar, el archivo tal cual: varios están acomodados a mano
     if d == mio or d == suyo:
         with io.open(a[2], 'w', encoding='utf-8', newline='') as f:
             f.write(suyo_t if d == suyo else mio_t)
         return 0
-    m = re.search(r'\n( +)\S', mio_t)
-    t = json.dumps(d, ensure_ascii=False, indent=len(m.group(1)) if m else None,
-                   separators=None if m or '": ' in mio_t[:2000] else (',', ':'))
+    t = _escribir(d, mio, mio_t)
     if como:
         # la tabla, un renglón por persona, como la escribe el ciclo
         cabeza = json.dumps({k: v for k, v in d.items() if k != 'grilla'}, ensure_ascii=False, indent=1)[:-2]
@@ -171,6 +195,21 @@ def _auto():
         ok(True, 'dos altas de la misma cuenta: no se une a ciegas')
     ok(unir({'s': {'MMO': {'sigla': 'MMO'}}}, {'s': {'MMO': {'sigla': 'MMO', 'lg': [1]}}}, {'s': {'MMO': {'sigla': 'MOB'}}})
        == {'s': {'MMO': {'sigla': 'MOB', 'lg': [1]}}}, 'la sigla de MOB corregida mientras corría el ciclo (31/12)')
+    # 👥 lo de dos trabajos a la vez (02/01/2027): el caso de verdad del 27/12 y los que guardan un dato en una lista
+    ok(unir({'tho': {'pais': 'u', 'servidor': 'u'}, 'ana': {'pais': 'u'}}, {'tho': {'pais': 'u', 'servidor': 'u'}, 'ana': {'pais': 'u', 'servidor': 'u'}},
+            {'ana': {'pais': 'u'}}) == {'ana': {'pais': 'u', 'servidor': 'u'}},
+       'la tarjeta borrada mientras se dibujaba no vuelve al inventario, y la recién dibujada queda (27/12)')
+    sb, sm, ss = {'perfil': {'a': ['1', 'd1'], 'b': ['1', 'd1']}}, {'perfil': {'a': ['2', 'd2'], 'b': ['1', 'd1']}}, {'perfil': {'a': ['3', 'd2'], 'b': ['5', 'd2'], 'c': ['7', 'd2']}}
+    ok(unir(sb, sm, ss, 'mia') == {'perfil': {'a': ['2', 'd2'], 'b': ['5', 'd2'], 'c': ['7', 'd2']}} and unir(sb, sm, ss, 'suya')['perfil']['a'] == ['3', 'd2'],
+       'un sello es un valor: no se juntan dos en uno de cuatro, y los que hizo el otro trabajo quedan')
+    ok(list(unir({'a': 1}, {'a': 1, 'c': 1}, {'a': 1, 'b': 1})) == ['a', 'b', 'c'], 'lo que estaba en orden sigue en orden')
+    for como in ({'indent': 0}, {'indent': 1}, {'separators': (',', ':')}):
+        ok(_escribir({'x': [1]}, {'y': {'z': [2]}}, json.dumps({'y': {'z': [2]}}, **como) + '\n') == json.dumps({'x': [1]}, **como), 'sale con la forma que tenía: %s' % como)
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sh = _leer(os.path.join(raiz, 'bot', 'ci', 'guardar.sh'))
+    dos = {n: (re.search(r'(?m)^%s=" ([a-z0-9_ ]+) "' % n, sh) or [None, ''])[1].split() for n in ('A_MANO', 'DOS_TRABAJOS')}
+    sueltos = [x for xs in dos.values() for x in xs if 'datos/%s.json' % x not in sh.split('ARCHIVOS="', 1)[1].split('json"', 1)[0] + 'json']
+    ok(all(dos.values()) and not sueltos and not set(LISTAS) - set(dos['DOS_TRABAJOS']), 'cada archivo que se une está entre los que se guardan  %s' % sueltos)
     print('unir_a_mano: %s' % ('todo bien' if not mal else '%d mal' % len(mal)))
     return 1 if mal else 0
 

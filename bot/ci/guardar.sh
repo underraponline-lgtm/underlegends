@@ -239,8 +239,10 @@ for f in cartas_selladas bloqueadas_selladas; do
 done
 # ✋ LO QUE TAMBIÉN SE ESCRIBE A MANO SE UNE: ver herramientas/unir_a_mano.py. El 19/12/2026 esto le borró a Dlx la
 # decisión de la #771, subida mientras corría el ciclo
-A_MANO=" decisiones a_mano akas_a_mano insignias_a_mano recalculados nombres_llaves formatos_llaves servidores t1_lista akas anuncio_programado llaves_copiadas "
-for f in $A_MANO; do
+A_MANO=" decisiones a_mano akas_a_mano insignias_a_mano recalculados nombres_llaves formatos_llaves servidores t1_lista akas anuncio_programado "
+# 👥 Y LO QUE ESCRIBEN `escuchar` Y `dibujar`, que pueden correr a la vez: también se une (02/01/2027, ver la misma herramienta)
+DOS_TRABAJOS=" cartas_r2 og_links alertas avisos_personales tags_ganados "
+for f in $A_MANO $DOS_TRABAJOS; do
   git show "HEAD:datos/$f.json" > "/tmp/gen/base_$f.json" 2>/dev/null || true
 done
 
@@ -259,7 +261,7 @@ sincronizar() {
     b="$(basename "$f" .json)"
     if [ "$b" = "cartas_selladas" ] || [ "$b" = "bloqueadas_selladas" ]; then
       python herramientas/unir_sellos.py "/tmp/gen/orig/$b.json" "$f" "$f" "/tmp/gen/base_$b.json"
-    elif [ -f "$f" ] && case "$A_MANO" in *" $b "*) true ;; *) false ;; esac; then
+    elif [ -f "$f" ] && case "$A_MANO$DOS_TRABAJOS" in *" $b "*) true ;; *) false ;; esac; then
       python herramientas/unir_a_mano.py "/tmp/gen/orig/$b.json" "$f" "$f" "/tmp/gen/base_$b.json" || cp "/tmp/gen/orig/$b.json" "$f"
     else
       cp "/tmp/gen/orig/$b.json" "$f"
