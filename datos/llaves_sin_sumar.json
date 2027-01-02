@@ -7549,6 +7549,112 @@
    ]
   ]
  },
+ "150073397": {
+  "dia": "2026-12-30",
+  "escala": "8-15",
+  "fecha": "30/12",
+  "links": [
+   "https://discord.com/channels/1573588234410131528/1575356781440278672/1587913219350073397"
+  ],
+  "n": 150073397,
+  "nombre": "19 CUP: CARTEL",
+  "ns": 1,
+  "participantes": 8,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Teito"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Number"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "Isac"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "AL FIN 🇲🇽",
+       "1200"
+      ],
+      "AL FIN 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "Walker"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "AL FIN 🇲🇽",
+       "Dominick"
+      ],
+      "AL FIN 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "GDF",
+  "tabla": [
+   [
+    "Dominick",
+    "Semifinal",
+    0
+   ],
+   [
+    "Walker",
+    "Semifinal",
+    0
+   ],
+   [
+    "1200",
+    "Cuartos",
+    0
+   ],
+   [
+    "Isac",
+    "Cuartos",
+    0
+   ],
+   [
+    "Number",
+    "Cuartos",
+    0
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "150218372": {
   "dia": "2026-11-07",
   "escala": "8-15",

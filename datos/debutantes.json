@@ -1384,7 +1384,7 @@
    "con": 783,
    "cumplido": "2026-12-12T02:13:16+00:00",
    "debut": "2026-12-06T02:11:39+00:00",
-   "did": "",
+   "did": "1555331135540568249",
    "evento": "(sin titulo)",
    "n": 759,
    "sv": "SGR",
@@ -2759,19 +2759,6 @@
    "sv": "ACAD",
    "vence": "2026-11-20T21:44:06+00:00",
    "vencido": true
-  },
-  "KEIDERREALIDADALTERADA": {
-   "avisado": "2026-12-31",
-   "chat": "2026-12-31",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-31T19:46:50+00:00",
-   "did": "",
-   "evento": "LA REGENERACION DE LA POBLACION DE LOS CANALLAS DEL FIN DEL",
-   "n": 870,
-   "sv": "FFA",
-   "vence": "2027-01-07T19:46:50+00:00",
-   "vencido": false
   },
   "KILLO": {
    "con": null,

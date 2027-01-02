@@ -116,15 +116,15 @@
 "por":"se anotó así 2 vez/veces + su apodo o nombre visible + la misma bandera"
 }
 },
-"ultima":"2027-01-01T17:26-05:00",
+"ultima":"2027-01-01T20:26-05:00",
 "ultimo_conteo":{
 "nada":183,
 "no":46,
 "empate":16,
 "disfraz":65,
-"probable":26,
+"probable":25,
 "seguro":3,
-"sin_id":339,
+"sin_id":338,
 "auto":1
 }
 }

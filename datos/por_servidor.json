@@ -4742,7 +4742,7 @@
     }
    }
   },
-  "Demon 🇨🇱": {
+  "Demon": {
    "SGR": {
     "duelos": "",
     "ev": 2,
@@ -9735,20 +9735,6 @@
     "racha": "0/0"
    }
   },
-  "KEIDERREALIDADALTERADA🇧🇴": {
-   "FFA": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "KELNCHOS🇪🇸": {
    "CH": {
     "duelos": "",
@@ -10035,12 +10021,12 @@
     }
    },
    "FFA": {
-    "duelos": "6/11",
-    "ev": 15,
+    "duelos": "6/12",
+    "ev": 16,
     "oro": 2,
     "ovr": 57,
     "pod": 3,
-    "pts": 87406,
+    "pts": 93406,
     "racha": "0/3",
     "tg": {
      "fin": 3

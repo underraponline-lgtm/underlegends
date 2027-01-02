@@ -452,7 +452,7 @@
     [
      "Keider",
      126,
-     17,
+     18,
      4,
      2,
      [
@@ -1295,7 +1295,7 @@
     ],
     [
      "Masino",
-     124,
+     122,
      16,
      4,
      2,
@@ -1507,7 +1507,7 @@
      2,
      [
       [
-       -18,
+       -17,
        "Masino"
       ],
       [
@@ -1945,16 +1945,16 @@
      2,
      [
       [
-       -19,
+       -18,
        "Masino"
-      ],
-      [
-       14,
-       "KEIDERREALIDADALTERADA🇧🇴"
       ],
       [
        -16,
        "EIDP"
+      ],
+      [
+       21,
+       "Deuxs"
       ]
      ]
     ],
@@ -2463,7 +2463,7 @@
      1,
      [
       [
-       -7,
+       -8,
        "Masino"
       ],
       [
@@ -4572,7 +4572,7 @@
       ],
       [
        15,
-       "Demon 🇨🇱"
+       "Demon"
       ]
      ]
     ],
@@ -4941,7 +4941,7 @@
      ]
     ],
     [
-     "Demon 🇨🇱",
+     "Demon",
      0,
      2,
      5,
@@ -6168,19 +6168,6 @@
       [
        -19,
        "Volk"
-      ]
-     ]
-    ],
-    [
-     "KEIDERREALIDADALTERADA🇧🇴",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -14,
-       "Lalox"
       ]
      ]
     ],
@@ -8149,7 +8136,7 @@
   "K-Oz": [
    853
   ],
-  "KEIDERREALIDADALTERADA🇧🇴": [
+  "Keider": [
    870
   ],
   "Konan": [
@@ -8490,7 +8477,7 @@
   "Deko": 1130,
   "Delux": 1041,
   "Deluxe": 1103,
-  "Demon 🇨🇱": 958,
+  "Demon": 958,
   "Denik": 961,
   "Desio": 981,
   "Deuxs": 985,
@@ -8673,7 +8660,6 @@
   "KASIVA🇵🇪": 998,
   "KATALIEN": 988,
   "KC 🇨🇴": 988,
-  "KEIDERREALIDADALTERADA🇧🇴": 976,
   "KELNCHOS🇪🇸": 988,
   "KILLO": 974,
   "KIPMC 🇧🇷": 988,
@@ -8690,7 +8676,7 @@
   "Karma": 972,
   "Karumailafmasha🇹🇼": 976,
   "Kastigoz": 964,
-  "Keider": 948,
+  "Keider": 938,
   "Kenny": 965,
   "Keozz": 1054,
   "Keplatoo🇪🇸": 979,
@@ -8733,7 +8719,7 @@
   "LUIS": 1007,
   "LV": 1022,
   "LVS": 1001,
-  "Lalox": 1002,
+  "Lalox": 1000,
   "Lambroggini": 1095,
   "Launok": 976,
   "Left🇺🇾": 990,
@@ -9299,7 +9285,7 @@
   "Daulinov": 0,
   "David": 0,
   "Deko": 0,
-  "Demon 🇨🇱": 0,
+  "Demon": 0,
   "Denik": 0,
   "Deuxs": 4,
   "DiegoM": 0,
@@ -9798,7 +9784,7 @@
   "Daulinov": 5,
   "David": 5,
   "Deko": 5,
-  "Demon 🇨🇱": 5,
+  "Demon": 5,
   "Denik": 5,
   "Deuxs": 4,
   "DiegoM": 5,
@@ -12076,7 +12062,7 @@
    0,
    0
   ],
-  "KEIDERREALIDADALTERADA🇧🇴": [
+  "Keider": [
    0,
    0,
    0,
@@ -12566,7 +12552,7 @@
   "Julda": 13125,
   "Jupiter": 11550,
   "K-Oz": 4500,
-  "KEIDERREALIDADALTERADA🇧🇴": 6000,
+  "Keider": 6000,
   "Konan": 20625,
   "Krish": 5300,
   "Kuni": 7875,

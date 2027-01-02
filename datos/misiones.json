@@ -22367,7 +22367,7 @@
      0,
      0
     ],
-    "Demon 🇨🇱": [
+    "Demon": [
      0,
      1,
      0,
@@ -25484,7 +25484,7 @@
      ],
      0
     ],
-    "Demon 🇨🇱": [
+    "Demon": [
      "Volk",
      "escena",
      null,
@@ -27781,7 +27781,7 @@
      0,
      0
     ],
-    "Demon 🇨🇱": [
+    "Demon": [
      0,
      0,
      0,
@@ -28822,7 +28822,7 @@
       "WOF"
      ]
     },
-    "Demon 🇨🇱": {
+    "Demon": {
      "d": [],
      "s": [
       "SGR"
@@ -29728,7 +29728,7 @@
      1
     ],
     "Comosea 🇨🇱": [
-     "Demon 🇨🇱",
+     "Demon",
      "escena",
      null,
      0
@@ -29826,7 +29826,7 @@
      null,
      0
     ],
-    "Demon 🇨🇱": [
+    "Demon": [
      "Bishop",
      "escena",
      null,
@@ -33392,7 +33392,7 @@
      ],
      0
     ],
-    "Demon 🇨🇱": [
+    "Demon": [
      "Sainos",
      "escena",
      null,
@@ -37490,7 +37490,7 @@
       "26/12",
       "cuartos"
      ],
-     0
+     1
     ],
     "Neo": [
      "Soulb",
@@ -38431,9 +38431,9 @@
      0,
      0
     ],
-    "KEIDERREALIDADALTERADA🇧🇴": [
+    "Keider": [
      0,
-     1,
+     0,
      8,
      0,
      0
@@ -38474,7 +38474,7 @@
      0
     ],
     "Lalox": [
-     0,
+     1,
      0,
      4,
      0,
@@ -38811,15 +38811,16 @@
     "Jaber": 1600,
     "Joseliyo": 900,
     "Jupiter": 300,
-    "KEIDERREALIDADALTERADA🇧🇴": 600,
     "Konan": 2900,
     "Kyron": 600,
+    "Lalox": 300,
     "Leyenda": 300,
     "MCNadie": 2900,
     "MaYeuTyK": 1300,
     "Makmah": 1300,
     "Masino": 1900,
     "Motera": 1300,
+    "NC": 600,
     "ONZASS": 600,
     "Oasis": 1600,
     "Over": 1000,
@@ -39054,7 +39055,6 @@
   "Julix🇧🇴": 1000,
   "Jult": 600,
   "Jupiter": 2500,
-  "KEIDERREALIDADALTERADA🇧🇴": 600,
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
   "KZAONE": 300,
@@ -39087,7 +39087,7 @@
   "LKS 🇨🇱": 300,
   "LRS": 5500,
   "LSO": 600,
-  "Lalox": 1200,
+  "Lalox": 1500,
   "Lambroggini": 1300,
   "Launok": 300,
   "Left🇺🇾": 300,
@@ -39154,7 +39154,7 @@
   "Mr.Kude": 1400,
   "Musicdum": 600,
   "N1k": 600,
-  "NC": 6900,
+  "NC": 7500,
   "NUMBER TDH 🇻🇪": 300,
   "NXUZ": 6200,
   "NYCO": 300,

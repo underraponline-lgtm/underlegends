@@ -4026,5 +4026,32 @@
   "sv": "URBF",
   "t_pregunta": "2026-12-30T00:10:06+00:00"
  },
+ "1588686598856249506": {
+  "autor": "1223701976655859805",
+  "canal": "1511963625793912892",
+  "canal_pregunta": "1511963625793912892",
+  "cuando": "2027-01-01T22:33:21.537000+00:00",
+  "donde": "llave",
+  "evento": "200 SEGUIDORES EN INSTAGRAM",
+  "fecha": "01/01",
+  "llave": "1588686598856249506",
+  "pregunta": "1588729843435053180",
+  "preguntada": "2027-01-01 8:25 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "faso 🇦🇷",
+     "Catarsis 🇦🇷",
+     "AGUSTIN🇨🇱"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "URBF",
+  "t_pregunta": "2027-01-02T01:25:12+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
