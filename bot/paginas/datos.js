@@ -390,9 +390,28 @@ function kAvs(n) {
 function quienVivo(sv) {
   var vivo = (VIVO && VIVO.quien && VIVO.quien[sv]) || {};
   return function (n) {
-    var k = kDe(n) || vivo[normVivo(n)] || '';
+    // 🪪 primero quien se sabe que es EN ESA LLAVE («AGUSTIN🇺🇾» es EIDP; por AKAs sería Agus): ver `fuertesDe()` de bot/avisos.js
+    var k = vivo[claveFuerte(n)] || kDe(n) || vivo[normVivo(n)] || '';
     return k ? [k] : [];
   };
+}
+/* el nombre con su bandera, como lo guarda el vigía: «agustin|🇺🇾» (`claveFuerte()` de bot/avisos.js) */
+function claveFuerte(n) { return normVivo(n) + '|' + ((String(n || '').match(/[\u{1F1E6}-\u{1F1FF}]{2}/u) || [])[0] || ''); }
+/* 🪪 LA LLAVE EN VIVO CON SU GENTE POR SU NOMBRE DE LA LIGA, donde la llave usó el nombre de otro (02/01/2027, Dlx: «hay muchos
+   agus»): «AGUSTIN🇺🇾» pasa a «EIDP🇺🇾» (`VIVO.oficial`), y así la cara, el perfil y el camino son los suyos. Sólo esos: lo demás
+   queda como lo escribió el organizador. Al final de todo, porque los veredictos se buscan con los nombres de la llave. */
+function conOficiales(L) {
+  var of = (VIVO && VIVO.oficial && VIVO.oficial[L.sv]) || null;
+  if (!of) return L;
+  var uno = function (p) {
+    var n = of[claveFuerte(p)], b = String(p).match(/[\u{1F1E6}-\u{1F1FF}]{2}/u), r = /\(\s*r\s*\)/i.test(p);
+    return n ? n + (b ? b[0] : '') + (r ? ' (R)' : '') : p;
+  };
+  var lado = function (x) { return String(x || '').split(/\s*,\s*/).map(uno).join(', '); };
+  (L.rondas || []).forEach(function (R) {
+    R.b.forEach(function (b) { b[0] = (b[0] || []).map(lado); if (b[1]) b[1] = lado(b[1]); });
+  });
+  return L;
 }
 /* el nombre como lo guarda el vigía (`normPagina()` de bot/avisos.js): sin la historia `(…)` del final */
 function normVivo(n) { return normNombre(String(n || '').replace(/\s*[(（][^()（）]*[)）]?\s*$/u, '')); }

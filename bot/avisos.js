@@ -1243,7 +1243,7 @@ export function favoritosDe(L, tabla, buscar) {
         for (const q of String(lado || '').split(/\s*[,+&]\s*/)) {
           // 🪪 por quién es —la tabla, los alias y lo que reconoció el vigía: `buscar`, el mismo de `genteChat()`— y con
           // su nombre de la Liga (17/11/2026: «velatzzzz» es Velatz). Sin saberlo, como antes: el nombre exacto
-          const kq = buscar ? buscar(q.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim()) || '' : '';
+          const kq = buscar ? buscar(q.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim(), (q.match(BANDERAS_RE) || [])[0]) || '' : '';
           const fq = kq ? porK.get(kq) : null;
           if (fq && fq.ovr) {
             // por su clave: así dos que se llaman igual (el caso de `dobles`) no se mezclan, porque `buscar` ya los separó
@@ -7990,6 +7990,59 @@ export function quienesDe(nombres, idx) {
     const k = normPagina(n);
     const s = [...(idx.get(k) || [])].filter((id) => !(fl.size && chocaBandera(n, fl.get(k + '|' + id))));
     if (k.length >= 3 && s.length === 1) out[k] = s[0];
+  }
+  return out;
+}
+
+// ── 🪪 EL MISMO NOMBRE, OTRA PERSONA: MANDA LA CUENTA QUE SE ANOTÓ (02/01/2027, Dlx: «hay muchos agus… lo que importa es el
+// ID de Discord») ──
+// «AGUSTIN🇺🇾», en Urban, salía en vivo como Agus 🇦🇷 (un AKA de toda la Liga), y era EIDP, que esa noche se anotó como
+// «Agustín la reliquia 🇺🇾»; y «AGUSTIN🇨🇱», en la misma llave, es AGUSTÍN51K, el de Urban. Es la regla del ciclo
+// (`llaves_a_entrada.de_la_cuenta()`) con lo que el vigía tiene a mano, y SÓLO para lo que no deja dudas:
+//   1. la única cuenta anotada en ese servidor, con esa bandera, cuyo nombre empieza así (4 letras o más), si la Liga ya conoce
+//      a esa cuenta por ese nombre: quien anota a otro no dice quién es. No vale si alguien se anotó con el nombre exacto y esa
+//      bandera, si el de siempre es de ese país (`p` del índice), ni si en la llave hay otro nombre que se le parece más;
+//   2. si no, cómo se llama en ESE servidor (`r` del índice: en Urban «Agustin» es AGUSTÍN51K), si la bandera no dice otro país.
+// La clave es el nombre y su bandera («agustin|🇺🇾»; sin bandera, «agustin|»). Lo que no está acá se resuelve como siempre.
+export const FUERTE_LETRAS = 4;
+const banderasN = (s) => String(s || '').match(BANDERAS_RE) || [];
+/** La clave de un nombre de la llave en `quien` cuando es de otra persona: «agustin|🇺🇾». ⚠️ La misma que `claveFuerte()` de datos.js. */
+export const claveFuerte = (n, fl) => normPagina(n) + '|' + (fl || banderasN(n)[0] || '');
+
+/** `{claveFuerte: cuenta}` de los nombres que en ese servidor son de otra persona que la que dice el índice. Ver arriba. */
+export function fuertesDe(nombres, insc, indice, sv) {
+  const I = indice || {}, idx = I.n || {}, reglas = (I.r || {})[sv] || {}, pais = I.p || {};
+  const anot = [];
+  for (const x of insc || []) {
+    const id = String((x && x.autor_id) || ''), ns = nombresInscripcion(x && x.texto), bs = banderasN(x && x.texto);
+    if (!/^\d+$/.test(id) || ns.length !== 1 || !bs.length) continue;
+    const suya = String(idx[ns[0]] || '') === id || String((reglas[ns[0]] || [])[0] || '') === id;
+    anot.push({ k: ns[0], bs, id: suya ? id : '' });
+  }
+  const todos = [...(nombres || [])], ks = [...new Set(todos.map(normPagina))];
+  const out = {};
+  for (const n of todos) {
+    const k = normPagina(n), bs = banderasN(n), cl = claveFuerte(n);
+    if (k.length < 3 || out[cl]) continue;
+    let id = '';
+    if (bs.length === 1 && k.length >= FUERTE_LETRAS && (!idx[k] || (pais[k] && pais[k] !== bs[0]))) {
+      const esos = anot.filter((a) => a.bs.includes(bs[0]));
+      if (!esos.some((a) => a.k === k)) {
+        const s = new Set(esos.filter((a) => a.k.startsWith(k)
+          && !ks.some((o) => o.length > k.length && o.startsWith(k) && a.k.startsWith(o))).map((a) => a.id));
+        if (s.size === 1) id = [...s][0];
+      }
+    }
+    const r = reglas[k];
+    if (!id && r && (!bs.length || !r[1] || bs.includes(r[1]))) id = String(r[0] || '');
+    if (id && String(idx[k] || '') !== id) out[cl] = id;
+  }
+  // sin bandera («AGUSTIN» en semifinales): si en la llave ese nombre también sale con la suya, es el mismo; con dos, no se sabe
+  for (const k of ks) {
+    if (!todos.some((n) => claveFuerte(n) === k + '|')) continue;
+    const con = [...new Set(todos.filter((n) => normPagina(n) === k && banderasN(n).length).map((n) => out[claveFuerte(n)] || ''))];
+    if (!con.length) continue;
+    if (con.length === 1 && con[0]) out[k + '|'] = con[0]; else delete out[k + '|'];
   }
   return out;
 }
@@ -14790,16 +14843,12 @@ export class Avisos {
       // «el bot debería saber quiénes son esas personas… en el canal de inscripciones está todo»; Frifaier era Cronox,
       // que se anotó así). `quien` es la inscripción de cada cuenta, la llamada y las menciones de ese servidor, cada
       // minuto (`quienes()`); si no lo sabe, la tabla y los alias, como antes
-      const qsv = ((this.leer('quien') || {}).svs || {})[L.sv || b.sv] || {};
-      const buscar = (n) => {
-        const q = qsv[normPagina(n)];
-        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(n);
-      };
+      const buscar = this.buscarEn(L.sv || b.sv, dc);
       // 🙈 quién está en el servidor de ESTE chat, para mencionarlo (ver `genteChat()` y `estaEn()`)
       const svChat = b.sv || L.sv || '';
       const enSv = (k, id) => this.estaEn(k, id, svChat);
       const opc = { buscar, tabla: dc.tabla, perf: dc.perf, perfT: dc.perfT, cartaDe: dc.cartaDe, sv: svChat,
-        ids: await this.indiceNombres(ahora), enSv };
+        ids: this.idxEn(L.sv || b.sv, await this.indiceNombres(ahora)), enSv };
       let ms = momentosChat(L, nombre, [], nivel, opc);
       // los favoritos sólo si «Arrancó» sale ahora: el lobby pesa, no se lee cada minuto
       if (!hechos.llave && ms.length && (porBatalla(nivel) || ms[ms.length - 1].m === 'llave') && fresca
@@ -15421,18 +15470,13 @@ export class Avisos {
     const LV = globalThis.LlaveVivo;
     if (!LV) return { llaves: [] };
     const dc = await this.datosCruce(ahora);
-    const ids = await this.indiceNombres(ahora);
-    const quien = (this.leer('quien') || {}).svs || {};
+    const ids0 = await this.indiceNombres(ahora);
     const out = [];
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
       try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L) continue;
-      const qsv = quien[L.sv || b.sv] || {};
-      const buscar = (n) => {
-        const q = qsv[normPagina(n)];
-        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(n);
-      };
+      const buscar = this.buscarEn(L.sv || b.sv, dc), ids = this.idxEn(L.sv || b.sv, ids0);
       // ⚓ LAS ANCLAS (25/11/2026, Dlx: «puedes ver el canal de veredictos o resultados, llaves, etc.»): cuándo el bot en vivo
       // publicó el cruce de cada batalla (`v:<ronda>:<n>`, ≈ arranca) y quién pasó (`b:<ronda>:<n>:…`, después de que
       // terminó). El grabador busca cada batalla sólo en esa ventana (grabador/batallas.js `ventanaAncla()`). ⚠️ `<n>` es
@@ -15494,28 +15538,23 @@ export class Avisos {
     const LV = globalThis.LlaveVivo;
     if (!LV) return vacio;
     const dc = await this.datosCruce(ahora);
-    const ids = await this.indiceNombres(ahora);
-    const quien = (this.leer('quien') || {}).svs || {};
+    const ids0 = await this.indiceNombres(ahora);
     const llaves = [], porL = new Map();
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
       try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L || !L.id) continue;
       const sv = String(L.sv || b.sv || '');
-      const qsv = quien[sv] || {};
-      const buscar = (n) => {
-        const q = qsv[normPagina(n)];
-        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(n);
-      };
+      const buscar = this.buscarEn(sv, dc);
       const mic = micDeLados(this.sql.exec('SELECT lado, did FROM mic_pista WHERE sv = ? AND llave = ?', sv, String(L.id)).toArray());
-      porL.set(L, { buscar, mic });
+      porL.set(L, { buscar, mic, ids: this.idxEn(sv, ids0) });
       llaves.push({ L, autor: String(b.autor || ''), ed: Number(b.ed) || 0 });
     }
     llaves.sort((x, y) => y.ed - x.ed);
     const gente = (L, l) => {
       const c = porL.get(L);
       if (!c) return [];
-      const gs = genteChat(equiposConGuion(l), c.buscar, dc.tabla, ids);
+      const gs = genteChat(equiposConGuion(l), c.buscar, dc.tabla, c.ids);
       const did = c.mic[String(l).slice(0, 80)];
       if (did && gs.length === 1 && !gs[0].id) return [Object.assign({}, gs[0], { id: did })];
       return gs;
@@ -15571,8 +15610,7 @@ export class Avisos {
     const LV = globalThis.LlaveVivo;
     if (!LV) return 0;
     const dc = await this.datosCruce(ahora);
-    const ids = await this.indiceNombres(ahora);
-    const quien = (this.leer('quien') || {}).svs || {};
+    const ids0 = await this.indiceNombres(ahora);
     let n = 0;
     for (const g of gs) {
       const bs = LV.unirPartidas(filas.filter((f) => String(f.g) === g));
@@ -15581,11 +15619,7 @@ export class Avisos {
       try { L = b ? LV.sinHuecos(LV.aLlave(b)) : null; } catch (e) { L = null; }
       if (!L || !L.id) continue;
       const sv = String(L.sv || b.sv || '');
-      const qsv = quien[sv] || {};
-      const buscar = (nm) => {
-        const q = qsv[normPagina(nm)];
-        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(nm);
-      };
+      const buscar = this.buscarEn(sv, dc), ids = this.idxEn(sv, ids0);
       const gente = (l) => genteChat(l, buscar, dc.tabla, ids);
       const voz = this.vozDe(g, ahora);
       if (!voz) continue;
@@ -16455,6 +16489,8 @@ export class Avisos {
     veredictos: anon(this.veredictosUltimos(ahora)),
     // 🕵️ y quién es cada nombre de esas llaves, por la inscripción, la llamada o la mención: ver `quienes()`
     quien: (this.leer('quien') || {}).svs || {},
+    // 🪪 y cómo se llama en la Liga quien en ESA llave salió con el nombre de otro («agustin|🇺🇾» → EIDP): ver `fuertesDe()`
+    oficial: (this.leer('quien') || {}).ofi || {},
     // 🔑 y lo que se canceló en el último día, para que la página lo diga (ver `cancelaciones()`)
     cancelados: this.sql.exec('SELECT id, sv, cuerpo, t, por FROM cancelados WHERE t > ? ORDER BY t DESC LIMIT 20',
       ahora - 24 * HORA).toArray().map((r) => {
@@ -16608,7 +16644,7 @@ export class Avisos {
       // 🎙️ con los micrófonos de la llamada, si están al día (`turnosVivo()`, `vozVivo()`)
       const voz = this.vozDe(b.g, ahora);
       // 🔔 y quien pidió el aviso de este evento con el botón y todavía no está en la Lista (bot/turno_boton.js)
-      const ev = TB.evDeLlave(this, L.id), idxL = TB.conPedidos(this, idx, ev, claveTurno);
+      const ev = TB.evDeLlave(this, L.id), idxL = TB.conPedidos(this, this.idxEn(b.sv, idx), ev, claveTurno);
       const idsDe = (l) => String(l).split(/\s*[,+&]\s*/).map((m) => idxL[claveTurno(m)]).filter(Boolean);
       for (const c of aLlamar(L, turnosVivo(L, voz, idsDe), idxL, hecho, ahora)) cands.push({ ...c, L, g: b.g, sv: b.sv, voz, ev, idx: idxL });
     }
@@ -16673,6 +16709,25 @@ export class Avisos {
     return enviados;
   }
 
+  /** 🪪 `buscar(nombre, bandera)` de las llaves en vivo de un servidor: quien se sabe que es ahí (`fuertesDe()`), lo que el vigía
+   *  reconoció (`quienesDe()`), y si no, la tabla y los alias. Un solo lugar: antes cada uno tenía su copia, sin la bandera. */
+  buscarEn(sv, dc) {
+    const q = ((this.leer('quien') || {}).svs || {})[sv] || {};
+    const esta = (k) => (k && (dc.tabla[k] || dc.perf[k]) ? k : '');
+    return (n, fl) => esta(q[claveFuerte(n, fl)]) || esta(q[normPagina(n)]) || dc.buscar(n, fl);
+  }
+
+  /** 🪪 El índice `nombre → cuenta` para las llaves en vivo de un servidor: un nombre que ahí es de otra persona (`fuertesDe()`)
+   *  lleva a su cuenta, y uno que es de dos no lleva a ninguna (no se avisa ni se menciona a quien no es). */
+  idxEn(sv, idx) {
+    const c = ((this.leer('quien') || {}).ctas || {})[sv];
+    if (!c) return idx;
+    const de = {}, out = Object.assign({}, idx);
+    for (const [k, id] of Object.entries(c)) { const n = k.slice(0, k.indexOf('|')); (de[n] = de[n] || new Set()).add(String(id)); }
+    for (const [n, s] of Object.entries(de)) { if (s.size === 1) out[n] = [...s][0]; else delete out[n]; }
+    return out;
+  }
+
   /**
    * 🕵️ QUIÉN ES CADA NOMBRE DE LAS LLAVES EN VIVO, cada minuto (02/10/2026): ver `indiceVivo()`. Lo lee la página en
    * `/avisos/vivo` (`quien`, `{SV: {nombre normalizado: perfil}}`) para la cara, el perfil y para unir las rondas de
@@ -16705,7 +16760,9 @@ export class Avisos {
       try { Object.assign(porSv[f.sv].men, JSON.parse(f.men) || {}); } catch (e) { /* una fila rara no frena */ }
     }
     this.vozCache = this.vozCache || {};
-    const out = {};
+    await this.indiceNombres(ahora);
+    const I = this.indiceTurnos || {};
+    const out = {}, ctas = {}, ofi = {};
     let pedidos = 0, cuentas = 0;
     for (const [sv, s] of Object.entries(porSv)) {
       const insc = this.inscDe(sv, ahora - 36 * HORA, ahora);
@@ -16721,8 +16778,14 @@ export class Avisos {
         if (((e && e.t) || []).some((t) => ahora - t < 6 * HORA)) voz[id] = e;
       }
       const ids = quienesDe([...s.nombres], indiceVivo(insc, voz, s.men));
+      // 🪪 y los que ahí son de otra persona que la que dice el índice. ⚠️ Las cuentas quedan acá: a la página va el perfil
+      const fu = fuertesDe(s.nombres, insc, I, sv);
+      if (Object.keys(fu).length) {
+        ctas[sv] = fu;
+        for (const [n, id] of Object.entries(fu)) if ((I.o || {})[id]) (ofi[sv] = ofi[sv] || {})[n] = I.o[id];
+      }
       const m = {};
-      for (const [n, id] of Object.entries(ids)) {
+      for (const [n, id] of [...Object.entries(fu), ...Object.entries(ids)]) {
         cuentas++;
         const fila = this.sql.exec('SELECT k, t FROM idk WHERE id = ?', id).toArray()[0];
         let k = fila && ahora - fila.t < 6 * HORA ? fila.k : null;
@@ -16741,7 +16804,7 @@ export class Avisos {
     // dejaba sin perfil a quien todavía no jugó un evento de la temporada (no está en `jugo_temp`): el ganador del sorteo
     // del premium salía «(sin perfil)» al día siguiente. Lo que tiene perfil se queda 180 días (`perfilDe()` lo renueva)
     this.sql.exec("DELETE FROM idk WHERE (k = '' AND t < ?) OR t < ?", ahora - 24 * HORA, ahora - 180 * 24 * HORA);
-    this.guardar('quien', { t: ahora, svs: out, cuentas, pedidos });
+    this.guardar('quien', { t: ahora, svs: out, ctas, ofi, cuentas, pedidos });
   }
 
   /** Los eventos que están tomando inscripciones: `[{id, ids, sv, ini, pub, n, url, cup}]`. `lejos`: también los de dentro de más de 12 horas. */
@@ -18004,12 +18067,8 @@ export class Avisos {
   /** Quién es cada uno de la batalla: su nombre de la Liga, su bandera, su clave y su cuenta. Sólo al aparecer. */
   async ligaGente(b, sv, ahora) {
     const dc = await this.datosCruce(ahora);
-    const ids = await this.indiceNombres(ahora);
-    const qsv = ((this.leer('quien') || {}).svs || {})[sv] || {};
-    const buscar = (n, fl) => {
-      const q = qsv[normPagina(n)];
-      return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(n, fl);
-    };
+    const ids = this.idxEn(sv, await this.indiceNombres(ahora));
+    const buscar = this.buscarEn(sv, dc);
     const ga = genteChat(b.ra || b.a, buscar, dc.tabla, ids);
     const gb = genteChat(b.rb || b.b, buscar, dc.tabla, ids);
     const y = (g) => (g && g.length === 1 ? g[0] : null);

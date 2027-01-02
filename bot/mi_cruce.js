@@ -55,12 +55,14 @@ export async function todos(o, H, ahora = Date.now()) {
   const filas = o.sql.exec('SELECT id, canal, sv, g, autor, pub, ed, texto FROM vivo WHERE ed > ?', ahora - 3 * HORA).toArray();
   if (filas.length) {
     if (!globalThis.LlaveVivo) await import('./llave_vivo.js');
-    const LV = globalThis.LlaveVivo, idx = await o.indiceNombres(ahora), nombres = o.leer('nombres_vivo') || {};
+    const LV = globalThis.LlaveVivo, idx0 = await o.indiceNombres(ahora), nombres = o.leer('nombres_vivo') || {};
     const orden = { te_toca: 0, sigues: 1, esperas: 2, pasaste: 3 };
     for (const b of LV ? LV.unirPartidas(filas) : []) {
       let L = null;
       try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L || H.termino(L) || ahora - (L.ed || 0) > H.quieta) continue;
+      // 🪪 con quien es cada uno en ESE servidor (`idxEn()` de avisos.js)
+      const idx = o.idxEn ? o.idxEn(b.sv, idx0) : idx0;
       const did = (n) => idx[H.claveTurno(n)] || '';
       const t = H.turnosVivo(L, o.vozDe(b.g, ahora), (l) => partes(l).map(did).filter(Boolean));
       const ev = (nombres[L.id] || {}).n || L.nombre || '';

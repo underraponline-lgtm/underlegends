@@ -2605,6 +2605,78 @@ const ok = (cond, que, det) => {
   }
 }
 
+// 🪪 EL MISMO NOMBRE, OTRA PERSONA (02/01/2027, Dlx: «hay muchos agus… lo que importa es el ID de Discord»): la #872 de
+// Urban, con dos Agustín en la misma llave. Cada uno, por su bandera y por la cuenta que se anotó; nunca el Agus de siempre
+{
+  console.log('\n🪪 el mismo nombre, otra persona: manda la cuenta que se anotó\n');
+  const AG = '400000000000000101', A51 = '400000000000000102', EI = '400000000000000103', DX = '400000000000000104';
+  const I = { v: 1, n: { agus: AG, agustin: AG, agustin51k: A51, eidp: EI, agustinlareliquia: EI, dxg: DX },
+    o: { [AG]: 'Agus', [A51]: 'AGUSTÍN51K', [EI]: 'EIDP' }, r: { URBF: { agustin: [A51, '🇨🇱'] } }, p: { agus: '🇦🇷', agustin: '🇦🇷' } };
+  const de = (xs) => xs.map(([autor_id, texto]) => ({ autor_id, texto }));
+  const ins = de([[A51, 'agustin51k🇨🇱'], [EI, 'Agustín la reliquia 🇺🇾'], [DX, 'agustin 🇨🇱'], [DX, 'forza 🇻🇪']]);
+  const f = (ns, xs, sv = 'URBF') => JSON.stringify(A.fuertesDe(ns, xs, I, sv));
+  const q = f(['AGUSTIN🇨🇱', 'AGUSTIN🇺🇾', 'PANCHOK🇨🇱', 'AGUSTIN'], ins);
+  ok(q === JSON.stringify({ 'agustin|🇨🇱': A51, 'agustin|🇺🇾': EI }),
+    'los dos en la misma llave: el chileno por la regla de Urban, el uruguayo por su cuenta; sin bandera no se sabe cuál', q);
+  const q2 = f(['Agustin🇺🇾', 'AGUSTIN'], ins);
+  ok(q2 === JSON.stringify({ 'agustin|🇺🇾': EI, 'agustin|': EI }), 'y si sólo está el uruguayo, «AGUSTIN» en semifinales es el mismo', q2);
+  ok(f(['AGUSTIN🇺🇾'], de([[DX, 'agustin la reliquia 🇺🇾']])) === '{}' && f(['AGUSTIN🇺🇾'], []) === '{}',
+    'quien anota a otro no dice quién es, y sin nadie anotado la regla de Urban no le da un uruguayo al chileno');
+  ok(f(['AGUS🇺🇾', 'AGUSTIN🇺🇾'], ins, 'DDF') === JSON.stringify({ 'agustin|🇺🇾': EI }), '«AGUS» no es «Agustín la reliquia» si también está «AGUSTIN»');
+  ok(f(['AGUSTIN🇺🇾'], [...ins, ...de([['999', 'Agustin 🇺🇾']])], 'FFA') === '{}', 'si alguien se anotó con el nombre exacto y esa bandera, el que sólo empieza igual no cuenta');
+  ok(f(['AGUSTIN🇦🇷', 'AGUSTIN'], de([[EI, 'Agustín la reliquia 🇦🇷']]), 'FFA') === '{}' && f(['AGUSTIN'], [], 'URBF') === JSON.stringify({ 'agustin|': A51 }),
+    'al de siempre no se le quita por uno de su mismo país; y en Urban, sin bandera, es el de Urban');
+
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (DatabaseSync) {
+    const db = new DatabaseSync(':memory:');
+    const sql = {
+      exec(x, ...ps) {
+        const t = String(x).trim();
+        if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [] }; }
+        const st = db.prepare(t);
+        if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows }; }
+        st.run(...ps);
+        return { toArray: () => [] };
+      },
+    };
+    const fila = (n, k, cc) => ({ n, k, cc, ovr: 60 });
+    const kv = new Map([['turnos:nombres', JSON.stringify(I)], ['d:' + AG, 'agus'], ['d:' + A51, 'agustin51k'], ['dn:' + EI, 'eidp'],
+      ['web:lobby', JSON.stringify({ tabla: [fila('Agus', 'agus', 'ar'), fila('AGUSTÍN51K', 'agustin51k', 'cl'), fila('EIDP', 'eidp', 'uy')], alias: { agustin: 'agus' } })]]);
+    const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; }, transactionSync: (g) => g() },
+      blockConcurrencyWhile: async (g) => g() }, { DISCORD_TOKEN: 'x', KV: { get: async (k) => kv.get(k) ?? null } });
+    await new Promise((r) => setTimeout(r, 5));
+    const T = Date.parse('2027-01-01T19:30:00Z');
+    sql.exec("INSERT INTO vivo (id, canal, sv, g, autor, pub, ed, texto, visto, men) VALUES ('72', '2', 'URBF', '777', 'x', ?, ?, ?, ?, '[]')", T - 60000, T,
+      '# 100 SEGUIDORES\n`[ OCTAVOS ]`\n⌞AGUSTIN🇨🇱 ⌝   vs.  ⌞FORZA🇻🇪 ⌝\n⌞PANCHOK🇨🇱 ⌝   vs.  ⌞AGUSTIN🇺🇾 ⌝\n`[ CUARTOS ]`\n⌞FORZA🇻🇪 ⌝   vs.  ⌞PANCHOK🇨🇱 ⌝\n', T);
+    ins.forEach((x, i) => sql.exec("INSERT INTO inscritos (id, canal, sv, autor, autor_id, pub, ed, texto) VALUES (?, '3', 'URBF', 'x', ?, ?, ?, ?)",
+      'i' + i, x.autor_id, T - 30 * 60000, T - 30 * 60000, x.texto));
+    await o.quienes(T);
+    const g = o.leer('quien') || {}, u = (g.svs || {}).URBF || {};
+    ok(u['agustin|🇨🇱'] === 'agustin51k' && u['agustin|🇺🇾'] === 'eidp' && g.ctas.URBF['agustin|🇺🇾'] === EI, 'el vigía lo sabe solo, con su perfil', JSON.stringify(g));
+    const pub = JSON.stringify(o.vivo());
+    ok(o.vivo().oficial.URBF['agustin|🇺🇾'] === 'EIDP' && ![AG, A51, EI, DX].some((x) => pub.includes(x)),
+      'a la página va el nombre de la Liga y el perfil, nunca la cuenta');
+    const dc = await o.datosCruce(T), buscar = o.buscarEn('URBF', dc), ids = o.idxEn('URBF', I.n);
+    const g1 = A.genteChat('AGUSTIN🇺🇾', buscar, dc.tabla, ids)[0], g2 = A.genteChat('AGUSTIN🇨🇱', buscar, dc.tabla, ids)[0];
+    ok(g1.n === 'EIDP' && g1.id === EI && g2.n === 'AGUSTÍN51K' && g2.id === A51, 'el bot en vivo nombra y menciona a cada uno', JSON.stringify([g1, g2]));
+    ok(!ids.agustin && ids.eidp === EI && o.idxEn('FFA', I.n).agustin === AG && o.buscarEn('FFA', dc)('AGUSTIN') === 'agus',
+      '«te toca» no llama al Agus que no está; en otro servidor, todo como siempre');
+    // la página: la llave en vivo con su gente (`conOficiales()` y `quienVivo()` de bot/paginas/datos.js)
+    const vm = await import('node:vm'), fs = await import('node:fs');
+    const src = fs.readFileSync(new URL('./paginas/datos.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+    const trozo = (a) => { const i = src.indexOf('\nfunction ' + a + '('); return i < 0 ? '' : src.slice(i, src.indexOf('\n}\n', i) + 3).replace(/^(\nfunction \w+\([^\n]*\}\n)[\s\S]*$/, '$1'); };
+    const c = { VIVO: JSON.parse(pub), kDe: (n) => (/agustin/i.test(n) ? 'agus' : '') };
+    vm.createContext(c);
+    vm.runInContext(['normNombre', 'normVivo', 'claveFuerte', 'quienVivo', 'conOficiales'].map(trozo).join('\n'), c);
+    const L = vm.runInContext("conOficiales({ sv: 'URBF', rondas: [{ r: 'Octavos', b: [[['AGUSTIN🇨🇱', 'FORZA🇻🇪'], 'FORZA🇻🇪'], [['PANCHOK🇨🇱, AGUSTIN🇺🇾 (R)', 'FIN'], 'FIN']] }] })", c);
+    ok(JSON.stringify(L.rondas[0].b) === JSON.stringify([[['AGUSTÍN51K🇨🇱', 'FORZA🇻🇪'], 'FORZA🇻🇪'], [['PANCHOK🇨🇱, EIDP🇺🇾 (R)', 'FIN'], 'FIN']])
+      && vm.runInContext("quienVivo('URBF')('AGUSTIN🇺🇾')[0]", c) === 'eidp' && vm.runInContext("quienVivo('FFA')('AGUSTIN')[0]", c) === 'agus',
+    'y la página dibuja a cada uno con su nombre de la Liga', JSON.stringify(L.rondas[0].b));
+  }
+}
+
 // 🧹 «CON DATOS», MENOS DE GOLPE (Dlx, 12/10/2026, el General de Urban: «mucho spam… todo de golpe… no menciona a la
 // gente»): el cruce menciona sin que suene, el resultado se le agrega a ESE mensaje y la final sale una sola vez
 {

@@ -165,7 +165,7 @@ function pintaVivo() {
     visto[k] = 1;
     return true;
   }).sort(function (a, b) { return ls.indexOf(a) - ls.indexOf(b); });
-  ls.forEach(function (L) { VIVO_L[L.id] = L; });
+  ls.forEach(function (L) { VIVO_L[L.id] = conOficiales(L); });
 }
 /* el changelog: abrirlo lo da por visto (App.jsx toma la versión de antes, envolviendo esto) */
 function pintaCambios() {

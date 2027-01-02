@@ -718,6 +718,57 @@ def oficiales(padron, idx):
     return out
 
 
+def _bandera(r):
+    """La bandera de una fila de la Lista: la de su nombre completo."""
+    import re
+    m = re.findall('[\U0001F1E6-\U0001F1FF]{2}', str(r.get('full') or ''))
+    return m[0] if m else ''
+
+
+def por_servidor_turnos(padron, idx, reglas):
+    """`{SV: {clave: [discord_id, bandera]}}`: cómo se llama alguien en UN servidor, para las llaves en vivo.
+
+    🪪 (02/01/2027) En Urban «Agustin» es AGUSTÍN51K (`por_servidor` de `datos/akas_a_mano.json`), y en toda la Liga, Agus. El
+    ciclo ya lo sabía al cargar el evento; el bot en vivo y la página, no: decían Agus toda la noche. Sólo lo que cambia algo:
+    lo que el índice ya contesta igual no viaja. Con la bandera, para no dárselo a un «Agustin» de otro país."""
+    de, fl = {}, {}
+    for r in padron or ():
+        did = str(r.get('discord_id') or '').strip()
+        if did.isdigit():
+            fl.setdefault(did, _bandera(r))
+            for n in (r.get('raw'), r.get('full')):
+                if n:
+                    de.setdefault(clave_turno(n), set()).add(did)
+    out = {}
+    for sv, m in (reglas or {}).items():
+        for n, canon in (m or {}).items():
+            dids, k = de.get(clave_turno(canon)) or set(), clave_turno(n)
+            if len(dids) == 1 and k and idx.get(k) != next(iter(dids)):
+                did = next(iter(dids))
+                out.setdefault(str(sv), {})[k] = [did, fl.get(did, '')]
+    return out
+
+
+def comienzos(padron, idx):
+    """`{clave: bandera}` de los nombres que también son el comienzo del de otra cuenta («agus», «agustin»…): de qué país es el
+    de siempre, para que el vigía no se lo quite por otro de su mismo país (`fuertesDe()` de bot/avisos.js)."""
+    fl = {}
+    for r in padron or ():
+        did = str(r.get('discord_id') or '').strip()
+        if did.isdigit():
+            fl.setdefault(did, _bandera(r))
+    ks, out = sorted(idx), {}
+    for i, k in enumerate(ks):
+        j = i + 1
+        while len(k) >= 4 and j < len(ks) and ks[j].startswith(k):
+            if idx[ks[j]] != idx[k]:
+                if fl.get(idx[k]):
+                    out[k] = fl[idx[k]]
+                break
+            j += 1
+    return out
+
+
 def donde_estan(idx, servidores_de):
     """`{discord_id: [servidores]}` de las cuentas del índice, de `datos/servidores_de.json` (lo mide Discord).
 
@@ -751,8 +802,14 @@ def subir_turnos(aplicar):
         donde = {}
     # 🪪 y el nombre de la Liga de cada cuenta (17/11/2026, Dlx: «si alguien escribe velatzzzz, debería mostrarse con su
     # aka oficial, Velatz»): el aviso de «te toca» escribe a la gente como la conoce la Liga, no como la escribió la llave
-    nuevo = json.dumps({'v': 1, 'n': idx, 'o': oficiales(padron, idx), 's': donde}, ensure_ascii=False, sort_keys=True,
-                       separators=(',', ':'))
+    # 🪪 y quién es un nombre en UN servidor, para las llaves en vivo (`fuertesDe()` de bot/avisos.js)
+    try:
+        with io.open(os.path.join(BASE, 'datos', 'akas_a_mano.json'), encoding='utf-8') as f:
+            reglas = (json.load(f) or {}).get('por_servidor') or {}
+    except (OSError, ValueError):
+        reglas = {}
+    nuevo = json.dumps({'v': 1, 'n': idx, 'o': oficiales(padron, idx), 's': donde, 'r': por_servidor_turnos(padron, idx, reglas),
+                        'p': comienzos(padron, idx)}, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     print('   🎤 te toca: %d nombre(s) con su Discord ID' % len(idx))
     if not aplicar:
         return
@@ -941,6 +998,15 @@ def _self_check():
                          {'raw': 'Cami', 'full': 'Cami', 'discord_id': ''}], {'cf': 'Bea'})
     ok(idx == {'bea': '2', 'cf': '2'},
        'el índice: la Lista y los alias; sin Discord ID no entra, y un nombre de dos personas tampoco  %s' % idx)
+    # 🪪 las llaves en vivo: «Agustin» en Urban, y de qué país es el Agustin de siempre
+    L3 = [{'raw': 'Agus', 'full': 'Agus 🇦🇷', 'discord_id': '1'}, {'raw': 'AGUSTÍN51K', 'full': 'AGUSTÍN51K 🇨🇱', 'discord_id': '2'},
+          {'raw': 'EIDP', 'full': 'EIDP 🇺🇾', 'discord_id': '3'}, {'raw': 'Zoe', 'full': 'Zoe', 'discord_id': '4'}]
+    i3 = indice_turnos(L3, {'Agustin': 'Agus', 'Agustín la reliquia': 'EIDP'})
+    r3 = por_servidor_turnos(L3, i3, {'URBF': {'Agustin': 'AGUSTÍN51K', 'AGUSTIN51K': 'AGUSTÍN51K', 'Nadie': 'No Está'}, 'DDF': {'AGUSTIN': 'EIDP'}})
+    ok(r3 == {'URBF': {'agustin': ['2', '🇨🇱']}, 'DDF': {'agustin': ['3', '🇺🇾']}},
+       'por servidor: en Urban «Agustin» es AGUSTÍN51K y en DDF, EIDP, con su bandera; lo que el índice ya dice no viaja  %s' % r3)
+    ok(comienzos(L3, i3) == {'agus': '🇦🇷', 'agustin': '🇦🇷'},
+       'y los nombres que son el comienzo de otro, con el país del de siempre  %s' % comienzos(L3, i3))
     ok(donde_estan(idx, {'2': ['SR', 'FFA', 'FFA'], '3': ['DRA'], '9': ['FFA'], '1': []}) == {'2': ['FFA', 'SR']},
        'dónde está cada cuenta del índice (para mencionarla en el chat de ese servidor): sólo las del índice, sin repetir')
     # 💰 el precio por cabeza
