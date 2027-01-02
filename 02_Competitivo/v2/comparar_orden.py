@@ -68,6 +68,8 @@ async def main():
         b = await pw.chromium.launch()
         pg = await b.new_page(viewport={'width': 1500, 'height': 900},
                               device_scale_factor=2)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         for etiqueta, ruta in (('ahora', html_src), ('cambiado', p_swap)):
             await pg.goto('file:///' + os.path.abspath(ruta).replace('\\', '/'))
             await pg.wait_for_timeout(1200)
@@ -117,6 +119,8 @@ donde arrancaban las stats, y las stats bajan a lo que queda debajo.</p>
         b2 = await pw.chromium.launch()
         pg2 = await b2.new_page(viewport={'width': 1300, 'height': 900},
                                 device_scale_factor=2)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg2)
         await pg2.goto('file:///' + os.path.abspath(p_hoja).replace('\\', '/'))
         await pg2.wait_for_timeout(700)
         await pg2.screenshot(path=os.path.join(SCR, 'comparar_orden.png'),

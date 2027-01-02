@@ -631,6 +631,8 @@ def dibujar(carpeta, solo=None):
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': ANCHO, 'height': max([ALTO] + list(ALTOS.values()))})
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         for k in DATOS:
             if solo and k not in solo:
                 continue

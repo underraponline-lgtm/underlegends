@@ -89,6 +89,13 @@ def feo(nombre):
     return any(w in junto or w in seco for w in FEAS_DENTRO)
 
 
+def con_codigo(x):
+    """¿Este nombre trae una etiqueta adentro, o empieza como una orden («--todas»)? Un nombre así no entra solo a la Lista: lo mira
+    una persona. «LASD9<3» es un corazón y pasa: después del signo no viene una letra"""
+    s = str(x or '').strip()
+    return bool(re.search(r'<\s*[a-z/!?]', s, re.I)) or s.startswith(('-', '::'))
+
+
 def validar(nuevo, actual='', ocupados=None, yo='', famoso=None):
     """`(nombre limpio, '')` si vale, o `('', código)`: los mismos códigos que `validarAka()` de bot/tienda.js.
     `famoso` es la función que dice si es de un famoso (por defecto, `sheet/famosos.es_famoso`)."""

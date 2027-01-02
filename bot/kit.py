@@ -1598,6 +1598,8 @@ def foto(htm, ruta, jpeg=False):
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--no-sandbox'])
         pg = b.new_page(viewport={'width': 1200, 'height': 1200}, device_scale_factor=1)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         pg.set_content(htm)
         pg.wait_for_timeout(400)
         if jpeg:

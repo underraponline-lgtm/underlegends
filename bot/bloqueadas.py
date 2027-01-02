@@ -395,6 +395,8 @@ async def dibujar(tanda, destinos):
             viewport={'width': max(400, len(tanda) * silueta.w + 40),
                       'height': silueta.h + 40},
             device_scale_factor=3)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto('file://' + tmp.replace(os.sep, '/'))
         await pg.wait_for_timeout(500)
         nodos = await pg.query_selector_all('.uno')

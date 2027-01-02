@@ -146,6 +146,8 @@ async def main(quien, salida):
         b = await p.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 1400, 'height': 900},
                               device_scale_factor=3)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto('file://' + tmp)
         await pg.wait_for_timeout(1200)
         # sin la sombra: si no, el PNG sale rectangular

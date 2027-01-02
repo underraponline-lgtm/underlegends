@@ -28,6 +28,7 @@ if AQUI not in sys.path:
 import datos as G  # noqa: E402
 AF = G2 = G
 from comun import sin_foto as SF  # noqa: E402
+from comun.candado import t as _T  # noqa: E402 — lo que escribe la gente va como texto
 
 W, H = 300, 420              # el papel
 #: el logo de UL y el sello de la temporada, de donde los leen las otras cuatro cartas (normal_v3, gencomp)
@@ -474,7 +475,7 @@ def carta(lid, i, s=1.0, est='eA'):
         TINTA, W, H, W, H,
         "<span class='v6-gigante'>1</span>" if nivel == 'n1' else '',
         col, AF.PINCEL, W, H, chorreado(seed, 40, 200, 232, col), aerosol(seed + 9, 70, 300, 120, 34, 70, col),
-        ' sin' if sin else '', av, lid, av, lid, tira(seed + 5, 18), G.logo(L['sv'], 18), liga_corta(L), TEMP, fecha, ovr, ovr, ovr, ptb_txt, tag[1], tira(seed), tag[0], W, H, W, H)
+        ' sin' if sin else '', av, lid, av, lid, tira(seed + 5, 18), G.logo(L['sv'], 18), _T(liga_corta(L)), TEMP, fecha, ovr, ovr, ovr, ptb_txt, tag[1], tira(seed), tag[0], W, H, W, H)
     franja = (
         "<div class='v6-fr' style='--ink:%s'><span class='v6-foil'></span>"
         "<small>PUESTO</small><b class='v6-num%s'>%s</b><em class='%s'>%s</em>%s"
@@ -484,7 +485,7 @@ def carta(lid, i, s=1.0, est='eA'):
         ink, ' sin' if dueno else ' dos' if i >= 9 else '', '—' if dueno else i + 1, fc, fl, celda_rango(n, 'r%d%s' % (seed, lid.replace('-', ''))), pts, g, pj - g, forma, UL, 'filter:brightness(0)' if lum(ink) < .3 else '')
     sello = ''
     nombre = ("<div class='v6-nom' style='font-size:%.1fpx;--sx:%s'><b class='o'>%s</b><b class='m'>%s</b><b class='f'>%s</b></div>"
-              % (fsz, sx, n.upper(), n.upper(), n.upper()))
+              % (fsz, sx, _T(n.upper()), _T(n.upper()), _T(n.upper())))
     extras = ''
     if nivel == 'n1':
         extras = CORONA_AEROSOL   # sin la estrella (Dlx, 27/10/2026: «quizás quitar esa estrella… que se vea el avatar»)

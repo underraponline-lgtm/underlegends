@@ -71,6 +71,8 @@ async def render():
         pg = await br.new_page(
             viewport={'width': COL * (PAIS.w + 20) + 60, 'height': 900},
             device_scale_factor=ESCALA)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto(pathlib.Path(p).as_uri())
         await pg.wait_for_timeout(500)
         salida = os.path.join(SCR, 'fondos.png')
@@ -101,6 +103,8 @@ async def chequear():
         br = await pw.chromium.launch()
         pg = await br.new_page(
             viewport={'width': PAIS.w * len(ORDEN), 'height': PAIS.h})
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto(pathlib.Path(p).as_uri())
         await pg.wait_for_timeout(400)
         await pg.screenshot(path=os.path.join(SCR, '_chk.png'))

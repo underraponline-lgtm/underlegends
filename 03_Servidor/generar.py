@@ -384,6 +384,8 @@ async def dibujar(gente, prefijo='sv'):
         b = await pw.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': TS.W, 'height': TS.ALTO},
                               device_scale_factor=TS.ESCALA)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         for i, p in enumerate(gente):
             # 🎭 con estilos de juego la carta sobresale por la izquierda: se le hace lugar (el mismo a todas, `SALE`) y
             # se recorta con una caja más ancha. Sin estilos, la hoja y el recorte de siempre

@@ -69,16 +69,6 @@ def leer():
         return None
 
 
-def _nombres():
-    """`{discord_id: nombre}` de la Lista."""
-    try:
-        with io.open(os.path.join(BASE, 'datos', 'padron.json'), encoding='utf-8') as f:
-            return {str(r.get('discord_id')): (r.get('raw') or r.get('full'))
-                    for r in json.load(f) or [] if r.get('discord_id')}
-    except (OSError, ValueError):
-        return {}
-
-
 def _et(ms):
     try:
         from zoneinfo import ZoneInfo
@@ -88,8 +78,13 @@ def _et(ms):
     return t.strftime('%d/%m ') + t.strftime('%I:%M %p').lstrip('0') + ' ET'
 
 
-def filas(cola, nombres):
+def filas(cola, nombres=None):
     """`[(tipo, origen, detalle, match)]` para `pendientes.anotar_varios()`.
+
+    🔒 SIN LO QUE ESCRIBIÓ NI QUIÉN LO MANDÓ (02/01/2027). Estas filas terminan en `datos/t1_pendientes.json`, que es
+    público, y la página le promete a quien reporta «Lo lee el equipo de la Liga. A nadie más le avisamos». El texto y la
+    persona se leen en el Dashboard, que los pide con su sesión; acá va el número, que es lo que une una cosa con la otra
+    (`cerrados()`). Y de un perfil, ni de quién es. Es la misma regla que ya seguía `abiertos_liga()`.
 
     📣 Sólo los ABIERTOS: lo que Dlx ya decidió desde el Dashboard (`estado`, 13/10/2026) no se pregunta otra vez en
     ✅ Decidir, y `pendientes.barrer()` cierra la fila si ya estaba (`cerrados()`)."""
@@ -100,13 +95,8 @@ def filas(cola, nombres):
         llave = str(r.get('llave') or '')
         # 🏟️ y las ligas (14/10/2026): «liga fmh-carimex»
         origen = ('evento #%s' % llave if llave.isdigit() else 'liga %s' % llave[5:] if llave.startswith('liga:')
-                  else 'perfil de %s' % llave[7:] if llave.startswith('perfil:') else 'llave en vivo')
-        texto = str(r.get('texto') or '').strip()
-        bat = str(r.get('batalla') or '').strip()
-        det = '%s%s%s · #%s' % (QUE.get(r.get('que'), QUE['otro']), (': ' + texto) if texto else '',
-                                (' · ' + bat) if bat else '', r['id'])
-        quien = nombres.get(str(r.get('quien') or '')) or 'una cuenta de Discord'
-        out.append(('Reporte', origen, det[:400], ('Lo mandó %s, %s' % (quien, _et(r.get('t')))).strip(', ')))
+                  else 'un perfil' if llave.startswith('perfil:') else 'llave en vivo')
+        out.append(('Reporte', origen, '%s · #%s' % (QUE.get(r.get('que'), QUE['otro']), r['id']), _et(r.get('t'))))
     return out
 
 
@@ -291,7 +281,7 @@ def corregir_nombre(r, fix, L, decis, resolver, padron, aplicar):
     for txt in variantes.values():
         q['%s · %s · %s · %s' % (L['nombre'], L['sv'], L['fecha'], txt)] = {
             'es': nuevo, 'antes': viejo, 'cuando': _et(int(time.time() * 1000)), 'por': '%s (Dashboard)' % (fix.get('por') or 'Dlx'),
-            'reporte': r.get('id'), 'nota': str(r.get('texto') or '')[:200]}
+            'reporte': r.get('id')}        # 🔒 sin lo que escribió: `decisiones.json` es público (ver `filas()`)
     celdas = RES.renombrar(fix['n'], viejo, nuevo, cc, dry=not aplicar)
     en_llave = renombrar_llave(L, set(variantes), nuevo)
     print('      #%s «%s» → %s · Resultados %d · 1v1 %d · llave %d'
@@ -437,7 +427,7 @@ def corregir_no_cuenta(r, fix, L, decis, ahora_ms):
     clave = '%s · %s · %s' % (L.get('nombre'), L.get('sv'), L.get('fecha'))
     decis.setdefault('eventos', {})[clave] = {
         'decision': 'no cuenta', 'cuando': _et(ahora_ms), 'por': '%s (un reporte)' % (fix.get('por') or 'Dlx'),
-        'nota': 'el reporte #%s: «%s»' % (r.get('id'), str(r.get('texto') or '')[:200])}
+        'nota': 'el reporte #%s' % r.get('id')}
     return 'aplicado', 'esa llave ya no cuenta para el ranking'
 
 
@@ -771,7 +761,7 @@ def corregir(cola, aplicar=False):
                 voces[L['sv']] = {}
         ev = evidencia(r, L, ins, padron, decis, mano, resolver, voces.get((L or {}).get('sv')))
         evid[str(r['id'])] = ev
-        print('   🔎 #%s %s' % (r['id'], ' · '.join(x[1] for x in ev['lineas'])[:400]))
+        print('   🔎 #%s: %d prueba(s), en el Dashboard' % (r['id'], len(ev['lineas'])))      # 🔒 el registro de la corrida es público
     if not aplicar:
         print('\n   (simulacro: no escribí nada — corré con --corregir --aplicar)\n')
         return 0
@@ -816,15 +806,18 @@ def _self_check():
     _nc = corregir_no_cuenta({'id': 13, 'texto': 'nunca pasó'}, {'por': 'Dlx'}, {'nombre': 'COPA', 'sv': 'DDF', 'fecha': '05/11'},
                              _dc, 1793911391541)
     ok(_nc[0] == 'aplicado' and _dc['eventos']['COPA · DDF · 05/11']['decision'] == 'no cuenta'
-       and 'nunca pasó' in _dc['eventos']['COPA · DDF · 05/11']['nota'],
-       'una llave que no cuenta queda como un «No cuenta» de ✅ Decidir, con quién lo decidió y por qué')
-    fs = filas(cola, {'111': 'Hassan'})
+       and _dc['eventos']['COPA · DDF · 05/11']['nota'] == 'el reporte #13',
+       'una llave que no cuenta queda como un «No cuenta» de ✅ Decidir, con quién lo decidió y de qué reporte salió')
+    fs = filas(cola + [{'id': 21, 'quien': '111', 'llave': 'perfil:hassan', 'que': 'otro', 'texto': 'me insultó', 't': 1759118400000}])
+    ok(fs[2][1] == 'un perfil' and not any(w in ' '.join(fs[2]).lower() for w in ('hassan', 'insult')),
+       '🔒 el de un perfil no dice de quién es, qué escribió ni quién lo mandó: la hoja es pública')
+    fs = fs[:2]
     ok(len(fs) == 2, 'un reporte sin número no entra')
-    ok(fs[0][:3] == ('Reporte', 'evento #370', 'El ganador está mal: la final la ganó Paria · #7'),
-       'el de un evento, con su número y lo que dijo  %s' % (fs[0][:3],))
-    ok(fs[0][3].startswith('Lo mandó Hassan, ') and 'ET' in fs[0][3], 'con quién lo mandó, por su nombre')
-    ok(fs[1][1] == 'llave en vivo' and fs[1][3].startswith('Lo mandó una cuenta de Discord')
-       and len(fs[1][2]) <= 400, 'el de una llave en vivo, sin el ID de quien lo mandó, y corto')
+    ok(fs[0][:3] == ('Reporte', 'evento #370', 'El ganador está mal · #7'),
+       'el de un evento, con su número y qué es  %s' % (fs[0][:3],))
+    ok(fs[0][3].endswith('ET') and '111' not in ' '.join(fs[0]), 'cuándo llegó, sin quién lo mandó')
+    ok(fs[1][1] == 'llave en vivo' and 'xxx' not in fs[1][2] and '222' not in ' '.join(fs[1]),
+       'el de una llave en vivo, sin lo que escribió')
     ok(filas(cola, {}) == filas(cola, {}), 'la misma cola da las mismas filas: `anotar_varios` no repite')
     # 📣 lo decidido desde el Dashboard (13/10/2026)
     cola2 = cola + [{'id': 9, 'quien': '444', 'llave': '464', 'que': 'nombre', 'texto': 'soy yo', 't': 1759118400000,
@@ -1213,10 +1206,8 @@ def main():
     if cola is None:
         print('   ⚠️ no pude leer la cola de KV: sigo sin reportes')
         return 0
-    fs = filas(cola, _nombres())
-    print('   %d reporte(s) en la cola' % len(fs))
-    for _t, o, d, m in fs[-8:]:
-        print('      %-14s %s  (%s)' % (o[:14], d[:90], m[:40]))
+    fs = filas(cola)
+    print('   %d reporte(s) en la cola (qué dicen y quién los mandó: en el Dashboard)' % len(fs))
     if '--aplicar' not in sys.argv or not fs:
         if fs:
             print('\n   (simulacro: no escribí nada — corré con --aplicar)\n')

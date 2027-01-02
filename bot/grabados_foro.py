@@ -62,7 +62,7 @@ except Exception:
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
-sys.path.insert(0, SCR)
+sys.path[:0] = [SCR, BASE]
 # 🎀 la decoración de DRA (28/11/2026, Dlx: «hazlo más bonito… las decoraciones, las líneas»): el catálogo de bot/deco.js.
 # El foro vive en DRA: sus emojis se ven
 import deco as DECO  # noqa: E402
@@ -687,6 +687,8 @@ def vista(eventos, carpeta):
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             pg = b.new_page(viewport={'width': 700, 'height': 900})
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             for sv, _h in hojas:
                 pg.goto('file:///' + os.path.join(carpeta, '%s.html' % sv.strip('_')).replace('\\', '/'))
                 pg.wait_for_timeout(600)

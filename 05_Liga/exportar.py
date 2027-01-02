@@ -80,6 +80,8 @@ def dibujar(trabajos, salida=SALIDA):
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=['--no-sandbox'])
         pg = b.new_page(viewport={'width': 400, 'height': 540}, device_scale_factor=ESCALA)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         pg.goto(pathlib.Path(tmp).as_uri(), wait_until='load')
         pg.evaluate('document.fonts.ready')
         pg.wait_for_timeout(600)

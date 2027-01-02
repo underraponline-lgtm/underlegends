@@ -836,7 +836,8 @@ def imagen(ev, pg=None):
         with sync_playwright() as p:
             b = p.chromium.launch(args=['--no-sandbox'])
             try:
-                return imagen(ev, b.new_page(viewport={'width': 1200, 'height': 675}, device_scale_factor=1))
+                from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+                return imagen(ev, CANDADO.pon(b.new_page(viewport={'width': 1200, 'height': 675}, device_scale_factor=1)))
             finally:
                 b.close()
     pg.set_content(h, wait_until='load')
@@ -988,6 +989,8 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--no-sandbox'])
         pg = b.new_page(viewport={'width': 1200, 'height': 675}, device_scale_factor=1)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         for ev in evs:
             png, mal = imagen(ev, pg)
             ruta = os.path.join(out, '%s.png' % ev)

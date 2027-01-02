@@ -38,6 +38,7 @@ from comun import servidor_elegido as _SE
 from comun import tag_elegido as _TE
 from comun.claves import clave as _K
 from comun import piezas as _PZ
+from comun.candado import t as _T   # lo que escribe la gente va como texto
 DIMS = ['EFI','CON','DOM','RCH','DIV','WR']    # RCH = Racha (rework A5: era TCH/Techo; el calculo no cambia)
 # 🔁 WR abajo y EV arriba (Dlx, 14/10/2026: «en la tarjeta competitivo intercambiar lugares el # eventos y el # de
 # winrate… simplemente cambiar los lugares esos labels»). Ver `_wr()` y `BLOQUE_TR()`
@@ -411,7 +412,7 @@ def card(c,i):
 </div>""" % (clase_nombre(c['raw']), acc, base, TAG_CORONA(c), foto, TEMPORADA, VW, VH, i, stops, i, OUT, i,
        OUT, acc, OUT, OUT, i,
        BLOQUE_TL(c), rb, BLOQUE_TR(c),
-       c['duel_v'], c['duel_t'], c['rch_act'], c['rch_max'], c['raw'].upper(), lbls, nums,
+       c['duel_v'], c['duel_t'], c['rch_act'], c['rch_max'], _T(c['raw'].upper()), lbls, nums,
        TAG_ABAJO(c), fila_abajo(c), UL,
        rg, c['pos'], c['total'], c['score'], PIEZAS(c))
 

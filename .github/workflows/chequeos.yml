@@ -447,7 +447,7 @@ jobs:
                    sheet/competitivo.py sheet/construir_pool_competitivo.py \
                    sheet/decidir.py sheet/decidir_pruebas.py bot/segunda_lectura.py herramientas/llave_ia.py bot/decidir_ia.py bot/oir_host.py bot/decidir_aprende.py bot/vigilancia.py bot/pruebas_privadas.py bot/beats.py sheet/letras.py sheet/escribir.py sheet/estilo.py sheet/famosos.py sheet/llaves_web.py sheet/motor.py \
                    sheet/pendientes.py sheet/procesar_entrada.py sheet/rankings.py sheet/registrar_ids.py sheet/resetear.py \
-                   sheet/hechos_tags.py sheet/espejo_t1.py comun/titulos.py comun/piezas.py \
+                   sheet/hechos_tags.py sheet/espejo_t1.py comun/titulos.py comun/piezas.py herramientas/candado_prueba.py \
                    comun/temporada.py comun/rangos.py bot/filtro_nombres.py comun/logo_crew.py comun/foco_carga.py comun/servidor_elegido.py comun/estilos_juego.py bot/juegos.py bot/eventos_estilo.py \
                    herramientas/quien_puede_card.py herramientas/roles_de_rango.py herramientas/miembro_automatico.py herramientas/dra_hub.py herramientas/sombras.py \
                    herramientas/simular_score.py herramientas/unir_sellos.py herramientas/sin_dm.py herramientas/versiones.py herramientas/recalcular_t1.py \

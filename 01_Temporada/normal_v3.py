@@ -170,6 +170,7 @@ from comun import tag_elegido as _TE  # noqa: E402
 from comun import piezas as _PZ  # noqa: E402
 from comun.claves import clave as _K  # noqa: E402
 from comun import estilos_juego as _EJ  # noqa: E402
+from comun.candado import t as _T  # noqa: E402 — lo que escribe la gente va como texto
 
 
 def chip_servidor(nombre):
@@ -461,7 +462,7 @@ def card(c):
   </div>
 """ % (abre, ' bright' if bright else '', tg[1], clase_nombre(c['raw']), g, foto, ps, rk, TEMPORADA, pieza_tag(tg), UL,
        '—' if c.get('sinjugar') else c['ovr'],
-       chip_bandera(c['cc']), chip_servidor(c['raw']), chip_crew(c.get('raw') or ''), c['raw'].upper(), filas, cierra, rg,
+       chip_bandera(c['cc']), chip_servidor(c['raw']), chip_crew(c.get('raw') or ''), _T(c['raw'].upper()), filas, cierra, rg,
        _SE.de(c['raw']) or '—', piezas)
 
 

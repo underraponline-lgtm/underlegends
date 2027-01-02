@@ -101,6 +101,7 @@ from comun import rangos as RG, nombre as NOM
 from comun import banderas as comun_banderas
 from comun import piezas as _PZ
 from comun import estilos_juego as _EJ
+from comun.candado import t as _T   # lo que escribe la gente va como texto
 # ⚠️ SOLO POR EL GRIS. `bloqueada.TINTA` es el tono que se eligió para «está
 # antes de los ocho niveles»; importarlo en vez de copiar el hex es lo que
 # evita que dentro de un mes haya dos grises distintos que quieren decir lo
@@ -1995,7 +1996,7 @@ def carta(i, LW, marco, tag_centro=True, acorta=0, remate='punta',
   {estrellas(_tro[1][2], i, LW, W - LW, _YN - EST_LADO - 7)}
   <div class="nom" style="left:{LW}px;border-color:{acc};
        font-size:{NOM.rem(nom, 1.42):.2f}rem;
-       background:{TEXTURA[rg]},{tono(acc, -.72)}">{nom}</div>
+       background:{TEXTURA[rg]},{tono(acc, -.72)}">{_T(nom)}</div>
   <div class="stats {caja}{' arriba' if ul == 'tag' else ''}"
        style="left:{LW}px">
     <div class="par"><div class="cl">{izq}</div>
@@ -2739,6 +2740,8 @@ async def disparar(html, ancho, alto, salida, tmp='_maqueta.html'):
         br = await pw.chromium.launch()
         pg = await br.new_page(viewport={'width': ancho, 'height': alto},
                                device_scale_factor=ESCALA)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto(pathlib.Path(p).as_uri())
         await pg.wait_for_timeout(1100)
         # 🔴 EL TIMEOUT SE CALCULA, NO SE DEJA EN EL DEFAULT DE 30 s. El

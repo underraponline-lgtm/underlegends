@@ -101,6 +101,8 @@ async def exportar(gente):
         pg = await br.new_page(viewport={'width': min(ancho, 4000),
                                          'height': min(alto, 4000)},
                                device_scale_factor=MQ.ESCALA)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await pg.goto('file://' + tmp.replace(os.sep, '/'))
         await pg.wait_for_timeout(1200)
 

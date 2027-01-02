@@ -214,6 +214,8 @@ def _revisar(SALIDA, callado=False):
 async def _navegador(p):
     b=await p.chromium.launch(args=['--no-sandbox'])
     pg=await b.new_page(viewport={'width':760,'height':860}, device_scale_factor=3)
+    from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+    await CANDADO.pon_a(pg)
     return b, pg
 
 

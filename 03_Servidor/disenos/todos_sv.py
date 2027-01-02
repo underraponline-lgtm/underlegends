@@ -54,6 +54,7 @@ from comun.siluetas import PICO
 from comun import emblema, divisor as DIV, brillo as BRI, nombre as NOM
 from comun import rangos as RG, pie as PIE, iconos as ICO
 from comun import marco as MK, titulos as TIT, estilos_juego as EJ
+from comun.candado import t as _T   # lo que escribe la gente va como texto
 from los_nueve import defs
 # 🌌 LA LÍNEA —el marco y la curva— de un servidor que la lleva de OTRO color que su base. Sólo DDF
 # (Dlx, 03/10/2026: «debería aún tener el color morado en la línea… no todo celeste, porque el color
@@ -921,7 +922,7 @@ def carta(i, sufijo):
         # Dlx pregunto si el problema era que no estaba en DRA o que la
         # foto no habia cargado. No era ninguna de las dos — esta en DRA
         # y no tiene foto — pero la carta no lo decia.
-        f'<div class="ini">{(nom or "?")[0].upper()}</div>')
+        f'<div class="ini">{_T((nom or "?")[0].upper())}</div>')
     # ⚠️ el umbral de 3 ya rige pos_sv: en un grupo de menos de tres el
     # puesto no se dibuja, porque ser "1 de 1" no dice nada
     # ⚠️ los dos puestos llevan etiqueta de QUE MIDEN, no del total: los dos
@@ -1162,7 +1163,7 @@ def carta(i, sufijo):
   {pieza('campeonatos', val(tit, sin_datos), 0, tit == 0)}{pieza('podios', val(pod, sin_datos), 1, pod == 0)}
   {pieza('racha', val(rch, sin_datos), 2, rch == '0/0')}{pieza('duelos', val(duel, sin_datos), 3, duel == '0/0')}
   {pieza('eventos', val(evt, sin_datos), 4, evt == 0)}
-  <div class="nom" style="font-size:{NOM.rem(nom, 1.5)}rem">{nom}</div>
+  <div class="nom" style="font-size:{NOM.rem(nom, 1.5)}rem">{_T(nom)}</div>
   {pst}{tmp}
   {TIT.div(dict(pos_sv=p, total_sv=tot, titulos=tit, podios=pod,
                 racha=rch, duelos=duel, eventos=evt,

@@ -799,6 +799,8 @@ def correr(aplicar=True, solo=None, local=False, ahora=None, desde=None):
         b = pw.chromium.launch(args=['--no-sandbox'])
         try:
             pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=1)
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             gids = {}
             if not local:
                 import chats as CH

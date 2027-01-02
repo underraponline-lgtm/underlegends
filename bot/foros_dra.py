@@ -1004,6 +1004,8 @@ def dibujar(htmls, carpeta):
         b = p.chromium.launch(args=['--no-sandbox'])
         try:
             pg = b.new_page(viewport={'width': ANCHO, 'height': ALTO}, device_scale_factor=1)
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             pg.set_default_timeout(60000)
             for k, htm in htmls.items():
                 ruta = os.path.join(carpeta, re.sub(r'[^\w.-]+', '_', k) + '.png')

@@ -828,6 +828,8 @@ def foto(htm, ruta):
         b = p.chromium.launch(args=['--no-sandbox'])
         try:
             pg = b.new_page(viewport={'width': ANCHO_PANEL, 'height': ALTO_PANEL}, device_scale_factor=1)
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             pg.set_default_timeout(60000)
             pg.set_content(htm, wait_until='load', timeout=60000)
             pg.evaluate('() => document.fonts.ready.then(() => true)')

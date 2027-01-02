@@ -135,6 +135,8 @@ def foto(htm, ruta, pw=None):
     navegador ya abierto, para no abrir uno por imagen."""
     def con(b):
         pg = b.new_page(viewport={'width': 1600, 'height': 1000}, device_scale_factor=1)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         try:
             pg.set_default_timeout(60000)
             pg.set_content(htm, wait_until='load', timeout=60000)
@@ -325,6 +327,8 @@ def dibujar_piezas(arte, cat, ids, carpeta):
         b = pw.chromium.launch(args=['--no-sandbox'])
         try:
             pg = b.new_page(viewport={'width': (LADO + 8) * 8, 'height': 900}, device_scale_factor=1)
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             pg.set_default_timeout(60000)
             pg.set_content(html_piezas(arte, cat, ids), wait_until='load', timeout=90000)
             pg.evaluate('() => document.fonts.ready.then(() => true)')

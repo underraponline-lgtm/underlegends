@@ -168,6 +168,8 @@ async def main(quien, salida):
         b = await p.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 600, 'height': 700},
                               device_scale_factor=3)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         await _capturar(pg, html, salida)
         await b.close()
     print('->', salida)
@@ -181,6 +183,8 @@ async def varias(quienes, patron):
         b = await p.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 600, 'height': 700},
                               device_scale_factor=3)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        await CANDADO.pon_a(pg)
         for q in quienes:
             html = armar_html(q, pool)
             if html is None:

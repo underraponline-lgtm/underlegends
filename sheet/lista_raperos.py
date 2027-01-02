@@ -170,8 +170,18 @@ def _otra_cuenta_de(did):
 
 
 # ── agregar ────────────────────────────────────────────────────────────
+def _con_codigo(nombre):
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.insert(0, os.path.join(BASE, 'bot'))
+    from filtro_nombres import con_codigo
+    return con_codigo(nombre)
+
+
 def agregar(nombre, cc, did, nota='', aplicar=False):
     """Una fila nueva al final de la Lista. Devuelve el número de fila o None."""
+    if _con_codigo(nombre):
+        print('   ⚠️ «%s» trae código adentro: no se agrega (filtro_nombres.con_codigo)' % nombre)
+        return None
     v = leer()
     i, col = mapa(v)
     if filas_de(v, nombre):
@@ -232,6 +242,9 @@ def agregar_varios(personas, aplicar=False):
         # 🎤 un nombre de famoso no entra solo (sheet/famosos.py): a mano, con `--agregar`, sí
         if _es_famoso(nombre):
             print('   ⚠️ «%s» es el nombre de un rapero famoso: no se agrega solo (sheet/famosos.py)' % nombre)
+            continue
+        if _con_codigo(nombre):
+            print('   ⚠️ «%s» trae código adentro: no se agrega solo (filtro_nombres.con_codigo)' % nombre)
             continue
         fila = [''] * len(COLUMNAS)
         pon = lambda c, x, f=fila: f.__setitem__(COLUMNAS.index(c), x)

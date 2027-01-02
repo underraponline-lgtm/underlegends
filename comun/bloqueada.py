@@ -217,6 +217,7 @@ def html(nom, cc='', ev=0, foto=None, silueta=None, carta='temporada',
     rem = NOM.rem(nom)
     # 🎤 sin foto —no se puso o la ocultó— va la silueta, apagada como iría su foto (Dlx, 03/10/2026; comun/sin_foto.py)
     from comun import sin_foto as SF
+    from comun.candado import t as _T   # lo que escribe la gente va como texto
     foto_html = '<img src="%s">' % foto if foto else SF.img('sil', nom)
     return (
         '<div class="bloq">'
@@ -233,7 +234,7 @@ def html(nom, cc='', ev=0, foto=None, silueta=None, carta='temporada',
         '<div class="pie">%s<img class="ul" src="%s"></div>'
         '<div class="marco"></div>'
         '</div>'
-    ) % (foto_html, CANDADO % TINTA, rem, nom.upper(),
+    ) % (foto_html, CANDADO % TINTA, rem, _T(nom.upper()),
          DE_QUE.get(carta.lower(), carta.upper()),
          100 * ev / meta, ev, meta, unidad,
          'TE FALTA %d %s' % (falta, uno_falta) if falta == 1
@@ -350,6 +351,8 @@ async def hoja(gente, salida, forma=None):
         pg = await b.new_page(
             viewport={'width': len(gente) * (silueta.w + 24) + 40,
                       'height': silueta.h + 60}, device_scale_factor=3)
+        from comun import candado as _CN   # la página que dibuja no abre nada más (comun/candado.py)
+        await _CN.pon_a(pg)
         await pg.goto('file://' + tmp.replace(os.sep, '/'))
         await pg.wait_for_timeout(700)
         await pg.screenshot(path=salida, full_page=True)
@@ -383,6 +386,8 @@ async def comparar_formas(salida):
         b = await pw.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 4 * 324 + 60, 'height': 520},
                               device_scale_factor=3)
+        from comun import candado as _CN   # la página que dibuja no abre nada más (comun/candado.py)
+        await _CN.pon_a(pg)
         await pg.goto('file://' + tmp.replace(os.sep, '/'))
         await pg.wait_for_timeout(700)
         await pg.screenshot(path=salida, full_page=True)

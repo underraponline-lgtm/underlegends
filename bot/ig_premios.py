@@ -1068,6 +1068,8 @@ def dibujar(laminas, carpeta, prefijo, tipo='png'):
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=2)
+        from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+        CANDADO.pon(pg)
         for clave, htm in laminas:
             pg.set_content(htm, wait_until='load')
             pg.evaluate('Promise.all([document.fonts.load("900 40px Cartel"), document.fonts.load("700 40px Barlow"), document.fonts.ready]).then(() => true)')

@@ -182,6 +182,13 @@ def apodo_con_dos_nombres(reg):
     return len(piezas) >= 2
 
 
+def _con_codigo(nombre):
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.insert(0, os.path.join(BASE, 'bot'))
+    from filtro_nombres import con_codigo
+    return con_codigo(nombre)
+
+
 def alta_sola(reg, nombres, alias, saltear, norm, pais):
     """(nombre, código, '') si entra solo; ('', '', motivo) si no.
 
@@ -201,6 +208,8 @@ def alta_sola(reg, nombres, alias, saltear, norm, pais):
     nombre = nombre_de(reg)
     if not nombre:
         return '', '', 'sin un nombre que sirva'
+    if _con_codigo(nombre):
+        return '', '', 'el nombre trae código: ¿cómo se llama?'
     if apodo_con_dos_nombres(reg):
         return '', '', 'el apodo trae dos nombres: ¿cuál es?'
     # 🔤 las letras de adorno son letras (Dlx, 19/12/2026: «sabemos que ahí dice Maxie»): «MΛ𝕏IΞ» entra como MAXIE y «dulux🖤» como dulux
@@ -299,6 +308,9 @@ def _self_check():
        .startswith('el apodo trae dos'), '«Juan | Crew X»: no se sabe cuál es el nombre')
     ok(alta_sola({'id': '1', 'nick': '#5 | Gus'}, nombres, alias, set(), norm, con)[0] == 'Gus',
        '«#5 | Gus» sí: el #5 no es un nombre')
+    ok(all(alta_sola({'id': '1', 'nick': x}, nombres, alias, set(), norm, con)[2].startswith('el nombre trae código') for x in ('<b>Gustavo', '--todas'))
+       and alta_sola({'id': '1', 'nick': 'LASD9<3'}, nombres, alias, set(), norm, con)[0] == 'LASD9<3',
+       'un nombre con código adentro lo mira una persona, y un corazón entra')
     ok(alta_sola({'id': '1', 'nick': 'ᏵᏫᎠᏃ'}, nombres, alias, set(), norm, con)[2]
        .startswith('el nombre tiene letras'), 'letras que no son latinas: a Pendientes')
     ok(match_alta({'sv': 'FFA', 'por': 'otro'}) == 'sv FFA · ' + POR_OTRO and match_alta({'sv': 'FFA', 'por': 'yo'}) == 'sv FFA',

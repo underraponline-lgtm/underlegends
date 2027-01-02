@@ -24,8 +24,9 @@ import sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
-if SCR not in sys.path:
-    sys.path.insert(0, SCR)
+for _p in (BASE, SCR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 AVATAR = os.path.join(BASE, 'bot', 'paginas', 'ul.png')
 _EMO = {}
 
@@ -221,6 +222,8 @@ def png(msg, ruta, ancho=600, **kw):
         b = p.chromium.launch(args=['--no-sandbox', '--allow-file-access-from-files'])
         try:
             pg = b.new_page(viewport={'width': ancho, 'height': 600}, device_scale_factor=2)
+            from comun import candado as CANDADO   # la página que dibuja no abre nada más (comun/candado.py)
+            CANDADO.pon(pg)
             pg.goto('file:///' + os.path.abspath(ruta[:-4] + '.html').replace('\\', '/'), wait_until='load', timeout=60000)
             pg.wait_for_timeout(400)
             pg.screenshot(path=ruta, full_page=True)

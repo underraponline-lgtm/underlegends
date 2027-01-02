@@ -50,7 +50,10 @@ jobs:
       - name: credenciales
         env:
           ENV_FILE: ${{ secrets.ENV_FILE }}
-        run: printf '%s\n' "$ENV_FILE" > .env
+        # 🛡️ y cada valor de adentro, tapado en el log (ver bot/ci/enmascarar.sh)
+        run: |
+          printf '%s\n' "$ENV_FILE" > .env
+          bash bot/ci/enmascarar.sh .env
 
       - name: publicar
         run: python bot/paginas_subir.py --aplicar
