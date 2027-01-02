@@ -43,7 +43,15 @@ export function escribe(url, metodo, canalLogs = logs, propios = dms) {
 }
 //: 📏 CUÁNTO SE PIDE AFUERA (31/12/2026). En el plan gratis, Cloudflare deja 50 pedidos a otros sitios por invocación, y el que sigue falla sin que
 //: se note: el vigía lee 33 canales de anuncios y después las llaves, los veredictos, las inscripciones y «te toca». `n`: todos · `tope`: los rechazados por eso
-export const PED = { n: 0, tope: 0 };
+export const PED = { n: 0, tope: 0, que: {} };
+const PALABRAS = new Set('channels messages threads guilds members users @me webhooks interactions callback reactions roles scheduled-events voice-states active pins'.split(' '));
+/** Qué clase de pedido fue, sin un id ni una llave: `discord channels/#/messages`; de otro sitio, sólo el nombre del sitio. Pura */
+export function clasePedido(url) {
+  const m = /^https:\/\/([^/?#]+)(?:\/api\/v\d+\/([^?#]*))?/.exec(String(url || ''));
+  if (!m) return 'otro';
+  if (m[1] !== 'discord.com') return m[1].slice(0, 40);
+  return 'discord ' + String(m[2] || '').split('/').slice(0, 4).map((x) => (PALABRAS.has(x) ? x : '#')).join('/');
+}
 /** Envuelve un `fetch`. Callado, contesta 503 sin salir a internet: quien reintenta, reintenta; quien no, lo da por no mandado */
 export function atajar(real) {
   return async function (u, o) {
@@ -51,7 +59,7 @@ export function atajar(real) {
     if (callado && escribe(url, met)) return new Response('{"message":"callado","code":0}', { status: 503, headers: { 'content-type': 'application/json' } });
     PED.n++;
     let r;
-    try { r = await real(u, o); } catch (e) { if (/subrequest/i.test(String(e))) PED.tope++; throw e; }
+    try { r = await real(u, o); } catch (e) { if (/subrequest/i.test(String(e))) { PED.tope++; const q = clasePedido(url); PED.que[q] = (PED.que[q] || 0) + 1; } throw e; }
     // el canal de un mensaje privado se aprende al abrirlo: ésos no son un servidor
     if (NUEVO_DM.test(url) && r && r.ok) { try { const j = await r.clone().json(); if (j && j.id) dms.add(String(j.id)); } catch (e) { /* sin saberlo, se calla */ } }
     return r;

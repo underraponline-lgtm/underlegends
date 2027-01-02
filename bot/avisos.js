@@ -7697,16 +7697,20 @@ export function llavesDelMinuto(lista, enVivo, min, tope = VIVO_TOPE) {
 
 //: un canal de anuncios sin un mensaje en este tiempo se lee cada `QUIETO_CADA` minutos y no cada uno
 export const QUIETO_MS = 14 * DIA_MS, QUIETO_CADA = 3;
+//: 🔴 01/01/2027: con varias llaves en vivo a la vez, entre las 5 y las 6:28 PM Cloudflare rechazó 40 pedidos y la vuelta más cargada pidió 74.
+//: Mientras hubo un rechazo en los últimos `LLENO_MS`, los anuncios se leen minuto por medio y los quietos uno de cada seis: un anuncio puede
+//: salir un minuto más tarde, y el lugar queda para las llaves y el «te toca», que no pueden esperar
+export const LLENO_MS = 20 * MIN;
 /**
  * 📢 Qué canales de anuncios lee el vigía ESTE minuto: todos los que se mueven, y de los quietos uno de cada tres, rotando.
  * 🔴 31/12/2026: eran 33 pedidos por minuto de los 50 que deja Cloudflare, y 18 eran canales sin un mensaje en más de dos semanas
  * (alguno, en 300 días): una vuelta tranquila ya gastaba 46, y lo que se cae al pasarse es lo último, el «te toca». `ult`:
  * `{canal: cuándo fue su último mensaje}`, 0 si está vacío. El que no está en `ult` se lee siempre: todavía no se sabe
  */
-export function canalesDelMinuto(lista, ult, ahora) {
-  const u = ult || {}, m = Math.floor(ahora / MIN);
-  let i = 0;
-  return (lista || []).filter((c) => !(u[c.id] !== undefined && ahora - u[c.id] > QUIETO_MS) || (i++ + m) % QUIETO_CADA === 0);
+export function canalesDelMinuto(lista, ult, ahora, lleno = false) {
+  const u = ult || {}, m = Math.floor(ahora / MIN), q = QUIETO_CADA * (lleno ? 2 : 1);
+  let i = 0, j = 0;
+  return (lista || []).filter((c) => (u[c.id] !== undefined && ahora - u[c.id] > QUIETO_MS ? (i++ + m) % q === 0 : !lleno || (j++ + m) % 2 === 0));
 }
 
 /** 🏛️ Cuántos renglones son `<:viñeta:…> A <:otro:…> B`: dos emojis propios distintos, el primero al principio y el
@@ -14068,22 +14072,27 @@ export class Avisos {
     }
     this.vigiaEn = ahora;
     const n0 = MD.PED.n, t0 = MD.PED.tope;
+    MD.PED.que = {};
     try {
       return await this.vueltaVigia(d);
     } finally {
       this.vigiaEn = 0;
-      try { this.pedidosRonda(MD.PED.n - n0, MD.PED.tope - t0, ahora); } catch (e) { /* medir nunca frena al vigía */ }
+      try { this.pedidosRonda(MD.PED.n - n0, MD.PED.tope - t0, ahora, MD.PED.que); } catch (e) { /* medir nunca frena al vigía */ }
     }
   }
 
   /**
    * 📏 La vuelta del vigía que más pidió hoy, y cuántos pedidos le rechazó Cloudflare por pasarse de 50 (`PED` de bot/mando.js). Se
-   * escribe sólo si sube o si hubo rechazos. `max` puede contar de más (el anti-raid y las ligas corren a la par); `tope` es exacto
+   * escribe sólo si sube o si hubo rechazos. `que`: de qué clase eran los rechazados, sin ids. `max` puede contar de más (el anti-raid y las ligas corren a la par); `tope` es exacto
    */
-  pedidosRonda(n, tope, ahora) {
+  pedidosRonda(n, tope, ahora, que) {
     const p = this.leer('pedidos_ronda') || {}, dia = diaET(ahora), hoy = p.dia === dia ? p : { dia, max: 0, tope: 0, ayer: p.dia ? { dia: p.dia, max: p.max, tope: p.tope } : undefined };
     if (n <= hoy.max && !tope) return hoy;
     const y = Object.assign({}, hoy, n > hoy.max ? { max: n, t: ahora } : {}, tope ? { tope: (hoy.tope || 0) + tope, t_tope: ahora } : {});
+    if (tope && que) {
+      y.que = Object.assign({}, hoy.que);
+      for (const [k, v] of Object.entries(que)) if (y.que[k] || Object.keys(y.que).length < 12) y.que[k] = (y.que[k] || 0) + v;
+    }
     this.guardar('pedidos_ronda', y);
     return y;
   }
@@ -14217,7 +14226,7 @@ export class Avisos {
     // canal es otro bucket de su límite, así que no se pisan.
     const ult = {};
     for (const c of canales.lista || []) if (previo.ult && previo.ult[c.id] !== undefined) ult[c.id] = previo.ult[c.id];
-    const respuestas = await Promise.all(canalesDelMinuto(canales.lista, ult, ahora).map(async (c) => {
+    const respuestas = await Promise.all(canalesDelMinuto(canales.lista, ult, ahora, ahora - ((this.leer('pedidos_ronda') || {}).t_tope || 0) < LLENO_MS).map(async (c) => {
       try {
         const r = await fetch(`${DC}/channels/${c.id}/messages?limit=10`, {
           headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA },

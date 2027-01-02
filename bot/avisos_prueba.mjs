@@ -828,6 +828,14 @@ const ok = (cond, que, det) => {
     ok(v.every((x) => ['a', 'f', 'g'].every((q) => x.includes(q))), 'los que se mueven, y el que todavía no se conoce, se leen cada minuto');
     ok(['b', 'c', 'd', 'e'].every((q) => v.filter((x) => x.includes(q)).length === 1) && Math.max(...v.map((x) => x.length)) === 5,
       'y los quietos, una vez cada tres minutos y repartidos');
+    // 🔴 con rechazos de Cloudflare recientes: la mitad por minuto, y en dos minutos se leyeron todos los que se mueven
+    {
+      const M = Array.from({ length: 21 }, (_, i) => ({ id: 'm' + i })), um = {};
+      M.forEach((c, i) => { um[c.id] = h - (i < 15 ? 3600e3 : 60 * 864e5); });
+      const w = [0, 1, 2, 3, 4, 5].map((k) => A.canalesDelMinuto(M, um, h + k * 60000, true).map((c) => c.id)), dos = new Set(w[0].concat(w[1]));
+      ok(w.every((x) => x.length <= 9) && M.slice(0, 15).every((c) => dos.has(c.id)) && new Set(w.flat()).size === 21, 'lleno: minuto por medio, y ninguno se queda sin leer');
+      ok(A.canalesDelMinuto(M, um, h).length === 17, 'y sin rechazos se leen como siempre');
+    }
     ok(A.canalesDelMinuto(L, undefined, h).length === 7 && A.canalesDelMinuto(null, u, h).length === 0, 'sin saber nada se leen todos');
   }
   // 🔁 el mismo evento anunciado dos veces avisa una (12/11/2026, FDS: «RAP SIN GROSERIAS» dos veces en 37 s)
@@ -1279,6 +1287,8 @@ const ok = (cond, que, det) => {
       const a = r(30, 0), b = r(20, 0), c = r(52, 2), d = r(40, 1), e = r(10, 0, 864e5);
       ok(a.max === 30 && b.max === 30 && c.max === 52 && c.tope === 2 && d.max === 52 && d.tope === 3, 'los pedidos por vuelta guardan la más cargada del día y suman los rechazados');
       ok(e.max === 10 && e.tope === 0 && e.ayer.max === 52 && e.ayer.tope === 3, 'y al otro día empiezan de cero, con ayer al lado');
+      const f = o.pedidosRonda(10, 2, h + 864e5, { 'discord channels/#/messages': 2 }), g = o.pedidosRonda(10, 1, h + 864e5, { 'discord channels/#/messages': 1 });
+      ok(f.que['discord channels/#/messages'] === 2 && g.que['discord channels/#/messages'] === 3, 'y dice de qué clase eran los rechazados');
       o.sql.exec("DELETE FROM estado WHERE k = 'pedidos_ronda'");
     }
     // 🔴 el anuncio de FFA del 31/12/2026 que tumbó el vigía 20 minutos: nombre larguísimo y sin hora. Y un mensaje que falla no corta a los demás

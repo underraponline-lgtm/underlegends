@@ -58,5 +58,9 @@ globalThis.fetch = red;
 const P = M.panel(o, t + 200000);
 ok(P.resumen.hoy.t && P.copia && !JSON.stringify(P).includes('m1'), 'el panel no muestra la marca de la copia');
 
+// 📏 la clase de un pedido rechazado se guarda en un estado que se ve desde afuera: ni ids ni claves
+ok(M.clasePedido(D + '/channels/123/messages?limit=10') === 'discord channels/#/messages' && M.clasePedido('https://fcm.googleapis.com/fcm/send/clave') === 'fcm.googleapis.com', 'dice qué clase de pedido fue');
+ok(['/webhooks/9/clave', '/interactions/9/clave/callback', '/webhooks/9/AbC_d-' + 'x'.repeat(60) + '/messages/@original'].every((x) => !/clave|AbC|9/.test(M.clasePedido(D + x))), 'y no deja ver ninguna clave');
+
 console.log(fallas ? '🔴 ' + fallas + ' fallas' : '🎛️ mando: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);
