@@ -138,4 +138,8 @@ def main():
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')    # la consola de Windows no sabe escribir ✅ ni ❌
+    except Exception:                                                # noqa: BLE001
+        pass
     sys.exit(main())

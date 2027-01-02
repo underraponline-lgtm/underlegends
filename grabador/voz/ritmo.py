@@ -241,6 +241,10 @@ def pcentro(wav):
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')    # la consola de Windows no sabe escribir ✅ ni ❌
+    except Exception:                                                # noqa: BLE001
+        pass
     for r in sys.argv[1:]:
         m = analizar(r)
         print('%-18s [%s] %6.2f BPM · entra el MC en la barra %d: %.3f s · golpes del modelo contra la recta: ±%.0f ms'
