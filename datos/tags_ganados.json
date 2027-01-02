@@ -610,6 +610,11 @@
     "t1",
     1793029252929
    ],
+   "🐉 MATADRAGONES": [
+    "🐉 MATADRAGONES",
+    "t1",
+    1798851085114
+   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
@@ -1389,6 +1394,11 @@
    ]
   },
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1798851085114
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -1406,6 +1416,11 @@
    ]
   },
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1798851085114
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",
@@ -3465,6 +3480,11 @@
     "🔑 LLAVE DE LA CASA",
     "t1",
     1792953978519
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1798851085114
    ]
   },
   "temporada": {
@@ -6272,6 +6292,11 @@
     "🥉 AL PODIO",
     "t1",
     1796230497036
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798851085114
    ]
   }
  },
@@ -8459,6 +8484,11 @@
     "🥉 AL PODIO",
     "t1",
     1798388462825
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798851085114
    ]
   }
  },
@@ -9632,10 +9662,20 @@
  },
  "humildad": {
   "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1798851085114
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
     1794267614222
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798851085114
    ]
   }
  },
@@ -10802,6 +10842,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1798851085114
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -10816,6 +10861,11 @@
     "🐺 LOBO SOLITARIO",
     "t1",
     1798836723703
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1798851085114
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -14611,6 +14661,15 @@
     "🥉 AL PODIO",
     "t1",
     1798254704960
+   ]
+  }
+ },
+ "mateo": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798851085114
    ]
   }
  },
@@ -19318,7 +19377,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x27",
+    "👑 CAMPEÓN x28",
     "t1",
     1793029252929
    ],
@@ -21597,6 +21656,11 @@
     "DA LA CARA",
     "t1",
     1797922121401
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1798851085114
    ]
   },
   "servidor": {
@@ -21607,6 +21671,11 @@
    ]
   },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798851085114
+   ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
     "t1",
@@ -24936,6 +25005,11 @@
     "🧱 FUNDADOR",
     "t1",
     1793055626497
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1798851085114
    ]
   },
   "temporada": {
@@ -26792,6 +26866,16 @@
  },
  "yeyox": {
   "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1798851085114
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798851085114
+   ],
    "🧱 FUNDADOR": [
     "🧱 FUNDADOR",
     "t1",

@@ -28,7 +28,7 @@
 ]
 },
 "panchok": {
-"rg": "S",
+"rg": "SS",
 "c": [
 "competitivo",
 "pais",
@@ -488,8 +488,8 @@
 "temporada"
 ]
 },
-"motera": {
-"rg": "",
+"trot": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -497,8 +497,8 @@
 "temporada"
 ]
 },
-"trot": {
-"rg": "D",
+"motera": {
+"rg": "",
 "c": [
 "competitivo",
 "pais",
@@ -752,6 +752,15 @@
 "rg": "B",
 "c": []
 },
+"jupiter": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "thaniel": {
 "rg": "D",
 "c": []
@@ -760,15 +769,6 @@
 "rg": "B",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"jupiter": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -982,6 +982,15 @@
 "temporada"
 ]
 },
+"krish": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "rodas": {
 "rg": "E",
 "c": [
@@ -1045,15 +1054,6 @@
 "temporada"
 ]
 },
-"krish": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "efimero": {
 "rg": "E",
 "c": []
@@ -1067,10 +1067,26 @@
 "temporada"
 ]
 },
+"agustin51k": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "hvnzo": {
 "rg": "",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"yeyox": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -1132,15 +1148,6 @@
 "temporada"
 ]
 },
-"agustin51k": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "rbk": {
 "rg": "",
 "c": [
@@ -1154,13 +1161,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"yeyox": {
-"rg": "",
-"c": [
 "servidor",
 "temporada"
 ]
@@ -3090,31 +3090,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-12T03:15:31Z",
-"quien": [
-"VR"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-12T03:41:27Z",
-"quien": [
-"BTRX"
-],
-"carta": "temporada"
-},
-{
-"tipo": "rango",
-"t": "2026-11-12T05:36:46Z",
-"quien": [
-"Tam"
-],
-"rg": "A",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-12T05:36:46Z",
@@ -6757,6 +6732,30 @@
 ],
 "rg": "C",
 "primero": true
+},
+{
+"tipo": "rango",
+"t": "2027-01-02T00:50:12Z",
+"quien": [
+"Panchok"
+],
+"rg": "SS",
+"primero": false
+},
+{
+"tipo": "rango",
+"t": "2027-01-02T00:50:12Z",
+"quien": [
+"Jupiter"
+],
+"rg": "C",
+"primero": false
+},
+{
+"tipo": "svnuevo",
+"t": "2027-01-02T00:50:12Z",
+"sv": "GDF",
+"tier": 3
 }
 ],
 "noche_antes": {
@@ -8862,8 +8861,8 @@
 "tipo": "resnoche",
 "t": "2027-01-02T08:00:00Z",
 "dia": "2027-01-01",
-"eventos": 1,
-"part": 20,
+"eventos": 2,
+"part": 33,
 "campeones": [
 {
 "ev": "100 SEGUIDORES EN INSTAGRAM",
@@ -8873,6 +8872,25 @@
 [
 "Konan",
 "konan"
+]
+]
+},
+{
+"ev": "AQUI ESTA TU CARIÑITO VOL.1",
+"sv": "URBF",
+"ll": 873,
+"quien": [
+[
+"Humildad",
+""
+],
+[
+"Panchok",
+"panchok"
+],
+[
+"Yeyox",
+"yeyox"
 ]
 ]
 }
@@ -8885,19 +8903,25 @@
 "ev": 1
 },
 {
+"n": "Panchok",
+"k": "panchok",
+"pts": 7750,
+"ev": 2
+},
+{
 "n": "Catarsis",
 "k": "catarsis",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "MaYeuTyK",
-"k": "mayeutyk",
-"pts": 5250,
-"ev": 1
 }
 ],
 "suben": [
+{
+"n": "Humildad",
+"k": "",
+"de": 217,
+"a": 174
+},
 {
 "n": "Konan",
 "k": "konan",
@@ -8905,16 +8929,10 @@
 "a": 121
 },
 {
-"n": "Catarsis",
-"k": "catarsis",
-"de": 135,
-"a": 125
-},
-{
-"n": "Paup",
+"n": "ForceGP",
 "k": "",
-"de": 223,
-"a": 213
+"de": 155,
+"a": 143
 }
 ],
 "sorpresas": [
@@ -8924,6 +8942,20 @@
 "que": "primer",
 "ev": "100 SEGUIDORES EN INSTAGRAM",
 "desde": 139
+},
+{
+"n": "Humildad",
+"k": "",
+"que": "primer",
+"ev": "AQUI ESTA TU CARIÑITO VOL.1",
+"desde": 217
+},
+{
+"n": "Yeyox",
+"k": "yeyox",
+"que": "primer",
+"ev": "AQUI ESTA TU CARIÑITO VOL.1",
+"desde": 118
 }
 ]
 }
@@ -8967,7 +8999,8 @@
 "FRE": 3,
 "KUR": 3,
 "MMO": 3,
-"EFS": 3
+"EFS": 3,
+"GDF": 3
 },
 "meta": [
 "2026-12-28",
@@ -9017,7 +9050,7 @@
 "six": 1,
 "verc": 1,
 "vandu": 0,
-"panchok": 6,
+"panchok": 7,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 2,
@@ -9053,7 +9086,7 @@
 "tenor": 1,
 "lrs": 0,
 "xclusivo": 1,
-"trot": 2,
+"trot": 0,
 "adriagner": 0,
 "btrx": 0,
 "polosport": 2,
@@ -9063,7 +9096,7 @@
 "dominick": 0,
 "mathhias": 0,
 "tøkiø": 1,
-"mayeutyk": 1,
+"mayeutyk": 2,
 "dyzz": 0,
 "mats": 0,
 "numberve": 0,
@@ -9152,7 +9185,7 @@
 "mosquitrap": 0,
 "scot": 1,
 "akuseru": 0,
-"agustin51k": 0,
+"agustin51k": 1,
 "kochi": 0,
 "giansito": 0,
 "leopoldsedar": 0,
@@ -9221,7 +9254,7 @@
 "julda": 0,
 "lalox": 0,
 "beneroo": 0,
-"yeyox": 0,
+"yeyox": 1,
 "magic": 0,
 "tho": 0,
 "mark98": 1,

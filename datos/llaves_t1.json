@@ -95490,5 +95490,165 @@
    "min": 71,
    "v": 1
   }
+ },
+ "873": {
+  "dia": "2027-01-01",
+  "escala": "8-15",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1588717100946685954"
+  ],
+  "n": 873,
+  "nombre": "AQUI ESTA TU CARIÑITO VOL.1",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "AGUSTÍN51K",
+       "Trot"
+      ],
+      "MaYeuTyK, AGUSTÍN51K",
+      "triple (3 bandas, pasan 2); también pasa: AGUSTÍN51K"
+     ],
+     [
+      [
+       "ForceGP",
+       "_Mateo",
+       "Dominic"
+      ],
+      "ForceGP, _Mateo",
+      "triple (3 bandas, pasan 2); también pasa: Mateo 🇲🇽"
+     ],
+     [
+      [
+       "Panchok",
+       "Yeyox",
+       "Krish"
+      ],
+      "Panchok, Yeyox",
+      "triple (3 bandas, pasan 2); también pasa: Yeyox 🇲🇽"
+     ],
+     [
+      [
+       "Jupiter",
+       "Humildad",
+       "romeo",
+       "Dominick"
+      ],
+      "Jupiter, Humildad",
+      "triple (4 bandas, pasan 2); también pasa: HUMILDAD🇨🇴"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "AGUSTÍN51K, MaYeuTyK",
+       "ForceGP, _Mateo"
+      ],
+      "AGUSTÍN51K, MaYeuTyK",
+      "Drafteado: MATEO🇲🇽🇲🇽"
+     ],
+     [
+      [
+       "Yeyox, Panchok",
+       "Jupiter, Humildad"
+      ],
+      "Yeyox, Panchok",
+      "Drafteado: HUMILDAD🇲🇽🇨🇴"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Humildad, Panchok, Yeyox",
+       "MaYeuTyK, AGUSTÍN51K, _Mateo"
+      ],
+      "Humildad, Panchok, Yeyox",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Humildad",
+    "Campeón",
+    4250
+   ],
+   [
+    "_Mateo",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Panchok",
+    "Campeón",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Campeón",
+    2500
+   ],
+   [
+    "AGUSTÍN51K",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Dominic",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ForceGP",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Jupiter",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Trot",
+    "Cuartos",
+    2000
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "v": 1
+  }
  }
 }

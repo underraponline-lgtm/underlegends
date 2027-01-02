@@ -90649,5 +90649,212 @@
    ]
   ],
   "v": 2
+ },
+ "873": {
+  "antes": {
+   "AGUSTÍN51K": [
+    115,
+    149,
+    false
+   ],
+   "Dominic": [
+    457,
+    324,
+    true
+   ],
+   "Dominick": [
+    33,
+    36,
+    false
+   ],
+   "ForceGP": [
+    155,
+    228,
+    false
+   ],
+   "Humildad": [
+    218,
+    400,
+    false
+   ],
+   "Jupiter": [
+    78,
+    99,
+    false
+   ],
+   "Krish": [
+    106,
+    137,
+    false
+   ],
+   "MaYeuTyK": [
+    28,
+    30,
+    false
+   ],
+   "Panchok": [
+    4,
+    4,
+    false
+   ],
+   "Trot": [
+    54,
+    61,
+    false
+   ],
+   "Yeyox": [
+    118,
+    152,
+    false
+   ],
+   "_Mateo": [
+    511,
+    412,
+    true
+   ],
+   "romeo": [
+    91,
+    117,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MaYeuTyK",
+    "Trot",
+    "MaYeuTyK"
+   ],
+   [
+    "ForceGP",
+    "Dominic",
+    "ForceGP"
+   ],
+   [
+    "Panchok",
+    "Krish",
+    "Panchok"
+   ],
+   [
+    "Jupiter",
+    "romeo",
+    "Jupiter"
+   ],
+   [
+    "Jupiter",
+    "Dominick",
+    "Jupiter"
+   ],
+   [
+    "AGUSTÍN51K, MaYeuTyK",
+    "ForceGP, _Mateo",
+    "AGUSTÍN51K, MaYeuTyK"
+   ],
+   [
+    "Yeyox, Panchok",
+    "Jupiter, Humildad",
+    "Yeyox, Panchok"
+   ],
+   [
+    "Humildad, Panchok, Yeyox",
+    "MaYeuTyK, AGUSTÍN51K, _Mateo",
+    "Humildad, Panchok, Yeyox"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 11,
+   "Dominic": 2,
+   "Dominick": 83,
+   "ForceGP": 5,
+   "Humildad": 3,
+   "Jupiter": 21,
+   "Krish": 35,
+   "MaYeuTyK": 53,
+   "Panchok": 53,
+   "Trot": 35,
+   "Yeyox": 7,
+   "_Mateo": 4,
+   "romeo": 13
+  },
+  "fecha": "01/01",
+  "noche": true,
+  "nombre": "AQUI ESTA TU CARIÑITO VOL.1",
+  "num": 873,
+  "participantes": 13,
+  "sello": {
+   "Humildad": "3474e35c85d0:7fd7c9fe956c",
+   "Panchok": "04fdf32c7b50:7fd7c9fe956c",
+   "Yeyox": "0d4cf384b413:7fd7c9fe956c"
+  },
+  "sv": "URBF",
+  "t": "2027-01-02T00:39:50Z",
+  "tabla": [
+   [
+    "Humildad",
+    "Campeón",
+    4250
+   ],
+   [
+    "_Mateo",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Panchok",
+    "Campeón",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Campeón",
+    2500
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "AGUSTÍN51K",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "ForceGP",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Jupiter",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Trot",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominic",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

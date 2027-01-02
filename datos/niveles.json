@@ -17,6 +17,7 @@
   "FRE": 3,
   "FRZ": 2,
   "FVS": 2,
+  "GDF": 3,
   "KUR": 3,
   "LKR": 3,
   "MMO": 3,
@@ -187,6 +188,16 @@
    "duelos": true,
    "perfil": false
   },
+  "GDF": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
+   "perfil": false
+  },
   "KUR": {
    "pagina": true,
    "calendario": true,
@@ -286,6 +297,7 @@
   "FRE": "2026-12-17",
   "FRZ": "2026-10-14",
   "FVS": "2026-10-12",
+  "GDF": "2027-01-01",
   "KUR": "2026-12-29",
   "LKR": "2026-10-21",
   "MMO": "2026-12-31",

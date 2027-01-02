@@ -1224,6 +1224,43 @@
      "1441177844662141130"
     ]
    }
+  },
+  "GDF": {
+   "nombre": "🛸 𖤐 GALACTICOS DEL FREESTYLE 𖤐 🛸",
+   "guild_id": "1573588234410131528",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "GDF",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 02/01/2027 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "basico",
+    "aviso": "1575342577450745896",
+    "desde": "2027-01-02"
+   },
+   "invitacion": "https://discord.gg/5Y2ZkT6U3D",
+   "invitacion_liga": {
+    "codigo": "5Y2ZkT6U3D",
+    "canal": "┊👋-𝐁𝐈𝐄𝐍𝐕𝐄𝐍𝐈𝐃𝐀",
+    "canal_id": "1573588235484139563",
+    "creada": "2027-01-02"
+   },
+   "canales_setup": {
+    "an": "1575356682245111888",
+    "in": "1575356840919695390",
+    "ve": "1575356724632748233",
+    "ge": "1575354489035169822",
+    "ll": [
+     "1575356781440278672",
+     "1576322846374887465"
+    ],
+    "ev": [
+     "1575356682245111888",
+     "1575356840919695390",
+     "1575356724632748233"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

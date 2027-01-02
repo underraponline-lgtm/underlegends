@@ -38182,7 +38182,7 @@
     "AGUSTÍN51K": [
      0,
      0,
-     16,
+     2,
      0,
      0
     ],
@@ -38298,10 +38298,17 @@
      0,
      0
     ],
+    "Dominic": [
+     0,
+     1,
+     8,
+     0,
+     0
+    ],
     "Dominick": [
      0,
      0,
-     16,
+     8,
      0,
      0
     ],
@@ -38340,6 +38347,13 @@
      0,
      0
     ],
+    "ForceGP": [
+     0,
+     1,
+     4,
+     0,
+     0
+    ],
     "Forza": [
      1,
      0,
@@ -38375,6 +38389,13 @@
      0,
      0
     ],
+    "Humildad": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
     "Jaber": [
      0,
      0,
@@ -38399,7 +38420,7 @@
     "Jupiter": [
      1,
      0,
-     8,
+     4,
      0,
      0
     ],
@@ -38490,7 +38511,7 @@
     "MaYeuTyK": [
      2,
      0,
-     4,
+     2,
      0,
      0
     ],
@@ -38679,7 +38700,7 @@
     "Yeyox": [
      1,
      0,
-     8,
+     1,
      0,
      0
     ],
@@ -38693,7 +38714,7 @@
     "_Mateo": [
      0,
      1,
-     8,
+     2,
      0,
      0
     ],
@@ -38746,6 +38767,13 @@
      0,
      0
     ],
+    "romeo": [
+     0,
+     1,
+     8,
+     0,
+     0
+    ],
     "tixer": [
      0,
      1,
@@ -38757,6 +38785,7 @@
    "pts": {
     "1200": 1000,
     "19 FLEIVA WACK": 300,
+    "AGUSTÍN51K": 1000,
     "BNA": 600,
     "Basik": 600,
     "Bloody": 1300,
@@ -38767,15 +38796,18 @@
     "Craxero 🇲🇽": 600,
     "Dcet": 600,
     "Deuxs": 600,
+    "Dominic": 600,
     "Drakm": 600,
     "EIDP": 900,
     "El Retiro": 2900,
     "Erian": 1000,
+    "ForceGP": 600,
     "Forza": 300,
     "Garxzii": 600,
     "Gocho": 1000,
     "Guess": 1300,
     "Hassan": 1000,
+    "Humildad": 1600,
     "Jaber": 1600,
     "Joseliyo": 900,
     "Jupiter": 300,
@@ -38784,7 +38816,7 @@
     "Kyron": 600,
     "Leyenda": 300,
     "MCNadie": 2900,
-    "MaYeuTyK": 300,
+    "MaYeuTyK": 1300,
     "Makmah": 1300,
     "Masino": 1900,
     "Motera": 1300,
@@ -38804,14 +38836,15 @@
     "Verc": 1000,
     "Walker": 600,
     "YEYOX🇲🇽 SAKDI🇲🇽": 600,
-    "Yeyox": 300,
+    "Yeyox": 1300,
     "Ztiven": 1600,
-    "_Mateo": 600,
+    "_Mateo": 1600,
     "black d 🇺🇸": 600,
     "hvnzo": 600,
     "joakko": 600,
     "lil": 600,
     "odiceo": 600,
+    "romeo": 600,
     "tixer": 600
    }
   }
@@ -38823,7 +38856,7 @@
   "19 FLEIVA WACK": 7300,
   "23": 600,
   "99 🇨🇱": 1000,
-  "AGUSTÍN51K": 1900,
+  "AGUSTÍN51K": 2900,
   "AKARK": 600,
   "ALEFH": 300,
   "ALESS": 300,
@@ -38918,7 +38951,7 @@
   "Desio": 600,
   "Deuxs": 3100,
   "Dios": 8900,
-  "Dominic": 600,
+  "Dominic": 1200,
   "Dominick": 7700,
   "Drakm": 900,
   "Drelain": 300,
@@ -38961,7 +38994,7 @@
   "Flash": 1300,
   "Flow real": 300,
   "Focox": 300,
-  "ForceGP": 1000,
+  "ForceGP": 1600,
   "Forza": 900,
   "Fritz": 600,
   "GHV": 600,
@@ -38987,7 +39020,7 @@
   "Henry": 300,
   "Holden": 300,
   "Hotaru Adeyemi 🏳️‍⚧️": 900,
-  "Humildad": 600,
+  "Humildad": 2200,
   "ISAIAS": 300,
   "Iguana": 300,
   "Imagy": 300,
@@ -39082,7 +39115,7 @@
   "METRO": 300,
   "MHS": 300,
   "MTZ": 2800,
-  "MaYeuTyK": 6200,
+  "MaYeuTyK": 7200,
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
@@ -39266,7 +39299,7 @@
   "YEYOX🇲🇽 SAKDI🇲🇽": 600,
   "YIN-SON 🇺🇸": 1000,
   "YOUNG VLAD": 1300,
-  "Yeyox": 1200,
+  "Yeyox": 2200,
   "Yor": 1200,
   "Yunque la Ataraxia": 300,
   "Zafeyn": 4000,
@@ -39278,7 +39311,7 @@
   "Zetryko": 1600,
   "Zignos": 8200,
   "Ztiven": 1600,
-  "_Mateo": 600,
+  "_Mateo": 1600,
   "afinn": 600,
   "alejoz": 1000,
   "araya": 600,
@@ -39325,7 +39358,7 @@
   "replisan": 300,
   "roda mc 🇵🇦": 1000,
   "rodrilp": 1500,
-  "romeo": 1500,
+  "romeo": 2100,
   "setesfifi": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,

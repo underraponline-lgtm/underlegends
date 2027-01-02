@@ -6974,6 +6974,19 @@
   [872, "01/01", "URBF", "16+", "Dominick", "pe", "Octavos", 1250, "", 1250],
   [872, "01/01", "URBF", "16+", "YEYOX🇲🇽 SAKDI🇲🇽", "", "Octavos", 1250, "", 1250],
   [872, "01/01", "URBF", "16+", "Fin", "ar", "Octavos", 1250, "", 1250],
-  [872, "01/01", "URBF", "16+", "Yeyox", "mx", "Octavos", 1250, "", 1250]
+  [872, "01/01", "URBF", "16+", "Yeyox", "mx", "Octavos", 1250, "", 1250],
+  [873, "01/01", "URBF", "8-15", "Humildad", "co", "Campeón", 4250, "", 4250, "Drafteado"],
+  [873, "01/01", "URBF", "8-15", "_Mateo", "mx", "Subcampeón", 3416, "", 3416, "Drafteado"],
+  [873, "01/01", "URBF", "8-15", "Panchok", "cl", "Campeón", 2500, "", 2500],
+  [873, "01/01", "URBF", "8-15", "Yeyox", "mx", "Campeón", 2500, "", 2500],
+  [873, "01/01", "URBF", "8-15", "MaYeuTyK", "uy", "Subcampeón", 2000, "", 2000, "Piso de equipo"],
+  [873, "01/01", "URBF", "8-15", "AGUSTÍN51K", "cl", "Subcampeón", 2000, "", 2000, "Piso de equipo"],
+  [873, "01/01", "URBF", "8-15", "ForceGP", "mx", "Semifinal", 2000, "", 2000, "Piso de equipo"],
+  [873, "01/01", "URBF", "8-15", "Jupiter", "mx", "Semifinal", 2000, "", 2000, "Piso de equipo"],
+  [873, "01/01", "URBF", "8-15", "Trot", "es", "Cuartos", 2000, "", 2000],
+  [873, "01/01", "URBF", "8-15", "Dominic", "mx", "Cuartos", 2000, "", 2000],
+  [873, "01/01", "URBF", "8-15", "Krish", "es", "Cuartos", 2000, "", 2000],
+  [873, "01/01", "URBF", "8-15", "romeo", "mx", "Cuartos", 2000, "", 2000],
+  [873, "01/01", "URBF", "8-15", "Dominick", "pe", "Cuartos", 2000, "", 2000]
  ]
 }
