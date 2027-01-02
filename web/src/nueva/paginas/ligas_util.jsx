@@ -112,6 +112,13 @@ export function tituloFecha(f) {
   return cap(diaDe(f.d));
 }
 
+/** Mientras llega. Si a los 8 segundos no llegó, lo dice: «Cargando» para siempre no se distingue de una página rota */
+export function Espera({ que }) {
+  const [no, setNo] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setNo(true), 8000); return () => clearTimeout(t); }, []);
+  return <section className="lg-no"><div className="an">{no ? <><h1 className="gr">No pude traer {que}</h1><p>Prueba de nuevo.</p><Boton onClick={() => location.reload()}>Reintentar</Boton></> : <p className="lg-carga" role="status">Cargando</p>}</div></section>;
+}
+
 // ── el detalle de cada liga (`/api/ligas`): las fechas, los afiches, las tarjetas de liga y las temporadas cerradas ──
 const DET = { d: null, c: {}, comp: {}, ascsv: {}, t: null, pedido: 0, oyentes: new Set() };
 function pedirDetalle(t) {

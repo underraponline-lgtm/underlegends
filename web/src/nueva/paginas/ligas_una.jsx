@@ -10,7 +10,7 @@ import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
 import { Dice } from '../pide_entrar.jsx';
 import { escena, nombreSv, copiar } from './eventos_util.jsx';
-import { Avisame, CIERRE, Car, Faq, Flecha, Flechas, Lo, Nom, W, aLiga, aPerfil, cap, cartaLiga, cierreDe, coma, conDetalle, diaCorto, diaDe, diaSin, estadoLiga,
+import { Avisame, CIERRE, Car, Espera, Faq, Flecha, Flechas, Lo, Nom, W, aLiga, aPerfil, cap, cartaLiga, cierreDe, coma, conDetalle, diaCorto, diaDe, diaSin, estadoLiga,
   enCristiano, enPalabras, etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, tituloVideo, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
 import { Afiche, Cuando, Marca, Punteros, bajada, titular } from './ligas_lista.jsx';
 
@@ -234,7 +234,7 @@ export function Liga({ liga, id }) {
   const hs = useMemo(() => { const o = {}; ls.forEach((x) => { o[x.id] = herramientas(liga, x); }); return o; }, [liga, ls]);
   if (!L) {
     // una temporada vieja vive en el detalle: mientras no llega, se espera
-    if (id.indexOf('~') > 0 && !listo) return <section className="lg-no"><div className="an"><p className="lg-carga" role="status">Cargando</p></div></section>;
+    if (id.indexOf('~') > 0 && !listo) return <Espera que="esa temporada" />;
     return (
       <section className="lg-no"><div className="an"><h1 className="gr">Esa liga no está</h1><p>Puede que haya cambiado de nombre o que ya no se haga.</p>
         <Boton href="#/ligas">Ver todas las ligas</Boton></div></section>
