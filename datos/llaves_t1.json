@@ -95651,5 +95651,188 @@
    "min": 4,
    "v": 1
   }
+ },
+ "874": {
+  "dia": "2027-01-01",
+  "escala": "16+",
+  "fecha": "01/01",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1588686598856249506"
+  ],
+  "n": 874,
+  "nombre": "200 SEGUIDORES EN INSTAGRAM",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Jupiter",
+       "Krish",
+       "Erian"
+      ],
+      "Jupiter",
+      "triple (3 bandas); Revivido: Jupiter 🇲🇽; Revivido: KRISH🇪🇸"
+     ],
+     [
+      [
+       "Faso",
+       "MAT MC",
+       "Yeyox"
+      ],
+      "Faso",
+      "triple (3 bandas); Revivido: matito 🇧🇴"
+     ],
+     [
+      [
+       "Dominick",
+       "AGUSTÍN51K",
+       "_Mateo"
+      ],
+      "Dominick, AGUSTÍN51K",
+      "triple (3 bandas, pasan 2); también pasa: AGUSTÍN51K; Revivido: Dominick 🇵🇪"
+     ],
+     [
+      [
+       "Catarsis",
+       "LitKunai",
+       "Crk"
+      ],
+      "Catarsis",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Dominick",
+       "MaYeuTyK",
+       "Krish",
+       "MAT MC"
+      ],
+      "Dominick, MaYeuTyK",
+      "triple (4 bandas, pasan 2); también pasa: martynez 🇺🇾"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Faso",
+       "Jupiter",
+       "Dominick"
+      ],
+      "Faso",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Catarsis",
+       "AGUSTÍN51K",
+       "MaYeuTyK"
+      ],
+      "Catarsis",
+      "triple (3 bandas); Revivido: AGUSTÍN51K"
+     ],
+     [
+      [
+       "AGUSTÍN51K",
+       "Jupiter",
+       "Dominick",
+       "MaYeuTyK"
+      ],
+      "AGUSTÍN51K",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Catarsis",
+       "Faso",
+       "AGUSTÍN51K"
+      ],
+      "Catarsis",
+      "triple (3 bandas); ganador: ✅ Decidir"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Catarsis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Dominick",
+    "Semifinal",
+    7875
+   ],
+   [
+    "Jupiter",
+    "Semifinal",
+    7875
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    7875
+   ],
+   [
+    "Faso",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3750
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    3750
+   ],
+   [
+    "AGUSTÍN51K",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Erian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LitKunai",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "_Mateo",
+    "Cuartos",
+    2500
+   ]
+  ],
+  "ver": {
+   "min": 39,
+   "v": 1
+  }
  }
 }

@@ -1458,6 +1458,11 @@
     "t1",
     1793029252929
    ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1798854943241
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -4036,11 +4041,16 @@
     "🏆 CAMPEÓN",
     "t1",
     1798836723703
+   ],
+   "🏟️ FINALISTA DE CASA": [
+    "🏟️ FINALISTA DE CASA",
+    "t1",
+    1798854943241
    ]
   },
   "temporada": {
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1793029252929
    ],
@@ -8158,6 +8168,15 @@
    ]
   }
  },
+ "faso": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798854943241
+   ]
+  }
+ },
  "fazer": {
   "pais": {
    "INTERNACIONAL": [
@@ -10072,6 +10091,13 @@
   }
  },
  "jeixder": {
+  "competitivo": {
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798854943241
+   ]
+  },
   "pais": {
    "DA LA CARA": [
     "DA LA CARA",
@@ -10856,6 +10882,11 @@
     "🎖️ CURTIDO",
     "t1",
     1798586629815
+   ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1798854943241
    ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
@@ -16346,6 +16377,11 @@
     "⚔️ DUELISTA",
     "t1",
     1797227361348
+   ],
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798854943241
    ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
@@ -24282,6 +24318,11 @@
     "🎯 COMPLETO",
     "t1",
     1797745360646
+   ],
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798854943241
    ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",

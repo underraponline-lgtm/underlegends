@@ -3371,6 +3371,13 @@
    "cuando": "2026-12-31 12:33 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "200seguidoreseninstagram|URBF|01/01|final|agustin|catarsis|faso": {
+   "ganador": "Catarsis 🇦🇷",
+   "batalla": "200 SEGUIDORES EN INSTAGRAM · URBF · 01/01 · final · faso 🇦🇷 🆚 Catarsis 🇦🇷 🆚 AGUSTIN🇨🇱",
+   "cuando": "2027-01-01 8:39 PM ET",
+   "por": "el organizador, con el botón (<@1223701976655859805>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

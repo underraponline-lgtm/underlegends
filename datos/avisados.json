@@ -90856,5 +90856,260 @@
    ]
   ],
   "v": 2
+ },
+ "874": {
+  "antes": {
+   "AGUSTÍN51K": [
+    108,
+    140,
+    false
+   ],
+   "Catarsis": [
+    125,
+    165,
+    false
+   ],
+   "Crk": [
+    87,
+    111,
+    false
+   ],
+   "Dominick": [
+    33,
+    36,
+    false
+   ],
+   "Erian": [
+    3,
+    3,
+    false
+   ],
+   "Faso": [
+    220,
+    406,
+    false
+   ],
+   "Jupiter": [
+    77,
+    97,
+    false
+   ],
+   "Krish": [
+    100,
+    128,
+    false
+   ],
+   "LitKunai": [
+    178,
+    287,
+    false
+   ],
+   "MAT MC": [
+    134,
+    181,
+    false
+   ],
+   "MaYeuTyK": [
+    28,
+    30,
+    false
+   ],
+   "Yeyox": [
+    110,
+    142,
+    false
+   ],
+   "_Mateo": [
+    428,
+    280,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Jupiter",
+    "Krish",
+    "Jupiter"
+   ],
+   [
+    "Jupiter",
+    "Erian",
+    "Jupiter"
+   ],
+   [
+    "Faso",
+    "MAT MC",
+    "Faso"
+   ],
+   [
+    "Faso",
+    "Yeyox",
+    "Faso"
+   ],
+   [
+    "Dominick",
+    "_Mateo",
+    "Dominick"
+   ],
+   [
+    "Catarsis",
+    "LitKunai",
+    "Catarsis"
+   ],
+   [
+    "Catarsis",
+    "Crk",
+    "Catarsis"
+   ],
+   [
+    "Dominick",
+    "Krish",
+    "Dominick"
+   ],
+   [
+    "Dominick",
+    "MAT MC",
+    "Dominick"
+   ],
+   [
+    "Faso",
+    "Jupiter",
+    "Faso"
+   ],
+   [
+    "Faso",
+    "Dominick",
+    "Faso"
+   ],
+   [
+    "Catarsis",
+    "AGUSTÍN51K",
+    "Catarsis"
+   ],
+   [
+    "Catarsis",
+    "MaYeuTyK",
+    "Catarsis"
+   ],
+   [
+    "AGUSTÍN51K",
+    "Jupiter",
+    "AGUSTÍN51K"
+   ],
+   [
+    "AGUSTÍN51K",
+    "Dominick",
+    "AGUSTÍN51K"
+   ],
+   [
+    "AGUSTÍN51K",
+    "MaYeuTyK",
+    "AGUSTÍN51K"
+   ],
+   [
+    "Catarsis",
+    "Faso",
+    "Catarsis"
+   ],
+   [
+    "Catarsis",
+    "AGUSTÍN51K",
+    "Catarsis"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 12,
+   "Catarsis": 4,
+   "Crk": 28,
+   "Dominick": 84,
+   "Erian": 100,
+   "Faso": 3,
+   "Jupiter": 22,
+   "Krish": 36,
+   "LitKunai": 5,
+   "MAT MC": 13,
+   "MaYeuTyK": 54,
+   "Yeyox": 8,
+   "_Mateo": 5
+  },
+  "fecha": "01/01",
+  "noche": true,
+  "nombre": "200 SEGUIDORES EN INSTAGRAM",
+  "num": 874,
+  "participantes": 16,
+  "sello": {
+   "Catarsis": "9ff5fd8d1ded:7fd7c9fe956c"
+  },
+  "sv": "URBF",
+  "t": "2027-01-02T01:41:26Z",
+  "tabla": [
+   [
+    "Catarsis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Jupiter",
+    "Semifinal",
+    7875
+   ],
+   [
+    "Dominick",
+    "Semifinal",
+    7875
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    7875
+   ],
+   [
+    "Faso",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3750
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    3750
+   ],
+   [
+    "AGUSTÍN51K",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Erian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "_Mateo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LitKunai",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2500
+   ]
+  ],
+  "v": 2
  }
 }

@@ -249,7 +249,7 @@
 ]
 },
 "mayeutyk": {
-"rg": "C",
+"rg": "B",
 "c": [
 "competitivo",
 "servidor",
@@ -680,6 +680,15 @@
 "rg": "D",
 "c": []
 },
+"jupiter": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "assuan": {
 "rg": "C",
 "c": []
@@ -751,15 +760,6 @@
 "badterne": {
 "rg": "B",
 "c": []
-},
-"jupiter": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "thaniel": {
 "rg": "D",
@@ -1165,6 +1165,14 @@
 "temporada"
 ]
 },
+"catarsis": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "giansito": {
 "rg": "",
 "c": []
@@ -1216,6 +1224,14 @@
 "rg": "",
 "c": []
 },
+"matmc": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "soneto": {
 "rg": "E",
 "c": [
@@ -1236,14 +1252,6 @@
 "flash": {
 "rg": "",
 "c": []
-},
-"catarsis": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
 },
 "ceim": {
 "rg": "",
@@ -1334,14 +1342,6 @@
 "senticide": {
 "rg": "",
 "c": []
-},
-"matmc": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "scot": {
 "rg": "",
@@ -3090,14 +3090,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-12T05:36:46Z",
-"quien": [
-"Erik"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-12T08:04:43Z",
@@ -6756,6 +6748,15 @@
 "t": "2027-01-02T00:50:12Z",
 "sv": "GDF",
 "tier": 3
+},
+{
+"tipo": "rango",
+"t": "2027-01-02T01:54:33Z",
+"quien": [
+"MaYeuTyK"
+],
+"rg": "B",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -8861,8 +8862,8 @@
 "tipo": "resnoche",
 "t": "2027-01-02T08:00:00Z",
 "dia": "2027-01-01",
-"eventos": 2,
-"part": 33,
+"eventos": 3,
+"part": 49,
 "campeones": [
 {
 "ev": "100 SEGUIDORES EN INSTAGRAM",
@@ -8872,6 +8873,17 @@
 [
 "Konan",
 "konan"
+]
+]
+},
+{
+"ev": "200 SEGUIDORES EN INSTAGRAM",
+"sv": "URBF",
+"ll": 874,
+"quien": [
+[
+"Catarsis",
+"catarsis"
 ]
 ]
 },
@@ -8897,42 +8909,42 @@
 ],
 "suman": [
 {
-"n": "Konan",
-"k": "konan",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Panchok",
-"k": "panchok",
-"pts": 7750,
+"n": "Catarsis",
+"k": "catarsis",
+"pts": 17500,
 "ev": 2
 },
 {
-"n": "Catarsis",
-"k": "catarsis",
-"pts": 7500,
-"ev": 1
+"n": "MaYeuTyK",
+"k": "mayeutyk",
+"pts": 15125,
+"ev": 3
+},
+{
+"n": "Jupiter",
+"k": "jupiter",
+"pts": 12375,
+"ev": 3
 }
 ],
 "suben": [
 {
+"n": "Faso",
+"k": "",
+"de": 219,
+"a": 173
+},
+{
 "n": "Humildad",
 "k": "",
 "de": 217,
-"a": 174
+"a": 176
 },
 {
 "n": "Konan",
 "k": "konan",
 "de": 139,
-"a": 121
-},
-{
-"n": "ForceGP",
-"k": "",
-"de": 155,
-"a": 143
+"a": 122
 }
 ],
 "sorpresas": [
@@ -9096,7 +9108,7 @@
 "dominick": 0,
 "mathhias": 0,
 "tøkiø": 1,
-"mayeutyk": 2,
+"mayeutyk": 1,
 "dyzz": 0,
 "mats": 0,
 "numberve": 0,
@@ -9122,7 +9134,7 @@
 "badterne": 0,
 "vilca": 1,
 "crakero": 0,
-"crk": 1,
+"crk": 0,
 "cinexfilo": 0,
 "kravitz": 1,
 "motera": 2,
@@ -9170,7 +9182,7 @@
 "eliot": 2,
 "carlosmo": 5,
 "hotaruadeyemi": 1,
-"catarsis": 1,
+"catarsis": 2,
 "ezze": 0,
 "bastyretro": 0,
 "lilnano": 0,

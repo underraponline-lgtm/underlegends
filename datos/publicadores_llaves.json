@@ -480,5 +480,6 @@
  "870": {"id": "1557056218164629535", "n": "Freestyle for All", "u": "Freestyle for All", "bot": 1, "rol": [], "msg": "1588282307335426160"},
  "871": {"id": "897942226955563068", "n": "Makma", "u": "geronimo_mkh", "bot": 0, "rol": ["staff"], "msg": "1588298008255267069"},
  "872": {"id": "1223701976655859805", "n": "dxg", "u": "dxg_4018", "bot": 0, "rol": ["organizador", "staff"], "msg": "1588635725165887552"},
- "873": {"id": "1249980492951060561", "n": "Tokio💤", "u": "paratimiringuicaro", "bot": 0, "rol": ["organizador", "staff"], "msg": "1588717100946685954"}
+ "873": {"id": "1249980492951060561", "n": "Tokio💤", "u": "paratimiringuicaro", "bot": 0, "rol": ["organizador", "staff"], "msg": "1588717100946685954"},
+ "874": {"id": "1223701976655859805", "n": "dxg", "u": "dxg_4018", "bot": 0, "rol": ["organizador", "staff"], "msg": "1588686598856249506"}
 }
