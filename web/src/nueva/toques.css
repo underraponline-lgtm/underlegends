@@ -18,9 +18,10 @@
 .tq .tq-v{order:2;padding:0 24px;background:#0b0b0c;color:#fff;white-space:nowrap}
 .tq button:focus-visible{outline:3px solid #0b0b0c;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.tq .tq-v:hover{background:var(--m)}}
-/* mientras está la franja, lo que flota abajo le deja el lugar (la radio sigue sonando) */
-.nv.tq-va .nv-fl :is(.cir,.flo,.flo-p){display:none}
-@media(max-width:1240px){.tq{width:calc(100vw - 48px);min-width:0}.nv.tq-va :is(.nv-fl .ulr,.nv-fl .ulr *,.ula,.ula *){visibility:hidden}}
+/* mientras está la franja, lo que flota abajo le deja el lugar (la radio sigue sonando). En una pantalla ancha caben las dos cosas: mientras sólo
+   se ofrece (`sin`), la ruleta y los Drops se quedan. Quien no tocaba la franja no los veía en todo el día (01/01/2027) */
+.nv.tq-va:not(:has(.tq.sin)) .nv-fl :is(.cir,.flo,.flo-p){display:none}
+@media(max-width:1240px){.nv.tq-va .nv-fl :is(.cir,.flo,.flo-p){display:none}.tq{width:calc(100vw - 48px);min-width:0}.nv.tq-va :is(.nv-fl .ulr,.nv-fl .ulr *,.ula,.ula *){visibility:hidden}}
 @media(max-width:740px){
 .tq{left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));translate:none;width:auto;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;padding:16px 16px 26px 18px;filter:none;box-shadow:0 -14px 26px rgba(0,0,0,.5)}
 .tq:before{clip-path:none}
